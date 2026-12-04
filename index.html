@@ -1029,6 +1029,8 @@ $('#leadForm').addEventListener('submit',e=>{e.preventDefault();
   const msg=`${lang==='tj'?'Ариза барои курс':'Заявка на курс'}: ${L(c.name)}\n${t('fName')}: ${$('#f-name').value}\n${t('fPhone')}: ${$('#f-phone').value}\n${t('fFmt')}: ${fmt.options[fmt.selectedIndex].text}\n${t('fAge')}: ${age.options[age.selectedIndex].text}\n${$('#f-msg').value}`;
   sentModal(msg);e.target.reset()});
 
+/* «Войти»: на GitHub Pages и локально ведёт в папку system/, в превью claude.ai — на страницу системы */
+if(!/github\.io$|^localhost$|^127\.|^$/.test(location.hostname)){const lb=$('#loginOpen');lb.href='https://claude.ai/artifact/Y4DpTVMuyeWafJer7k8gJj';lb.target='_blank';lb.rel='noopener'}
 applyLang();
 bindMagnet();
 startNet();
