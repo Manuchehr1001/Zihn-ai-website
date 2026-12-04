@@ -450,6 +450,18 @@ footer a:hover{color:var(--lime)}
 .df .btn{width:100%;justify-content:center}
 .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,120px);background:var(--lime);color:#06210f;padding:12px 20px;border-radius:999px;font-weight:700;transition:transform .35s;max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0)}
+.mdl .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:480px){.mdl .two{grid-template-columns:minmax(0,1fr)}}
+.mdl textarea::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent);line-height:1.6}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop{display:flex;align-items:center;gap:14px;margin:0;padding:16px;border:1.5px dashed var(--line);border-radius:14px;background:var(--bg);cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--lime)}
+.drop.has{border-style:solid;border-color:var(--mint);background:color-mix(in srgb,var(--mint) 8%,var(--bg))}
+.drop .dic{width:46px;height:46px;flex:none;border-radius:12px;background:var(--bg3);color:var(--lime);display:grid;place-items:center}
+.drop b{display:block;font-size:15px;overflow-wrap:anywhere}
+.drop small{color:var(--mute);font-size:13px}
+#j-cv:focus-visible+label,.drop:focus-within{outline:3px solid var(--mint);outline-offset:2px}
+.err{color:var(--warn);font-size:14px;min-height:1px;margin-top:10px}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-top:16px}
 .roles button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:600 14px Onest;cursor:pointer}
 .roles button.on{border-color:var(--lime);color:var(--lime)}
@@ -460,8 +472,13 @@ footer a:hover{color:var(--lime)}
 
 <style>
 .bot{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:50}
-.botb{width:68px;height:68px;border-radius:50%;border:0;background:var(--lime);cursor:pointer;box-shadow:0 14px 34px -10px #000;display:grid;place-items:center;transition:transform .3s}
-.botb:hover{transform:translateY(-4px) rotate(-6deg)}
+.botb{position:relative;width:74px;height:74px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--lime) 55%,transparent);background:radial-gradient(circle at 32% 26%,#1f6347,#06210f 70%);cursor:pointer;box-shadow:0 0 0 7px color-mix(in srgb,var(--lime) 10%,transparent),0 0 30px -6px var(--lime),0 18px 40px -12px #000;display:grid;place-items:center;animation:bob 3.6s ease-in-out infinite}
+.botb svg{width:58px;height:58px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.botb:hover{animation-play-state:paused;transform:translateY(-4px) scale(1.06)}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.hint{position:absolute;right:84px;bottom:18px;white-space:nowrap;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:14px 14px 4px 14px;font:600 14px Onest,sans-serif;box-shadow:0 10px 24px -8px #000;opacity:0;transform:translateX(10px);transition:opacity .4s,transform .4s;pointer-events:none}
+.hint.on{opacity:1;transform:none}
+.bot.on .hint{opacity:0}
 .botw{position:absolute;right:0;bottom:84px;width:min(370px,calc(100vw - 32px));height:min(520px,70svh);background:var(--bg2);border:1px solid var(--line);border-radius:24px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px -20px #000}
 .bot.on .botw{display:flex;animation:pop .35s}
 .bh{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--bg3)}
@@ -482,15 +499,41 @@ footer a:hover{color:var(--lime)}
 </style>
 <div class="bot" id="bot">
   <div class="botw" id="botw">
-    <div class="bh"><svg width="40" height="40" viewBox="0 0 64 64"><use href="#robo"/></svg><div><b>Zihn бот</b><span data-t="botOn">онлайн · отвечу сразу</span></div></div>
+    <div class="bh"><svg width="46" height="46" viewBox="0 0 64 64"><use href="#robo"/></svg><div><b>Zihn бот</b><span data-t="botOn">онлайн · отвечу сразу</span></div></div>
     <div class="msgs" id="msgs"></div>
     <div class="qs" id="qs"></div>
     <form class="bi" id="bform"><input id="bin" aria-label="Сообщение" autocomplete="off"><button aria-label="Отправить"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06210f" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
   </div>
-  <button class="botb" id="botb" aria-label="Zihn бот"><svg width="46" height="46" viewBox="0 0 64 64"><use href="#robo"/></svg></button>
+  <span class="hint" id="hint" data-t="botHint">Салом! Есть вопрос?</span>
+  <button class="botb" id="botb" aria-label="Zihn бот"><svg viewBox="0 0 64 64"><use href="#robo"/></svg></button>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="robo" viewBox="0 0 64 64"><line x1="32" y1="6" x2="32" y2="14" stroke="#06210f" stroke-width="3"/><circle cx="32" cy="6" r="4" fill="#5ef0b4" stroke="#06210f" stroke-width="2"/><rect x="10" y="14" width="44" height="36" rx="14" fill="#06210f"/><rect x="15" y="20" width="34" height="22" rx="9" fill="#0d3324"/><circle cx="25" cy="31" r="4.5" fill="#c8f53b"/><circle cx="39" cy="31" r="4.5" fill="#c8f53b"/><path d="M27 38q5 3 10 0" stroke="#5ef0b4" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="5" y="26" width="6" height="12" rx="3" fill="#06210f"/><rect x="53" y="26" width="6" height="12" rx="3" fill="#06210f"/><rect x="22" y="50" width="20" height="8" rx="4" fill="#06210f"/></symbol>
+  <radialGradient id="rbHead" cx=".34" cy=".26" r=".9"><stop offset="0" stop-color="#4f9b74"/><stop offset=".45" stop-color="#16503a"/><stop offset="1" stop-color="#041a10"/></radialGradient>
+  <linearGradient id="rbVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3324"/><stop offset="1" stop-color="#010a06"/></linearGradient>
+  <radialGradient id="rbEye" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fbffd6"/><stop offset=".45" stop-color="#d4ff4a"/><stop offset="1" stop-color="#7aa31a"/></radialGradient>
+  <radialGradient id="rbBall" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f0fff7"/><stop offset=".5" stop-color="#5ef0b4"/><stop offset="1" stop-color="#1c8a5f"/></radialGradient>
+  <linearGradient id="rbEar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a2c1e"/><stop offset=".6" stop-color="#2a6e50"/><stop offset="1" stop-color="#0a2c1e"/></linearGradient>
+  <linearGradient id="rbNeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6e50"/><stop offset="1" stop-color="#062417"/></linearGradient>
+  <symbol id="robo" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="61" rx="15" ry="2.4" fill="#000" opacity=".35"/>
+    <rect x="22" y="49" width="20" height="9" rx="4.5" fill="url(#rbNeck)"/>
+    <rect x="30.8" y="6" width="2.4" height="9" rx="1.2" fill="#2a6e50"/>
+    <circle cx="32" cy="6" r="6" fill="#5ef0b4" opacity=".22"><animate attributeName="r" values="4.5;7;4.5" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="32" cy="6" r="3.7" fill="url(#rbBall)"/>
+    <rect x="3.5" y="26" width="8" height="15" rx="4" fill="url(#rbEar)"/>
+    <rect x="52.5" y="26" width="8" height="15" rx="4" fill="url(#rbEar)"/>
+    <rect x="8" y="13" width="48" height="39" rx="17" fill="url(#rbHead)"/>
+    <rect x="8.6" y="13.6" width="46.8" height="37.8" rx="16.4" fill="none" stroke="#b6ffd9" stroke-opacity=".18"/>
+    <ellipse cx="21" cy="19.5" rx="9" ry="3.4" fill="#fff" opacity=".22" transform="rotate(-14 21 19.5)"/>
+    <rect x="13.5" y="22" width="37" height="22" rx="10.5" fill="url(#rbVisor)" stroke="#5ef0b4" stroke-opacity=".45" stroke-width=".8"/>
+    <path d="M17 26.5q2-3 8-3.4" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="25" cy="32.5" r="7" fill="#c8f53b" opacity=".16"/><circle cx="39" cy="32.5" r="7" fill="#c8f53b" opacity=".16"/>
+    <ellipse cx="25" cy="32.5" rx="4.2" ry="4.2" fill="url(#rbEye)"><animate attributeName="ry" values="4.2;4.2;.5;4.2" keyTimes="0;.9;.95;1" dur="4.2s" repeatCount="indefinite"/></ellipse>
+    <ellipse cx="39" cy="32.5" rx="4.2" ry="4.2" fill="url(#rbEye)"><animate attributeName="ry" values="4.2;4.2;.5;4.2" keyTimes="0;.9;.95;1" dur="4.2s" repeatCount="indefinite"/></ellipse>
+    <circle cx="23.6" cy="31" r="1.2" fill="#fff" opacity=".9"/><circle cx="37.6" cy="31" r="1.2" fill="#fff" opacity=".9"/>
+    <path d="M27.5 39.2q4.5 2.8 9 0" stroke="#5ef0b4" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="16.5" cy="45.5" r="1.3" fill="#c8f53b" opacity=".8"/><circle cx="47.5" cy="45.5" r="1.3" fill="#c8f53b" opacity=".8"/>
+  </symbol>
 </defs></svg>
 
 <script>
@@ -574,7 +617,9 @@ labH:'Промпт-конструктор',labP:'Попробуйте главн
 shH:'Книги и мерч',shP:'Книги наших курсов в электронной и печатной версии, фирменная одежда и канцелярия.',books:'Книги',merch:'Мерч',priceNote:'Цены примерные и могут измениться.',cur:'сом.',added:'Добавлено в корзину',
 clH:'Zihn Club для лучших студентов',clP:'Клуб самых активных и сильных учеников центра. В него не покупают место, в него попадают за результат.',pk1:'Скидка 50% на некоторые курсы',pk2:'Бесплатные вебинары и воркшопы',pk3:'Именная членская карта',pk4:'Первыми узнаёте о новых курсах и проектах',clBtn:'Начать с курса',member:'Член клуба · 2026',
 nwH:'Новости и события',nwP:'Открытия, новые курсы, воркшопы и вебинары.',nwNote:'Пример новостей. Публиковать их будет руководство из системы управления.',read:'Читать',
-jH:'Вакансии',jP:'Ищем людей, которые любят технологии и умеют объяснять.',jNote:'Пример вакансий. Добавлять и удалять их сможет только руководство через систему.',jApply:'Откликнуться',jAbout:'О себе и опыт',jLink:'Ссылка на резюме или портфолио',
+jH:'Вакансии',jP:'Ищем людей, которые любят технологии и умеют объяснять.',jNote:'Пример вакансий. Добавлять и удалять их сможет только руководство через систему.',jApply:'Откликнуться',jAbout:'О себе',jLink:'Ссылка на портфолио (если есть)',jFirst:'Имя',jLast:'Фамилия',jEmail:'Email (необязательно)',jCv:'Резюме',jDrop:'Прикрепите файл резюме',jDropHint:'PDF, DOC или DOCX, до 5 МБ',jBadFile:'Нужен файл PDF, DOC или DOCX до 5 МБ',jNeedCv:'Прикрепите файл резюме',
+jPh:'Коротко о себе:\n• опыт работы: где и кем работали\n• навыки и инструменты (Python, JavaScript, Canva, ИИ-сервисы…)\n• образование и пройденные курсы\n• опыт преподавания или работы с людьми\n• почему хотите работать в Zihn AI и когда можете начать',
+jSentH:'Отклик готов',jStep1:'Нажмите кнопку ниже: отклик откроется в WhatsApp, отправьте его.',jStep2:'В этот же чат прикрепите файл резюме:',jSend:'Отправить отклик в WhatsApp',botHint:'Салом! Есть вопрос?',
 ctH:'Запишитесь или просто напишите нам',ctP:'Расскажем о курсах, ценах и расписании. Цены сообщаем лично в WhatsApp или Direct.',city:'Истаравшан, Таджикистан',addr:'Точный адрес объявим перед открытием',
 fH:'Заявка на курс',fName:'Имя',fPhone:'Телефон',fCourse:'Курс',fFmt:'Формат',fAge:'Кто будет учиться',a1:'Я сам(а)',a2:'Мой ребёнок',fMsg:'Комментарий',fSend:'Отправить заявку',
 sentH:'Заявка готова',sentP:'Нажмите кнопку ниже: заявка откроется в WhatsApp, отправьте её, и мы ответим.',sendWa:'Отправить в WhatsApp',
@@ -586,7 +631,7 @@ alif:'Алиф Банк',esh:'Банк Эсхата',reqSoon:'реквизиты
 loginH:'Личный кабинет',loginP:'Свой вход для каждой роли: руководство, администрация, учителя, студенты и родители.',r1:'Руководство',r2:'Администратор',r3:'Учитель',r4:'Студент',r5:'Родитель',lLogin:'Логин',lPass:'Пароль',lBtn:'Войти',lSoon:'Кабинеты откроются вместе с системой управления центром. Сейчас идёт её разработка.',
 botOn:'онлайн · отвечу сразу',botHi:'Салом! Я Zihn бот. Помогу выбрать курс и записаться. Что вас интересует?',
 bq:['Какие курсы есть?','Сколько стоит?','Как записаться?','Где вы находитесь?','Онлайн-курсы','Книги и мерч'],
-ba:{courses:'У нас 4 курса: «Основы ИИ», «Вайб Кодинг», «Программирование с 0» и «Front-end Level 1». Хотите, подберу курс за 4 вопроса? Нажмите «Тест» в меню.',price:'Цены мы сообщаем лично: напишите в WhatsApp +992 90 748 76 78 или в Direct @zihn_ai, ответим быстро.',apply:'Оставьте заявку в разделе «Контакты» внизу страницы или напишите в WhatsApp. Мы перезвоним и всё расскажем.',where:'Мы в Истаравшане. Точный адрес объявим перед открытием, следите за @zihn_ai.',online:'Онлайн-курсы скоро: видеоуроки, которые можно проходить в любое время, и итоговый проект в конце.',shop:'В магазине есть книги курсов (электронные и печатные) и мерч: футболки, худи, кружки, блокноты. Раздел «Магазин» в меню.',hi:'Салом! Чем помочь?',def:'Хороший вопрос! Лучше всего на него ответит наша команда: WhatsApp +992 90 748 76 78.'}
+ba:{courses:'У нас 4 курса: «Основы ИИ», «Вайб Кодинг», «Программирование с 0» и «Front-end Level 1». Хотите, подберу курс за 4 вопроса? Нажмите «Тест» в меню.',price:'Цены мы сообщаем лично: напишите в WhatsApp +992 90 748 76 78 или в Direct @zihn_ai, ответим быстро.',apply:'Оставьте заявку в разделе «Контакты» внизу страницы или напишите в WhatsApp. Мы перезвоним и всё расскажем.',where:'Мы в Истаравшане. Точный адрес объявим перед открытием, следите за @zihn_ai.',online:'Онлайн-курсы скоро: видеоуроки, которые можно проходить в любое время, и итоговый проект в конце.',shop:'В магазине есть книги курсов (электронные и печатные) и мерч: футболки, худи, кружки, блокноты. Раздел «Магазин» в меню.',greet:'Рад вас видеть. Я помогу с курсами, ценами и записью. Что вас интересует?',how:'У меня всё отлично, спасибо! Я бот, поэтому настроение всегда хорошее. А у вас как дела? Чем могу помочь?',fine:'Рад слышать! Если есть вопросы о курсах, записи или магазине, спрашивайте.',thanks:'Пожалуйста! Обращайтесь в любое время.',who:'Я Zihn бот, помощник ИИ-центра Zihn AI. Расскажу о курсах, ценах, записи и магазине.',bye:'До встречи! Будем рады видеть вас на уроках Zihn AI.',def:'Хороший вопрос! Лучше всего на него ответит наша команда: WhatsApp +992 90 748 76 78.'}
 },
 tj:{nHome:'Асосӣ',nStats:'Рақамҳо',nLab:'Промпт-лаб',sH:'Zihn дар рақамҳо',sP:'Рақамҳо аз системаи марказ худкор нав мешаванд.',sNote:'Рақамҳо тахминӣ мебошанд. Пас аз кушодашавӣ дар ин ҷо маълумоти воқеӣ аз система нишон дода мешавад.',nAbout:'Дар бораи мо',nCourses:'Курсҳо',nQuiz:'Санҷиш',nShop:'Мағоза',nNews:'Хабарҳо',nJobs:'Ҷойҳои корӣ',nContact:'Тамос',login:'Ворид шудан',
 kick:'Аввалин маркази зеҳни сунъӣ дар Истаравшан',heroLead:'Курсҳои зеҳни сунъӣ ва барномасозӣ барои ҳама: мактаббачагон, донишҷӯён ва калонсолон. Офлайн дар Истаравшан, ба наздикӣ онлайн.',ctaCourse:'Курсро интихоб кунед',ctaQuiz:'Кадом курс ба ман мувофиқ аст?',
@@ -601,7 +646,9 @@ labH:'Конструктори промпт',labP:'Маҳорати асосии
 shH:'Китобҳо ва мерч',shP:'Китобҳои курсҳо дар шакли электронӣ ва чопӣ, либос ва лавозимоти брендӣ.',books:'Китобҳо',merch:'Мерч',priceNote:'Нархҳо тахминӣ мебошанд ва метавонанд тағйир ёбанд.',cur:'сом.',added:'Ба сабад илова шуд',
 clH:'Zihn Club барои беҳтарин донишҷӯён',clP:'Клуби фаъолтарин ва қавитарин донишҷӯёни марказ. Ҷойро намехаранд, онро бо натиҷа ба даст меоранд.',pk1:'Тахфифи 50% барои баъзе курсҳо',pk2:'Вебинару воркшопҳои ройгон',pk3:'Корти аъзогӣ бо номи шумо',pk4:'Дар бораи курсу лоиҳаҳои нав аввал мефаҳмед',clBtn:'Аз курс оғоз кунед',member:'Аъзои клуб · 2026',
 nwH:'Хабарҳо ва чорабиниҳо',nwP:'Кушодашавӣ, курсҳои нав, воркшопҳо ва вебинарҳо.',nwNote:'Намунаи хабарҳо. Онҳоро роҳбарият аз системаи идоракунӣ нашр мекунад.',read:'Хондан',
-jH:'Ҷойҳои корӣ',jP:'Одамонеро меҷӯем, ки технологияро дӯст медоранд ва фаҳмонда метавонанд.',jNote:'Намунаи ҷойҳои корӣ. Онҳоро танҳо роҳбарият аз система илова ва нест мекунад.',jApply:'Ариза додан',jAbout:'Дар бораи худ ва таҷриба',jLink:'Пайванд ба резюме ё портфолио',
+jH:'Ҷойҳои корӣ',jP:'Одамонеро меҷӯем, ки технологияро дӯст медоранд ва фаҳмонда метавонанд.',jNote:'Намунаи ҷойҳои корӣ. Онҳоро танҳо роҳбарият аз система илова ва нест мекунад.',jApply:'Ариза додан',jAbout:'Дар бораи худ',jLink:'Пайванд ба портфолио (агар бошад)',jFirst:'Ном',jLast:'Насаб',jEmail:'Email (ҳатмӣ нест)',jCv:'Резюме',jDrop:'Файли резюмеро замима кунед',jDropHint:'PDF, DOC ё DOCX, то 5 МБ',jBadFile:'Файли PDF, DOC ё DOCX то 5 МБ лозим аст',jNeedCv:'Файли резюмеро замима кунед',
+jPh:'Мухтасар дар бораи худ:\n• таҷрибаи корӣ: дар куҷо ва бо кадом вазифа\n• малакаҳо ва асбобҳо (Python, JavaScript, Canva, хизматҳои ЗС…)\n• таҳсилот ва курсҳои хатмкарда\n• таҷрибаи омӯзгорӣ ё кор бо одамон\n• чаро мехоҳед дар Zihn AI кор кунед ва кай оғоз карда метавонед',
+jSentH:'Ариза тайёр аст',jStep1:'Тугмаи поёнро пахш кунед: ариза дар WhatsApp кушода мешавад, онро фиристед.',jStep2:'Ба ҳамин чат файли резюмеро замима кунед:',jSend:'Фиристодани ариза ба WhatsApp',botHint:'Салом! Савол доред?',
 ctH:'Сабти ном кунед ё танҳо ба мо нависед',ctP:'Дар бораи курсҳо, нарх ва ҷадвал нақл мекунем. Нархро шахсан дар WhatsApp ё Direct мегӯем.',city:'Истаравшан, Тоҷикистон',addr:'Суроғаи дақиқро пеш аз кушодашавӣ эълон мекунем',
 fH:'Ариза барои курс',fName:'Ном',fPhone:'Телефон',fCourse:'Курс',fFmt:'Шакл',fAge:'Кӣ таҳсил мекунад',a1:'Худам',a2:'Фарзандам',fMsg:'Шарҳ',fSend:'Фиристодани ариза',
 sentH:'Ариза тайёр аст',sentP:'Тугмаи поёнро пахш кунед: ариза дар WhatsApp кушода мешавад, онро фиристед ва мо ҷавоб медиҳем.',sendWa:'Фиристодан ба WhatsApp',
@@ -613,7 +660,7 @@ alif:'Алиф Бонк',esh:'Бонки Эсхата',reqSoon:'реквизит
 loginH:'Кабинети шахсӣ',loginP:'Вуруди алоҳида барои ҳар нақш: роҳбарият, маъмурият, омӯзгорон, донишҷӯён ва волидон.',r1:'Роҳбарият',r2:'Маъмур',r3:'Омӯзгор',r4:'Донишҷӯ',r5:'Волидайн',lLogin:'Логин',lPass:'Парол',lBtn:'Ворид шудан',lSoon:'Кабинетҳо ҳамроҳи системаи идоракунии марказ кушода мешаванд. Ҳоло он таҳия мешавад.',
 botOn:'онлайн · фавран ҷавоб медиҳам',botHi:'Салом! Ман Zihn бот ҳастам. Дар интихоби курс ва сабти ном кӯмак мекунам. Шуморо чӣ шавқманд мекунад?',
 bq:['Кадом курсҳо ҳастанд?','Нархаш чанд аст?','Чӣ тавр сабти ном шавам?','Шумо дар куҷоед?','Курсҳои онлайн','Китоб ва мерч'],
-ba:{courses:'Мо 4 курс дорем: «Асосҳои ЗС», «Вайб Кодинг», «Барномасозӣ аз 0» ва «Front-end Level 1». Мехоҳед, бо 4 савол курс интихоб кунам? «Санҷиш»-ро дар меню пахш кунед.',price:'Нархро шахсан мегӯем: ба WhatsApp +992 90 748 76 78 ё Direct @zihn_ai нависед, зуд ҷавоб медиҳем.',apply:'Дар қисми «Тамос» ариза гузоред ё ба WhatsApp нависед. Мо занг зада ҳамаашро мефаҳмонем.',where:'Мо дар Истаравшан ҳастем. Суроғаи дақиқро пеш аз кушодашавӣ эълон мекунем, @zihn_ai-ро пайгирӣ кунед.',online:'Курсҳои онлайн ба наздикӣ: видеодарсҳо, ки дар вақти дилхоҳ мегузаред, ва лоиҳаи ниҳоӣ дар охир.',shop:'Дар мағоза китобҳои курсҳо (электронӣ ва чопӣ) ва мерч ҳаст: футболка, худи, пиёла, дафтар. Қисми «Мағоза» дар меню.',hi:'Салом! Чӣ кӯмак кунам?',def:'Саволи хуб! Беҳтараш дастаи мо ҷавоб медиҳад: WhatsApp +992 90 748 76 78.'}
+ba:{courses:'Мо 4 курс дорем: «Асосҳои ЗС», «Вайб Кодинг», «Барномасозӣ аз 0» ва «Front-end Level 1». Мехоҳед, бо 4 савол курс интихоб кунам? «Санҷиш»-ро дар меню пахш кунед.',price:'Нархро шахсан мегӯем: ба WhatsApp +992 90 748 76 78 ё Direct @zihn_ai нависед, зуд ҷавоб медиҳем.',apply:'Дар қисми «Тамос» ариза гузоред ё ба WhatsApp нависед. Мо занг зада ҳамаашро мефаҳмонем.',where:'Мо дар Истаравшан ҳастем. Суроғаи дақиқро пеш аз кушодашавӣ эълон мекунем, @zihn_ai-ро пайгирӣ кунед.',online:'Курсҳои онлайн ба наздикӣ: видеодарсҳо, ки дар вақти дилхоҳ мегузаред, ва лоиҳаи ниҳоӣ дар охир.',shop:'Дар мағоза китобҳои курсҳо (электронӣ ва чопӣ) ва мерч ҳаст: футболка, худи, пиёла, дафтар. Қисми «Мағоза» дар меню.',greet:'Хуш омадед! Дар бораи курсҳо, нарх ва сабти ном кӯмак мекунам. Шуморо чӣ шавқманд мекунад?',how:'Ташаккур, ман хубам! Ман бот ҳастам, барои ҳамин кайфиятам ҳамеша хуб аст. Шумо чӣ хелед? Чӣ кӯмак кунам?',fine:'Хурсандам! Агар дар бораи курсҳо, сабти ном ё мағоза савол дошта бошед, пурсед.',thanks:'Марҳамат! Ҳар вақт муроҷиат кунед.',who:'Ман Zihn бот, ёрдамчии маркази Zihn AI ҳастам. Дар бораи курсҳо, нарх, сабти ном ва мағоза нақл мекунам.',bye:'То дидор! Шуморо дар дарсҳои Zihn AI интизорем.',def:'Саволи хуб! Беҳтараш дастаи мо ҷавоб медиҳад: WhatsApp +992 90 748 76 78.'}
 }};
 const FEATS={ru:[['Практика на каждом уроке','Минимум теории, максимум дела'],['Итоговый проект','Готовая работа в портфолио'],['Книга и карточки','Свои материалы к каждому курсу'],['На таджикском языке','Понятно с первого урока']],
 tj:[['Амалия дар ҳар дарс','Назария кам, кор бисёр'],['Лоиҳаи ниҳоӣ','Кори тайёр дар портфолио'],['Китоб ва кортҳо','Маводи худ барои ҳар курс'],['Бо забони тоҷикӣ','Аз дарси аввал фаҳмо']]};
@@ -774,10 +821,48 @@ function renderJobs(){
 }
 function openJob(i){
   const j=JOBS[i];
-  openModal(`<h3>${L(j.h)}</h3><p class="lead">${L(j.p)}</p><form id="jForm"><label for="j-name">${t('fName')}</label><input id="j-name" required><label for="j-phone">${t('fPhone')}</label><input id="j-phone" required type="tel" placeholder="+992"><label for="j-about">${t('jAbout')}</label><textarea id="j-about"></textarea><label for="j-link">${t('jLink')}</label><input id="j-link" type="url" placeholder="https://"><div class="acts"><button class="btn pri">${t('jApply')}</button></div></form>`);
+  openModal(`<span class="tag">${t('jApply')}</span><h3 style="margin-top:12px">${L(j.h)}</h3><p class="lead">${L(j.p)}</p>
+  <form id="jForm" novalidate>
+    <div class="two"><div><label for="j-first">${t('jFirst')}</label><input id="j-first" required autocomplete="given-name"></div><div><label for="j-last">${t('jLast')}</label><input id="j-last" required autocomplete="family-name"></div></div>
+    <div class="two"><div><label for="j-phone">${t('fPhone')}</label><input id="j-phone" required type="tel" placeholder="+992" autocomplete="tel"></div><div><label for="j-email">${t('jEmail')}</label><input id="j-email" type="email" autocomplete="email"></div></div>
+    <label for="j-about">${t('jAbout')}</label><textarea id="j-about" required rows="8" placeholder="${esc(t('jPh'))}"></textarea>
+    <label for="j-cv">${t('jCv')}</label>
+    <label class="drop" id="jDrop" for="j-cv"><span class="dic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3-3 3 3"/></svg></span><span><b id="jFileName">${t('jDrop')}</b><small id="jFileHint">${t('jDropHint')}</small></span></label>
+    <input id="j-cv" class="vh" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <label for="j-link">${t('jLink')}</label><input id="j-link" type="url" placeholder="https://">
+    <p class="err" id="jErr" role="alert"></p>
+    <div class="acts"><button class="btn pri">${t('jApply')}</button></div>
+  </form>`);
+  let file=null;
+  const inp=$('#j-cv'),drop=$('#jDrop');
+  const setFile=f=>{
+    const okType=f&&/\.(pdf|docx?)$/i.test(f.name),okSize=f&&f.size<=5*1024*1024;
+    if(!f||!okType||!okSize){file=null;drop.classList.remove('has');$('#jFileName').textContent=t('jDrop');$('#jErr').textContent=f?t('jBadFile'):'';return}
+    file=f;drop.classList.add('has');$('#jErr').textContent='';
+    $('#jFileName').textContent=f.name;$('#jFileHint').textContent=f.size<1048576?Math.max(1,Math.round(f.size/1024))+' КБ':(f.size/1048576).toFixed(1)+' МБ';
+  };
+  inp.addEventListener('change',()=>setFile(inp.files[0]));
+  ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+  drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
   $('#jForm').addEventListener('submit',e=>{e.preventDefault();
-    const msg=`${t('jApply')}: ${L(j.h)}\n${t('fName')}: ${$('#j-name').value}\n${t('fPhone')}: ${$('#j-phone').value}\n${t('jAbout')}: ${$('#j-about').value}\n${$('#j-link').value}`;
-    sentModal(msg)});
+    const f=e.target,bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim());
+    if(bad){bad.focus();bad.reportValidity?.();return}
+    if(!file){$('#jErr').textContent=t('jNeedCv');drop.focus?.();return}
+    const v=id=>$('#'+id).value.trim();
+    /* TODO этап 2: отклик и файл резюме сохраняются в системе (раздел «Вакансии → Отклики») */
+    const msg=`${t('jApply')}: ${L(j.h)}
+
+${t('jFirst')}: ${v('j-first')}
+${t('jLast')}: ${v('j-last')}
+${t('fPhone')}: ${v('j-phone')}${v('j-email')?'\nEmail: '+v('j-email'):''}
+
+${t('jAbout')}:
+${v('j-about')}${v('j-link')?'\n\n'+v('j-link'):''}
+
+${t('jCv')}: ${file.name}`;
+    openModal(`<h3>${t('jSentH')}</h3><ol class="prog"><li>${t('jStep1')}</li><li>${t('jStep2')} <b>${esc(file.name)}</b></li></ol><div class="acts"><a class="btn pri" href="${wa(msg)}" target="_blank" rel="noopener">${t('jSend')}</a></div>`);
+  });
 }
 function sentModal(msg){openModal(`<h3>${t('sentH')}</h3><div class="ok">${t('sentP')}</div><div class="acts"><a class="btn pri" href="${wa(msg)}" target="_blank" rel="noopener">${t('sendWa')}</a></div>`)}
 
@@ -799,12 +884,27 @@ function renderBot(reset){
   $('#qs').innerHTML=T[lang].bq.map((q,i)=>`<button data-bq="${i}">${q}</button>`).join('');
   if(reset){botLog=[['b',t('botHi')]];drawBot()}
 }
+function botReply(q){
+  const s=q.toLowerCase().replace(/ё/g,'е').trim(),A=T[lang].ba;
+  const G=[[/ассалом|салом|салам/,'Салом'],[/привет|хай|^hi|^hello/,'Привет'],[/здравств|здраст/,'Здравствуйте'],[/добрый день/,'Добрый день'],[/добрый вечер/,'Добрый вечер'],[/доброе утро/,'Доброе утро'],[/рӯз ба хайр|руз ба хайр/,'Рӯз ба хайр'],[/шом ба хайр/,'Шом ба хайр'],[/субҳ ба хайр|субх ба хайр/,'Субҳ ба хайр']];
+  let gw='';for(const [re,w] of G)if(re.test(s)){gw=w;break}
+  if(gw&&lang==='tj'&&/^(Привет|Здравствуйте|Добрый|Доброе)/.test(gw))gw='Салом';
+  const pre=gw?gw+'! ':'';
+  if(/как (ты|дела|жизнь|поживаешь|у тебя)|как сам|чӣ хел|чи хел|чихел|хубед|хубӣ|хуби|корҳо чӣ|корхо чи|how are/.test(s))return pre+A.how;
+  if(/спасиб|благодар|рахмат|раҳмат|ташаккур|thank/.test(s))return A.thanks;
+  if(/кто ты|ты кто|ты бот|как тебя зовут|ту кист|шумо кист|номат чист|номи ту/.test(s))return pre+A.who;
+  if(/^(пока|до свидан|до встречи|хайр|худо ҳофиз|худо хофиз|bye)/.test(s))return A.bye;
+  const k=/онлайн|online/.test(s)?'online':/цен|стоит|нарх|чанд|price|сом\b|сколько/.test(s)?'price':/курс|course|барнома|кадом|учить|обуч|таҳсил/.test(s)?'courses':/запис|сабт|ариза/.test(s)?'apply':/где|адрес|куҷо|кучо|суроға/.test(s)?'where':/книг|мерч|китоб|магаз|мағоза|футбол|худи/.test(s)?'shop':'';
+  if(k)return pre+A[k];
+  if(gw)return pre+A.greet;
+  if(/^(хорошо|отлично|нормально|норм|супер|тоже|хубам|хуб|нағз|нагз|ok|ок)?/.test(s))return A.fine;
+  return A.def;
+}
 function botAnswer(q){
   botSay(q,'u');
-  const s=q.toLowerCase(),A=T[lang].ba;
-  const k=/курс|course|барнома|кадом/.test(s)&&!/онлайн|online/.test(s)?'courses':/цен|стоит|нарх|чанд|price|сом/.test(s)?'price':/запис|сабт|ариза/.test(s)?'apply':/где|адрес|куҷо|суроға/.test(s)?'where':/онлайн|online/.test(s)?'online':/книг|мерч|китоб|магаз|мағоза|футбол/.test(s)?'shop':/салом|привет|здравств|hi/.test(s)?'hi':'def';
+  const r=botReply(q);
   botLog.push(['typing']);drawBot();
-  setTimeout(()=>{botLog=botLog.filter(m=>m[0]!=='typing');botSay(A[k])},700);
+  setTimeout(()=>{botLog=botLog.filter(m=>m[0]!=='typing');botSay(r)},600+Math.min(900,r.length*6));
 }
 
 /* ===================== АНИМАЦИИ ===================== */
@@ -921,7 +1021,8 @@ $('#drX').addEventListener('click',()=>$('#drawer').classList.remove('on'));
 $('#checkout').addEventListener('click',checkout);
 $('#loginOpen').addEventListener('click',openLogin);
 $('#labCopy').addEventListener('click',async()=>{const txt=$('#labOut').textContent.replace('▍','');try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(err){const r=document.createRange();r.selectNodeContents($('#labOut'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
-$('#botb').addEventListener('click',()=>{$('#bot').classList.toggle('on');if($('#bot').classList.contains('on'))setTimeout(()=>$('#bin').focus(),50)});
+setTimeout(()=>{if(!$('#bot').classList.contains('on')){$('#hint').classList.add('on');setTimeout(()=>$('#hint').classList.remove('on'),6000)}},4000);
+$('#botb').addEventListener('click',()=>{$('#hint').classList.remove('on');$('#bot').classList.toggle('on');if($('#bot').classList.contains('on'))setTimeout(()=>$('#bin').focus(),50)});
 $('#bform').addEventListener('submit',e=>{e.preventDefault();const v=$('#bin').value.trim();if(!v)return;$('#bin').value='';botAnswer(v)});
 $('#leadForm').addEventListener('submit',e=>{e.preventDefault();
   const c=COURSES.find(x=>x.id===$('#f-course').value),fmt=$('#f-fmt'),age=$('#f-age');
