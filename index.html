@@ -76,7 +76,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
     <span class="sp"></span>
     <div class="lang" role="group" aria-label="Язык"><button id="l-tj" data-l="tj">TJ</button><button id="l-ru" data-l="ru" class="on">RU</button></div>
     <button class="cartbtn" id="cartOpen" aria-label="Корзина"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><b id="cartN">0</b></button>
-    <button class="btn login" id="loginOpen" data-t="login">Войти</button>
+    <a class="btn login" id="loginOpen" href="system/" data-t="login">Войти</a>
   </div>
   <div class="menu" id="menu">
     <span class="pill" id="pill"></span>
@@ -1019,7 +1019,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#dr
 $('#cartOpen').addEventListener('click',()=>$('#drawer').classList.add('on'));
 $('#drX').addEventListener('click',()=>$('#drawer').classList.remove('on'));
 $('#checkout').addEventListener('click',checkout);
-$('#loginOpen').addEventListener('click',openLogin);
 $('#labCopy').addEventListener('click',async()=>{const txt=$('#labOut').textContent.replace('▍','');try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(err){const r=document.createRange();r.selectNodeContents($('#labOut'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
 setTimeout(()=>{if(!$('#bot').classList.contains('on')){$('#hint').classList.add('on');setTimeout(()=>$('#hint').classList.remove('on'),6000)}},4000);
 $('#botb').addEventListener('click',()=>{$('#hint').classList.remove('on');$('#bot').classList.toggle('on');if($('#bot').classList.contains('on'))setTimeout(()=>$('#bin').focus(),50)});
