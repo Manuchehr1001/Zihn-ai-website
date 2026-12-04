@@ -175,6 +175,29 @@ td.r{font-family:'JetBrains Mono';white-space:nowrap}
 .seg button.a.on{background:var(--coral);color:#2a0400}
 .seg button.e.on{background:var(--blue);color:#021a2e}
 .gsel{width:auto;min-height:38px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:14px;scrollbar-width:thin}
+.dchip{position:relative;flex:none;min-width:104px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;text-align:left;color:var(--ink)}
+.dchip span{display:block;font-size:11px;color:var(--mute)}
+.dchip b{display:block;font:700 13px 'JetBrains Mono';white-space:nowrap}
+.dchip i{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--bg3)}
+.dchip i.ok{background:var(--mint)}
+.dchip.today{border-color:var(--lime)}
+.dchip.fut{opacity:.55}
+.dchip.on{background:var(--lime);border-color:var(--lime);color:#06210f;opacity:1}
+.dchip.on span{color:#1f3d12}
+.dchip.on i.ok{background:#06210f}
+.lesson{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;margin-bottom:14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--lime)}
+.pa{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pa button{min-height:40px;padding:0 14px;border:0;background:var(--bg);color:var(--mute);font:600 14px Onest;cursor:pointer;white-space:nowrap}
+.pa button+button{border-left:1px solid var(--line)}
+.pa button.p.on{background:var(--mint);color:#06210f}
+.pa button.a.on{background:var(--coral);color:#2a0400}
+.pa button:disabled{cursor:not-allowed;opacity:.5}
+.sc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.sc .bd{border:0;cursor:pointer;font-family:Onest}
+.gin:disabled{opacity:.35}
+.tot{font:700 20px 'JetBrains Mono'}
+tr.off td b{color:var(--mute)}
 .gin{width:84px;min-height:38px;text-align:center;font-family:'JetBrains Mono';padding:6px}
 .mx{border-collapse:separate;border-spacing:3px}
 .mx td,.mx th{padding:0;border:0;text-align:center}

@@ -66,7 +66,7 @@ enroll:'Записать в группу',markFin:'Окончил',markDrop:'У�
 why_price:'Дорого',why_time:'Нет времени',why_hard:'Сложно',why_far:'Далеко',why_move:'Переезд',why_other:'Другое',
 src_insta:'Instagram',src_site:'Сайт',src_wa:'WhatsApp',src_friend:'Знакомые',src_event:'Воркшоп/событие',
 newGroup:'Группа',name:'Название',days:'Дни',time:'Время',start:'Начало',room:'Аудитория',lessonsDone:'уроков проведено',
-journalSub:'Отмечайте присутствие и ставьте баллы прямо на уроке',lesson:'Урок',present:'Был',late:'Опоздал',absent:'Не был',excused:'Уваж.',grade:'Балл',overview:'Сводка',mark:'Отметка',lastLessons:'Последние уроки',
+journalSub:'Выберите день урока: отметьте, кто был, и поставьте баллы за домашнее задание и активность',hwPart:'ДЗ',actPart:'Активность',total:'Итого',hwForLesson:'ДЗ к этому уроку',hwGot:'сдал',hwNo:'не сдал',noHwLesson:'К этому уроку не было ДЗ',scoreRule:'ДЗ до 50 + активность до 50 = балл урока из 100',allWere:'Все были',lessonNo:'Урок',marked:'Отмечено',notMarked:'Не отмечен',upcoming:'Будущий урок: отметки откроются в день урока',avgLesson:'Средний балл урока',lesson:'Урок',present:'Был',late:'Опоздал',absent:'Не был',excused:'Уваж.',grade:'Балл',overview:'Сводка',mark:'Отметка',lastLessons:'Последние уроки',
 hwSub:'Задания, сдача и проверка',newHw:'Задание',title:'Название',desc:'Описание',due:'Срок',submitted:'Сдали',notSubmitted:'Не сдал',checked:'Проверено',submit:'Сдать',answer:'Ваш ответ',answerPh:'Напишите ответ, пояснение к работе или ссылку',attach:'Прикрепить файлы или фото',attachHint:'Фото, PDF, Word, презентации, архивы. Всего до 25 МБ',tooBig:'Файлы больше 25 МБ. Уменьшите или уберите часть.',needAnswer:'Напишите ответ или прикрепите файл',hwDone:'Сдано',hwLate:'Просрочено',hwOpen:'Нужно сдать',files:'Файлы',open:'Открыть',myAnswer:'Ваш ответ',
 schedSub:'Занятия на неделю',today:'Сегодня',prevW:'← Неделя',nextW:'Неделя →',
 leadsSub:'Заявки с сайта, Instagram и WhatsApp',l_new:'Новая',l_contacted:'Связались',l_trial:'Пробный урок',l_enrolled:'Записан',l_lost:'Отказ',newLead:'Заявка',toStudent:'Записать',
@@ -99,7 +99,7 @@ enroll:'Ба гурӯҳ сабт кардан',markFin:'Хатм кард',markD
 why_price:'Гарон',why_time:'Вақт нест',why_hard:'Душвор',why_far:'Дур',why_move:'Кӯчидан',why_other:'Дигар',
 src_insta:'Instagram',src_site:'Сайт',src_wa:'WhatsApp',src_friend:'Шиносон',src_event:'Воркшоп/чорабинӣ',
 newGroup:'Гурӯҳ',name:'Ном',days:'Рӯзҳо',time:'Вақт',start:'Оғоз',room:'Синфхона',lessonsDone:'дарс гузашт',
-journalSub:'Ҳозиршавиро қайд кунед ва холро дар худи дарс гузоред',lesson:'Дарс',present:'Ҳозир',late:'Дер омад',absent:'Ғоиб',excused:'Сабабнок',grade:'Хол',overview:'Ҷамъбаст',mark:'Қайд',lastLessons:'Дарсҳои охир',
+journalSub:'Рӯзи дарсро интихоб кунед: қайд кунед, кӣ ҳозир буд, ва барои вазифаи хонагӣ ва фаъолнокӣ хол гузоред',hwPart:'Вазифа',actPart:'Фаъолнокӣ',total:'Ҳамагӣ',hwForLesson:'Вазифа ба ин дарс',hwGot:'супорид',hwNo:'насупорид',noHwLesson:'Ба ин дарс вазифа набуд',scoreRule:'Вазифа то 50 + фаъолнокӣ то 50 = холи дарс аз 100',allWere:'Ҳама ҳозир буданд',lessonNo:'Дарс',marked:'Қайд шуд',notMarked:'Қайд нашуд',upcoming:'Дарси оянда: қайдҳо дар рӯзи дарс кушода мешаванд',avgLesson:'Холи миёнаи дарс',lesson:'Дарс',present:'Ҳозир',late:'Дер омад',absent:'Ғоиб',excused:'Сабабнок',grade:'Хол',overview:'Ҷамъбаст',mark:'Қайд',lastLessons:'Дарсҳои охир',
 hwSub:'Вазифаҳо, супоридан ва санҷиш',newHw:'Вазифа',title:'Номгӯй',desc:'Тавсиф',due:'Мӯҳлат',submitted:'Супориданд',notSubmitted:'Насупорид',checked:'Санҷида шуд',submit:'Супоридан',answer:'Ҷавоби шумо',answerPh:'Ҷавоб, шарҳ ба кор ё пайвандро нависед',attach:'Замимаи файл ё акс',attachHint:'Акс, PDF, Word, презентатсия, архив. Ҳамагӣ то 25 МБ',tooBig:'Файлҳо аз 25 МБ зиёданд. Кам кунед ё як қисмашро бардоред.',needAnswer:'Ҷавоб нависед ё файл замима кунед',hwDone:'Супорида шуд',hwLate:'Мӯҳлат гузашт',hwOpen:'Бояд супорид',files:'Файлҳо',open:'Кушодан',myAnswer:'Ҷавоби шумо',
 schedSub:'Машғулиятҳои ҳафта',today:'Имрӯз',prevW:'← Ҳафта',nextW:'Ҳафта →',
 leadsSub:'Аризаҳо аз сайт, Instagram ва WhatsApp',l_new:'Нав',l_contacted:'Тамос гирифтем',l_trial:'Дарси озмоишӣ',l_enrolled:'Сабт шуд',l_lost:'Рад',newLead:'Ариза',toStudent:'Сабт кардан',
@@ -179,7 +179,8 @@ function seed(){
         if(e.status==='dropped'&&d>e.endDate)continue;
         const bad=e.status==='dropped'?.25:0,x=r();
         db.att[g.id+'|'+d+'|'+e.studentId]=x<.8-bad?'p':x<.88-bad/2?'l':x<.96?'a':'e';
-        if(r()<.32)db.grades.push({id:id(),studentId:e.studentId,groupId:g.id,date:d,value:Math.round(55+r()*45-bad*40)});
+        const at=db.att[g.id+'|'+d+'|'+e.studentId];
+        if((at==='p'||at==='l')&&d<TODAY){const hw=Math.round(Math.max(0,22+r()*28-bad*30)),act=Math.round(Math.max(0,28+r()*22-bad*20));db.grades.push({id:id(),studentId:e.studentId,groupId:g.id,date:d,hw,act,value:hw+act})}
       }
     }
     const titles=c.cat==='ai'?['Сгенерируйте 3 рекламных фото','Промпт для продающего поста','Мини-видео на 15 секунд','Презентация для кафе']:['Калькулятор на JavaScript','Страница-визитка','Игра «Угадай число»','Адаптивное меню'];
@@ -188,7 +189,7 @@ function seed(){
       const h={id:id(),groupId:g.id,title:tt,desc:'Выполните задание по материалам урока. Напишите ответ и прикрепите файл или фото результата.',created,due:addD(created,5)};db.hw.push(h);
       for(const e of db.enr.filter(x=>x.groupId===g.id)){
         if(e.status==='dropped'&&e.endDate<h.created)continue;
-        if(r()<.7){const sub={id:id(),hwId:h.id,studentId:e.studentId,text:'Готово, ссылка на работу: https://drive.google.com/demo-'+e.studentId+'-'+h.id,files:[],date:addD(h.created,1+Math.floor(r()*5))};if(sub.date<=TODAY){if(h.due<TODAY&&r()<.85)sub.grade=Math.round(60+r()*40);db.subs.push(sub)}}
+        if(r()<.7){const sub={id:id(),hwId:h.id,studentId:e.studentId,text:'Готово, ссылка на работу: https://drive.google.com/demo-'+e.studentId+'-'+h.id,files:[],date:addD(h.created,1+Math.floor(r()*5))};if(sub.date<=TODAY)db.subs.push(sub)}
       }
     });
     for(const e of db.enr.filter(x=>x.groupId===g.id)){
@@ -235,7 +236,7 @@ const enrOf=sid=>DB.enr.filter(e=>e.studentId===sid);
 const groupEnr=gid=>DB.enr.filter(e=>e.groupId===gid);
 function attStats(sid,gid){let p=0,l=0,a=0,e=0;for(const k in DB.att){const [g,,s]=k.split('|');if(+s!==sid||(gid&&+g!==gid))continue;const v=DB.att[k];v==='p'?p++:v==='l'?l++:v==='a'?a++:e++}const n=p+l+a+e;return {p,l,a,e,n,pct:n?Math.round((p+l)/n*100):null}}
 function groupAtt(gid){let ok=0,n=0;for(const k in DB.att){if(+k.split('|')[0]!==gid)continue;n++;if(DB.att[k]==='p'||DB.att[k]==='l')ok++}return n?Math.round(ok/n*100):null}
-const scores=(sid,gid)=>DB.grades.filter(x=>x.studentId===sid&&(!gid||x.groupId===gid)).map(x=>x.value).concat(DB.subs.filter(x=>x.studentId===sid&&x.grade!=null&&(!gid||byId('hw',x.hwId)?.groupId===gid)).map(x=>x.grade));
+const scores=(sid,gid)=>DB.grades.filter(x=>x.studentId===sid&&(!gid||x.groupId===gid)).map(x=>x.value);
 const avgGrade=(sid,gid)=>{const g=scores(sid,gid);return g.length?Math.round(g.reduce((a,b)=>a+b,0)/g.length):null};
 const avgTxt=v=>v==null?'—':v+'/100';
 function enrDue(e){const g=byId('groups',e.groupId);if(!g)return 0;const c=courseOf(g),stop=e.endDate&&e.endDate<TODAY?e.endDate:TODAY;let m=0;for(let i=0;i<c.months;i++){if(addD(g.start,i*30)<=stop)m++}return m*c.price}
@@ -352,38 +353,49 @@ VIEWS.groups=()=>{
 VIEWS.courses=()=>head('courses',t('coursesSub'),`<button class="btn pri" data-act="newCourse">+ ${t('addCourse')}</button>`)+
   tbl([t('course'),t('cat'),{l:t('months'),r:1},{l:t('price'),r:1},{l:t('groups'),r:1},''],DB.courses.map(c=>`<tr>${td(t('course'),`<b style="border-left:3px solid ${esc(c.col)};padding-left:8px">${esc(c.name)}</b>`)}${td(t('cat'),esc(c.cat.toUpperCase()))}${td(t('months'),c.months,1)}${td(t('price'),money(c.price),1)}${td(t('groups'),DB.groups.filter(g=>g.courseId===c.id).length,1)}${td('',editBtns(`data-act="newCourse" data-id="${c.id}"`,`data-del="courses:${c.id}"`),1)}</tr>`));
 
+/* домашнее задание к уроку: срок сдачи между прошлым и этим уроком */
+function hwForLesson(g,d){const ss=allSessions(g),i=ss.indexOf(d),prev=i>0?ss[i-1]:'0000';return DB.hw.filter(h=>h.groupId===g.id&&h.due>prev&&h.due<=d).sort((a,b)=>b.due.localeCompare(a.due))[0]||null}
 VIEWS.journal=()=>{
   const gs=myGroups();if(!gs.length)return head('journal')+`<div class="empty">${t('none')}</div>`;
   const g=gs.find(x=>x.id===P.jg)||gs[0];P.jg=g.id;
-  const ss=sessions(g),dates=ss.length?ss:allSessions(g).slice(0,1);
-  const d=P.jd&&dates.includes(P.jd)?P.jd:dates[dates.length-1];P.jd=d;
-  const tab=P.jt||'mark';
+  const all=allSessions(g),past=sessions(g);
+  const d=P.jd&&all.includes(P.jd)?P.jd:(past[past.length-1]||all[0]);P.jd=d;
+  const tab=P.jt||'mark',future=d>TODAY;
   const es=groupEnr(g.id).filter(e=>e.date<=d&&!(e.status==='dropped'&&e.endDate<d));
-  const ctrl=`<div class="tools">${grpSel('jg',gs,g.id)}
-  ${tab==='mark'?`<select class="gsel" id="jd" aria-label="${t('date')}">${dates.slice().reverse().map(x=>`<option value="${x}" ${x===d?'selected':''}>${WD[lang][pd(x).getDay()]}, ${fdy(x)}${x===TODAY?' · '+t('today'):''}</option>`).join('')}</select>`:''}
-  <div class="chips">${['mark','overview'].map(k=>`<button class="chip ${tab===k?'on':''}" data-jt="${k}">${t(k)}</button>`).join('')}</div></div>`;
+  const isMarked=x=>groupEnr(g.id).some(e=>DB.att[g.id+'|'+x+'|'+e.studentId]);
+  const strip=`<div class="days" id="days">${all.map((x,i)=>`<button class="dchip ${x===d?'on':''} ${x===TODAY?'today':''} ${x>TODAY?'fut':''}" data-jday="${x}"><span>${t('lessonNo')} ${i+1}</span><b>${WD[lang][pd(x).getDay()]} ${fd(x)}</b><i class="${isMarked(x)?'ok':''}"></i></button>`).join('')}</div>`;
+  const ctrl=`<div class="tools">${grpSel('jg',gs,g.id)}<div class="chips">${['mark','overview'].map(k=>`<button class="chip ${tab===k?'on':''}" data-jt="${k}">${t(k)}</button>`).join('')}</div></div>`;
   if(tab==='overview'){
-    const last=ss.slice(-12),rows=groupEnr(g.id).map(e=>{const s=byId('students',e.studentId),av=avgGrade(e.studentId,g.id);return `<tr><td class="nm">${esc(stuName(s))}</td>${last.map(x=>{const v=DB.att[g.id+'|'+x+'|'+e.studentId];return `<td><span class="cell ${v||''}" title="${x}">${v==='p'?'✓':v==='l'?'О':v==='a'?'Н':v==='e'?'У':''}</span></td>`}).join('')}<td class="num" style="padding-left:8px">${pc(attStats(e.studentId,g.id).pct)}</td><td class="num" style="padding-left:8px;color:${av==null?'inherit':gcol(av)}">${avgTxt(av)}</td></tr>`});
-    return head('journal',t('journalSub'))+ctrl+`<div class="panel"><h2>${t('lastLessons')}</h2><p class="sub">✓ ${t('present')} · О ${t('late')} · Н ${t('absent')} · У ${t('excused')}</p><div style="overflow-x:auto"><table class="mx"><thead><tr><th></th>${last.map(x=>`<th>${pd(x).getDate()}.${pad(pd(x).getMonth()+1)}</th>`).join('')}<th>%</th><th>${t('avgGrade')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`;
+    const last=past.slice(-12),rows=groupEnr(g.id).map(e=>{const s=byId('students',e.studentId),av=avgGrade(e.studentId,g.id);return `<tr><td class="nm">${esc(stuName(s))}</td>${last.map(x=>{const v=DB.att[g.id+'|'+x+'|'+e.studentId],gr=DB.grades.find(q=>q.studentId===e.studentId&&q.groupId===g.id&&q.date===x),here=v==='p'||v==='l';return `<td><span class="cell ${here?'p':v?'a':''}" title="${fdy(x)}" style="${here&&gr?'background:'+gcol(gr.value)+';color:#06210f':''}">${here?(gr?gr.value:'✓'):v?'Н':''}</span></td>`}).join('')}<td class="num" style="padding-left:8px">${pc(attStats(e.studentId,g.id).pct)}</td><td class="num" style="padding-left:8px;color:${av==null?'inherit':gcol(av)}">${avgTxt(av)}</td></tr>`});
+    return head('journal',t('journalSub'))+ctrl+`<div class="panel"><h2>${t('lastLessons')}</h2><p class="sub">${t('present')}: ${lang==='tj'?'хол ё':'балл или'} ✓ · Н ${t('absent')}</p><div style="overflow-x:auto"><table class="mx"><thead><tr><th></th>${last.map(x=>`<th>${pd(x).getDate()}.${pad(pd(x).getMonth()+1)}</th>`).join('')}<th>%</th><th>${t('avgGrade')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`;
   }
-  const marks=[['p','✓',t('present')],['l','О',t('late')],['a','Н',t('absent')],['e','У',t('excused')]];
-  const rows=es.map(e=>{const s=byId('students',e.studentId),k=g.id+'|'+d+'|'+e.studentId,v=DB.att[k],gr=DB.grades.find(x=>x.studentId===e.studentId&&x.groupId===g.id&&x.date===d),av=avgGrade(e.studentId,g.id);
-    return `<tr>${td(t('student'),`<b>${esc(stuName(s))}</b>`)}${td(t('mark'),`<div class="seg" role="group">${marks.map(m=>`<button class="${m[0]} ${v===m[0]?'on':''}" data-att="${k}" data-v="${m[0]}" title="${m[2]}" aria-label="${m[2]}">${m[1]}</button>`).join('')}</div>`)}${td(t('grade')+' / 100',`<input class="gin" type="number" min="0" max="100" inputmode="numeric" placeholder="—" data-grade="${e.studentId}" value="${gr?gr.value:''}" aria-label="${t('grade')}">`)}${td(t('avgGrade'),`<span style="color:${av==null?'inherit':gcol(av)}">${avgTxt(av)}</span>`,1)}${td(t('attendance'),pc(attStats(e.studentId,g.id).pct),1)}</tr>`});
-  const vals=es.map(e=>DB.att[g.id+'|'+d+'|'+e.studentId]);
-  return head('journal',t('journalSub'),`<button class="btn" data-act="allPresent">✓ ${t('present')}: ${t('all').toLowerCase()}</button>`)+ctrl+
-  `<div class="cards">${kpi(t('present'),vals.filter(v=>v==='p').length,'',COL.mint)}${kpi(t('late'),vals.filter(v=>v==='l').length,'',COL.amber)}${kpi(t('absent'),vals.filter(v=>v==='a').length,'',COL.coral)}${kpi(t('excused'),vals.filter(v=>v==='e').length,'',COL.blue)}</div>`+
-  tbl([t('student'),t('mark'),t('grade')+' / 100',{l:t('avgGrade'),r:1},{l:t('attendance'),r:1}],rows);
+  const hw=hwForLesson(g,d),idx=all.indexOf(d)+1;
+  const rows=es.map(e=>{const s=byId('students',e.studentId),k=g.id+'|'+d+'|'+e.studentId,v=DB.att[k],here=v==='p'||v==='l',gone=v==='a'||v==='e',gr=DB.grades.find(x=>x.studentId===e.studentId&&x.groupId===g.id&&x.date===d),sb=hw&&DB.subs.find(x=>x.hwId===hw.id&&x.studentId===e.studentId);
+    const dis=future||gone?'disabled':'';
+    return `<tr class="${gone?'off':''}">${td(t('student'),`<b>${esc(stuName(s))}</b>`)}
+    ${td(t('mark'),`<div class="pa"><button class="p ${here?'on':''}" data-att="${k}" data-v="p" ${future?'disabled':''}>✓ ${t('present')}</button><button class="a ${gone?'on':''}" data-att="${k}" data-v="a" ${future?'disabled':''}>✕ ${t('absent')}</button></div>`)}
+    ${td(t('hwPart')+' / 50',`<div class="sc"><input class="gin" type="number" min="0" max="50" inputmode="numeric" placeholder="—" data-gpart="${e.studentId}:hw" value="${gr?.hw??''}" ${dis} aria-label="${t('hwPart')}">${hw?(sb?`<button class="bd ok" data-hw="${hw.id}">${t('hwGot')} ✓</button>`:`<span class="bd out">${t('hwNo')}</span>`):''}</div>`)}
+    ${td(t('actPart')+' / 50',`<input class="gin" type="number" min="0" max="50" inputmode="numeric" placeholder="—" data-gpart="${e.studentId}:act" value="${gr?.act??''}" ${dis} aria-label="${t('actPart')}">`)}
+    ${td(t('total')+' / 100',gr&&here?`<b class="tot" style="color:${gcol(gr.value)}">${gr.value}</b>`:'<span style="color:var(--mute)">—</span>',1)}</tr>`});
+  const vals=es.map(e=>DB.att[g.id+'|'+d+'|'+e.studentId]),gv=DB.grades.filter(x=>x.groupId===g.id&&x.date===d).map(x=>x.value);
+  return head('journal',t('journalSub'))+ctrl+strip+
+  `<div class="lesson"><div><h2>${t('lessonNo')} ${idx} · ${WDF[lang][pd(d).getDay()]}, ${fdy(d)}${d===TODAY?` <span class="bd new">${t('today')}</span>`:''}</h2>
+   <p class="sub" style="margin:6px 0 0">${hw?`${t('hwForLesson')}: <a href="#" data-hw="${hw.id}" style="color:var(--lime)">${esc(hw.title)}</a> · ${t('due')} ${fd(hw.due)}`:t('noHwLesson')} · ${t('scoreRule')}</p></div>
+   ${future?'':`<button class="btn" data-act="allPresent">✓ ${t('allWere')}</button>`}</div>
+  ${future?`<div class="panel" style="margin-bottom:14px"><p class="sub" style="margin:0">${t('upcoming')}</p></div>`:''}
+  <div class="cards">${kpi(t('present'),vals.filter(v=>v==='p'||v==='l').length+' / '+es.length,'',COL.mint)}${kpi(t('absent'),vals.filter(v=>v==='a'||v==='e').length,'',COL.coral)}${kpi(t('avgLesson'),gv.length?Math.round(gv.reduce((a,b)=>a+b,0)/gv.length)+'/100':'—','',gv.length?gcol(gv.reduce((a,b)=>a+b,0)/gv.length):'')}${kpi(hw?t('hwForLesson'):t('hwPart'),hw?DB.subs.filter(x=>x.hwId===hw.id).length+' / '+es.length:'—',hw?t('hwGot'):'')}</div>`+
+  tbl([t('student'),t('mark'),t('hwPart')+' / 50',t('actPart')+' / 50',{l:t('total')+' / 100',r:1}],rows);
 };
-after.journal=()=>{$('#jg')?.addEventListener('change',e=>{P.jg=+e.target.value;P.jd=null;render()});$('#jd')?.addEventListener('change',e=>{P.jd=e.target.value;render()})};
+after.journal=()=>{$('#jg')?.addEventListener('change',e=>{P.jg=+e.target.value;P.jd=null;render()});$('#days .dchip.on')?.scrollIntoView({inline:'center',block:'nearest'})};
 
 VIEWS.homework=()=>{
   const gs=myGroups();if(!gs.length)return head('homework')+`<div class="empty">${t('none')}</div>`;
   const g=gs.find(x=>x.id===P.hg)||gs[0];P.hg=g.id;
   const hs=DB.hw.filter(h=>h.groupId===g.id).sort((a,b)=>b.created.localeCompare(a.created)),act=groupEnr(g.id).filter(e=>e.status!=='dropped').length;
-  const rows=hs.map(h=>{const sb=DB.subs.filter(s=>s.hwId===h.id);return `<tr class="click" data-hw="${h.id}">${td(t('title'),`<b>${esc(h.title)}</b>`)}${td(t('date'),fd(h.created))}${td(t('due'),`<span style="color:${h.due<TODAY?'var(--mute)':COL.lime}">${fd(h.due)}</span>`)}${td(t('submitted'),sb.length+' / '+act,1)}${td(t('checked'),sb.filter(s=>s.grade!=null).length,1)}</tr>`});
+  const rows=hs.map(h=>{const sb=DB.subs.filter(s=>s.hwId===h.id);return `<tr class="click" data-hw="${h.id}">${td(t('title'),`<b>${esc(h.title)}</b>`)}${td(t('date'),fd(h.created))}${td(t('due'),`<span style="color:${h.due<TODAY?'var(--mute)':COL.lime}">${fd(h.due)}</span>`)}${td(t('submitted'),sb.length+' / '+act,1)}</tr>`});
   return head('homework',t('hwSub'),`<button class="btn pri" data-act="newHw">+ ${t('newHw')}</button>`)+
   `<div class="tools">${grpSel('hg',gs,g.id)}</div>`+
-  tbl([t('title'),t('date'),t('due'),{l:t('submitted'),r:1},{l:t('checked'),r:1}],rows);
+  tbl([t('title'),t('date'),t('due'),{l:t('submitted'),r:1}],rows);
 };
 after.homework=()=>{$('#hg')?.addEventListener('change',e=>{P.hg=+e.target.value;render()})};
 
@@ -467,7 +479,7 @@ VIEWS.me=()=>{
   const par=ME.role==='parent',at=attStats(s.id),es=enrOf(s.id),act=es.filter(e=>e.status==='active'),gs=act.map(e=>byId('groups',e.groupId)).filter(Boolean);
   const pis=es.map(payInfo),over=pis.filter(p=>p.state==='over'),next=pis.filter(p=>p.state==='soon'||p.state==='ok').sort((a,b)=>a.date.localeCompare(b.date))[0];
   const nx=[];for(let i=0;i<14&&nx.length<4;i++){const d=addD(TODAY,i),wd=pd(d).getDay();gs.forEach(g=>{if(g.days.includes(wd)&&d<=gEnd(g)&&nx.length<4)nx.push({d,g})})}
-  const gr=DB.grades.filter(x=>x.studentId===s.id).map(x=>({d:x.date,l:(byId('groups',x.groupId)?.name||'')+' · '+t('lesson'),v:x.value})).concat(DB.subs.filter(x=>x.studentId===s.id&&x.grade!=null).map(x=>({d:x.date,l:byId('hw',x.hwId)?.title||'',v:x.grade}))).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6);
+  const gr=DB.grades.filter(x=>x.studentId===s.id).map(x=>({d:x.date,l:(byId('groups',x.groupId)?.name||'')+' · '+t('hwPart')+' '+(x.hw??'—')+' + '+t('actPart').toLowerCase()+' '+(x.act??'—'),v:x.value})).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6);
   const hw=par?[]:hwFor(s.id).filter(x=>!x.sub).slice(0,4);
   const avg=avgGrade(s.id);
   const payK=over.length?kpi(t('myPay'),money(over.reduce((a,p)=>a+p.amount,0)),t('overdueSince')+' '+fd(over[0].date),COL.coral):next?kpi(t('myPay'),money(next.amount),t('payUntil')+' '+fd(next.date),next.state==='soon'?COL.amber:''):kpi(t('myPay'),t('noDebt'),'',COL.mint);
@@ -476,20 +488,21 @@ VIEWS.me=()=>{
   const payP=`<div class="panel"><h2>${t('myPay')}</h2><div style="margin-top:12px">${es.map(payCard).join('')||`<p class="sub">${t('none')}</p>`}</div></div>`;
   const hwP=`<div class="panel"><h2>${t('hwToDo')}</h2><div style="margin-top:12px">${hw.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.h.title)}</b><br><span style="font-size:13px;color:${x.h.due<TODAY?COL.coral:'var(--mute)'}">${t('due')}: ${fd(x.h.due)}</span></div><button class="btn sm pri" data-submit="${x.h.id}">${t('submit')}</button></div>`).join('')||`<p class="sub">${t('none')}</p>`}</div></div>`;
   return `<div class="top"><div><h1>${par?t('childOf')+': '+esc(stuName(s)):t('hello')+', '+esc(s.first)}</h1><p>${act.map(e=>{const g=byId('groups',e.groupId);return esc(courseOf(g).name+' · '+(g?.name||''))}).join(' · ')||'—'}${par?' · '+t('readOnly'):''}</p></div></div>
-  <div class="cards">${kpi(t('myAtt'),pc(at.pct),'',at.pct>=85?COL.mint:COL.amber)}${kpi(t('myAbs'),at.a,t('late')+': '+at.l,at.a>3?COL.coral:'')}${kpi(t('myAvg'),avgTxt(avg),'',avg==null?'':gcol(avg))}${payK}</div>
+  <div class="cards">${kpi(t('myAtt'),pc(at.pct),'',at.pct>=85?COL.mint:COL.amber)}${kpi(t('myAbs'),at.a+at.e,'',at.a>3?COL.coral:'')}${kpi(t('myAvg'),avgTxt(avg),'',avg==null?'':gcol(avg))}${payK}</div>
   <div class="g3">${par?payP+lessonsP+gradesP:lessonsP+hwP+payP}</div>${par?'':`<div class="g2" style="margin-top:14px">${gradesP}</div>`}`;
 };
 VIEWS.mygrades=()=>{
   const sid=ME.studentId;
-  return head('mygrades')+(enrOf(sid).map(e=>{const g=byId('groups',e.groupId);if(!g)return '';const at=attStats(sid,g.id),av=avgGrade(sid,g.id);
-    const rows=DB.grades.filter(x=>x.studentId===sid&&x.groupId===g.id).map(x=>({d:x.date,l:t('lesson'),v:x.value})).concat(DB.subs.filter(x=>x.studentId===sid&&x.grade!=null&&byId('hw',x.hwId)?.groupId===g.id).map(x=>({d:x.date,l:byId('hw',x.hwId).title,v:x.grade}))).sort((a,b)=>b.d.localeCompare(a.d));
+  return head('mygrades',t('scoreRule'))+(enrOf(sid).map(e=>{const g=byId('groups',e.groupId);if(!g)return '';const at=attStats(sid,g.id),av=avgGrade(sid,g.id);
+    const rows=sessions(g).filter(d=>d>=e.date&&(!e.endDate||d<=e.endDate)).reverse().map(d=>{const v=DB.att[g.id+'|'+d+'|'+sid],here=v==='p'||v==='l',gr=DB.grades.find(x=>x.studentId===sid&&x.groupId===g.id&&x.date===d),hw=hwForLesson(g,d);
+      return `<tr>${td(t('date'),WD[lang][pd(d).getDay()]+', '+fd(d))}${td(t('mark'),v?(here?`<span class="bd ok">✓ ${t('present')}</span>`:`<span class="bd out">✕ ${t('absent')}</span>`):'—')}${td(t('hwPart')+' / 50',gr?.hw??'—',1)}${td(t('actPart')+' / 50',gr?.act??'—',1)}${td(t('total')+' / 100',gr?`<b style="color:${gcol(gr.value)}">${gr.value}</b>`:'—',1)}</tr>`});
     return `<div class="panel" style="margin-bottom:14px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center"><h2>${esc(courseOf(g).name)} · ${esc(g.name)}</h2>${badge(e.status)}</div>
-    <div class="cards" style="margin:14px 0">${kpi(t('avgGrade'),avgTxt(av),'',av==null?'':gcol(av))}${kpi(t('attendance'),pc(at.pct))}${kpi(t('absences'),at.a,t('late')+': '+at.l,at.a>3?COL.coral:'')}</div>
-    ${tbl([t('date'),t('title'),{l:t('grade')+' / 100',r:1}],rows.map(r=>`<tr>${td(t('date'),fd(r.d))}${td(t('title'),esc(r.l))}${td(t('grade'),`<b style="color:${gcol(r.v)}">${r.v}</b>`,1)}</tr>`))}</div>`}).join('')||`<div class="empty">${t('none')}</div>`);
+    <div class="cards" style="margin:14px 0">${kpi(t('avgGrade'),avgTxt(av),'',av==null?'':gcol(av))}${kpi(t('attendance'),pc(at.pct))}${kpi(t('absences'),at.a+at.e,'',at.a>3?COL.coral:'')}</div>
+    ${tbl([t('date'),t('mark'),{l:t('hwPart')+' / 50',r:1},{l:t('actPart')+' / 50',r:1},{l:t('total')+' / 100',r:1}],rows)}</div>`}).join('')||`<div class="empty">${t('none')}</div>`);
 };
 VIEWS.myhw=()=>{
   const sid=ME.studentId;
-  const rows=hwFor(sid).map(({h,sub})=>{const st=sub?(sub.grade!=null?`<span class="bd ok">${t('checked')}: ${sub.grade}/100</span>`:`<span class="bd fin">${t('hwDone')}</span>`):h.due<TODAY?`<span class="bd out">${t('hwLate')}</span>`:`<span class="bd warn">${t('hwOpen')}</span>`;
+  const rows=hwFor(sid).map(({h,sub})=>{const st=sub?`<span class="bd ok">${t('hwDone')}</span>`:h.due<TODAY?`<span class="bd out">${t('hwLate')}</span>`:`<span class="bd warn">${t('hwOpen')}</span>`;
     return `<tr>${td(t('title'),`<b>${esc(h.title)}</b><br><span style="color:var(--mute);font-size:13px">${esc(h.desc)}</span>`)}${td(t('group'),esc(byId('groups',h.groupId)?.name))}${td(t('due'),fd(h.due))}${td(t('status'),st)}${td('',sub?`<button class="btn sm" data-mysub="${sub.id}">${t('open')}</button>`:`<button class="btn sm pri" data-submit="${h.id}">${t('submit')}</button>`,1)}</tr>`});
   return head('myhw')+tbl([t('title'),t('group'),t('due'),t('status'),''],rows);
 };
@@ -597,8 +610,8 @@ const ACT={
  newHw(){const g=P.hg||myGroups()[0]?.id;form('+ '+t('newHw'),`${sel('h0',t('group'),myGroups().map(x=>`<option value="${x.id}" ${x.id===g?'selected':''}>${esc(x.name)} · ${esc(courseOf(x).name)}</option>`).join(''))}${inp('h1',t('title'))}<label for="h2">${t('desc')}</label><textarea id="h2"></textarea>${inp('h3',t('due'),'date',addD(TODAY,5))}`,()=>{DB.hw.push({id:nid(),groupId:+fv('h0'),title:fv('h1'),desc:fv('h2'),created:TODAY,due:fv('h3')})})},
  hwCard(id){
   const h=byId('hw',id),es=groupEnr(h.groupId).filter(e=>e.status!=='dropped'||DB.subs.some(s=>s.hwId===id&&s.studentId===e.studentId));
-  modal(`<h2>${esc(h.title)}</h2><p style="color:var(--mute);margin:0">${esc(h.desc)} · ${t('due')}: ${fd(h.due)}</p><div class="sec">${es.map(e=>{const s=byId('students',e.studentId),sb=DB.subs.find(x=>x.hwId===id&&x.studentId===e.studentId);if(!s)return '';
-    return `<div class="lc"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b>${esc(stuName(s))}</b>${sb?`<span style="display:flex;gap:8px;align-items:center"><span class="hint" style="margin:0">${fd(sb.date)}</span><input class="gin" type="number" min="0" max="100" placeholder="—" data-subg="${sb.id}" value="${sb.grade??''}" aria-label="${t('grade')}"><span class="hint" style="margin:0">/100</span></span>`:`<span class="bd out">${t('notSubmitted')}</span>`}</div>${sb?`${sb.text?`<p style="margin:8px 0 0;overflow-wrap:anywhere;font-size:14px">${esc(sb.text)}</p>`:''}${fileTiles(sb.files)}`:''}</div>`}).join('')}</div><div class="fa"><button class="btn dan" data-delhw="${id}">${t('del')}</button></div>`);
+  modal(`<h2>${esc(h.title)}</h2><p style="color:var(--mute);margin:0">${esc(h.desc)} · ${t('due')}: ${fd(h.due)}</p><p class="hint">${t('scoreRule')} → ${t('n_journal')}</p><div class="sec">${es.map(e=>{const s=byId('students',e.studentId),sb=DB.subs.find(x=>x.hwId===id&&x.studentId===e.studentId);if(!s)return '';
+    return `<div class="lc"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b>${esc(stuName(s))}</b>${sb?`<span class="bd ok">${t('hwDone')} · ${fd(sb.date)}</span>`:`<span class="bd out">${t('notSubmitted')}</span>`}</div>${sb?`${sb.text?`<p style="margin:8px 0 0;overflow-wrap:anywhere;font-size:14px">${esc(sb.text)}</p>`:''}${fileTiles(sb.files)}`:''}</div>`}).join('')}</div><div class="fa"><button class="btn dan" data-delhw="${id}">${t('del')}</button></div>`);
   hydrateFiles($('#ovB'));
  },
  submitHw(id){
@@ -669,16 +682,18 @@ document.addEventListener('click',e=>{
   if(d.pw){const u=byId('users',+d.pw);u.pass=makePass();saveDB();showCreds([u]);return}
   if(d.stu){ACT.stuCard(+d.stu);return}
   if(d.grp){ACT.grpCard(+d.grp);return}
-  if(d.hw){ACT.hwCard(+d.hw);return}
+  if(d.hw){e.preventDefault();ACT.hwCard(+d.hw);return}
   if(d.submit){ACT.submitHw(+d.submit);return}
   if(d.mysub){ACT.mySub(+d.mysub);return}
   if(d.jgo){P.jg=+d.jgo;P.jd=null;closeM();return}
   if(d.sf){P.f=d.sf;render();return}
   if(d.jt){P.jt=d.jt;render();return}
+  if(d.jday){P.jd=d.jday;render();return}
   if(d.ft){P.ft=d.ft;render();return}
   if(d.ct){P.ct=d.ct;render();return}
   if(d.wo!==undefined){P.wo=d.wo==='0'?0:(P.wo||0)+(+d.wo);render();return}
-  if(d.att){if(DB.att[d.att]===d.v)delete DB.att[d.att];else DB.att[d.att]=d.v;saveDB();render();return}
+  if(d.att){const cur=DB.att[d.att],same=(d.v==='p'&&(cur==='p'||cur==='l'))||(d.v==='a'&&(cur==='a'||cur==='e'));if(same)delete DB.att[d.att];else DB.att[d.att]=d.v;
+    if(d.v==='a'&&!same){const [g,dd,sid]=d.att.split('|');DB.grades=DB.grades.filter(x=>!(x.groupId===+g&&x.date===dd&&x.studentId===+sid))}saveDB();render();return}
   if(d.ef){const en=byId('enr',+d.ef);en.status='finished';en.endDate=TODAY;saveDB();render();ACT.stuCard(en.studentId);return}
   if(d.er){const en=byId('enr',+d.er);en.status='active';delete en.endDate;delete en.reason;saveDB();render();ACT.stuCard(en.studentId);return}
   if(d.ed){const en=byId('enr',+d.ed);form(t('markDrop'),`<div class="f2">${sel('d1',t('reason'),opts(WHY,'time',x=>t('why_'+x)))}${inp('d2',t('date'),'date',TODAY)}</div>`,()=>{en.status='dropped';en.endDate=fv('d2');en.reason=fv('d1');return ()=>ACT.stuCard(en.studentId)});return}
@@ -686,8 +701,11 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const el=e.target,d=el.dataset;
   if(d.lead){byId('leads',+d.lead).status=el.value;saveDB();render();toast(t('saved'))}
-  else if(d.grade){const v=el.value===''?null:Math.max(0,Math.min(100,Math.round(+el.value))),sid=+d.grade,ex=DB.grades.find(x=>x.studentId===sid&&x.groupId===P.jg&&x.date===P.jd);
-    if(v==null)DB.grades=DB.grades.filter(x=>x!==ex);else if(ex)ex.value=v;else DB.grades.push({id:nid(),studentId:sid,groupId:P.jg,date:P.jd,value:v});saveDB();toast(t('saved'));render()}
+  else if(d.gpart){const [sid,part]=d.gpart.split(':'),v=el.value===''?null:Math.max(0,Math.min(50,Math.round(+el.value)));
+    let ex=DB.grades.find(x=>x.studentId===+sid&&x.groupId===P.jg&&x.date===P.jd);
+    if(!ex){if(v==null)return;ex={id:nid(),studentId:+sid,groupId:P.jg,date:P.jd};DB.grades.push(ex)}
+    ex[part]=v;if(ex.hw==null&&ex.act==null)DB.grades=DB.grades.filter(x=>x!==ex);else ex.value=(ex.hw||0)+(ex.act||0);
+    saveDB();toast(t('saved'));render();const nx=document.querySelector(`[data-gpart="${sid}:${part}"]`)?.closest('tr')?.nextElementSibling?.querySelector(`[data-gpart$=":${part}"]`);nx?.focus()}
   else if(d.subg){const s=byId('subs',+d.subg);s.grade=el.value===''?null:Math.max(0,Math.min(100,Math.round(+el.value)));el.value=s.grade??'';saveDB();toast(t('saved'))}
   else if(d.app){byId('apps',+d.app).status=el.value;saveDB();render()}
 });
