@@ -214,6 +214,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .course .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
 .empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:20px}
 @media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.meta{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.meta b{white-space:normal;font-size:14px;line-height:1.3}.course .acts .btn{flex:1 1 auto;justify-content:center;padding:0 14px}.course h3{font-size:22px}.promo{padding:16px}.promo .btn{width:100%;justify-content:center}}
 </style>
 <section class="band courses" id="courses">
   <div class="wrap">
@@ -485,6 +486,7 @@ footer a:hover{color:var(--lime)}
 .df{padding:18px 20px;border-top:1px solid var(--line)}
 .df .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:12px}
 .df .btn{width:100%;justify-content:center}
+.okbig{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#06210f;font:800 32px Onest;margin-bottom:14px;animation:pop .5s cubic-bezier(.2,.9,.3,1.4)}
 .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,120px);background:var(--lime);color:#06210f;padding:12px 20px;border-radius:999px;font-weight:700;transition:transform .35s;max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0)}
 .mdl .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
@@ -573,6 +575,7 @@ footer a:hover{color:var(--lime)}
   </symbol>
 </defs></svg>
 
+<script src="config.js"></script>
 <script>
 {
 /* ===================== ДАННЫЕ ===================== */
@@ -658,7 +661,7 @@ jH:'Вакансии',jP:'Ищем людей, которые любят тех�
 jPh:'Коротко о себе:\n• опыт работы: где и кем работали\n• навыки и инструменты (Python, JavaScript, Canva, ИИ-сервисы…)\n• образование и пройденные курсы\n• опыт преподавания или работы с людьми\n• почему хотите работать в Zihn AI и когда можете начать',
 jSentH:'Отклик готов',jStep1:'Нажмите кнопку ниже: отклик откроется в WhatsApp, отправьте его.',jStep2:'В этот же чат прикрепите файл резюме:',jSend:'Отправить отклик в WhatsApp',botHint:'Салом! Есть вопрос?',
 ctH:'Запишитесь или просто напишите нам',ctP:'Расскажем о курсах, ценах и расписании. Цены сообщаем лично в WhatsApp или Direct.',city:'Истаравшан, Таджикистан',addr:'Точный адрес объявим перед открытием',
-fH:'Заявка на курс',fName:'Имя',fPhone:'Телефон',fCourse:'Курс',fFmt:'Формат',fAge:'Кто будет учиться',a1:'Я сам(а)',a2:'Мой ребёнок',fMsg:'Комментарий',fSend:'Отправить заявку',
+fH:'Заявка на курс',fName:'Имя',fPhone:'Телефон',fCourse:'Курс',fFmt:'Формат',fAge:'Кто будет учиться',a1:'Я сам(а)',a2:'Мой ребёнок',fMsg:'Комментарий',fSend:'Отправить заявку',sending:'Отправляем…',okH:'Заявка отправлена!',okP:'Мы получили вашу заявку на курс {c}. Администратор позвонит или напишет на номер {p} в ближайшее время.',done:'Готово',
 sentH:'Заявка готова',sentP:'Нажмите кнопку ниже: заявка откроется в WhatsApp, отправьте её, и мы ответим.',sendWa:'Отправить в WhatsApp',
 ftEdu:'Обучение',ftBooks:'Книги',ftMerch:'Мерч',ftCo:'Центр',
 cart:'Корзина',total:'Итого',order:'Оформить заказ',empty:'Корзина пуста',
@@ -687,7 +690,7 @@ jH:'Ҷойҳои корӣ',jP:'Одамонеро меҷӯем, ки техно�
 jPh:'Мухтасар дар бораи худ:\n• таҷрибаи корӣ: дар куҷо ва бо кадом вазифа\n• малакаҳо ва асбобҳо (Python, JavaScript, Canva, хизматҳои ЗС…)\n• таҳсилот ва курсҳои хатмкарда\n• таҷрибаи омӯзгорӣ ё кор бо одамон\n• чаро мехоҳед дар Zihn AI кор кунед ва кай оғоз карда метавонед',
 jSentH:'Ариза тайёр аст',jStep1:'Тугмаи поёнро пахш кунед: ариза дар WhatsApp кушода мешавад, онро фиристед.',jStep2:'Ба ҳамин чат файли резюмеро замима кунед:',jSend:'Фиристодани ариза ба WhatsApp',botHint:'Салом! Савол доред?',
 ctH:'Сабти ном кунед ё танҳо ба мо нависед',ctP:'Дар бораи курсҳо, нарх ва ҷадвал нақл мекунем. Нархро шахсан дар WhatsApp ё Direct мегӯем.',city:'Истаравшан, Тоҷикистон',addr:'Суроғаи дақиқро пеш аз кушодашавӣ эълон мекунем',
-fH:'Ариза барои курс',fName:'Ном',fPhone:'Телефон',fCourse:'Курс',fFmt:'Шакл',fAge:'Кӣ таҳсил мекунад',a1:'Худам',a2:'Фарзандам',fMsg:'Шарҳ',fSend:'Фиристодани ариза',
+fH:'Ариза барои курс',fName:'Ном',fPhone:'Телефон',fCourse:'Курс',fFmt:'Шакл',fAge:'Кӣ таҳсил мекунад',a1:'Худам',a2:'Фарзандам',fMsg:'Шарҳ',fSend:'Фиристодани ариза',sending:'Фиристода истодаем…',okH:'Ариза фиристода шуд!',okP:'Аризаи шуморо ба курси {c} гирифтем. Маъмур ба зудӣ ба рақами {p} занг мезанад ё менависад.',done:'Хуб',
 sentH:'Ариза тайёр аст',sentP:'Тугмаи поёнро пахш кунед: ариза дар WhatsApp кушода мешавад, онро фиристед ва мо ҷавоб медиҳем.',sendWa:'Фиристодан ба WhatsApp',
 ftEdu:'Таҳсил',ftBooks:'Китобҳо',ftMerch:'Мерч',ftCo:'Марказ',
 cart:'Сабад',total:'Ҳамагӣ',order:'Фармоиш додан',empty:'Сабад холӣ аст',
@@ -1057,6 +1060,7 @@ document.addEventListener('click',e=>{
   else if(d.bq!=null){botAnswer(T[lang].bq[+d.bq])}
 });
 $('#ovX').addEventListener('click',closeModal);
+$('#ov').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal()});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#drawer').classList.remove('on');$('#bot').classList.remove('on')}});
 $('#cartOpen').addEventListener('click',()=>$('#drawer').classList.add('on'));
@@ -1066,11 +1070,26 @@ $('#labCopy').addEventListener('click',async()=>{const txt=$('#labOut').textCont
 setTimeout(()=>{if(!$('#bot').classList.contains('on')){$('#hint').classList.add('on');setTimeout(()=>$('#hint').classList.remove('on'),6000)}},4000);
 $('#botb').addEventListener('click',()=>{$('#hint').classList.remove('on');$('#bot').classList.toggle('on');if($('#bot').classList.contains('on'))setTimeout(()=>$('#bin').focus(),50)});
 $('#bform').addEventListener('submit',e=>{e.preventDefault();const v=$('#bin').value.trim();if(!v)return;$('#bin').value='';botAnswer(v)});
-$('#leadForm').addEventListener('submit',e=>{e.preventDefault();
-  const c=COURSES.find(x=>x.id===$('#f-course').value),fmt=$('#f-fmt'),age=$('#f-age');
-  /* TODO этап 2: заявка уходит в систему (раздел «Заявки») */
-  const msg=`${lang==='tj'?'Ариза барои курс':'Заявка на курс'}: ${L(c.name)}\n${t('fName')}: ${$('#f-name').value}\n${t('fPhone')}: ${$('#f-phone').value}\n${t('fFmt')}: ${fmt.options[fmt.selectedIndex].text}\n${t('fAge')}: ${age.options[age.selectedIndex].text}\n${$('#f-msg').value}`;
-  sentModal(msg);e.target.reset()});
+/* заявка: сразу в онлайн-базу (система + уведомление в Telegram); без базы — через WhatsApp */
+const CFG=window.ZIHN_CFG||{},ONLINE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
+try{const me=JSON.parse(localStorage.getItem('zihn-applicant')||'null');if(me){$('#f-name').value=me.name||'';$('#f-phone').value=me.phone||''}}catch(e){}
+$('#leadForm').addEventListener('submit',async e=>{e.preventDefault();
+  const f=e.target,btn=f.querySelector('button'),c=COURSES.find(x=>x.id===$('#f-course').value),fmt=$('#f-fmt'),age=$('#f-age');
+  const name=$('#f-name').value.trim(),phone=$('#f-phone').value.trim(),note=$('#f-msg').value.trim();
+  if(!name||phone.replace(/\D/g,'').length<7){(name?$('#f-phone'):$('#f-name')).focus();return}
+  try{localStorage.setItem('zihn-applicant',JSON.stringify({name,phone}))}catch(x){}
+  const msg=`${lang==='tj'?'Ариза барои курс':'Заявка на курс'}: ${L(c.name)}\n${t('fName')}: ${name}\n${t('fPhone')}: ${phone}\n${t('fFmt')}: ${fmt.options[fmt.selectedIndex].text}\n${t('fAge')}: ${age.options[age.selectedIndex].text}\n${note}`;
+  if(!ONLINE){sentModal(msg);$('#f-msg').value='';return}
+  btn.disabled=true;const old=btn.textContent;btn.textContent=t('sending');
+  try{
+    const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/leads',{method:'POST',headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({name,phone,course:c.name.ru,format:fmt.value==='on'?'Онлайн':'Оффлайн',who:age.selectedIndex?'Ребёнок':'Сам',note,lang})});
+    if(!r.ok)throw new Error(r.status);
+    openModal(`<div class="okbig">✓</div><h3>${t('okH')}</h3><p class="lead">${t('okP').replace('{c}','«'+esc(L(c.name))+'»').replace('{p}',esc(phone))}</p><div class="acts"><button class="btn pri" data-close>${t('done')}</button><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">WhatsApp</a></div>`);
+    $('#f-msg').value='';
+  }catch(err){sentModal(msg)}
+  finally{btn.disabled=false;btn.textContent=old}
+});
 
 /* «Войти»: на GitHub Pages и локально ведёт в папку system/, в превью claude.ai — на страницу системы */
 if(!/github\.io$|^localhost$|^127\.|^$/.test(location.hostname)){const lb=$('#loginOpen');lb.href='https://claude.ai/artifact/Y4DpTVMuyeWafJer7k8gJj';lb.target='_blank';lb.rel='noopener'}

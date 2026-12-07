@@ -219,6 +219,7 @@ tr.off td b{color:var(--mute)}
 .col h3{display:flex;justify-content:space-between;font:600 13px Onest;color:var(--mute);padding:4px 4px 10px}
 .lc{padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:8px;font-size:14px}
 .lc b{display:block}
+.lc .rowacts{flex-wrap:nowrap;flex:none}
 .lc .meta{display:block;color:var(--mute);font-size:12px;margin:2px 0 8px}
 .lc select{min-height:34px;font-size:13px;padding:4px 8px}
 .pay{padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin-bottom:10px}
@@ -266,6 +267,7 @@ tr.off td b{color:var(--mute)}
 .toast{position:fixed;left:50%;bottom:20px;z-index:80;transform:translate(-50%,120px);background:var(--lime);color:#06210f;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;max-width:calc(100% - 28px)}
 .toast.on{transform:translate(-50%,0)}
 @media(max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tools>select,.tools>.gsel,.tools>input{flex:1 1 100%;width:100%}.tools .chips{width:100%}.paper{overflow-x:auto}.paper table{min-width:480px}.paper .kvs,.paper .two table{min-width:0}.top .acts{width:100%}.top .acts .btn{flex:1 1 auto}.kan{grid-template-columns:repeat(5,minmax(250px,1fr))}.demoBar{font-size:13px}}
 </style>
 <style>
 .paper{background:#fff;color:#111;max-width:860px;margin:0 auto;padding:44px 48px;border-radius:6px;box-shadow:0 20px 50px -20px #000;font:13px/1.45 Onest,Arial,sans-serif}
@@ -313,6 +315,7 @@ tr.off td b{color:var(--mute)}
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="mdl"><button class="x" id="ovX" aria-label="×">×</button><div id="ovB"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="../config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

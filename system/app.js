@@ -77,7 +77,7 @@ coursesSub:'Курсы, длительность и цена в месяц',addC
 contentSub:'Новости, вакансии и отклики на сайте',news:'Новости',jobs:'Вакансии',apps:'Отклики',text:'Текст',addNews:'Новость',addJob:'Вакансия',cv:'Резюме',
 staffSub:'Кто работает в центре и что ему доступно',role:'Роль',addUser:'Сотрудник',resetPass:'Новый пароль',loginTaken:'Такой логин уже есть',loginAuto:'Логин создаётся из имени латиницей, можно изменить.',passAuto:'Пароль создаётся автоматически.',
 rd_director:'Всё: финансы, сотрудники, курсы, изменение и удаление любых данных',rd_admin:'Заявки, запись студентов, группы, расписание, приём оплат',rd_teacher:'Свои группы: посещаемость, баллы, домашние задания, расписание',
-setSub:'Язык, пароль и данные',language:'Язык',myPass:'Сменить пароль',curPass:'Текущий пароль',newPass:'Новый пароль',badCur:'Текущий пароль неверный',badNew:'Пароль не подходит под правила',pr_len:'Не меньше 6 символов',pr_up:'Хотя бы одна большая буква',pr_low:'Хотя бы одна маленькая буква',pr_dig:'Хотя бы одна цифра',backup:'Резервная копия',exportJ:'Скачать копию',importJ:'Загрузить копию',copyJ:'Скопировать данные',resetDemo:'Вернуть демо-данные',clearAll:'Очистить и начать работу',clearHint:'Удалит все демо-данные. Останется вход руководителя: rahbar / Zihn2026. Сразу смените пароль.',dataNote:'Сейчас данные хранятся в этом браузере. Чтобы учителя, студенты и родители входили со своих телефонов, систему подключают к онлайн-базе (следующий этап).',
+setSub:'Язык, пароль и данные',syncH:'Заявки с сайта',syncOn:'Заявки с сайта приходят сюда автоматически, проверка каждую минуту. Введите staff-ключ из настройки базы.',syncOff:'Онлайн-база ещё не подключена: заявки с сайта пока приходят в WhatsApp. Настройка описана в файле SETUP.md.',staffKey:'Staff-ключ',syncNow:'Сохранить и проверить',syncLast:'Последняя проверка',syncNone:'Новых заявок нет',language:'Язык',myPass:'Сменить пароль',curPass:'Текущий пароль',newPass:'Новый пароль',badCur:'Текущий пароль неверный',badNew:'Пароль не подходит под правила',pr_len:'Не меньше 6 символов',pr_up:'Хотя бы одна большая буква',pr_low:'Хотя бы одна маленькая буква',pr_dig:'Хотя бы одна цифра',backup:'Резервная копия',exportJ:'Скачать копию',importJ:'Загрузить копию',copyJ:'Скопировать данные',resetDemo:'Вернуть демо-данные',clearAll:'Очистить и начать работу',clearHint:'Удалит все демо-данные. Останется вход руководителя: rahbar / Zihn2026. Сразу смените пароль.',dataNote:'Сейчас данные хранятся в этом браузере. Чтобы учителя, студенты и родители входили со своих телефонов, систему подключают к онлайн-базе (следующий этап).',
 credTitle:'Доступ готов',credSub:'Отправьте логин и пароль человеку. После входа он сам сменит пароль в настройках.',sendWa:'WhatsApp',sendSms:'SMS',copy:'Копировать текст',copied:'Скопировано',noPhone:'Телефон не указан: скопируйте текст и отправьте сами',
 hello:'Салом',myAtt:'Посещаемость',myAbs:'Пропуски',myAvg:'Средний балл',myPay:'Оплата',nextLessons:'Ближайшие занятия',recentGrades:'Последние оценки',hwToDo:'Задания к сдаче',childOf:'Ребёнок',readOnly:'Только просмотр',
 pay_ok:'Оплачено',pay_soon:'Скоро оплата',pay_over:'Просрочено',pay_done:'Курс оплачен',pay_closed:'Закрыто',nextPay:'Следующая оплата',payUntil:'до',overdueSince:'срок был',monthsPaid:'Оплачено месяцев',noDebt:'Долгов нет',perMonth:'мес.',
@@ -110,7 +110,7 @@ coursesSub:'Курсҳо, давомнокӣ ва нархи моҳона',addCo
 contentSub:'Хабарҳо, ҷойҳои корӣ ва аризаҳо дар сайт',news:'Хабарҳо',jobs:'Ҷойҳои корӣ',apps:'Аризаҳо',text:'Матн',addNews:'Хабар',addJob:'Ҷойи корӣ',cv:'Резюме',
 staffSub:'Кӣ дар марказ кор мекунад ва ба чӣ дастрасӣ дорад',role:'Нақш',addUser:'Корманд',resetPass:'Пароли нав',loginTaken:'Чунин логин аллакай ҳаст',loginAuto:'Логин аз ном бо ҳарфҳои лотинӣ сохта мешавад, тағйир додан мумкин.',passAuto:'Парол худкор сохта мешавад.',
 rd_director:'Ҳама чиз: молия, кормандон, курсҳо, тағйир ва нест кардани ҳар маълумот',rd_admin:'Аризаҳо, сабти донишҷӯён, гурӯҳҳо, ҷадвал, қабули пардохт',rd_teacher:'Гурӯҳҳои худ: ҳозиршавӣ, хол, вазифаи хонагӣ, ҷадвал',
-setSub:'Забон, парол ва маълумот',language:'Забон',myPass:'Иваз кардани парол',curPass:'Пароли ҳозира',newPass:'Пароли нав',badCur:'Пароли ҳозира нодуруст аст',badNew:'Парол ба қоидаҳо мувофиқ нест',pr_len:'На камтар аз 6 аломат',pr_up:'Ақаллан як ҳарфи калон',pr_low:'Ақаллан як ҳарфи хурд',pr_dig:'Ақаллан як рақам',backup:'Нусхаи эҳтиётӣ',exportJ:'Боргирии нусха',importJ:'Боркунии нусха',copyJ:'Нусхабардории маълумот',resetDemo:'Баргардондани маълумоти намунавӣ',clearAll:'Тоза кардан ва оғози кор',clearHint:'Ҳамаи маълумоти намунавӣ нест мешавад. Вуруди роҳбар мемонад: rahbar / Zihn2026. Паролро фавран иваз кунед.',dataNote:'Ҳоло маълумот дар ҳамин браузер нигоҳ дошта мешавад. Барои он ки омӯзгорон, донишҷӯён ва волидон аз телефонҳои худ ворид шаванд, система ба пойгоҳи онлайн пайваст мешавад (марҳилаи навбатӣ).',
+setSub:'Забон, парол ва маълумот',syncH:'Аризаҳо аз сайт',syncOn:'Аризаҳо аз сайт ба ин ҷо худкор меоянд, санҷиш ҳар дақиқа. Staff-калидро аз танзимоти пойгоҳ ворид кунед.',syncOff:'Пойгоҳи онлайн ҳоло пайваст нашудааст: аризаҳо аз сайт ҳоло ба WhatsApp меоянд. Танзим дар файли SETUP.md навишта шудааст.',staffKey:'Staff-калид',syncNow:'Нигоҳ доштан ва санҷидан',syncLast:'Санҷиши охирин',syncNone:'Аризаи нав нест',language:'Забон',myPass:'Иваз кардани парол',curPass:'Пароли ҳозира',newPass:'Пароли нав',badCur:'Пароли ҳозира нодуруст аст',badNew:'Парол ба қоидаҳо мувофиқ нест',pr_len:'На камтар аз 6 аломат',pr_up:'Ақаллан як ҳарфи калон',pr_low:'Ақаллан як ҳарфи хурд',pr_dig:'Ақаллан як рақам',backup:'Нусхаи эҳтиётӣ',exportJ:'Боргирии нусха',importJ:'Боркунии нусха',copyJ:'Нусхабардории маълумот',resetDemo:'Баргардондани маълумоти намунавӣ',clearAll:'Тоза кардан ва оғози кор',clearHint:'Ҳамаи маълумоти намунавӣ нест мешавад. Вуруди роҳбар мемонад: rahbar / Zihn2026. Паролро фавран иваз кунед.',dataNote:'Ҳоло маълумот дар ҳамин браузер нигоҳ дошта мешавад. Барои он ки омӯзгорон, донишҷӯён ва волидон аз телефонҳои худ ворид шаванд, система ба пойгоҳи онлайн пайваст мешавад (марҳилаи навбатӣ).',
 credTitle:'Дастрасӣ тайёр аст',credSub:'Логин ва паролро ба шахс фиристед. Пас аз вуруд ӯ паролро дар танзимот худаш иваз мекунад.',sendWa:'WhatsApp',sendSms:'SMS',copy:'Нусхабардории матн',copied:'Нусхабардорӣ шуд',noPhone:'Телефон нишон дода нашудааст: матнро нусха карда худатон фиристед',
 hello:'Салом',myAtt:'Ҳозиршавӣ',myAbs:'Ғоибиҳо',myAvg:'Холи миёна',myPay:'Пардохт',nextLessons:'Дарсҳои наздик',recentGrades:'Баҳоҳои охирин',hwToDo:'Вазифаҳо барои супоридан',childOf:'Фарзанд',readOnly:'Танҳо барои дидан',
 pay_ok:'Пардохт шуд',pay_soon:'Пардохт наздик аст',pay_over:'Мӯҳлат гузашт',pay_done:'Курс пурра пардохт шуд',pay_closed:'Баста',nextPay:'Пардохти навбатӣ',payUntil:'то',overdueSince:'мӯҳлат буд',monthsPaid:'Моҳҳои пардохтшуда',noDebt:'Қарз нест',perMonth:'моҳ',
@@ -275,7 +275,7 @@ const isDir=()=>ME?.role==='director';
 const ICO={reports:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6M9 9h2',dash:'M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z',leads:'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',students:'M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',groups:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',courses:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5',journal:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',homework:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',schedule:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',finance:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',payments:'M2 6h20v12H2zM2 10h20M6 15h4',content:'M3 5h18v14H3zM3 9h18M7 13h5M7 16h8',staff:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4',me:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5',mygrades:'M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9l1.2-6.9-5-4.8 6.9-.9z',myhw:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 15l2 2 4-4'};
 const navLabel=v=>ME&&ME.role==='teacher'&&v==='groups'?t('n_mygroups'):t('n_'+v);
 function login(l,p){const u=DB.users.find(x=>x.login.toLowerCase()===l.trim().toLowerCase()&&x.pass===p);if(!u)return false;ME=u;try{localStorage.setItem('zihn-sys-me',u.id)}catch(e){}return true}
-function boot(){loadDB();let mid=null;try{mid=+localStorage.getItem('zihn-sys-me')}catch(e){}ME=DB.users.find(u=>u.id===mid)||null;render()}
+function boot(){loadDB();let mid=null;try{mid=+localStorage.getItem('zihn-sys-me')}catch(e){}ME=DB.users.find(u=>u.id===mid)||null;render();setTimeout(()=>syncLeads(false),300)}
 function render(){
   document.documentElement.lang=lang==='tj'?'tg':'ru';
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
@@ -329,7 +329,7 @@ VIEWS.dash=()=>{
 };
 
 VIEWS.leads=()=>head('leads',t('leadsSub'),`<button class="btn pri" data-act="newLead">+ ${t('newLead')}</button>`)+
-  `<div class="kan">${LSTAT.map(s=>{const ls=DB.leads.filter(l=>l.status===s).sort((a,b)=>b.date.localeCompare(a.date));return `<div class="col"><h3><span>${t('l_'+s)}</span><span class="num">${ls.length}</span></h3>${ls.map(l=>`<div class="lc"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(l.name)}</b>${editBtns(`data-act="newLead" data-id="${l.id}"`,`data-del="leads:${l.id}"`)}</div><span class="meta">${esc(l.phone)} · ${esc(byId('courses',l.courseId)?.name||'')} · ${t('src_'+l.source)} · ${fd(l.date)}</span>${l.note?`<span class="meta">${esc(l.note)}</span>`:''}<select data-lead="${l.id}" aria-label="${t('status')}">${opts(LSTAT,l.status,x=>t('l_'+x))}</select>${s!=='enrolled'&&s!=='lost'?`<button class="btn sm" style="margin-top:8px;width:100%" data-act="leadToStudent" data-id="${l.id}">${t('toStudent')} →</button>`:''}</div>`).join('')}</div>`}).join('')}</div>`;
+  `<div class="kan">${LSTAT.map(s=>{const ls=DB.leads.filter(l=>l.status===s).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);return `<div class="col"><h3><span>${t('l_'+s)}</span><span class="num">${ls.length}</span></h3>${ls.map(l=>`<div class="lc"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(l.name)}</b>${editBtns(`data-act="newLead" data-id="${l.id}"`,`data-del="leads:${l.id}"`)}</div><span class="meta">${esc(l.phone)} · ${esc(byId('courses',l.courseId)?.name||'')} · ${t('src_'+l.source)} · ${fd(l.date)}</span>${l.note?`<span class="meta">${esc(l.note)}</span>`:''}<select data-lead="${l.id}" aria-label="${t('status')}">${opts(LSTAT,l.status,x=>t('l_'+x))}</select>${s!=='enrolled'&&s!=='lost'?`<button class="btn sm" style="margin-top:8px;width:100%" data-act="leadToStudent" data-id="${l.id}">${t('toStudent')} →</button>`:''}</div>`).join('')}</div>`}).join('')}</div>`;
 
 VIEWS.students=()=>{
   const q=(P.q||'').toLowerCase(),f=P.f||'all';
@@ -446,6 +446,28 @@ VIEWS.payments=()=>{
 };
 after.payments=after.finance;
 
+/* ================= ЗАЯВКИ С САЙТА (онлайн-база) ================= */
+const CFG=window.ZIHN_CFG||{},ONLINE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
+const staffKey=()=>{try{return localStorage.getItem('zihn-staff-key')||''}catch(e){return ''}};
+let syncing=false,lastSync=null,syncErr='';
+async function syncLeads(manual){
+  if(!ONLINE||!staffKey()||!ME||!['director','admin'].includes(ME.role)||syncing)return null;
+  syncing=true;syncErr='';
+  try{
+    const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/get_leads',{method:'POST',headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_key:staffKey(),p_after:DB.leadSync||0})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const rows=await r.json();let n=0;
+    for(const x of rows){if(DB.leads.some(l=>l.remoteId===x.id))continue;
+      const c=DB.courses.find(c=>c.name===x.course);
+      DB.leads.push({id:nid(),remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,source:'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · ')});n++;
+      DB.leadSync=Math.max(DB.leadSync||0,x.id)}
+    lastSync=new Date();if(n){saveDB();toast((lang==='tj'?'Аризаҳои нав аз сайт: ':'Новые заявки с сайта: ')+n)}else if(manual)toast(t('syncNone'));
+    if(n||manual)render();return n;
+  }catch(e){syncErr=String(e.message||e);if(manual){toast('⚠ '+syncErr);render()}return null}
+  finally{syncing=false}
+}
+setInterval(()=>syncLeads(false),60000);
+
 /* ================= ОТЧЁТЫ ================= */
 const rt=k=>(T[lang].rp||T.ru.rp)[k];
 const PERIODS={day:1,week:7,month:30,q:91,h:182,year:365};
@@ -510,12 +532,14 @@ VIEWS.staff=()=>{
 
 VIEWS.settings=()=>`${head('settings',t('setSub'))}<div class="g2"><div class="panel"><h2>${t('myPass')}</h2><form id="myPw" novalidate><label for="cp">${t('curPass')}</label><input id="cp" type="password" required autocomplete="current-password"><label for="np">${t('newPass')}</label><input id="np" type="password" required autocomplete="new-password"><ul class="rules" id="rules">${['len','up','low','dig'].map(k=>`<li data-r="${k}">${t('pr_'+k)}</li>`).join('')}</ul><p class="err" id="pwErr"></p><div class="fa"><button class="btn pri">${t('save')}</button></div></form>
   <h2 style="margin-top:26px">${t('language')}</h2><div class="lang" style="margin-top:12px">${['tj','ru'].map(l=>`<button data-lang="${l}" class="${l===lang?'on':''}">${l.toUpperCase()}</button>`).join('')}</div></div>
+  ${['director','admin'].includes(ME.role)?`<div class="panel"><h2>${t('syncH')}</h2><p class="sub">${ONLINE?t('syncOn'):t('syncOff')}</p>${ONLINE?`<form id="skf"><label for="skey">${t('staffKey')}</label><input id="skey" type="password" autocomplete="off" value="${esc(staffKey())}"><div class="fa"><button class="btn pri">${t('syncNow')}</button></div></form><p class="hint">${lastSync?t('syncLast')+': '+lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}${syncErr?' · ⚠ '+esc(syncErr):''}</p>`:''}</div>`:''}
   ${isDir()?`<div class="panel"><h2>${t('backup')}</h2><p class="sub">${t('dataNote')}</p><div class="fa"><button class="btn" data-act="export">${t('exportJ')}</button><button class="btn" data-act="copyAll">${t('copyJ')}</button><label class="btn" style="margin:0">${t('importJ')}<input type="file" id="imp" accept=".json" hidden></label></div>
   <h2 style="margin-top:24px">${t('clearAll')}</h2><p class="sub">${t('clearHint')}</p><div class="fa"><button class="btn dan" data-act="clear">${t('clearAll')}</button><button class="btn" data-act="resetDemo">${t('resetDemo')}</button></div></div>`:''}</div>`;
 after.settings=()=>{
   const np=$('#np'),upd=()=>{const r=passRules(np.value);document.querySelectorAll('#rules li').forEach(li=>li.classList.toggle('ok',r[li.dataset.r]))};
   np.addEventListener('input',upd);
   $('#myPw').addEventListener('submit',e=>{e.preventDefault();if($('#cp').value!==ME.pass){$('#pwErr').textContent=t('badCur');return}if(!passOK(np.value)){$('#pwErr').textContent=t('badNew');return}ME.pass=np.value;saveDB();toast(t('saved'));e.target.reset();upd();$('#pwErr').textContent=''});
+  $('#skf')?.addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('zihn-staff-key',$('#skey').value.trim())}catch(x){}syncLeads(true)});
   $('#imp')?.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(x=>{try{const d=JSON.parse(x);if(!d.users)throw 0;DB=d;saveDB();toast(t('saved'));render()}catch(err){toast('JSON ✗')}})});
 };
 
@@ -768,7 +792,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 addEventListener('hashchange',render);
 $('#logout').addEventListener('click',()=>{ME=null;try{localStorage.removeItem('zihn-sys-me')}catch(e){}location.hash='';render()});
-$('#loginForm').addEventListener('submit',e=>{e.preventDefault();if(login($('#lg').value,$('#lp').value)){$('#lerr').textContent='';location.hash='';render()}else $('#lerr').textContent=t('badLogin')});
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();if(login($('#lg').value,$('#lp').value)){$('#lerr').textContent='';location.hash='';render();syncLeads(false)}else $('#lerr').textContent=t('badLogin')});
 
 /* ---------- экран входа ---------- */
 let netOn=false;
