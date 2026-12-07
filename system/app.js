@@ -51,9 +51,9 @@ const MAXF=25*1024*1024;
 
 /* ================= ТЕКСТЫ ================= */
 const T={ru:{
-lTitle:'Система управления центром',lSub:'Студенты, группы, посещаемость, оценки, домашние задания и оплаты в одном месте. У каждого свой вход и только свои разделы.',lH:'Вход',login:'Логин',pass:'Пароль',enter:'Войти',demoAcc:'Демо-входы (пароль Zihn2026):',badLogin:'Неверный логин или пароль',logout:'Выйти',
+rp:{sub:'Официальный отчёт за период: распечатайте или сохраните в PDF',p_day:'День',p_week:'Неделя',p_month:'Месяц',p_q:'3 месяца',p_h:'6 месяцев',p_year:'Год',end:'По дату',print:'Распечатать',pdf:'Сохранить в PDF',pdfHint:'В окне печати выберите «Сохранить как PDF». Если кнопка не открывает печать в предпросмотре, откройте систему по ссылке GitHub Pages.',sections:'Разделы',title:'Отчёт о деятельности центра',center:'ИИ-центр Zihn AI · Истаравшан',period:'Период',made:'Сформирован',by:'Составил',no:'Рег. номер',s1:'Общие показатели',s2:'Студенты',s3:'Посещаемость и успеваемость',s4:'Финансы',s5:'Должники на дату отчёта',s6:'Заявки',activeEnd:'Учатся на конец периода',newEnr:'Новых записей',fin:'Окончили',drop:'Ушли',rev:'Доходы',exp:'Расходы',profit:'Прибыль',debt:'Долги студентов',leads:'Заявок',conv:'Записались из заявок',att:'Посещаемость',avg:'Средний балл',lessons:'Уроков проведено',studs:'Студентов',newList:'Новые записи',finList:'Окончили курс',dropList:'Ушли с курса',stage:'Этап',reason:'Причина',byCourse:'Доходы и расходы по курсам',byMethod:'Оплаты по способам',byCat:'Расходы по категориям',payList:'Оплаты за период',expList:'Расходы за период',total:'Итого',byStatus:'По статусам',bySource:'По источникам',sign1:'Руководитель',sign2:'Администратор',signDate:'Дата',page:'Документ сформирован в системе Zihn AI',none:'За период нет записей'},lTitle:'Система управления центром',lSub:'Студенты, группы, посещаемость, оценки, домашние задания и оплаты в одном месте. У каждого свой вход и только свои разделы.',lH:'Вход',login:'Логин',pass:'Пароль',enter:'Войти',demoAcc:'Демо-входы (пароль Zihn2026):',badLogin:'Неверный логин или пароль',logout:'Выйти',
 r_director:'Руководитель',r_admin:'Администратор',r_teacher:'Учитель',r_student:'Студент',r_parent:'Родитель',
-n_dash:'Обзор',n_leads:'Заявки',n_students:'Студенты',n_groups:'Группы',n_courses:'Курсы и цены',n_journal:'Журнал',n_homework:'Домашние задания',n_schedule:'Расписание',n_finance:'Финансы',n_payments:'Оплаты',n_content:'Сайт',n_staff:'Сотрудники',n_settings:'Настройки',n_me:'Главная',n_mygrades:'Оценки',n_myhw:'Задания',n_mygroups:'Мои группы',
+n_reports:'Отчёты',n_dash:'Обзор',n_leads:'Заявки',n_students:'Студенты',n_groups:'Группы',n_courses:'Курсы и цены',n_journal:'Журнал',n_homework:'Домашние задания',n_schedule:'Расписание',n_finance:'Финансы',n_payments:'Оплаты',n_content:'Сайт',n_staff:'Сотрудники',n_settings:'Настройки',n_me:'Главная',n_mygrades:'Оценки',n_myhw:'Задания',n_mygroups:'Мои группы',
 demoBar:'Сейчас открыты демо-данные. Попробуйте всё, а перед реальной работой очистите их в настройках.',toSettings:'Настройки',
 dashSub:'Главные цифры центра',active:'Учатся сейчас',finished:'Окончили',dropped:'Ушли',retention:'Доходят до конца',revMonth:'Доход за месяц',expMonth:'Расходы за месяц',profit:'Прибыль',debts:'Долги студентов',newLeads:'Новые заявки',conv:'конверсия',margin:'маржа',
 chRev:'Доход и расходы',chRevSub:'Последние 6 месяцев',income:'Доход',expense:'Расход',chDrop:'Когда уходят студенты',chDropSub:'Этап курса в момент ухода',chWhy:'Почему уходят',chCourse:'По курсам',attG:'Посещаемость по группам',
@@ -84,9 +84,9 @@ pay_ok:'Оплачено',pay_soon:'Скоро оплата',pay_over:'Прос�
 none:'Пока пусто',login2:'Логин',pass2:'Пароль',
 msgHi:'Салом',msgReg:'Вас зарегистрировали в системе ИИ-центра Zihn AI.',msgRole:'Роль',msgChild:'Здесь вы видите оценки, пропуски, расписание и оплату вашего ребёнка',msgLink:'Вход',msgChange:'После входа смените пароль в разделе «Настройки».'
 },tj:{
-lTitle:'Системаи идоракунии марказ',lSub:'Донишҷӯён, гурӯҳҳо, ҳозиршавӣ, баҳо, вазифаи хонагӣ ва пардохт дар як ҷо. Ҳар кас вуруд ва қисмҳои худро дорад.',lH:'Вуруд',login:'Логин',pass:'Парол',enter:'Ворид шудан',demoAcc:'Вурудҳои намунавӣ (парол Zihn2026):',badLogin:'Логин ё парол нодуруст аст',logout:'Баромадан',
+rp:{sub:'Ҳисоботи расмӣ барои давра: чоп кунед ё ҳамчун PDF нигоҳ доред',p_day:'Рӯз',p_week:'Ҳафта',p_month:'Моҳ',p_q:'3 моҳ',p_h:'6 моҳ',p_year:'Сол',end:'То сана',print:'Чоп кардан',pdf:'Ҳамчун PDF',pdfHint:'Дар равзанаи чоп «Save as PDF»-ро интихоб кунед. Агар дар пешнамоиш чоп кушода нашавад, системаро аз пайванди GitHub Pages кушоед.',sections:'Қисмҳо',title:'Ҳисобот дар бораи фаъолияти марказ',center:'Маркази зеҳни сунъии Zihn AI · Истаравшан',period:'Давра',made:'Сохта шуд',by:'Тартиб дод',no:'Рақами сабт',s1:'Нишондиҳандаҳои умумӣ',s2:'Донишҷӯён',s3:'Ҳозиршавӣ ва пешрафт',s4:'Молия',s5:'Қарздорон ба санаи ҳисобот',s6:'Аризаҳо',activeEnd:'Дар охири давра таҳсил мекунанд',newEnr:'Сабтҳои нав',fin:'Хатм карданд',drop:'Рафтанд',rev:'Даромад',exp:'Хароҷот',profit:'Фоида',debt:'Қарзи донишҷӯён',leads:'Аризаҳо',conv:'Аз аризаҳо сабт шуданд',att:'Ҳозиршавӣ',avg:'Холи миёна',lessons:'Дарсҳои гузашта',studs:'Донишҷӯён',newList:'Сабтҳои нав',finList:'Курсро хатм карданд',dropList:'Аз курс рафтанд',stage:'Марҳила',reason:'Сабаб',byCourse:'Даромад ва хароҷот аз рӯи курсҳо',byMethod:'Пардохтҳо аз рӯи усул',byCat:'Хароҷот аз рӯи категория',payList:'Пардохтҳо дар давра',expList:'Хароҷот дар давра',total:'Ҳамагӣ',byStatus:'Аз рӯи ҳолат',bySource:'Аз рӯи манбаъ',sign1:'Роҳбар',sign2:'Маъмур',signDate:'Сана',page:'Ҳуҷҷат дар системаи Zihn AI сохта шудааст',none:'Дар давра сабт нест'},lTitle:'Системаи идоракунии марказ',lSub:'Донишҷӯён, гурӯҳҳо, ҳозиршавӣ, баҳо, вазифаи хонагӣ ва пардохт дар як ҷо. Ҳар кас вуруд ва қисмҳои худро дорад.',lH:'Вуруд',login:'Логин',pass:'Парол',enter:'Ворид шудан',demoAcc:'Вурудҳои намунавӣ (парол Zihn2026):',badLogin:'Логин ё парол нодуруст аст',logout:'Баромадан',
 r_director:'Роҳбар',r_admin:'Маъмур',r_teacher:'Омӯзгор',r_student:'Донишҷӯ',r_parent:'Волидайн',
-n_dash:'Шарҳ',n_leads:'Аризаҳо',n_students:'Донишҷӯён',n_groups:'Гурӯҳҳо',n_courses:'Курсҳо ва нарх',n_journal:'Журнал',n_homework:'Вазифаи хонагӣ',n_schedule:'Ҷадвал',n_finance:'Молия',n_payments:'Пардохтҳо',n_content:'Сайт',n_staff:'Кормандон',n_settings:'Танзимот',n_me:'Асосӣ',n_mygrades:'Баҳоҳо',n_myhw:'Вазифаҳо',n_mygroups:'Гурӯҳҳои ман',
+n_reports:'Ҳисоботҳо',n_dash:'Шарҳ',n_leads:'Аризаҳо',n_students:'Донишҷӯён',n_groups:'Гурӯҳҳо',n_courses:'Курсҳо ва нарх',n_journal:'Журнал',n_homework:'Вазифаи хонагӣ',n_schedule:'Ҷадвал',n_finance:'Молия',n_payments:'Пардохтҳо',n_content:'Сайт',n_staff:'Кормандон',n_settings:'Танзимот',n_me:'Асосӣ',n_mygrades:'Баҳоҳо',n_myhw:'Вазифаҳо',n_mygroups:'Гурӯҳҳои ман',
 demoBar:'Ҳоло маълумоти намунавӣ кушода аст. Ҳамаашро санҷед ва пеш аз кори воқеӣ онро дар танзимот тоза кунед.',toSettings:'Танзимот',
 dashSub:'Рақамҳои асосии марказ',active:'Ҳоло таҳсил мекунанд',finished:'Хатм карданд',dropped:'Рафтанд',retention:'То охир мерасанд',revMonth:'Даромади моҳ',expMonth:'Хароҷоти моҳ',profit:'Фоида',debts:'Қарзи донишҷӯён',newLeads:'Аризаҳои нав',conv:'табдил',margin:'фоиданокӣ',
 chRev:'Даромад ва хароҷот',chRevSub:'6 моҳи охир',income:'Даромад',expense:'Хароҷот',chDrop:'Донишҷӯён кай мераванд',chDropSub:'Марҳилаи курс ҳангоми рафтан',chWhy:'Чаро мераванд',chCourse:'Аз рӯи курсҳо',attG:'Ҳозиршавӣ аз рӯи гурӯҳҳо',
@@ -266,13 +266,13 @@ const sumExps=per=>DB.exps.filter(p=>inPeriod(p.date,per)).reduce((a,p)=>a+p.amo
 /* ================= РОЛИ И ПРАВА ================= */
 let ME=null,P={};
 const NAV={
- director:['dash','leads','students','groups','courses','journal','homework','schedule','finance','content','staff','settings'],
+ director:['dash','leads','students','groups','courses','journal','homework','schedule','finance','reports','content','staff','settings'],
  admin:['leads','students','groups','schedule','payments','settings'],
  teacher:['groups','journal','homework','schedule','settings'],
  student:['me','mygrades','myhw','schedule','settings'],
  parent:['me','mygrades','schedule','settings']};
 const isDir=()=>ME?.role==='director';
-const ICO={dash:'M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z',leads:'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',students:'M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',groups:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',courses:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5',journal:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',homework:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',schedule:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',finance:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',payments:'M2 6h20v12H2zM2 10h20M6 15h4',content:'M3 5h18v14H3zM3 9h18M7 13h5M7 16h8',staff:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4',me:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5',mygrades:'M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9l1.2-6.9-5-4.8 6.9-.9z',myhw:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 15l2 2 4-4'};
+const ICO={reports:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6M9 9h2',dash:'M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z',leads:'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',students:'M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',groups:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',courses:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5',journal:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',homework:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',schedule:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',finance:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',payments:'M2 6h20v12H2zM2 10h20M6 15h4',content:'M3 5h18v14H3zM3 9h18M7 13h5M7 16h8',staff:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4',me:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5',mygrades:'M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9l1.2-6.9-5-4.8 6.9-.9z',myhw:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 15l2 2 4-4'};
 const navLabel=v=>ME&&ME.role==='teacher'&&v==='groups'?t('n_mygroups'):t('n_'+v);
 function login(l,p){const u=DB.users.find(x=>x.login.toLowerCase()===l.trim().toLowerCase()&&x.pass===p);if(!u)return false;ME=u;try{localStorage.setItem('zihn-sys-me',u.id)}catch(e){}return true}
 function boot(){loadDB();let mid=null;try{mid=+localStorage.getItem('zihn-sys-me')}catch(e){}ME=DB.users.find(u=>u.id===mid)||null;render()}
@@ -445,6 +445,52 @@ VIEWS.payments=()=>{
   (tab==='pay'?payTable(per):debtTable());
 };
 after.payments=after.finance;
+
+/* ================= ОТЧЁТЫ ================= */
+const rt=k=>(T[lang].rp||T.ru.rp)[k];
+const PERIODS={day:1,week:7,month:30,q:91,h:182,year:365};
+VIEWS.reports=()=>{
+  const pk=P.rp||'month',E=P.re&&P.re<=TODAY?P.re:TODAY,S=addD(E,-(PERIODS[pk]-1)),secs=P.rs||{s1:1,s2:1,s3:1,s4:1,s5:1,s6:1};P.rs=secs;
+  const inP=d=>d&&d>=S&&d<=E;
+  const nE=DB.enr.filter(e=>inP(e.date)),fE=DB.enr.filter(e=>e.status==='finished'&&inP(e.endDate)),dE=DB.enr.filter(e=>e.status==='dropped'&&inP(e.endDate));
+  const actEnd=new Set(DB.enr.filter(e=>e.date<=E&&(e.status==='active'||(e.endDate&&e.endDate>E))).map(e=>e.studentId)).size;
+  const pays=DB.pays.filter(p=>inP(p.date)).sort((a,b)=>a.date.localeCompare(b.date)),exps=DB.exps.filter(p=>inP(p.date)).sort((a,b)=>a.date.localeCompare(b.date));
+  const rev=pays.reduce((a,p)=>a+p.amount,0),exp=exps.reduce((a,p)=>a+p.amount,0);
+  const leads=DB.leads.filter(l=>inP(l.date));
+  let ap=0,an=0;for(const k in DB.att){const [,d]=k.split('|');if(!inP(d))continue;an++;if(DB.att[k]==='p'||DB.att[k]==='l')ap++}
+  const gr=DB.grades.filter(g=>inP(g.date)),avg=gr.length?Math.round(gr.reduce((a,g)=>a+g.value,0)/gr.length):null;
+  const debtors=DB.enr.map(e=>({e,pi:payInfo(e)})).filter(x=>x.pi.state==='over');
+  const rno='ZR-'+E.replace(/-/g,'')+'-'+pk.toUpperCase();
+  const row=(cells,cls='')=>`<tr class="${cls}">${cells.map((c,i)=>`<td class="${typeof c==='number'||/сом\.|%$/.test(String(c))?'n':''}">${c}</td>`).join('')}</tr>`;
+  const table=(heads,rows,foot)=>rows.length?`<table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>${foot?`<tfoot>${foot}</tfoot>`:''}</table>`:`<p class="nil">${rt('none')}</p>`;
+  const sname=id=>esc(stuName(byId('students',id))),gname=id=>{const g=byId('groups',id);return g?esc(g.name+' · '+courseOf(g).name):'—'};
+  const kv=(l,v)=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`;
+  let doc=`<header class="rh"><div><div class="rlogo">Zihn<sup>ai</sup></div><div class="rc">${rt('center')}</div></div><div class="rmeta"><div>${rt('no')}: <b>${rno}</b></div><div>${rt('made')}: ${fdy(TODAY)}</div><div>${rt('by')}: ${esc(ME.name)}</div></div></header>
+  <h1 class="rt">${rt('title')}</h1><p class="rp">${rt('period')}: <b>${fdy(S)}${S!==E?' — '+fdy(E):''}</b> · ${rt('p_'+pk)}</p>`;
+  let n=0;const H=k=>`<h2>${++n}. ${rt(k)}</h2>`;
+  if(secs.s1)doc+=`<section>${H('s1')}<div class="kvs">${kv(rt('activeEnd'),actEnd)}${kv(rt('newEnr'),nE.length)}${kv(rt('fin'),fE.length)}${kv(rt('drop'),dE.length)}${kv(rt('rev'),money(rev))}${kv(rt('exp'),money(exp))}${kv(rt('profit'),money(rev-exp))}${kv(rt('debt'),money(debtors.reduce((a,x)=>a+x.pi.amount,0)))}${kv(rt('leads'),leads.length)}${kv(rt('conv'),leads.filter(l=>l.status==='enrolled').length)}${kv(rt('att'),an?pct(ap,an)+'%':'—')}${kv(rt('avg'),avg==null?'—':avg+'/100')}</div></section>`;
+  if(secs.s2)doc+=`<section>${H('s2')}<h3>${rt('newList')} · ${nE.length}</h3>${table(['№',t('fullName'),t('group'),t('date')],nE.map((e,i)=>row([i+1,sname(e.studentId),gname(e.groupId),fdy(e.date)])))}
+    <h3>${rt('finList')} · ${fE.length}</h3>${table(['№',t('fullName'),t('group'),t('date')],fE.map((e,i)=>row([i+1,sname(e.studentId),gname(e.groupId),fdy(e.endDate)])))}
+    <h3>${rt('dropList')} · ${dE.length}</h3>${table(['№',t('fullName'),t('group'),rt('stage'),rt('reason'),t('date')],dE.map((e,i)=>row([i+1,sname(e.studentId),gname(e.groupId),t('st_'+dropStage(e)),e.reason?t('why_'+e.reason):'—',fdy(e.endDate)])))}</section>`;
+  if(secs.s3)doc+=`<section>${H('s3')}${table([t('group'),t('teacher'),rt('studs'),rt('lessons'),rt('att'),rt('avg')],DB.groups.map(g=>{let p=0,c=0;for(const k in DB.att){const [gid,d]=k.split('|');if(+gid!==g.id||!inP(d))continue;c++;if(DB.att[k]==='p'||DB.att[k]==='l')p++}const ls=sessions(g).filter(inP).length,gg=gr.filter(x=>x.groupId===g.id);if(!ls&&!c)return '';return row([gname(g.id),esc(byId('users',g.teacherId)?.name||'—'),groupEnr(g.id).filter(e=>e.date<=E&&!(e.endDate&&e.endDate<S)).length,ls,c?pct(p,c)+'%':'—',gg.length?Math.round(gg.reduce((a,x)=>a+x.value,0)/gg.length)+'/100':'—'])}).filter(Boolean))}</section>`;
+  if(secs.s4){
+    const byC=DB.courses.map(c=>{const gs=DB.groups.filter(g=>g.courseId===c.id).map(g=>g.id),r=pays.filter(p=>gs.includes(p.groupId)).reduce((a,p)=>a+p.amount,0),x=exps.filter(p=>p.courseId===c.id).reduce((a,p)=>a+p.amount,0);return row([esc(c.name),money(r),money(x),money(r-x)])});
+    const gen=exps.filter(p=>!p.courseId).reduce((a,p)=>a+p.amount,0);
+    doc+=`<section>${H('s4')}<h3>${rt('byCourse')}</h3>${table([t('course'),rt('rev'),rt('exp'),rt('profit')],byC.concat(gen?[row([lang==='tj'?'Хароҷоти умумӣ':'Общие расходы центра','—',money(gen),money(-gen)])]:[]),row([`<b>${rt('total')}</b>`,`<b>${money(rev)}</b>`,`<b>${money(exp)}</b>`,`<b>${money(rev-exp)}</b>`]))}
+    <div class="two"><div><h3>${rt('byMethod')}</h3>${table([t('method'),t('sum')],METH.map(m=>{const v=pays.filter(p=>p.method===m).reduce((a,p)=>a+p.amount,0);return v?row([t('m_'+m),money(v)]):''}).filter(Boolean))}</div>
+    <div><h3>${rt('byCat')}</h3>${table([t('category'),t('sum')],EXP_CATS.map(c=>{const v=exps.filter(p=>p.cat===c).reduce((a,p)=>a+p.amount,0);return v?row([t('c_'+c),money(v)]):''}).filter(Boolean))}</div></div>
+    <h3>${rt('payList')} · ${pays.length}</h3>${table(['№',t('date'),t('student'),t('group'),t('method'),t('sum')],pays.map((p,i)=>row([i+1,fdy(p.date),sname(p.studentId),gname(p.groupId),t('m_'+p.method),money(p.amount)])),row(['','','','','<b>'+rt('total')+'</b>','<b>'+money(rev)+'</b>']))}
+    <h3>${rt('expList')} · ${exps.length}</h3>${table(['№',t('date'),t('category'),t('note'),t('course'),t('sum')],exps.map((p,i)=>row([i+1,fdy(p.date),t('c_'+p.cat),esc(p.note||''),esc(byId('courses',p.courseId)?.name||'—'),money(p.amount)])),row(['','','','','<b>'+rt('total')+'</b>','<b>'+money(exp)+'</b>']))}</section>`;
+  }
+  if(secs.s5)doc+=`<section>${H('s5')}${table(['№',t('fullName'),t('phone'),t('group'),t('due'),t('debt')],debtors.map((x,i)=>row([i+1,sname(x.e.studentId),esc(byId('students',x.e.studentId)?.phone||''),gname(x.e.groupId),fdy(x.pi.date),money(x.pi.amount)])),row(['','','','','<b>'+rt('total')+'</b>','<b>'+money(debtors.reduce((a,x)=>a+x.pi.amount,0))+'</b>']))}</section>`;
+  if(secs.s6)doc+=`<section>${H('s6')}<div class="two"><div><h3>${rt('byStatus')}</h3>${table([t('status'),'#'],LSTAT.map(st=>row([t('l_'+st),leads.filter(l=>l.status===st).length])))}</div><div><h3>${rt('bySource')}</h3>${table([t('source'),'#'],SRC.map(sr=>row([t('src_'+sr),leads.filter(l=>l.source===sr).length])))}</div></div></section>`;
+  doc+=`<div class="signs"><div>${rt('sign1')}<span></span><small>${lang==='tj'?'имзо / ному насаб':'подпись / ФИО'}</small></div><div>${rt('sign2')}<span></span><small>${lang==='tj'?'имзо / ному насаб':'подпись / ФИО'}</small></div><div>${rt('signDate')}<span></span><small>&nbsp;</small></div></div><footer class="rf">${rt('page')} · ${rno}</footer>`;
+  return `<div class="no-print">${head('reports',rt('sub'),`<button class="btn" data-act="printReport">${rt('pdf')}</button><button class="btn pri" data-act="printReport">🖨 ${rt('print')}</button>`)}
+  <div class="tools"><div class="chips">${Object.keys(PERIODS).map(k=>`<button class="chip ${pk===k?'on':''}" data-rp="${k}">${rt('p_'+k)}</button>`).join('')}</div><label style="margin:0;display:flex;align-items:center;gap:8px;flex:0 1 auto">${rt('end')}<input type="date" id="re" value="${E}" max="${TODAY}" style="width:auto"></label></div>
+  <div class="chips" style="margin-bottom:12px">${['s1','s2','s3','s4','s5','s6'].map(k=>`<button class="chip ${secs[k]?'on':''}" data-rsec="${k}">${secs[k]?'✓ ':''}${rt(k)}</button>`).join('')}</div><p class="hint" style="margin-bottom:14px">${rt('pdfHint')}</p></div>
+  <article class="paper" id="paper">${doc}</article>`;
+};
+after.reports=()=>{$('#re')?.addEventListener('change',e=>{P.re=e.target.value;render()})};
 
 VIEWS.content=()=>{
   const tab=P.ct||'news';
@@ -655,6 +701,7 @@ const ACT={
   const auto=()=>{if(!manual)lg.value=makeLogin(fv('u1'),fv('u6'),DB.users)};$('#u1').addEventListener('input',auto);$('#u6').addEventListener('input',auto);
   const rh=()=>{$('#roleHint').textContent=t('rd_'+$('#u2').value)};$('#u2').addEventListener('change',rh);rh();
  },
+ printReport(){const old=document.title;document.title=$('#paper .rt')?.textContent+' '+($('#paper .rp b')?.textContent||'');try{window.print()}catch(e){toast(rt('pdfHint'))}setTimeout(()=>{document.title=old},500)},
  allPresent(){const g=byId('groups',P.jg);groupEnr(g.id).filter(e=>e.date<=P.jd&&!(e.status==='dropped'&&e.endDate<P.jd)).forEach(e=>{const k=g.id+'|'+P.jd+'|'+e.studentId;if(!DB.att[k])DB.att[k]='p'});saveDB();render();toast(t('saved'))},
  export(){const blob=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zihn-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove()},
  async copyAll(){try{await navigator.clipboard.writeText(JSON.stringify(DB));toast(t('copied'))}catch(e){toast('✗')}},
@@ -693,6 +740,8 @@ document.addEventListener('click',e=>{
   if(d.jgo){P.jg=+d.jgo;P.jd=null;closeM();return}
   if(d.sf){P.f=d.sf;render();return}
   if(d.jt){P.jt=d.jt;render();return}
+  if(d.rp){P.rp=d.rp;render();return}
+  if(d.rsec){P.rs[d.rsec]=P.rs[d.rsec]?0:1;render();return}
   if(d.jday){P.jd=d.jday;render();return}
   if(d.ft){P.ft=d.ft;render();return}
   if(d.ct){P.ct=d.ct;render();return}

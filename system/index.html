@@ -267,6 +267,49 @@ tr.off td b{color:var(--mute)}
 .toast.on{transform:translate(-50%,0)}
 @media(max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.paper{background:#fff;color:#111;max-width:860px;margin:0 auto;padding:44px 48px;border-radius:6px;box-shadow:0 20px 50px -20px #000;font:13px/1.45 Onest,Arial,sans-serif}
+.paper .rh{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding-bottom:14px;border-bottom:3px solid #0f4a33}
+.paper .rlogo{font:italic 700 30px Gelasio,Georgia,serif;color:#0f4a33}
+.paper .rlogo sup{font:700 12px Onest;color:#5f8f13}
+.paper .rc{font-size:12px;color:#444}
+.paper .rmeta{text-align:right;font-size:12px;color:#333}
+.paper .rt{font:700 22px Unbounded,Arial,sans-serif;color:#0f4a33;margin:22px 0 4px;text-align:center}
+.paper .rp{text-align:center;color:#333;margin:0 0 18px}
+.paper h2{font:700 15px Unbounded,Arial,sans-serif;color:#0f4a33;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid #cfd8d3}
+.paper h3{font:700 13px Onest,Arial,sans-serif;color:#222;margin:14px 0 6px}
+.paper table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:6px}
+.paper th{background:#eef4f0;color:#0f4a33;text-align:left;font-weight:700;padding:6px 8px;border:1px solid #c7d3cc;white-space:normal;font-size:11px}
+.paper td{padding:5px 8px;border:1px solid #d7e0db;color:#111;vertical-align:top}
+.paper td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.paper tfoot td{background:#f6f9f7}
+.paper .nil{color:#777;font-style:italic;margin:0 0 6px}
+.paper .kvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #c7d3cc}
+.paper .kv{padding:8px 10px;border:1px solid #e1e8e4}
+.paper .kv span{display:block;font-size:11px;color:#555}
+.paper .kv b{font:700 16px 'JetBrains Mono',monospace;color:#0f4a33}
+.paper .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paper .signs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.paper .signs div{font-size:12px}
+.paper .signs span{display:block;border-bottom:1px solid #111;height:34px}
+.paper .signs small{color:#666;font-size:10px}
+.paper .rf{margin-top:26px;padding-top:8px;border-top:1px solid #cfd8d3;font-size:10px;color:#777;text-align:center}
+.paper section{break-inside:auto}
+.paper h2,.paper h3{break-after:avoid}
+.paper tr{break-inside:avoid}
+@media(max-width:700px){.paper{padding:22px 16px}.paper .kvs{grid-template-columns:1fr 1fr}.paper .two,.paper .signs{grid-template-columns:1fr}.paper .rh{flex-direction:column}.paper .rmeta{text-align:left}}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ :root{color-scheme:light}
+ html,body,#appView,.app,.main{background:#fff!important;height:auto}
+ #loginView,.side,.no-print,.demoBar,.toast,.ov{display:none!important}
+ .app{display:block!important}.main{padding:0!important;max-width:none!important}
+ .paper{box-shadow:none;border-radius:0;max-width:none;padding:0;margin:0}
+ .paper thead{display:table-header-group}
+ .paper .kvs{grid-template-columns:repeat(3,1fr)}.paper .two{grid-template-columns:1fr 1fr}.paper .signs{grid-template-columns:repeat(3,1fr)}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="mdl"><button class="x" id="ovX" aria-label="×">×</button><div id="ovB"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
