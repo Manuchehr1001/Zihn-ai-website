@@ -272,6 +272,32 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .prod:hover{border-color:var(--mint)}
 .pic{aspect-ratio:4/3;background:radial-gradient(80% 80% at 50% 30%,var(--bg3),var(--bg));display:grid;place-items:center}
 .pic svg{width:72%;height:80%}
+.pic.photo{aspect-ratio:4/3;padding:10px;background:radial-gradient(70% 70% at 50% 40%,#13563b,var(--bg) 75%)}
+.pic.photo img{width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.prod:hover .pic.photo img{transform:translateY(-6px) scale(1.04)}
+.prod.isbook .pic.photo{aspect-ratio:3/4}
+.stage{position:relative;perspective:700px;overflow:hidden;background:radial-gradient(60% 60% at 50% 45%,#164f39 0%,#06170f 70%)}
+.stage .obj{width:62%;height:78%;transform-style:preserve-3d;animation:turn 7s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.stage .obj svg{width:100%;height:100%}
+@keyframes turn{0%,100%{transform:rotateY(-22deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(22deg) rotateX(-4deg) translateY(-10px)}}
+.stage .shadow{position:absolute;left:30%;right:30%;bottom:9%;height:12px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(6px);animation:sh 7s ease-in-out infinite}
+@keyframes sh{50%{transform:scaleX(.8);opacity:.6}}
+.stage .ring{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px dashed color-mix(in srgb,var(--lime) 40%,transparent);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.stage .s1{top:18%;left:20%;animation:tw 2.4s infinite}.stage .s2{bottom:22%;right:18%;animation:tw 3s .8s infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.5)}}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);transform:translateX(-100%);animation:gl 4.5s ease-in-out infinite}
+@keyframes gl{60%,100%{transform:translateX(100%)}}
+.ribbon{position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:var(--lime);color:#06210f;font:800 12px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:5px 40px;text-transform:uppercase}
+.soonp{font-size:14px!important;color:var(--lime);font-weight:700}
+.prod.soon .prow{flex-direction:column;align-items:stretch;gap:10px}
+.prod.soon .prow .btn{min-height:42px;padding:0 14px;font-size:14px;justify-content:center}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prod .b{padding:12px;gap:8px}.prod h3{font-size:15px}.prod .sub{font-size:13px}.price{font-size:17px}.add{width:40px;height:40px}.vars button{padding:0 8px;font-size:12px}.ribbon{font-size:10px;right:-40px}}
+.cbook{display:flex;gap:16px;align-items:center;margin:18px 0 4px;padding:14px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.cbook img{width:96px;flex:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.cbook div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.cbook .price{font-size:20px}
 .prod .b{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .prod h3{font-size:17px}
 .prod .sub{font-size:14px;color:var(--mute)}
@@ -298,11 +324,13 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .club{background:var(--lime);color:#06210f}
 .club .lead{color:#1f3d12}
 .clg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.card3d{aspect-ratio:1.586;border-radius:22px;background:linear-gradient(135deg,#06210f 0%,#0f4a33 100%);color:var(--ink);padding:7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 70px -30px #0a2a10;transform:rotate(-4deg);transition:transform .5s}
-.card3d:hover{transform:rotate(0) scale(1.02)}
-.card3d .l{font:italic 700 clamp(22px,3vw,32px) Gelasio,serif}
-.card3d .l sup{font:700 .4em Onest;color:var(--lime)}
-.card3d .club-n{font:800 clamp(28px,4vw,46px)/1 Onest;letter-spacing:.02em;color:var(--lime)}
+.flipc{perspective:1400px;cursor:pointer;border:0;background:none;padding:0;width:100%;display:block}
+.flipc .in{position:relative;aspect-ratio:2568/1620;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);animation:sway 6s ease-in-out infinite}
+.flipc.on .in{transform:rotateY(180deg);animation:none}
+@keyframes sway{0%,100%{transform:rotateY(-10deg) rotateX(4deg)}50%{transform:rotateY(10deg) rotateX(-3deg)}}
+.flipc img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4.6%/7.3%;box-shadow:0 40px 70px -28px #0a2a10,0 0 0 1px rgba(255,255,255,.06)}
+.flipc img.back{transform:rotateY(180deg)}
+.fliphint{display:block;text-align:center;margin-top:16px;font-size:14px;font-weight:600;color:#1f3d12}
 .perks{display:grid;gap:10px;margin:22px 0 26px;padding:0;list-style:none}
 .perks li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
 .perks li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:#06210f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8f53b' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
@@ -315,9 +343,9 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
       <h2 data-t="clH">Zihn Club для лучших студентов</h2>
       <p class="lead" style="margin-top:14px" data-t="clP">Клуб самых активных и сильных учеников центра. В него не покупают место, в него попадают за результат.</p>
       <ul class="perks"><li data-t="pk1">Скидка 50% на некоторые курсы</li><li data-t="pk2">Бесплатные вебинары и воркшопы</li><li data-t="pk3">Именная членская карта</li><li data-t="pk4">Первыми узнаёте о новых курсах и проектах</li></ul>
-      <a class="btn" href="#quiz" data-t="clBtn">Начать с курса</a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#quiz" data-t="clBtn">Начать с курса</a><a class="btn" href="https://instagram.com/zihn_club" target="_blank" rel="noopener" style="background:transparent;color:#06210f;border-color:#06210f">@zihn_club</a></div>
     </div>
-    <div class="card3d reveal" aria-hidden="true"><div class="l">Zihn<sup>ai</sup></div><div><div class="club-n">CLUB</div><div style="color:var(--mute);margin-top:8px" data-t="member">Член клуба · 2026</div></div></div>
+    <div class="reveal"><button class="flipc" id="flipc" aria-label="Zihn Club"><div class="in"><img src="assets/club-front.webp" alt="Zihn Club member card"><img class="back" src="assets/club-back.webp" alt=""></div></button><span class="fliphint" data-t="flip">Нажмите на карту, чтобы перевернуть</span></div>
   </div>
 </section>
 
@@ -574,16 +602,16 @@ const COURSES=[
         tj:['Сохтори саҳифа бо HTML','CSS: ранг, шрифт, фосила','Flexbox ва Grid','Мутобиқат ба телефон','Bootstrap','Сайт-визитка','Лоиҳаи ниҳоӣ: сайти худ']},
   on:false}
 ];
-const BOOKS=COURSES.map(c=>({id:'b-'+c.id,kind:'book',name:{ru:'Книга «'+c.name.ru+'»',tj:'Китоби «'+c.name.tj+'»'},sub:{ru:'Справочник курса с QR-кодами',tj:'Дастури курс бо QR-кодҳо'},vars:[{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:45},{id:'print',ru:'Печатная',tj:'Чопӣ',price:95}],icon:'book',label:c.name.ru}));
+const BOOKS=COURSES.map(c=>({id:'b-'+c.id,kind:'book',img:'assets/book-'+c.id+'.webp',name:{ru:'Книга «'+c.name.ru+'»',tj:'Китоби «'+c.name.tj+'»'},sub:{ru:'Китоби роҳнамо: справочник курса с QR-кодами',tj:'Китоби роҳнамо бо QR-кодҳо'},vars:[{id:'print',ru:'Печатная',tj:'Чопӣ',price:40},{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:40}]})).concat([{id:'b-new',kind:'book',soon:true,icon:'books',name:{ru:'Новые книги',tj:'Китобҳои нав'},sub:{ru:'Готовим книги к следующим курсам',tj:'Барои курсҳои навбатӣ омода мекунем'},vars:[{id:'one',ru:'',tj:'',price:0}]}]);
 const MERCH=[
- {id:'tee',name:{ru:'Футболка Zihn',tj:'Футболкаи Zihn'},sub:{ru:'Хлопок, логотип спереди',tj:'Пахта, логотип дар пеш'},vars:['S','M','L','XL'].map(s=>({id:s,ru:s,tj:s,price:140})),icon:'tee'},
- {id:'hood',name:{ru:'Худи Zihn',tj:'Худии Zihn'},sub:{ru:'Тёплое, тёмно-зелёное',tj:'Гарм, сабзи торик'},vars:['S','M','L','XL'].map(s=>({id:s,ru:s,tj:s,price:290})),icon:'hood'},
- {id:'cap',name:{ru:'Кепка Zihn',tj:'Кепкаи Zihn'},sub:{ru:'Вышитый логотип',tj:'Логотипи гулдӯзӣ'},vars:[{id:'one',ru:'Один размер',tj:'Як андоза',price:90}],icon:'cap'},
- {id:'cup',name:{ru:'Кружка Zihn',tj:'Пиёлаи Zihn'},sub:{ru:'Керамика, 350 мл',tj:'Сафолӣ, 350 мл'},vars:[{id:'one',ru:'350 мл',tj:'350 мл',price:65}],icon:'cup'},
- {id:'bottle',name:{ru:'Бутылка Zihn',tj:'Шишаи Zihn'},sub:{ru:'Металл, 500 мл',tj:'Металлӣ, 500 мл'},vars:[{id:'one',ru:'500 мл',tj:'500 мл',price:85}],icon:'bottle'},
- {id:'note',name:{ru:'Блокнот на кольцах',tj:'Дафтари ҳалқадор'},sub:{ru:'Фирменный, А5',tj:'Брендӣ, А5'},vars:[{id:'one',ru:'А5',tj:'А5',price:40}],icon:'note'},
- {id:'pen',name:{ru:'Ручка Zihn',tj:'Қалами Zihn'},sub:{ru:'Синяя, с логотипом',tj:'Кабуд, бо логотип'},vars:[{id:'one',ru:'1 шт.',tj:'1 дона',price:15}],icon:'pen'},
- {id:'stick',name:{ru:'Набор стикеров',tj:'Маҷмӯи стикерҳо'},sub:{ru:'Для ноутбука и телефона',tj:'Барои ноутбук ва телефон'},vars:[{id:'one',ru:'10 шт.',tj:'10 дона',price:25}],icon:'stick'}
+ {id:'note',img:'assets/notebook.webp',name:{ru:'Тетрадь Zihn',tj:'Дафтари Zihn'},sub:{ru:'На кольцах, Student Edition',tj:'Ҳалқадор, Student Edition'},vars:[{id:'one',ru:'1 шт.',tj:'1 дона',price:10}]},
+ {id:'tee',soon:true,icon:'tee',name:{ru:'Футболка Zihn',tj:'Футболкаи Zihn'},sub:{ru:'Хлопок, логотип на груди',tj:'Пахта, логотип дар сина'}},
+ {id:'hood',soon:true,icon:'hood',name:{ru:'Худи Zihn',tj:'Худии Zihn'},sub:{ru:'Тёплое, тёмно-зелёное',tj:'Гарм, сабзи торик'}},
+ {id:'cap',soon:true,icon:'cap',name:{ru:'Кепка Zihn',tj:'Кепкаи Zihn'},sub:{ru:'Вышитый логотип',tj:'Логотипи гулдӯзӣ'}},
+ {id:'cup',soon:true,icon:'cup',name:{ru:'Кружка Zihn',tj:'Пиёлаи Zihn'},sub:{ru:'Керамика, 350 мл',tj:'Сафолӣ, 350 мл'}},
+ {id:'bottle',soon:true,icon:'bottle',name:{ru:'Бутылка Zihn',tj:'Шишаи Zihn'},sub:{ru:'Металл, 500 мл',tj:'Металлӣ, 500 мл'}},
+ {id:'pen',soon:true,icon:'pen',name:{ru:'Ручка Zihn',tj:'Қалами Zihn'},sub:{ru:'С логотипом',tj:'Бо логотип'}},
+ {id:'stick',soon:true,icon:'stick',name:{ru:'Стикеры Zihn',tj:'Стикерҳои Zihn'},sub:{ru:'Для ноутбука и телефона',tj:'Барои ноутбук ва телефон'}}
 ].map(p=>({...p,kind:'merch'}));
 const PRODUCTS=[...BOOKS,...MERCH];
 const STATS=[ /* пример: на этапе 2 значения приходят из системы */
@@ -614,8 +642,8 @@ cH:'Курсы',cP:'Оффлайн-уроки в Истаравшане. Онл�
 all:'Все',off:'Оффлайн',on:'Онлайн',soon:'онлайн скоро',dur:'длительность',freq:'занятия',len:'урок',more:'Программа',apply:'Записаться',ask:'Узнать цену',final:'Итоговый проект',noC:'Онлайн-курсы скоро появятся. Подпишитесь на @zihn_ai, чтобы не пропустить.',
 qH:'Какой курс подходит именно вам?',qP:'Четыре вопроса, меньше минуты. Подберём курс под вашу цель и уровень.',qRes:'Вам подходит',qAgain:'Пройти заново',qOf:'Вопрос',
 labH:'Промпт-конструктор',labP:'Попробуйте главный навык курса «Основы ИИ»: соберите правильный запрос для ChatGPT или Gemini за 20 секунд.',copy:'Скопировать промпт',labMore:'Научиться на курсе',copied:'Промпт скопирован',
-shH:'Книги и мерч',shP:'Книги наших курсов в электронной и печатной версии, фирменная одежда и канцелярия.',books:'Книги',merch:'Мерч',priceNote:'Цены примерные и могут измениться.',cur:'сом.',added:'Добавлено в корзину',
-clH:'Zihn Club для лучших студентов',clP:'Клуб самых активных и сильных учеников центра. В него не покупают место, в него попадают за результат.',pk1:'Скидка 50% на некоторые курсы',pk2:'Бесплатные вебинары и воркшопы',pk3:'Именная членская карта',pk4:'Первыми узнаёте о новых курсах и проектах',clBtn:'Начать с курса',member:'Член клуба · 2026',
+shH:'Книги и мерч',shP:'Книги наших курсов в электронной и печатной версии, тетради и скоро фирменная одежда.',books:'Книги',merch:'Мерч',priceNote:'Остальной мерч Zihn скоро появится в продаже.',soon:'Скоро',soonSub:'Скоро в продаже',notify:'Узнать первым',newBooks:'Новые книги',newBooksSub:'Готовим книги к следующим курсам. Скоро здесь.',bookOfCourse:'Книга курса',toCart:'В корзину',cur:'сом.',added:'Добавлено в корзину',
+clH:'Zihn Club для лучших студентов',clP:'Клуб самых активных и сильных учеников центра. В него не покупают место, в него попадают за результат.',pk1:'Скидка 50% на один курс на выбор',pk2:'Доступ к вебинарам, воркшопам, форумам и фестивалям',pk3:'Обучение и стажировка, потом работа и заработок',pk4:'Именная карта с регистрационным номером',flip:'Нажмите на карту, чтобы перевернуть',clBtn:'Начать с курса',member:'Член клуба · 2026',
 nwH:'Новости и события',nwP:'Открытия, новые курсы, воркшопы и вебинары.',nwNote:'Пример новостей. Публиковать их будет руководство из системы управления.',read:'Читать',
 jH:'Вакансии',jP:'Ищем людей, которые любят технологии и умеют объяснять.',jNote:'Пример вакансий. Добавлять и удалять их сможет только руководство через систему.',jApply:'Откликнуться',jAbout:'О себе',jLink:'Ссылка на портфолио (если есть)',jFirst:'Имя',jLast:'Фамилия',jEmail:'Email (необязательно)',jCv:'Резюме',jDrop:'Прикрепите файл резюме',jDropHint:'PDF, DOC или DOCX, до 5 МБ',jBadFile:'Нужен файл PDF, DOC или DOCX до 5 МБ',jNeedCv:'Прикрепите файл резюме',
 jPh:'Коротко о себе:\n• опыт работы: где и кем работали\n• навыки и инструменты (Python, JavaScript, Canva, ИИ-сервисы…)\n• образование и пройденные курсы\n• опыт преподавания или работы с людьми\n• почему хотите работать в Zihn AI и когда можете начать',
@@ -643,8 +671,8 @@ cH:'Курсҳо',cP:'Дарсҳои офлайн дар Истаравшан. �
 all:'Ҳама',off:'Офлайн',on:'Онлайн',soon:'онлайн ба наздикӣ',dur:'давомнокӣ',freq:'машғулият',len:'дарс',more:'Барнома',apply:'Сабти ном',ask:'Нархро пурсед',final:'Лоиҳаи ниҳоӣ',noC:'Курсҳои онлайн ба наздикӣ. Ба @zihn_ai обуна шавед, то аз даст надиҳед.',
 qH:'Кадом курс маҳз ба шумо мувофиқ аст?',qP:'Чор савол, камтар аз як дақиқа. Курсро аз рӯи ҳадаф ва сатҳи шумо интихоб мекунем.',qRes:'Ба шумо мувофиқ аст',qAgain:'Аз нав гузаштан',qOf:'Савол',
 labH:'Конструктори промпт',labP:'Маҳорати асосии курси «Асосҳои ЗС»-ро санҷед: дар 20 сония барои ChatGPT ё Gemini дархости дуруст созед.',copy:'Нусхабардории промпт',labMore:'Дар курс омӯхтан',copied:'Промпт нусхабардорӣ шуд',
-shH:'Китобҳо ва мерч',shP:'Китобҳои курсҳо дар шакли электронӣ ва чопӣ, либос ва лавозимоти брендӣ.',books:'Китобҳо',merch:'Мерч',priceNote:'Нархҳо тахминӣ мебошанд ва метавонанд тағйир ёбанд.',cur:'сом.',added:'Ба сабад илова шуд',
-clH:'Zihn Club барои беҳтарин донишҷӯён',clP:'Клуби фаъолтарин ва қавитарин донишҷӯёни марказ. Ҷойро намехаранд, онро бо натиҷа ба даст меоранд.',pk1:'Тахфифи 50% барои баъзе курсҳо',pk2:'Вебинару воркшопҳои ройгон',pk3:'Корти аъзогӣ бо номи шумо',pk4:'Дар бораи курсу лоиҳаҳои нав аввал мефаҳмед',clBtn:'Аз курс оғоз кунед',member:'Аъзои клуб · 2026',
+shH:'Китобҳо ва мерч',shP:'Китобҳои курсҳо дар шакли электронӣ ва чопӣ, дафтарҳо ва ба наздикӣ либоси брендӣ.',books:'Китобҳо',merch:'Мерч',priceNote:'Дигар мерчи Zihn ба наздикӣ ба фурӯш мебарояд.',soon:'Ба наздикӣ',soonSub:'Ба наздикӣ дар фурӯш',notify:'Аввалин шуда фаҳмед',newBooks:'Китобҳои нав',newBooksSub:'Барои курсҳои навбатӣ китоб омода мекунем. Ба наздикӣ дар ин ҷо.',bookOfCourse:'Китоби курс',toCart:'Ба сабад',cur:'сом.',added:'Ба сабад илова шуд',
+clH:'Zihn Club барои беҳтарин донишҷӯён',clP:'Клуби фаъолтарин ва қавитарин донишҷӯёни марказ. Ҷойро намехаранд, онро бо натиҷа ба даст меоранд.',pk1:'50% тахфиф барои як курси интихобӣ',pk2:'Вебинар, воркшоп, форум ва фестивал',pk3:'Таълим, таҷрибаомӯзӣ, сипас кор ва даромад',pk4:'Корти шахсӣ бо рақами сабт',flip:'Барои гардондан ба корт пахш кунед',clBtn:'Аз курс оғоз кунед',member:'Аъзои клуб · 2026',
 nwH:'Хабарҳо ва чорабиниҳо',nwP:'Кушодашавӣ, курсҳои нав, воркшопҳо ва вебинарҳо.',nwNote:'Намунаи хабарҳо. Онҳоро роҳбарият аз системаи идоракунӣ нашр мекунад.',read:'Хондан',
 jH:'Ҷойҳои корӣ',jP:'Одамонеро меҷӯем, ки технологияро дӯст медоранд ва фаҳмонда метавонанд.',jNote:'Намунаи ҷойҳои корӣ. Онҳоро танҳо роҳбарият аз система илова ва нест мекунад.',jApply:'Ариза додан',jAbout:'Дар бораи худ',jLink:'Пайванд ба портфолио (агар бошад)',jFirst:'Ном',jLast:'Насаб',jEmail:'Email (ҳатмӣ нест)',jCv:'Резюме',jDrop:'Файли резюмеро замима кунед',jDropHint:'PDF, DOC ё DOCX, то 5 МБ',jBadFile:'Файли PDF, DOC ё DOCX то 5 МБ лозим аст',jNeedCv:'Файли резюмеро замима кунед',
 jPh:'Мухтасар дар бораи худ:\n• таҷрибаи корӣ: дар куҷо ва бо кадом вазифа\n• малакаҳо ва асбобҳо (Python, JavaScript, Canva, хизматҳои ЗС…)\n• таҳсилот ва курсҳои хатмкарда\n• таҷрибаи омӯзгорӣ ё кор бо одамон\n• чаро мехоҳед дар Zihn AI кор кунед ва кай оғоз карда метавонед',
@@ -726,6 +754,7 @@ function openCourse(id){
   openModal(`<span class="tag">${c.cat2?'AI · IT':c.cat.toUpperCase()}</span><h3 style="margin-top:12px">${L(c.name)}</h3><p class="lead">${L(c.who)}</p>
   <div class="meta" style="margin-top:18px"><div><b>${L(c.dur)}</b><span>${t('dur')}</span></div><div><b>${L(c.freq)}</b><span>${t('freq')}</span></div><div><b>${L(c.len)}</b><span>${t('len')}</span></div></div>
   <ol class="prog">${L(c.prog).map(p=>`<li>${p}</li>`).join('')}</ol>
+  <div class="cbook"><img src="assets/book-${c.id}.webp" alt=""><div><span class="tag">${t('bookOfCourse')}</span><b>${L(PRODUCTS.find(p=>p.id==='b-'+c.id).name)}</b><span class="price">${money(40)}</span><button class="btn" data-add="b-${c.id}">+ ${t('toCart')}</button></div></div>
   <div class="acts"><button class="btn pri" data-apply="${c.id}">${t('apply')}</button><a class="btn" href="${wa((lang==='tj'?'Салом! Курси ':'Здравствуйте! Интересует курс ')+'«'+L(c.name)+'»')}" target="_blank" rel="noopener">WhatsApp</a></div>`);
 }
 function applyTo(id){closeModal();$('#f-course').value=id;$('#contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#f-name').focus({preventScroll:true}),600)}
@@ -755,31 +784,36 @@ function typeOut(el,html){
   typeTimer=setInterval(()=>{i+=4;if(i>=plain.length){clearInterval(typeTimer);el.innerHTML=html;return}el.textContent=plain.slice(0,i)+'▍'},16);
 }
 
+/* объёмные макеты: градиенты, блик, тень */
+const G3=(id,a,b,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+const LOGO=(x,y,s,f='#eaf7ef',a='#c8f53b')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Gelasio,serif" font-style="italic" font-weight="700" font-size="${s}" fill="${f}">Zihn<tspan fill="${a}" font-size="${s*.5}" dy="${-s*.45}">ai</tspan></text>`;
 const ICON={
- book:l=>`<svg viewBox="0 0 120 90"><rect x="30" y="8" width="62" height="78" rx="4" fill="#06210f"/><rect x="26" y="6" width="62" height="78" rx="4" fill="#0f4a33" stroke="#1c4a37"/><rect x="26" y="6" width="8" height="78" fill="#082419"/><text x="62" y="36" text-anchor="middle" font-family="Gelasio" font-style="italic" font-weight="700" font-size="14" fill="#eaf7ef">Zihn</text><text x="62" y="54" text-anchor="middle" font-family="Onest" font-size="7" font-weight="700" fill="#c8f53b">${esc(l)}</text><rect x="48" y="64" width="28" height="3" rx="1.5" fill="#5ef0b4"/></svg>`,
- tee:()=>`<svg viewBox="0 0 120 90"><path d="M42 10l-22 12 8 16 10-5v50h44V33l10 5 8-16-22-12q-8 8-18 8t-18-8z" fill="#0f4a33" stroke="#1c4a37"/><text x="60" y="52" text-anchor="middle" font-family="Gelasio" font-style="italic" font-weight="700" font-size="13" fill="#eaf7ef">Zihn<tspan fill="#c8f53b" font-size="7" dy="-6">ai</tspan></text></svg>`,
- hood:()=>`<svg viewBox="0 0 120 90"><path d="M44 12q16-10 32 0l20 10 6 40-12 2-2-28v50H32V36l-2 28-12-2 6-40z" fill="#082419" stroke="#1c4a37"/><path d="M48 12q12 14 24 0" fill="none" stroke="#5ef0b4" stroke-width="2"/><text x="60" y="56" text-anchor="middle" font-family="Gelasio" font-style="italic" font-weight="700" font-size="12" fill="#c8f53b">Zihn</text></svg>`,
- cap:()=>`<svg viewBox="0 0 120 90"><path d="M26 58q0-34 34-34t34 34z" fill="#0f4a33" stroke="#1c4a37"/><path d="M20 58h86q-4 8-30 8H20z" fill="#082419"/><circle cx="60" cy="24" r="3" fill="#c8f53b"/><text x="60" y="50" text-anchor="middle" font-family="Gelasio" font-style="italic" font-weight="700" font-size="12" fill="#eaf7ef">Zihn</text></svg>`,
- cup:()=>`<svg viewBox="0 0 120 90"><path d="M34 18h46v52a8 8 0 0 1-8 8H42a8 8 0 0 1-8-8z" fill="#eaf7ef"/><path d="M80 30h8a10 10 0 0 1 0 20h-8" fill="none" stroke="#eaf7ef" stroke-width="6"/><text x="57" y="52" text-anchor="middle" font-family="Gelasio" font-style="italic" font-weight="700" font-size="13" fill="#0f4a33">Zihn<tspan fill="#7aa31a" font-size="7" dy="-6">ai</tspan></text></svg>`,
- bottle:()=>`<svg viewBox="0 0 120 90"><rect x="50" y="4" width="20" height="10" rx="3" fill="#c8f53b"/><rect x="44" y="14" width="32" height="72" rx="10" fill="#0f4a33" stroke="#1c4a37"/><text x="60" y="54" text-anchor="middle" font-family="Gelasio" font-style="italic" font-weight="700" font-size="10" fill="#eaf7ef" transform="rotate(-90 60 50)">Zihn ai</text></svg>`,
- note:()=>`<svg viewBox="0 0 120 90"><rect x="32" y="8" width="58" height="76" rx="4" fill="#0f4a33"/>${[0,1,2,3,4,5,6].map(i=>`<circle cx="32" cy="${16+i*10}" r="3.5" fill="none" stroke="#9cc2ae" stroke-width="2"/>`).join('')}<text x="62" y="50" text-anchor="middle" font-family="Gelasio" font-style="italic" font-weight="700" font-size="14" fill="#eaf7ef">Zihn<tspan fill="#c8f53b" font-size="7" dy="-6">ai</tspan></text></svg>`,
- pen:()=>`<svg viewBox="0 0 120 90"><g transform="rotate(-30 60 45)"><rect x="18" y="40" width="74" height="10" rx="5" fill="#0f4a33"/><path d="M92 40l14 5-14 5z" fill="#c8f53b"/><rect x="26" y="37" width="20" height="3" rx="1.5" fill="#9cc2ae"/></g></svg>`,
- stick:()=>`<svg viewBox="0 0 120 90"><rect x="18" y="16" width="40" height="40" rx="10" fill="#c8f53b" transform="rotate(-8 38 36)"/><circle cx="80" cy="34" r="20" fill="#0f4a33" stroke="#5ef0b4"/><rect x="50" y="50" width="44" height="28" rx="14" fill="#eaf7ef" transform="rotate(6 72 64)"/><text x="72" y="69" text-anchor="middle" font-family="Gelasio" font-style="italic" font-weight="700" font-size="11" fill="#0f4a33">Zihn</text><text x="80" y="38" text-anchor="middle" font-family="Onest" font-weight="800" font-size="11" fill="#c8f53b">AI</text></svg>`
+ tee:k=>`<svg viewBox="0 0 200 200"><defs>${G3(k+'a','#2a8a62','#0f4a33','#062417')}</defs><path d="M70 30l-42 22 14 34 18-8v92h80V78l18 8 14-34-42-22q-14 14-30 14t-30-14z" fill="url(#${k}a)"/><path d="M70 30q30 26 60 0" fill="none" stroke="#5ef0b4" stroke-width="3"/><path d="M60 80v90h14V84z" fill="#000" opacity=".18"/><path d="M84 40q-10 40 2 130" stroke="#fff" stroke-opacity=".12" stroke-width="10" fill="none"/>${LOGO(100,104,22)}</svg>`,
+ hood:k=>`<svg viewBox="0 0 200 200"><defs>${G3(k+'a','#1d6b4c','#0a3324','#03140d')}</defs><path d="M72 34q28-26 56 0l36 18 12 74-20 4-6-46v92H50V84l-6 46-20-4 12-74z" fill="url(#${k}a)"/><path d="M76 36q24 34 48 0" fill="#021009" stroke="#5ef0b4" stroke-width="2"/><path d="M94 62v26M106 62v26" stroke="#c8f53b" stroke-width="3" stroke-linecap="round"/><rect x="70" y="128" width="60" height="26" rx="10" fill="#000" opacity=".25"/>${LOGO(100,116,18,'#c8f53b','#5ef0b4')}</svg>`,
+ cap:k=>`<svg viewBox="0 0 200 200"><defs><radialGradient id="${k}a" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3aa077"/><stop offset=".5" stop-color="#0f4a33"/><stop offset="1" stop-color="#041a10"/></radialGradient></defs><path d="M40 120q0-70 64-70t64 70z" fill="url(#${k}a)"/><path d="M28 120h150q-6 22-60 22H28q-8 0 0-22z" fill="#062417"/><path d="M104 50v70M70 60q14 30 14 60M138 60q-14 30-14 60" stroke="#000" stroke-opacity=".2" stroke-width="2" fill="none"/><circle cx="104" cy="50" r="5" fill="#c8f53b"/><ellipse cx="78" cy="78" rx="18" ry="8" fill="#fff" opacity=".14" transform="rotate(-25 78 78)"/>${LOGO(104,108,18)}</svg>`,
+ cup:k=>`<svg viewBox="0 0 200 200"><defs><linearGradient id="${k}a" x1="0" x2="1"><stop offset="0" stop-color="#b9c9c0"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#9fb3a8"/></linearGradient></defs><path d="M138 76h14a24 24 0 0 1 0 48h-14" fill="none" stroke="#d9e5de" stroke-width="12"/><path d="M50 56h90v94a16 16 0 0 1-16 16H66a16 16 0 0 1-16-16z" fill="url(#${k}a)"/><ellipse cx="95" cy="56" rx="45" ry="10" fill="#eaf2ee"/><ellipse cx="95" cy="57" rx="38" ry="7" fill="#3b2a1a"/>${LOGO(95,118,22,'#0f4a33','#5f8f13')}<rect x="50" y="134" width="90" height="8" fill="#c8f53b"/></svg>`,
+ bottle:k=>`<svg viewBox="0 0 200 200"><defs><linearGradient id="${k}a" x1="0" x2="1"><stop offset="0" stop-color="#062417"/><stop offset=".3" stop-color="#2a8a62"/><stop offset=".55" stop-color="#0f4a33"/><stop offset="1" stop-color="#03140d"/></linearGradient></defs><rect x="84" y="14" width="32" height="22" rx="6" fill="#c8f53b"/><path d="M78 36h44v14q12 8 12 24v100a12 12 0 0 1-12 12H78a12 12 0 0 1-12-12V74q0-16 12-24z" fill="url(#${k}a)"/><rect x="80" y="70" width="6" height="100" rx="3" fill="#fff" opacity=".22"/><g transform="rotate(-90 100 125)">${LOGO(100,132,22)}</g></svg>`,
+ pen:k=>`<svg viewBox="0 0 200 200"><defs><linearGradient id="${k}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8a62"/><stop offset=".5" stop-color="#0f4a33"/><stop offset="1" stop-color="#03140d"/></linearGradient><linearGradient id="${k}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f5"/><stop offset="1" stop-color="#8fa199"/></linearGradient></defs><g transform="rotate(-28 100 100)"><rect x="22" y="90" width="132" height="20" rx="10" fill="url(#${k}a)"/><path d="M154 90l30 10-30 10z" fill="url(#${k}b)"/><rect x="34" y="84" width="54" height="6" rx="3" fill="#c8f53b"/><rect x="146" y="90" width="8" height="20" fill="#c8f53b"/><rect x="30" y="93" width="110" height="3" rx="1.5" fill="#fff" opacity=".25"/>${LOGO(110,106,12)}</g></svg>`,
+ stick:k=>`<svg viewBox="0 0 200 200"><g transform="rotate(-10 70 80)"><rect x="34" y="44" width="76" height="76" rx="20" fill="#c8f53b" stroke="#fff" stroke-width="5"/><text x="72" y="96" text-anchor="middle" font-family="Onest" font-weight="800" font-size="30" fill="#06210f">AI</text></g><g transform="rotate(8 140 80)"><circle cx="140" cy="76" r="36" fill="#0f4a33" stroke="#fff" stroke-width="5"/>${LOGO(140,84,18)}</g><g transform="rotate(-4 100 150)"><rect x="52" y="124" width="100" height="44" rx="22" fill="#eaf7ef" stroke="#fff" stroke-width="5"/><text x="102" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="14" fill="#0f4a33">&lt;/code&gt;</text></g></svg>`,
+ books:k=>`<svg viewBox="0 0 200 200"><defs>${G3(k+'a','#2a8a62','#0f4a33','#041a10')}</defs>${[0,1,2].map(i=>`<g transform="translate(${36+i*22} ${30+i*8}) rotate(${-8+i*8} 50 70)"><rect width="84" height="120" rx="6" fill="url(#${k}a)" stroke="#1c4a37"/>${[0,1,2,3,4,5,6].map(j=>`<circle cx="0" cy="${14+j*16}" r="3" fill="none" stroke="#c9d4cf" stroke-width="2"/>`).join('')}<rect x="14" y="70" width="40" height="5" rx="2.5" fill="#c8f53b" opacity="${.4+i*.3}"/>${LOGO(42,44,14)}</g>`).join('')}<text x="150" y="40" font-family="Onest" font-weight="800" font-size="26" fill="#c8f53b">+</text></svg>`
 };
+function prodCard(p){
+  if(p.soon)return `<article class="prod soon tilt"><div class="pic stage"><span class="ring"></span><span class="spark s1"></span><span class="spark s2"></span><div class="obj">${ICON[p.icon](p.id)}</div><span class="shadow"></span><span class="ribbon">${t('soon')}</span></div><div class="b"><h3>${L(p.name)}</h3><p class="sub">${L(p.sub)}</p><div class="prow"><span class="price soonp">${t('soonSub')}</span><a class="btn sm" href="${wa((lang==='tj'?'Салом! Вақте ки ':'Здравствуйте! Сообщите, когда появится ')+L(p.name)+(lang==='tj'?' ба фурӯш мебарояд, хабар диҳед.':'.'))}" target="_blank" rel="noopener">${t('notify')}</a></div></div></article>`;
+  const v=sel[p.id]||p.vars[0].id,vv=p.vars.find(x=>x.id===v);
+  return `<article class="prod tilt ${p.kind==='book'?'isbook':''}"><div class="pic photo"><img src="${p.img}" alt="${esc(L(p.name))}" loading="lazy"></div><div class="b"><h3>${L(p.name)}</h3><p class="sub">${L(p.sub)}</p>${p.vars.length>1?`<div class="vars">${p.vars.map(x=>`<button class="${x.id===v?'on':''}" data-var="${p.id}:${x.id}">${x[lang]}</button>`).join('')}</div>`:''}<div class="prow"><span class="price">${money(vv.price)}</span><button class="add" data-add="${p.id}" aria-label="${t('toCart')}">+</button></div></div></article>`;
+}
 function renderShop(){
   $('#shopTabs').innerHTML=[['book',t('books')],['merch',t('merch')]].map(x=>`<button class="chip ${shopTab===x[0]?'on':''}" data-tab="${x[0]}">${x[1]}</button>`).join('');
-  $('#pgrid').innerHTML=PRODUCTS.filter(p=>p.kind===shopTab).map(p=>{
-    const v=sel[p.id]||p.vars[0].id,vv=p.vars.find(x=>x.id===v);
-    return `<article class="prod tilt"><div class="pic">${ICON[p.icon](p.label||'')}</div><div class="b"><h3>${L(p.name)}</h3><p class="sub">${L(p.sub)}</p>${p.vars.length>1?`<div class="vars">${p.vars.map(x=>`<button class="${x.id===v?'on':''}" data-var="${p.id}:${x.id}">${x[lang]}</button>`).join('')}</div>`:''}<div class="prow"><span class="price">${money(vv.price)}</span><button class="add" data-add="${p.id}" aria-label="${t('added')}">+</button></div></div></article>`}).join('');
+  $('#pgrid').innerHTML=PRODUCTS.filter(p=>p.kind===shopTab).map(prodCard).join('');
   bindTilt();
 }
 function addToCart(id){
-  const p=PRODUCTS.find(x=>x.id===id),v=sel[id]||p.vars[0].id,row=cart.find(r=>r.id===id&&r.v===v);
+  const p=PRODUCTS.find(x=>x.id===id);if(!p||p.soon)return;const v=sel[id]||p.vars[0].id,row=cart.find(r=>r.id===id&&r.v===v);
   if(row)row.q++;else cart.push({id,v,q:1});
   save();renderCart();toast(t('added'));
   const b=$('#cartOpen');b.animate?.([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400});
 }
-function cartRows(){return cart.map((r,i)=>{const p=PRODUCTS.find(x=>x.id===r.id);if(!p)return null;const v=p.vars.find(x=>x.id===r.v)||p.vars[0];return {i,p,v,q:r.q,sum:v.price*r.q}}).filter(Boolean)}
+function cartRows(){return cart.map((r,i)=>{const p=PRODUCTS.find(x=>x.id===r.id);if(!p||p.soon)return null;const v=p.vars.find(x=>x.id===r.v)||p.vars[0];return {i,p,v,q:r.q,sum:v.price*r.q}}).filter(Boolean)}
 function renderCart(){
   const rows=cartRows(),n=rows.reduce((a,r)=>a+r.q,0),sum=rows.reduce((a,r)=>a+r.sum,0);
   $('#cartN').textContent=n;$('#tot').textContent=money(sum);
@@ -1035,6 +1069,7 @@ applyLang();
 bindMagnet();
 startNet();
 startStats();
+$('#flipc').addEventListener('click',()=>$('#flipc').classList.toggle('on'));
 addEventListener('scroll',spy,{passive:true});
 addEventListener('resize',movePill);
 spy();movePill();
