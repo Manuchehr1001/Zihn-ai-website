@@ -188,3 +188,91 @@ on conflict (id) do nothing;
 drop policy if exists "zihn files upload" on storage.objects;
 create policy "zihn files upload" on storage.objects for insert to anon, authenticated
   with check (bucket_id = 'zihn');
+
+-- ============================================================
+-- 11. Всё, что приходит с сайта, — в одну таблицу leads:
+--     kind = 'course' (заявка на курс), 'order' (заказ из магазина), 'job' (отклик на вакансию)
+-- ============================================================
+alter table public.leads add column if not exists kind text not null default 'course';
+alter table public.leads add column if not exists data jsonb;
+alter table public.leads add column if not exists file_url text;
+alter table public.leads drop constraint if exists leads_kind_check;
+alter table public.leads add constraint leads_kind_check check (kind in ('course', 'order', 'job'));
+alter table public.leads drop constraint if exists leads_data_size;
+alter table public.leads add constraint leads_data_size check (data is null or length(data::text) <= 20000);
+
+-- Уведомление в Telegram: свой текст для заявки, заказа и отклика
+create or replace function public.notify_lead() returns trigger
+language plpgsql security definer set search_path = public, extensions as $$
+declare tok text; chat text; msg text; it jsonb; lines text := '';
+begin
+  select value into tok  from public.app_secrets where key = 'tg_token';
+  select value into chat from public.app_secrets where key = 'tg_chat';
+  if tok is null or chat is null or tok like 'ТОКЕН%' then return new; end if;
+  if new.kind = 'order' then
+    for it in select * from jsonb_array_elements(coalesce(new.data->'items', '[]'::jsonb)) loop
+      lines := lines || '• ' || coalesce(it->>'name', '') || ' × ' || coalesce(it->>'q', '1') || ' = ' || coalesce(it->>'sum', '') || ' сом.' || chr(10);
+    end loop;
+    msg := '🛒 Новый заказ ' || coalesce(new.data->>'no', '') || ' · Zihn AI' || chr(10) || chr(10)
+        || '👤 ' || new.name || chr(10) || '📞 ' || new.phone || chr(10) || chr(10) || lines
+        || '💰 Итого: ' || coalesce(new.data->>'sum', '—') || ' сом.' || chr(10)
+        || '🚚 ' || coalesce(new.data->>'delivery', '—') || ' · ' || coalesce(new.data->>'pay', '—');
+  elsif new.kind = 'job' then
+    msg := '💼 Отклик на вакансию · Zihn AI' || chr(10) || chr(10)
+        || '📌 ' || coalesce(new.data->>'job', '—') || chr(10)
+        || '👤 ' || new.name || chr(10) || '📞 ' || new.phone
+        || coalesce(chr(10) || '📎 ' || new.file_url, '');
+  else
+    msg := '🆕 Новая заявка · Zihn AI' || chr(10) || chr(10)
+        || '👤 ' || new.name || chr(10) || '📞 ' || new.phone || chr(10)
+        || '📚 ' || coalesce(new.course, '—') || chr(10)
+        || '🏫 ' || coalesce(new.format, '—') || ' · ' || coalesce(new.who, '—')
+        || coalesce(chr(10) || '💬 ' || nullif(new.note, ''), '');
+  end if;
+  perform net.http_post(
+    url     := 'https://api.telegram.org/bot' || tok || '/sendMessage',
+    body    := jsonb_build_object('chat_id', chat, 'text', msg),
+    headers := '{"Content-Type":"application/json"}'::jsonb
+  );
+  return new;
+end $$;
+
+-- ============================================================
+-- 12. История: каждая версия каждой записи сохраняется навсегда.
+--     Даже если запись изменили или удалили, прежние данные остаются здесь.
+-- ============================================================
+create table if not exists public.sys_history (
+  hid     bigserial primary key,
+  coll    text not null,
+  id      text not null,
+  data    jsonb,
+  deleted boolean not null default false,
+  at      timestamptz not null default now()
+);
+create index if not exists sys_history_rec on public.sys_history (coll, id);
+alter table public.sys_history enable row level security;
+
+create or replace function public.sys_keep_history() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into sys_history(coll, id, data, deleted) values (new.coll, new.id, new.data, new.deleted);
+  return new;
+end $$;
+drop trigger if exists sys_rows_history on public.sys_rows;
+create trigger sys_rows_history after insert or update on public.sys_rows
+  for each row execute function public.sys_keep_history();
+
+-- 13. Полный архив для руководителя: все записи (и удалённые), все заявки, заказы и отклики с сайта
+create or replace function public.sys_export(p_token text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare s sys_sessions;
+begin
+  s := sys_sess(p_token);
+  if s.token is null or s.role <> 'director' then raise exception 'auth'; end if;
+  return jsonb_build_object(
+    'exported_at', now(),
+    'rows',  (select coalesce(jsonb_agg(to_jsonb(r) order by coll, id), '[]'::jsonb) from sys_rows r),
+    'site',  (select coalesce(jsonb_agg(to_jsonb(l) order by id), '[]'::jsonb) from leads l),
+    'history_versions', (select count(*) from sys_history));
+end $$;
+grant execute on function public.sys_export(text) to anon, authenticated;
