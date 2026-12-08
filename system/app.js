@@ -56,9 +56,9 @@ const MAXF=25*1024*1024;
 const AV=new Map();
 async function loadAvatars(){for(const u of DB.users){if(!u.av||AV.has(u.av))continue;try{const b=await IDB.get(u.av);if(b)AV.set(u.av,URL.createObjectURL(b))}catch(e){}}}
 const initials=n=>String(n||'?').split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();
-const ava=(u,cls='')=>{const src=u?.av&&AV.get(u.av);return `<span class="av ${cls}" aria-hidden="true">${src?`<img src="${src}" alt="">`:esc(initials(u?.name))}</span>`};
+const ava=(u,cls='')=>{const src=u?.av&&(/^(https?|blob):/.test(u.av)?u.av:AV.get(u.av));return `<span class="av ${cls}" aria-hidden="true">${src?`<img src="${src}" alt="">`:esc(initials(u?.name))}</span>`};
 const squareBlob=(file,size=256)=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=size;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,size,size);URL.revokeObjectURL(img.src);c.toBlob(b=>b?res(b):rej(new Error('img')),'image/webp',.86)};img.onerror=()=>rej(new Error('img'));img.src=URL.createObjectURL(file)});
-async function setAvatar(u,file){if(!u||!file)return;if(!/^image\//.test(file.type)){toast('JPG / PNG');return}const b=await squareBlob(file),k='av-'+u.id+'-'+Date.now();await IDB.put(k,b);AV.set(k,URL.createObjectURL(b));u.av=k;saveDB()}
+async function setAvatar(u,file){if(!u||!file)return;if(!/^image\//.test(file.type)){toast('JPG / PNG');return}const b=await squareBlob(file);if(TOK){u.av=await upFile('av/'+u.id+'-'+Date.now()+'.webp',b,'image/webp');saveDB();return}const k='av-'+u.id+'-'+Date.now();await IDB.put(k,b);AV.set(k,URL.createObjectURL(b));u.av=k;saveDB()}
 /* поле «Фото» в формах: превью и файл в памяти до сохранения */
 const photoField=(id,u)=>`<div class="phf"><span id="${id}Prev">${ava(u,'lg')}</span><div><label class="btn sm" style="margin:0">${u?.av?t('chPhoto'):t('upPhoto')}<input type="file" id="${id}" accept="image/*" hidden></label><p class="hint" style="margin:6px 0 0">${t('photoHint')}</p></div></div>`;
 function bindPhoto(id,box){$('#'+id)?.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;box.file=f;$('#'+id+'Prev').innerHTML=`<span class="av lg"><img src="${URL.createObjectURL(f)}" alt=""></span>`})}
@@ -91,7 +91,7 @@ coursesSub:'Курсы, длительность и цена в месяц',addC
 contentSub:'Новости, вакансии и отклики на сайте',news:'Новости',jobs:'Вакансии',apps:'Отклики',text:'Текст',addNews:'Новость',addJob:'Вакансия',cv:'Резюме',
 staffSub:'Кто работает в центре и что ему доступно',role:'Роль',addUser:'Сотрудник',resetPass:'Новый пароль',loginTaken:'Такой логин уже есть',loginAuto:'Логин создаётся из имени латиницей, можно изменить.',passAuto:'Пароль создаётся автоматически.',
 rd_director:'Всё: финансы, сотрудники, курсы, изменение и удаление любых данных',rd_admin:'Заявки, запись студентов, группы, расписание, приём оплат',rd_teacher:'Свои группы: посещаемость, баллы, домашние задания, расписание',
-setSub:'Язык, пароль и данные',syncH:'Заявки с сайта',syncOn:'Заявки с сайта приходят сюда автоматически, проверка каждую минуту. Введите ключ сотрудников (zihn-staff-…).',syncOff:'Онлайн-база ещё не подключена: заявки с сайта пока приходят в WhatsApp. Настройка описана в файле SETUP.md.',staffKey:'Ключ сотрудников',syncNow:'Сохранить и проверить',syncLast:'Последняя проверка',syncNone:'Новых заявок нет',language:'Язык',toSite:'На сайт',photo:'Фото',photoOpt:'Фото (необязательно)',upPhoto:'Загрузить фото',chPhoto:'Сменить фото',rmPhoto:'Убрать фото',photoHint:'Подойдёт любое фото с телефона: оно само обрежется в круг.',leadKeyH:'Подключите заявки с сайта',leadKeyP:'Заявки с сайта уже сохраняются в базе. Чтобы они появлялись здесь, один раз введите ключ сотрудников на этом устройстве.',leadKeyBtn:'Подключить',leadsOn:'Заявки с сайта подключены, проверка каждую минуту',refresh:'Обновить',leadsOff:'Заявки с сайта появятся здесь, когда система открыта по адресу сайта (GitHub Pages или ваш домен).',backSite:'Вернуться на сайт Zihn AI',myPass:'Сменить пароль',profile:'Мой профиль',profSub:'Имя, телефон и логин. Логин пишется латиницей, без пробелов.',regH:'Регистрация руководителя',regSub:'Впишите свои данные и придумайте свой логин и пароль, как у других сотрудников. Временный пароль после этого перестанет работать.',regBtn:'Зарегистрироваться',later:'Позже',badLg:'Логин: латинские буквы, цифры и точка, от 3 символов',myId:'Мой ID',idLogin:'Ваш ID — это и ваш логин для входа',passAgain:'Повторите пароль',passDiff:'Пароли не совпадают',curPass:'Текущий пароль',newPass:'Новый пароль',badCur:'Текущий пароль неверный',badNew:'Пароль не подходит под правила',pr_len:'Не меньше 6 символов',pr_up:'Хотя бы одна большая буква',pr_low:'Хотя бы одна маленькая буква',pr_dig:'Хотя бы одна цифра',backup:'Резервная копия',exportJ:'Скачать копию',importJ:'Загрузить копию',copyJ:'Скопировать данные',resetDemo:'Вернуть демо-данные',clearAll:'Очистить и начать работу',clearHint:'Удалит все демо-данные. Останется вход руководителя: rahbar / Zihn2026. Сразу смените пароль.',dataNote:'Сейчас данные хранятся в этом браузере. Чтобы учителя, студенты и родители входили со своих телефонов, систему подключают к онлайн-базе (следующий этап).',
+setSub:'Язык, пароль и данные',syncH:'Заявки с сайта',syncOn:'Заявки с сайта приходят сюда автоматически, проверка каждую минуту. Введите ключ сотрудников (zihn-staff-…).',syncOff:'Онлайн-база ещё не подключена: заявки с сайта пока приходят в WhatsApp. Настройка описана в файле SETUP.md.',staffKey:'Ключ сотрудников',syncNow:'Сохранить и проверить',syncLast:'Последняя проверка',syncNone:'Новых заявок нет',language:'Язык',toSite:'На сайт',netOn:'Онлайн',netOff:'Нет связи',netSync:'Сохраняется…',sessEnd:'Сеанс закончился, войдите снова',photo:'Фото',photoOpt:'Фото (необязательно)',upPhoto:'Загрузить фото',chPhoto:'Сменить фото',rmPhoto:'Убрать фото',photoHint:'Подойдёт любое фото с телефона: оно само обрежется в круг.',leadKeyH:'Подключите заявки с сайта',leadKeyP:'Заявки с сайта уже сохраняются в базе. Чтобы они появлялись здесь, один раз введите ключ сотрудников на этом устройстве.',leadKeyBtn:'Подключить',leadsOn:'Заявки с сайта подключены, проверка каждую минуту',refresh:'Обновить',leadsOff:'Заявки с сайта появятся здесь, когда система открыта по адресу сайта (GitHub Pages или ваш домен).',backSite:'Вернуться на сайт Zihn AI',myPass:'Сменить пароль',profile:'Мой профиль',profSub:'Имя, телефон и логин. Логин пишется латиницей, без пробелов.',regH:'Регистрация руководителя',regSub:'Впишите свои данные и придумайте свой логин и пароль, как у других сотрудников. Временный пароль после этого перестанет работать.',regBtn:'Зарегистрироваться',later:'Позже',badLg:'Логин: латинские буквы, цифры и точка, от 3 символов',myId:'Мой ID',idLogin:'Ваш ID — это и ваш логин для входа',passAgain:'Повторите пароль',passDiff:'Пароли не совпадают',curPass:'Текущий пароль',newPass:'Новый пароль',badCur:'Текущий пароль неверный',badNew:'Пароль не подходит под правила',pr_len:'Не меньше 6 символов',pr_up:'Хотя бы одна большая буква',pr_low:'Хотя бы одна маленькая буква',pr_dig:'Хотя бы одна цифра',backup:'Резервная копия',exportJ:'Скачать копию',importJ:'Загрузить копию',copyJ:'Скопировать данные',resetDemo:'Вернуть демо-данные',clearAll:'Очистить и начать работу',clearHint:'Удалит все демо-данные. Останется вход руководителя: rahbar / Zihn2026. Сразу смените пароль.',dataNote:'Сейчас данные хранятся в этом браузере. Чтобы учителя, студенты и родители входили со своих телефонов, систему подключают к онлайн-базе (следующий этап).',
 credTitle:'Доступ готов',credSub:'Отправьте логин и пароль человеку. После входа он сам сменит пароль в настройках.',sendWa:'WhatsApp',sendSms:'SMS',copy:'Копировать текст',copied:'Скопировано',noPhone:'Телефон не указан: скопируйте текст и отправьте сами',
 hello:'Салом',myAtt:'Посещаемость',myAbs:'Пропуски',myAvg:'Средний балл',myPay:'Оплата',nextLessons:'Ближайшие занятия',recentGrades:'Последние оценки',hwToDo:'Задания к сдаче',childOf:'Ребёнок',readOnly:'Только просмотр',
 pay_ok:'Оплачено',pay_soon:'Скоро оплата',pay_over:'Просрочено',pay_done:'Курс оплачен',pay_closed:'Закрыто',nextPay:'Следующая оплата',payUntil:'до',overdueSince:'срок был',monthsPaid:'Оплачено месяцев',noDebt:'Долгов нет',perMonth:'мес.',
@@ -124,7 +124,7 @@ coursesSub:'Курсҳо, давомнокӣ ва нархи моҳона',addCo
 contentSub:'Хабарҳо, ҷойҳои корӣ ва аризаҳо дар сайт',news:'Хабарҳо',jobs:'Ҷойҳои корӣ',apps:'Аризаҳо',text:'Матн',addNews:'Хабар',addJob:'Ҷойи корӣ',cv:'Резюме',
 staffSub:'Кӣ дар марказ кор мекунад ва ба чӣ дастрасӣ дорад',role:'Нақш',addUser:'Корманд',resetPass:'Пароли нав',loginTaken:'Чунин логин аллакай ҳаст',loginAuto:'Логин аз ном бо ҳарфҳои лотинӣ сохта мешавад, тағйир додан мумкин.',passAuto:'Парол худкор сохта мешавад.',
 rd_director:'Ҳама чиз: молия, кормандон, курсҳо, тағйир ва нест кардани ҳар маълумот',rd_admin:'Аризаҳо, сабти донишҷӯён, гурӯҳҳо, ҷадвал, қабули пардохт',rd_teacher:'Гурӯҳҳои худ: ҳозиршавӣ, хол, вазифаи хонагӣ, ҷадвал',
-setSub:'Забон, парол ва маълумот',syncH:'Аризаҳо аз сайт',syncOn:'Аризаҳо аз сайт ба ин ҷо худкор меоянд, санҷиш ҳар дақиқа. Staff-калидро аз танзимоти пойгоҳ ворид кунед.',syncOff:'Пойгоҳи онлайн ҳоло пайваст нашудааст: аризаҳо аз сайт ҳоло ба WhatsApp меоянд. Танзим дар файли SETUP.md навишта шудааст.',staffKey:'Калиди кормандон',syncNow:'Нигоҳ доштан ва санҷидан',syncLast:'Санҷиши охирин',syncNone:'Аризаи нав нест',language:'Забон',toSite:'Ба сомона',photo:'Сурат',photoOpt:'Сурат (ихтиёрӣ)',upPhoto:'Боркунии сурат',chPhoto:'Иваз кардани сурат',rmPhoto:'Хориҷ кардани сурат',photoHint:'Ҳар сурати телефон мувофиқ аст: худаш ба доира бурида мешавад.',leadKeyH:'Аризаҳоро аз сайт пайваст кунед',leadKeyP:'Аризаҳо аз сайт аллакай дар пойгоҳ нигоҳ дошта мешаванд. Барои дар ин ҷо пайдо шудан, як бор калиди кормандонро дар ин дастгоҳ ворид кунед.',leadKeyBtn:'Пайваст кардан',leadsOn:'Аризаҳо аз сайт пайваст шудаанд, санҷиш ҳар дақиқа',refresh:'Навсозӣ',leadsOff:'Аризаҳо аз сайт вақте пайдо мешаванд, ки система аз суроғаи сайт (GitHub Pages ё домени шумо) кушода шавад.',backSite:'Бозгашт ба сомонаи Zihn AI',myPass:'Иваз кардани парол',profile:'Профили ман',profSub:'Ном, телефон ва логин. Логин бо ҳарфҳои лотинӣ, бе фосила навишта мешавад.',regH:'Бақайдгирии роҳбар',regSub:'Маълумоти худро нависед ва мисли дигар кормандон логин ва пароли худро гузоред. Пароли муваққатӣ баъд аз ин кор намекунад.',regBtn:'Ба қайд гирифтан',later:'Баъдтар',badLg:'Логин: ҳарфҳои лотинӣ, рақам ва нуқта, аз 3 аломат',myId:'ID-и ман',idLogin:'ID-и шумо логини воридшавии шумо ҳам ҳаст',passAgain:'Паролро такрор кунед',passDiff:'Паролҳо мувофиқ нестанд',curPass:'Пароли ҳозира',newPass:'Пароли нав',badCur:'Пароли ҳозира нодуруст аст',badNew:'Парол ба қоидаҳо мувофиқ нест',pr_len:'На камтар аз 6 аломат',pr_up:'Ақаллан як ҳарфи калон',pr_low:'Ақаллан як ҳарфи хурд',pr_dig:'Ақаллан як рақам',backup:'Нусхаи эҳтиётӣ',exportJ:'Боргирии нусха',importJ:'Боркунии нусха',copyJ:'Нусхабардории маълумот',resetDemo:'Баргардондани маълумоти намунавӣ',clearAll:'Тоза кардан ва оғози кор',clearHint:'Ҳамаи маълумоти намунавӣ нест мешавад. Вуруди роҳбар мемонад: rahbar / Zihn2026. Паролро фавран иваз кунед.',dataNote:'Ҳоло маълумот дар ҳамин браузер нигоҳ дошта мешавад. Барои он ки омӯзгорон, донишҷӯён ва волидон аз телефонҳои худ ворид шаванд, система ба пойгоҳи онлайн пайваст мешавад (марҳилаи навбатӣ).',
+setSub:'Забон, парол ва маълумот',syncH:'Аризаҳо аз сайт',syncOn:'Аризаҳо аз сайт ба ин ҷо худкор меоянд, санҷиш ҳар дақиқа. Staff-калидро аз танзимоти пойгоҳ ворид кунед.',syncOff:'Пойгоҳи онлайн ҳоло пайваст нашудааст: аризаҳо аз сайт ҳоло ба WhatsApp меоянд. Танзим дар файли SETUP.md навишта шудааст.',staffKey:'Калиди кормандон',syncNow:'Нигоҳ доштан ва санҷидан',syncLast:'Санҷиши охирин',syncNone:'Аризаи нав нест',language:'Забон',toSite:'Ба сомона',netOn:'Онлайн',netOff:'Пайваст нест',netSync:'Нигоҳ дошта мешавад…',sessEnd:'Сеанс ба охир расид, аз нав ворид шавед',photo:'Сурат',photoOpt:'Сурат (ихтиёрӣ)',upPhoto:'Боркунии сурат',chPhoto:'Иваз кардани сурат',rmPhoto:'Хориҷ кардани сурат',photoHint:'Ҳар сурати телефон мувофиқ аст: худаш ба доира бурида мешавад.',leadKeyH:'Аризаҳоро аз сайт пайваст кунед',leadKeyP:'Аризаҳо аз сайт аллакай дар пойгоҳ нигоҳ дошта мешаванд. Барои дар ин ҷо пайдо шудан, як бор калиди кормандонро дар ин дастгоҳ ворид кунед.',leadKeyBtn:'Пайваст кардан',leadsOn:'Аризаҳо аз сайт пайваст шудаанд, санҷиш ҳар дақиқа',refresh:'Навсозӣ',leadsOff:'Аризаҳо аз сайт вақте пайдо мешаванд, ки система аз суроғаи сайт (GitHub Pages ё домени шумо) кушода шавад.',backSite:'Бозгашт ба сомонаи Zihn AI',myPass:'Иваз кардани парол',profile:'Профили ман',profSub:'Ном, телефон ва логин. Логин бо ҳарфҳои лотинӣ, бе фосила навишта мешавад.',regH:'Бақайдгирии роҳбар',regSub:'Маълумоти худро нависед ва мисли дигар кормандон логин ва пароли худро гузоред. Пароли муваққатӣ баъд аз ин кор намекунад.',regBtn:'Ба қайд гирифтан',later:'Баъдтар',badLg:'Логин: ҳарфҳои лотинӣ, рақам ва нуқта, аз 3 аломат',myId:'ID-и ман',idLogin:'ID-и шумо логини воридшавии шумо ҳам ҳаст',passAgain:'Паролро такрор кунед',passDiff:'Паролҳо мувофиқ нестанд',curPass:'Пароли ҳозира',newPass:'Пароли нав',badCur:'Пароли ҳозира нодуруст аст',badNew:'Парол ба қоидаҳо мувофиқ нест',pr_len:'На камтар аз 6 аломат',pr_up:'Ақаллан як ҳарфи калон',pr_low:'Ақаллан як ҳарфи хурд',pr_dig:'Ақаллан як рақам',backup:'Нусхаи эҳтиётӣ',exportJ:'Боргирии нусха',importJ:'Боркунии нусха',copyJ:'Нусхабардории маълумот',resetDemo:'Баргардондани маълумоти намунавӣ',clearAll:'Тоза кардан ва оғози кор',clearHint:'Ҳамаи маълумоти намунавӣ нест мешавад. Вуруди роҳбар мемонад: rahbar / Zihn2026. Паролро фавран иваз кунед.',dataNote:'Ҳоло маълумот дар ҳамин браузер нигоҳ дошта мешавад. Барои он ки омӯзгорон, донишҷӯён ва волидон аз телефонҳои худ ворид шаванд, система ба пойгоҳи онлайн пайваст мешавад (марҳилаи навбатӣ).',
 credTitle:'Дастрасӣ тайёр аст',credSub:'Логин ва паролро ба шахс фиристед. Пас аз вуруд ӯ паролро дар танзимот худаш иваз мекунад.',sendWa:'WhatsApp',sendSms:'SMS',copy:'Нусхабардории матн',copied:'Нусхабардорӣ шуд',noPhone:'Телефон нишон дода нашудааст: матнро нусха карда худатон фиристед',
 hello:'Салом',myAtt:'Ҳозиршавӣ',myAbs:'Ғоибиҳо',myAvg:'Холи миёна',myPay:'Пардохт',nextLessons:'Дарсҳои наздик',recentGrades:'Баҳоҳои охирин',hwToDo:'Вазифаҳо барои супоридан',childOf:'Фарзанд',readOnly:'Танҳо барои дидан',
 pay_ok:'Пардохт шуд',pay_soon:'Пардохт наздик аст',pay_over:'Мӯҳлат гузашт',pay_done:'Курс пурра пардохт шуд',pay_closed:'Баста',nextPay:'Пардохти навбатӣ',payUntil:'то',overdueSince:'мӯҳлат буд',monthsPaid:'Моҳҳои пардохтшуда',noDebt:'Қарз нест',perMonth:'моҳ',
@@ -141,11 +141,12 @@ const METH=['cash','alif','eskhata'];
 const COL={mint:'#5ef0b4',lime:'#c8f53b',amber:'#ffb85c',coral:'#ff7a6b',blue:'#7cc4ff'};
 
 /* ================= ДАННЫЕ ================= */
-/* Слой данных. Сейчас: localStorage (+ IndexedDB для файлов). Следующий этап: онлайн-база. */
+/* Слой данных: с config.js — онлайн-база Supabase (см. раздел ОНЛАЙН-БАЗА), без него — демо в браузере. */
 const KEY='zihn-sys-db-v2';
 let DB=null;
-const saveDB=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('⚠ storage')}};
-const nid=()=>(DB.seq=(DB.seq||1000)+1);
+const saveDB=()=>{if(TOK){try{localStorage.setItem(CKEY,JSON.stringify(DB))}catch(e){}schedulePush();return}try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('⚠ storage')}};
+/* ID записей уникальны и между устройствами: время + случайное число */
+const nid=()=>{const v=Math.max((DB.seq||1000)+1,Date.now()*1000+Math.floor(Math.random()*1000));DB.seq=v;return v};
 const byId=(arr,id)=>DB[arr].find(x=>x.id===id);
 const DEMO_PASS='Zihn2026';
 /* ---------- данные по умолчанию: сайт, магазин, шаблоны ---------- */
@@ -322,8 +323,14 @@ const courseOf=g=>(g&&byId('courses',g.courseId))||{name:'—',months:1,price:0,
 const gEnd=g=>addD(g.start,courseOf(g).months*30);
 const stuName=s=>s?s.first+' '+s.last:'—';
 /* личный ID студента: Z + год + номер (Z260001). Он же логин; у родителя ID + P */
-function nextCode(db){db.codeSeq=(db.codeSeq||0)+1;return 'Z'+String(new Date().getFullYear()).slice(2)+String(db.codeSeq).padStart(4,'0')}
-function assignCodes(db){let ch=false;db.students.slice().sort((a,b)=>(a.created||'').localeCompare(b.created||'')||a.id-b.id).forEach(x=>{if(x.code)return;x.code=nextCode(db);ch=true;
+const fmtCode=n=>'Z'+String(n).padStart(4,'0');
+const maxCode=db=>db.students.reduce((m,x)=>{const k=/^Z(\d+)$/.exec(x.code||'');return k?Math.max(m,+k[1]):m},0);
+function nextCode(db){const n=Math.max(db.codeSeq||0,maxCode(db))+1;db.codeSeq=n;return fmtCode(n)}
+function assignCodes(db){let ch=false;
+  /* старый формат Z260001 → Z0001 (логины студента и родителя меняются вместе с ID) */
+  db.students.forEach(x=>{const m=/^Z\d{2}(\d{4})$/.exec(x.code||'');if(!m)return;const old=x.code,nw='Z'+m[1];x.code=nw;ch=true;
+    db.users.forEach(u=>{if(u.login===old)u.login=nw;else if(u.login===old+'P')u.login=nw+'P'})});
+  db.students.slice().sort((a,b)=>(a.created||'').localeCompare(b.created||'')||a.id-b.id).forEach(x=>{if(x.code)return;x.code=nextCode(db);ch=true;
   const su=db.users.find(u=>u.id===x.userId),pu=db.users.find(u=>u.id===x.parentUserId);if(su)su.login=x.code;if(pu)pu.login=x.code+'P'});return ch}
 const idTag=s=>s?.code?`<span class="idt num">${esc(s.code)}</span>`:'';
 const sessions=(g,until=TODAY)=>{const out=[],end=gEnd(g),stop=until<end?until:end;for(let d=g.start;d<=stop;d=addD(d,1))if(g.days.includes(pd(d).getDay()))out.push(d);return out};
@@ -372,7 +379,7 @@ const STAFF_ROLES=['director','manager','admin'];
 const ICO={branches:'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h.01M15 11h.01',certs:'M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.5 14l-1.5 8 5-3 5 3-1.5-8',templates:'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',reports:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6M9 9h2',dash:'M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z',leads:'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',students:'M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',groups:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',courses:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5',journal:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',homework:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',schedule:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',finance:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',payments:'M2 6h20v12H2zM2 10h20M6 15h4',content:'M3 5h18v14H3zM3 9h18M7 13h5M7 16h8',staff:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4',me:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5',mygrades:'M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9l1.2-6.9-5-4.8 6.9-.9z',myhw:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 15l2 2 4-4'};
 const navLabel=v=>ME&&ME.role==='teacher'&&v==='groups'?t('n_mygroups'):t('n_'+v);
 function login(l,p){const u=DB.users.find(x=>x.login.toLowerCase()===l.trim().toLowerCase()&&x.pass===p);if(!u)return false;ME=u;try{localStorage.setItem('zihn-sys-me',u.id)}catch(e){}return true}
-function boot(){loadDB();try{const b=localStorage.getItem('zihn-br');P.br=!b||b==='all'?'all':+b;if(P.br!=='all'&&!DB.branches.some(x=>x.id===P.br))P.br='all'}catch(e){}let mid=null;try{mid=+localStorage.getItem('zihn-sys-me')}catch(e){}ME=DB.users.find(u=>u.id===mid)||null;render();loadAvatars().then(()=>{if(ME)render()});setTimeout(()=>syncLeads(false),300)}
+function boot(){if(CLOUD){cloudBoot();return}loadDB();try{const b=localStorage.getItem('zihn-br');P.br=!b||b==='all'?'all':+b;if(P.br!=='all'&&!DB.branches.some(x=>x.id===P.br))P.br='all'}catch(e){}let mid=null;try{mid=+localStorage.getItem('zihn-sys-me')}catch(e){}ME=DB.users.find(u=>u.id===mid)||null;render();loadAvatars().then(()=>{if(ME)render()});setTimeout(()=>syncLeads(false),300)}
 /* филиал: руководитель выбирает «все» или один; остальные сотрудники видят только свой */
 const curBr=()=>!ME?'all':ME.role==='director'?(P.br||'all'):STAFF_ROLES.includes(ME.role)?(ME.branchId||'all'):'all';
 const brName=id=>DB.branches.find(b=>b.id===id)?.name||'—';
@@ -395,6 +402,7 @@ function render(){
   let v=(location.hash||'').slice(1);if(!allowed.includes(v))v=allowed[0];
   $('#meAv').outerHTML=`<a href="#settings" id="meAv" class="melink" aria-label="${t('profile')}">${ava(ME)}</a>`;
   $('#meName').textContent=ME.name;$('#meRole').textContent=t('r_'+ME.role)+(ME.branchId&&STAFF_ROLES.includes(ME.role)?' · '+brName(ME.branchId):'');
+  if(CLOUD&&$('#net').hidden)setNet(TOK?'on':'off');
   const newL=scoped(()=>DB.leads.filter(l=>l.status==='new').length),newA=DB.apps.filter(a=>a.status==='new').length;
   $('#nav').innerHTML=allowed.map(k=>`<a href="#${k}" class="${k===v?'on':''}"><svg viewBox="0 0 24 24"><path d="${ICO[k]}"/></svg>${navLabel(k)}${k==='leads'&&newL?`<span class="cnt">${newL}</span>`:''}${k==='content'&&newA?`<span class="cnt">${newA}</span>`:''}</a>`).join('');
   const bar=DB.demo&&isDir()?`<div class="demoBar"><span>${t('demoBar')}</span><a class="btn sm" href="#settings">${t('toSettings')}</a></div>`:'';
@@ -441,7 +449,7 @@ VIEWS.dash=()=>{
 };
 
 const leadConn=()=>!STAFF_ROLES.includes(ME.role)?'':!ONLINE?`<div class="promo" style="margin-bottom:16px"><span>${t('leadsOff')}</span></div>`
-  :!staffKey()?`<div class="panel lkey"><h2>🔑 ${t('leadKeyH')}</h2><p class="sub">${t('leadKeyP')}</p><form id="lkf" class="lkrow"><input id="lkey" type="password" autocomplete="off" placeholder="zihn-staff-…" aria-label="${t('staffKey')}" required><button class="btn pri">${t('leadKeyBtn')}</button></form></div>`
+  :!TOK&&!staffKey()?`<div class="panel lkey"><h2>🔑 ${t('leadKeyH')}</h2><p class="sub">${t('leadKeyP')}</p><form id="lkf" class="lkrow"><input id="lkey" type="password" autocomplete="off" placeholder="zihn-staff-…" aria-label="${t('staffKey')}" required><button class="btn pri">${t('leadKeyBtn')}</button></form></div>`
   :`<div class="lstat"><span class="dotg"></span>${t('leadsOn')}${lastSync?' · '+lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}${syncErr?` · <b style="color:var(--coral)">⚠ ${esc(syncErr)}</b>`:''}<button class="btn sm" data-act="syncNow">↻ ${t('refresh')}</button></div>`;
 VIEWS.leads=()=>head('leads',t('leadsSub'),`<button class="btn pri" data-act="newLead">+ ${t('newLead')}</button>`)+leadConn()+
   `<div class="kan">${LSTAT.map(s=>{const ls=DB.leads.filter(l=>l.status===s).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);return `<div class="col"><h3><span>${t('l_'+s)}</span><span class="num">${ls.length}</span></h3>${ls.map(l=>`<div class="lc"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(l.name)}</b>${editBtns(`data-act="newLead" data-id="${l.id}"`,`data-del="leads:${l.id}"`)}</div><span class="meta">${esc(l.phone)} · ${esc(byId('courses',l.courseId)?.name||'')} · ${t('src_'+l.source)} · ${fd(l.date)}</span>${l.note?`<span class="meta">${esc(l.note)}</span>`:''}<select data-lead="${l.id}" aria-label="${t('status')}">${opts(LSTAT,l.status,x=>t('l_'+x))}</select>${s!=='enrolled'&&s!=='lost'?`<button class="btn sm" style="margin-top:8px;width:100%" data-act="leadToStudent" data-id="${l.id}">${t('toStudent')} →</button>`:''}</div>`).join('')}</div>`}).join('')}</div>`;
@@ -563,18 +571,104 @@ after.payments=after.finance;
 
 /* ================= ЗАЯВКИ С САЙТА (онлайн-база) ================= */
 const CFG=window.ZIHN_CFG||{},ONLINE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
+/* ================= ОНЛАЙН-БАЗА (Supabase) =================
+   Когда config.js заполнен, система работает через общую базу: вход проверяет сервер,
+   все устройства видят одни данные. Каждая запись (студент, оценка, оплата…) — отдельная строка;
+   на сервер уходят только изменённые записи, раз в 15 секунд подтягиваются чужие изменения.
+   Без config.js (предпросмотр, портфолио) система работает на демо-данных в браузере. */
+const CLOUD=ONLINE,SB=(CFG.supabaseUrl||'').replace(/\/$/,''),CKEY='zihn-cloud-db',SKEY='zihn-cloud-snap',RKEY='zihn-cloud-rev',TKEY='zihn-tok';
+const sbH=()=>({apikey:CFG.supabaseKey,...(/^eyJ/.test(CFG.supabaseKey||'')?{Authorization:'Bearer '+CFG.supabaseKey}:{})});
+let TOK=null,CUR=0,SNAP=new Map();
+try{if(CLOUD){TOK=localStorage.getItem(TKEY);CUR=+localStorage.getItem(RKEY)||0}}catch(e){}
+async function rpc(fn,args){
+  const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...sbH(),'Content-Type':'application/json'},body:JSON.stringify(args)});
+  if(!r.ok){let m='HTTP '+r.status;try{const j=await r.json();m=j.message||m}catch(e){}throw new Error(m)}
+  const txt=await r.text();return txt?JSON.parse(txt):null;
+}
+async function upFile(path,blob,type){
+  const r=await fetch(SB+'/storage/v1/object/zihn/'+path,{method:'POST',headers:{...sbH(),'Content-Type':type||'application/octet-stream'},body:blob});
+  if(!r.ok){let m='HTTP '+r.status;try{const j=await r.json();m=j.message||j.error||m}catch(e){}throw new Error(m)}
+  return SB+'/storage/v1/object/public/zihn/'+path;
+}
+const COLLS=['users','courses','groups','students','enr','grades','hw','subs','pays','exps','leads','news','jobs','apps','branches','certs','shop'];
+const hsh=x=>{let h=0x811c9dc5;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+x.length.toString(36)};
+function rowsOf(db){
+  const m=new Map();
+  for(const c of COLLS)for(const x of db[c]||[])m.set(c+':'+x.id,{coll:c,id:String(x.id),data:x});
+  for(const k in db.att||{})m.set('att:'+k,{coll:'att',id:k,data:db.att[k]});
+  if(db.tpl)m.set('meta:tpl',{coll:'meta',id:'tpl',data:db.tpl});
+  if(db.published)m.set('meta:pub',{coll:'meta',id:'pub',data:db.published});
+  return m;
+}
+const emptyShell=()=>({seq:1000,demo:false,v3:true,v4:true,users:[],courses:[],groups:[],students:[],enr:[],att:{},grades:[],hw:[],subs:[],pays:[],exps:[],leads:[],news:[],jobs:[],apps:[],branches:[],shop:[],certs:[]});
+function freshDB(){const x=seed();x.v3=true;migrate(x);
+  return {...emptyShell(),courses:x.courses,shop:x.shop,tpl:x.tpl,news:x.news,jobs:x.jobs,branches:x.branches.slice(0,1),seq:x.seq,
+    users:[{id:1,login:'rahbar',pass:DEMO_PASS,role:'director',name:'Руководитель Zihn',phone:'',setup:1}]}}
+function ensureShape(){const e=emptyShell();for(const k in e)if(DB[k]==null)DB[k]=e[k];if(!DB.tpl&&DB.courses.length)DB.tpl=defaultTpl(DB)}
+function persist(){try{localStorage.setItem(TKEY,TOK||'');localStorage.setItem(RKEY,String(CUR));localStorage.setItem(SKEY,JSON.stringify([...SNAP]));localStorage.setItem(CKEY,JSON.stringify(DB))}catch(e){}}
+function applyRows(rows){
+  for(const r of rows){const k=r.coll+':'+r.id;
+    if(r.coll==='att'){if(r.deleted)delete DB.att[r.id];else DB.att[r.id]=r.data}
+    else if(r.coll==='meta'){if(r.id==='tpl'&&!r.deleted)DB.tpl=r.data;else if(r.id==='pub')DB.published=r.deleted?null:r.data}
+    else{const a=DB[r.coll]||(DB[r.coll]=[]),i=a.findIndex(x=>String(x.id)===r.id);if(r.deleted){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=r.data;else a.push(r.data)}
+    if(r.deleted)SNAP.delete(k);else SNAP.set(k,hsh(JSON.stringify(r.data)));
+  }
+  if(ME)ME=DB.users.find(u=>u.id===ME.id)||ME;
+  return rows.length;
+}
+async function cloudPush(){
+  const cur=rowsOf(DB),rows=[],hs=[];
+  for(const [k,r] of cur){const h=hsh(JSON.stringify(r.data));if(SNAP.get(k)!==h){rows.push(r);hs.push([k,h])}}
+  for(const k of SNAP.keys())if(!cur.has(k)){const p=k.indexOf(':');rows.push({coll:k.slice(0,p),id:k.slice(p+1),deleted:true});hs.push([k,null])}
+  for(let i=0;i<rows.length;i+=300){await rpc('sys_push',{p_token:TOK,p_rows:rows.slice(i,i+300)});
+    hs.slice(i,i+300).forEach(([k,h])=>{if(h==null)SNAP.delete(k);else SNAP.set(k,h)})}
+  if(rows.length)persist();return rows.length;
+}
+async function cloudPull(){const res=await rpc('sys_pull',{p_token:TOK,p_after:CUR});const n=applyRows(res.rows||[]);CUR=res.rev||CUR;if(n)persist();return n}
+let pushT=null,busy=false,again=false,needRender=false;
+function schedulePush(){if(!TOK)return;setNet('sync');clearTimeout(pushT);pushT=setTimeout(cloudSync,600)}
+function softRender(){const a=document.activeElement;if($('#ov').classList.contains('on')||(a&&a.closest&&a.closest('#main')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){needRender=true;return}needRender=false;render()}
+async function cloudSync(){
+  if(!TOK)return;if(busy){again=true;return}busy=true;
+  try{await cloudPush();const n=await cloudPull();setNet('on');if(n||needRender)softRender()}
+  catch(e){if(/auth/i.test(e.message)){cloudLogout(true);return}setNet('off',e.message)}
+  finally{busy=false;if(again){again=false;schedulePush()}}
+}
+setInterval(()=>{if(TOK&&ME)cloudSync()},15000);
+function setNet(st,msg){const el=$('#net');if(!el)return;el.hidden=!CLOUD||!ME;el.className='net '+st;el.title=msg||'';el.textContent=st==='on'?t('netOn'):st==='sync'?t('netSync'):t('netOff')}
+async function cloudLogin(l,p){
+  const r=await rpc('sys_login',{p_login:l.trim(),p_pass:p});if(!r||!r.token)return false;
+  TOK=r.token;CUR=0;SNAP=new Map();
+  if(r.bootstrap)DB=freshDB();else{DB=emptyShell();const res=await rpc('sys_pull',{p_token:TOK,p_after:0});applyRows(res.rows||[]);CUR=res.rev||0}
+  ensureShape();ME=DB.users.find(u=>u.id===r.user_id)||null;
+  try{localStorage.setItem('zihn-sys-me',r.user_id)}catch(e){}
+  persist();if(r.bootstrap)await cloudPush();setNet('on');
+  return !!ME;
+}
+function cloudLogout(expired){const tok=TOK;TOK=null;CUR=0;SNAP=new Map();DB=emptyShell();ME=null;
+  try{[TKEY,RKEY,SKEY,CKEY,'zihn-sys-me'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  if(tok&&!expired)rpc('sys_logout',{p_token:tok}).catch(()=>{});
+  location.hash='';render();if(expired)toast(t('sessEnd'))}
+function cloudBoot(){
+  DB=emptyShell();
+  if(TOK){try{DB=JSON.parse(localStorage.getItem(CKEY))||DB;SNAP=new Map(JSON.parse(localStorage.getItem(SKEY)||'[]'))}catch(e){}ensureShape();
+    const mid=+localStorage.getItem('zihn-sys-me');ME=DB.users.find(u=>u.id===mid)||null;
+    if(!ME&&DB.users.length===0){/* кэш пуст — загрузим всё заново */CUR=0}}
+  try{const b=localStorage.getItem('zihn-br');P.br=!b||b==='all'?'all':+b;if(P.br!=='all'&&!DB.branches.some(x=>x.id===P.br))P.br='all'}catch(e){}
+  render();
+  if(TOK)cloudSync().then(()=>{if(!ME&&TOK){const mid=+localStorage.getItem('zihn-sys-me');ME=DB.users.find(u=>u.id===mid)||null;render()}syncLeads(false)});
+}
+
 const staffKey=()=>{try{return localStorage.getItem('zihn-staff-key')||''}catch(e){return ''}};
 let syncing=false,lastSync=null,syncErr='';
 async function syncLeads(manual){
-  if(!ONLINE||!staffKey()||!ME||!STAFF_ROLES.includes(ME.role)||syncing)return null;
+  if(!ONLINE||!(TOK||staffKey())||!ME||!STAFF_ROLES.includes(ME.role)||syncing)return null;
   syncing=true;syncErr='';
   try{
-    const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/get_leads',{method:'POST',headers:{apikey:CFG.supabaseKey,...(/^eyJ/.test(CFG.supabaseKey)?{Authorization:'Bearer '+CFG.supabaseKey}:{}),'Content-Type':'application/json'},body:JSON.stringify({p_key:staffKey(),p_after:DB.leadSync||0})});
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const rows=await r.json();let n=0;
-    for(const x of rows){if(DB.leads.some(l=>l.remoteId===x.id))continue;
+    const rows=TOK?await rpc('sys_leads',{p_token:TOK,p_after:DB.leadSync||0}):await rpc('get_leads',{p_key:staffKey(),p_after:DB.leadSync||0});let n=0;
+    for(const x of rows){if(DB.leads.some(l=>l.remoteId===x.id)){DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
       const c=DB.courses.find(c=>c.name===x.course);
-      DB.leads.push({id:nid(),remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,branchId:DB.branches[0]?.id,source:'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · ')});n++;
+      DB.leads.push({id:5e15+x.id,remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,branchId:DB.branches[0]?.id,source:'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · ')});n++;
       DB.leadSync=Math.max(DB.leadSync||0,x.id)}
     lastSync=new Date();if(n){saveDB();toast((lang==='tj'?'Аризаҳои нав аз сайт: ':'Новые заявки с сайта: ')+n)}else if(manual)toast(t('syncNone'));
     if(n||manual)render();return n;
@@ -652,16 +746,16 @@ const profPanel=()=>{const staff=!['student','parent'].includes(ME.role),st=ME.s
   :`<div class="lc"><b>${esc(ME.name)}</b><span class="meta" style="margin:0">${st&&ME.role==='student'?t('myId')+': ':t('login')+': '}<span class="idt num">${esc(ME.login)}</span></span></div><p class="hint">${t('idLogin')}</p>`}</div>`};
 VIEWS.settings=()=>`${head('settings',t('setSub'))}<div class="g2">${profPanel()}<div class="panel"><h2>${t('myPass')}</h2><form id="myPw" novalidate><label for="cp">${t('curPass')}</label><input id="cp" type="password" required autocomplete="current-password"><label for="np">${t('newPass')}</label><input id="np" type="password" required autocomplete="new-password"><ul class="rules" id="rules">${['len','up','low','dig'].map(k=>`<li data-r="${k}">${t('pr_'+k)}</li>`).join('')}</ul><p class="err" id="pwErr"></p><div class="fa"><button class="btn pri">${t('save')}</button></div></form>
   <h2 style="margin-top:26px">${t('language')}</h2><div class="lang" style="margin-top:12px">${['tj','ru'].map(l=>`<button type="button" data-lang="${l}" class="${l===lang?'on':''}">${l.toUpperCase()}</button>`).join('')}</div></div>
-  ${isOwner()&&ONLINE?`<div class="panel"><h2>${t('publish')}</h2><form id="okf"><label for="okey">${t('ownerKey')}</label><input id="okey" type="password" autocomplete="off" value="${esc(ownerKey())}"><div class="fa"><button class="btn pri">${t('save')}</button></div></form></div>`:''}
-  ${['director','manager','admin'].includes(ME.role)?`<div class="panel"><h2>${t('syncH')}</h2><p class="sub">${ONLINE?t('syncOn'):t('syncOff')}</p>${ONLINE?`<form id="skf"><label for="skey">${t('staffKey')}</label><input id="skey" type="password" autocomplete="off" value="${esc(staffKey())}"><div class="fa"><button class="btn pri">${t('syncNow')}</button></div></form><p class="hint">${lastSync?t('syncLast')+': '+lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}${syncErr?' · ⚠ '+esc(syncErr):''}</p>`:''}</div>`:''}
+  ${isOwner()&&ONLINE&&!TOK?`<div class="panel"><h2>${t('publish')}</h2><form id="okf"><label for="okey">${t('ownerKey')}</label><input id="okey" type="password" autocomplete="off" value="${esc(ownerKey())}"><div class="fa"><button class="btn pri">${t('save')}</button></div></form></div>`:''}
+  ${['director','manager','admin'].includes(ME.role)&&!TOK?`<div class="panel"><h2>${t('syncH')}</h2><p class="sub">${ONLINE?t('syncOn'):t('syncOff')}</p>${ONLINE?`<form id="skf"><label for="skey">${t('staffKey')}</label><input id="skey" type="password" autocomplete="off" value="${esc(staffKey())}"><div class="fa"><button class="btn pri">${t('syncNow')}</button></div></form><p class="hint">${lastSync?t('syncLast')+': '+lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}${syncErr?' · ⚠ '+esc(syncErr):''}</p>`:''}</div>`:''}
   ${isDir()?`<div class="panel"><h2>${t('backup')}</h2><p class="sub">${t('dataNote')}</p><div class="fa"><button class="btn" data-act="export">${t('exportJ')}</button><button class="btn" data-act="copyAll">${t('copyJ')}</button><label class="btn" style="margin:0">${t('importJ')}<input type="file" id="imp" accept=".json" hidden></label></div>
-  <h2 style="margin-top:24px">${t('clearAll')}</h2><p class="sub">${t('clearHint')}</p><div class="fa"><button class="btn dan" data-act="clear">${t('clearAll')}</button><button class="btn" data-act="resetDemo">${t('resetDemo')}</button></div></div>`:''}</div>`;
+  ${TOK?'':`<h2 style="margin-top:24px">${t('clearAll')}</h2><p class="sub">${t('clearHint')}</p><div class="fa"><button class="btn dan" data-act="clear">${t('clearAll')}</button><button class="btn" data-act="resetDemo">${t('resetDemo')}</button></div>`}</div>`:''}</div>`;
 after.settings=()=>{
   const np=$('#np'),upd=()=>{const r=passRules(np.value);document.querySelectorAll('#rules li').forEach(li=>li.classList.toggle('ok',r[li.dataset.r]))};
   np.addEventListener('input',upd);
   $('#myPw').addEventListener('submit',e=>{e.preventDefault();if($('#cp').value!==ME.pass){$('#pwErr').textContent=t('badCur');return}if(!passOK(np.value)){$('#pwErr').textContent=t('badNew');return}ME.pass=np.value;saveDB();toast(t('saved'));e.target.reset();upd();$('#pwErr').textContent=''});
   $('#myAv')?.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{await setAvatar(ME,f);toast(t('saved'));render()}catch(x){toast('⚠ '+t('photo'))}});
-  $('#myAvRm')?.addEventListener('click',()=>{delete ME.av;saveDB();render()});
+  $('#myAvRm')?.addEventListener('click',()=>{ME.av=null;saveDB();render()});
   $('#profF')?.addEventListener('submit',e=>{e.preventDefault();const lg=fv('pf4').toLowerCase();
     if(!fv('pf1')){$('#pfErr').textContent=t('first');return}if(!okLogin(lg)){$('#pfErr').textContent=t('badLg');return}if(DB.users.some(u=>u!==ME&&u.login.toLowerCase()===lg)){$('#pfErr').textContent=t('loginTaken');return}
     ME.name=(fv('pf1')+' '+fv('pf2')).trim();ME.phone=fv('pf3');ME.login=lg;saveDB();toast(t('saved'));render()});
@@ -747,12 +841,12 @@ async function hydrateFiles(root){
       if(el.tagName==='IMG')el.src=url;else{el.href=url;el.setAttribute('download',el.dataset.fname||'file')}}catch(e){}
   }
 }
-const fileTiles=files=>files&&files.length?`<div class="files">${files.map(f=>`<div class="fi">${/^image\//.test(f.type)?`<img data-fkey="${esc(f.key)}" alt="${esc(f.name)}">`:`<div class="ext">${esc((f.name.split('.').pop()||'').toUpperCase().slice(0,4))}</div>`}<b title="${esc(f.name)}">${esc(f.name)}</b><span>${fsize(f.size)}</span> · <a data-fkey="${esc(f.key)}" data-fname="${esc(f.name)}" href="#" target="_blank" rel="noopener">${t('open')}</a></div>`).join('')}</div>`:'';
+const fileTiles=files=>files&&files.length?`<div class="files">${files.map(f=>f.url?`<div class="fi">${/^image\//.test(f.type)?`<img src="${esc(f.url)}" alt="${esc(f.name)}" loading="lazy">`:`<div class="ext">${esc((f.name.split('.').pop()||'').toUpperCase().slice(0,4))}</div>`}<b title="${esc(f.name)}">${esc(f.name)}</b><span>${fsize(f.size)}</span> · <a href="${esc(f.url)}" target="_blank" rel="noopener" download="${esc(f.name)}">${t('open')}</a></div>`:`<div class="fi">${/^image\//.test(f.type)?`<img data-fkey="${esc(f.key)}" alt="${esc(f.name)}">`:`<div class="ext">${esc((f.name.split('.').pop()||'').toUpperCase().slice(0,4))}</div>`}<b title="${esc(f.name)}">${esc(f.name)}</b><span>${fsize(f.size)}</span> · <a data-fkey="${esc(f.key)}" data-fname="${esc(f.name)}" href="#" target="_blank" rel="noopener">${t('open')}</a></div>`).join('')}</div>`:'';
 
 const ACT={
  newStudent(btn,pre={}){
   const s=btn?.dataset?.id?byId('students',+btn.dataset.id):null,pu=s?byId('users',s.parentUserId):null;
-  const ph={};
+  const ph={};let resv=null;if(TOK&&!s)rpc('sys_next_code',{p_token:TOK}).then(v=>{resv=v}).catch(()=>{});
   form((s?t('edit')+': '+esc(stuName(s)):'+ '+t('addStudent')),`<div class="f2">${inp('f1',t('first'),'text',s?.first||pre.first||'')}${inp('f2',t('last'),'text',s?.last||pre.last||'')}${inp('f7',t('patr'),'text',s?.patr||'',false,'placeholder="Рустамович"')}${inp('f3',t('phone'),'tel',s?.phone||pre.phone||'',true,'placeholder="+992"')}
    ${sel('f5',t('source'),opts(SRC,s?.source||pre.source||'insta',x=>t('src_'+x)))}${s?'':sel('f6',t('group'),groupOpts(pre.groupId))}</div>
    <div class="sec" style="margin-top:16px"><h3>${t('photoOpt')}</h3>${photoField('fph',s?byId('users',s.userId):null)}</div>
@@ -762,7 +856,8 @@ const ACT={
       let p=byId('users',s.parentUserId);
       if(pname&&!p){p=newUserFor(pname,'parent',s.parentPhone,{studentId:s.id,...(s.code?{login:s.code+'P'}:{})});s.parentUserId=p.id;return ()=>showCreds([p])}
       if(p){if(pname)p.name=pname;p.phone=s.parentPhone}return}
-    const st={id:nid(),...data,created:TODAY,code:nextCode(DB),branchId:byId('groups',+fv('f6'))?.branchId??newBr()};DB.students.push(st);
+    let code=resv?fmtCode(resv):nextCode(DB);if(DB.students.some(x=>x.code===code))code=nextCode(DB);
+    const st={id:nid(),...data,created:TODAY,code,branchId:byId('groups',+fv('f6'))?.branchId??newBr()};DB.students.push(st);
     const su=newUserFor(st.first+' '+st.last,'student',st.phone,{studentId:st.id,login:st.code});st.userId=su.id;
     let p=null;if(pname){p=newUserFor(pname,'parent',st.parentPhone,{studentId:st.id,login:st.code+'P'});st.parentUserId=p.id}
     if(+fv('f6'))DB.enr.push(withPrices({id:nid(),studentId:st.id,groupId:+fv('f6'),date:TODAY,status:'active'}));
@@ -848,7 +943,8 @@ const ACT={
   $('#sf').addEventListener('submit',async e=>{e.preventDefault();const text=$('#sa').value.trim(),tot=files.reduce((a,f)=>a+f.size,0);
     if(!text&&!files.length){$('#sErr').textContent=t('needAnswer');return}if(tot>MAXF){$('#sErr').textContent=t('tooBig');return}
     const sub={id:nid(),hwId:id,studentId:ME.studentId,text,date:TODAY,files:[]};
-    try{for(const [i,f] of files.entries()){const key='s'+sub.id+'_'+i;await IDB.put(key,f);sub.files.push({key,name:f.name,size:f.size,type:f.type})}}catch(err){$('#sErr').textContent='⚠ '+(err&&err.message||'files');return}
+    if(TOK)$('#sf .btn.pri').disabled=true;
+    try{for(const [i,f] of files.entries()){if(TOK){const ext=(f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,6)||'bin';sub.files.push({url:await upFile('hw/'+sub.id+'_'+i+'.'+ext,f,f.type),name:f.name,size:f.size,type:f.type});continue}const key='s'+sub.id+'_'+i;await IDB.put(key,f);sub.files.push({key,name:f.name,size:f.size,type:f.type})}}catch(err){if($('#sf .btn.pri'))$('#sf .btn.pri').disabled=false;$('#sErr').textContent='⚠ '+(err&&err.message||'files');return}
     DB.subs.push(sub);saveDB();closeM();toast(t('hwDone'));render();
   });
  },
@@ -953,7 +1049,7 @@ ACT.setup=()=>{
   $('#regF').addEventListener('submit',e=>{e.preventDefault();const L=fv('r4').toLowerCase(),pw=$('#r5').value,err=m=>{$('#rErr').textContent=m};
     if(!fv('r1'))return err(t('first'));if(!okLogin(L))return err(t('badLg'));if(DB.users.some(u=>u!==ME&&u.login.toLowerCase()===L))return err(t('loginTaken'));
     if(!passOK(pw))return err(t('badNew'));if(pw!==$('#r6').value)return err(t('passDiff'));
-    Object.assign(ME,{name:(fv('r1')+' '+fv('r2')).trim(),phone:fv('r3'),login:L,pass:pw});delete ME.setup;saveDB();closeM();render();showCreds([ME])});
+    Object.assign(ME,{name:(fv('r1')+' '+fv('r2')).trim(),phone:fv('r3'),login:L,pass:pw});ME.setup=0;saveDB();closeM();render();showCreds([ME])});
 };
 ACT.syncNow=()=>syncLeads(true);
 after.leads=()=>{$('#lkf')?.addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('zihn-staff-key',$('#lkey').value.trim())}catch(x){}syncLeads(true)})};
@@ -1098,9 +1194,8 @@ function siteContent(){
 }
 async function publishSite(){
   if(!ONLINE){toast(t('pubOff'));return}
-  if(!ownerKey()){toast(t('ownerKey')+'?');location.hash='settings';return}
-  try{const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/save_site_content',{method:'POST',headers:{apikey:CFG.supabaseKey,...(/^eyJ/.test(CFG.supabaseKey)?{Authorization:'Bearer '+CFG.supabaseKey}:{}),'Content-Type':'application/json'},body:JSON.stringify({p_key:ownerKey(),p_data:siteContent()})});
-    const ok=r.ok&&(await r.json())===true;if(!ok)throw new Error(r.ok?'key':'HTTP '+r.status);DB.published=new Date().toISOString();saveDB();toast('✓ '+t('published'));render()}
+  if(!TOK&&!ownerKey()){toast(t('ownerKey')+'?');location.hash='settings';return}
+  try{const ok=TOK?(await rpc('sys_publish',{p_token:TOK,p_data:siteContent()}))===true:(await rpc('save_site_content',{p_key:ownerKey(),p_data:siteContent()}))===true;if(!ok)throw new Error('key');DB.published=new Date().toISOString();saveDB();toast('✓ '+t('published'));render()}
   catch(e){toast('⚠ '+(e.message==='key'?t('ownerKey'):e.message))}
 }
 const ICON_LIST=['tee','hood','cap','cup','bottle','pen','stick','books'];
@@ -1199,15 +1294,17 @@ $('#ovX').addEventListener('click',closeM);
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 addEventListener('hashchange',render);
-$('#logout').addEventListener('click',()=>{ME=null;try{localStorage.removeItem('zihn-sys-me')}catch(e){}location.hash='';render()});
-$('#loginForm').addEventListener('submit',e=>{e.preventDefault();if(login($('#lg').value,$('#lp').value)){$('#lerr').textContent='';location.hash='';render();syncLeads(false)}else $('#lerr').textContent=t('badLogin')});
+$('#logout').addEventListener('click',()=>{if(CLOUD){cloudLogout();return}ME=null;try{localStorage.removeItem('zihn-sys-me')}catch(e){}location.hash='';render()});
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('.btn.pri');
+  if(CLOUD){btn.disabled=true;$('#lerr').textContent='';try{const ok=await cloudLogin($('#lg').value,$('#lp').value);if(!ok){$('#lerr').textContent=t('badLogin');return}location.hash='';render();syncLeads(false)}catch(err){$('#lerr').textContent=t('netOff')+': '+err.message}finally{btn.disabled=false}return}
+  if(login($('#lg').value,$('#lp').value)){$('#lerr').textContent='';location.hash='';render();syncLeads(false)}else $('#lerr').textContent=t('badLogin')});
 
 /* ---------- экран входа ---------- */
 let netOn=false;
 function renderLogin(){
   const pick=r=>DB.users.find(u=>u.role===r&&(r==='student'||r==='parent'?u.demo:true));
   $('#demoBtns').innerHTML=DB.demo?['director','manager','admin','teacher','student','parent'].map(r=>{const u=pick(r);return u?`<button type="button" class="chip" data-demo="${u.id}">${t('r_'+r)} · <span class="num">${esc(u.login)}</span></button>`:''}).join(''):'';
-  $('.demo').hidden=!DB.demo;
+  $('.demo').hidden=!DB.demo||CLOUD;
   if(netOn)return;netOn=true;
   const cv=$('#lnet'),ctx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,N=[];
   const rs=()=>{W=cv.clientWidth;H=cv.clientHeight;const r=Math.min(devicePixelRatio||1,2);cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);N=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))};

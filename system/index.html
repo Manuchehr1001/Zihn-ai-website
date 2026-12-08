@@ -88,6 +88,7 @@ a.logo:hover .tosite,a.logo:focus-visible .tosite{color:var(--lime)}
 .phf{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.phf.big{margin:12px 0 18px;padding:16px;border-radius:14px;background:var(--bg3)}.phf .meta{display:block;color:var(--mute);font-size:13px}
 .lkey{margin-bottom:16px;border-color:color-mix(in srgb,var(--lime) 40%,transparent)}.lkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.lkrow input{flex:1 1 220px;margin:0}
 .lstat{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:14px;color:var(--mute)}.lstat .btn{margin-left:auto}
+.net{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);white-space:nowrap}.net::before{content:'';width:8px;height:8px;border-radius:50%;background:#5ef0b4}.net.sync::before{background:#ffb85c}.net.off::before{background:#ff7a6b}.net.off{color:#ff7a6b}
 .dotg{width:9px;height:9px;border-radius:50%;background:var(--mint,#5ef0b4);box-shadow:0 0 0 4px color-mix(in srgb,#5ef0b4 20%,transparent)}
 .me b{display:block;font-size:14px;line-height:1.2}
 .me span{font-size:12px;color:var(--mute)}
@@ -123,7 +124,7 @@ a.logo:hover .tosite,a.logo:focus-visible .tosite{color:var(--lime)}
     <a class="logo siteLink" href="../"><span>Zihn<sup>ai</sup></span><span class="tosite">← <span data-t="toSite">На сайт</span></span></a>
     <div class="me"><span class="av" id="meAv"></span><div><b id="meName"></b><span id="meRole"></span></div></div>
     <nav class="nav" id="nav"></nav>
-    <div class="bot"><div class="lang"></div><button class="btn sm" id="logout" data-t="logout">Выйти</button></div>
+    <div class="bot"><span class="net" id="net" hidden></span><div class="lang"></div><button class="btn sm" id="logout" data-t="logout">Выйти</button></div>
   </aside>
   <main class="main" id="main"></main>
 </div>
