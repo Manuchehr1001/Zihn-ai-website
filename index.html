@@ -1083,7 +1083,7 @@ $('#leadForm').addEventListener('submit',async e=>{e.preventDefault();
   if(!ONLINE){sentModal(msg);$('#f-msg').value='';return}
   btn.disabled=true;const old=btn.textContent;btn.textContent=t('sending');
   try{
-    const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/leads',{method:'POST',headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},
+    const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/leads',{method:'POST',headers:{apikey:CFG.supabaseKey,...(/^eyJ/.test(CFG.supabaseKey)?{Authorization:'Bearer '+CFG.supabaseKey}:{}),'Content-Type':'application/json',Prefer:'return=minimal'},
       body:JSON.stringify({name,phone,course:c.name.ru,format:fmt.value==='on'?'Онлайн':'Оффлайн',who:age.selectedIndex?'Ребёнок':'Сам',note,lang})});
     if(!r.ok)throw new Error(r.status);
     openModal(`<div class="okbig">✓</div><h3>${t('okH')}</h3><p class="lead">${t('okP').replace('{c}','«'+esc(L(c.name))+'»').replace('{p}',esc(phone))}</p><div class="acts"><button class="btn pri" data-close>${t('done')}</button><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">WhatsApp</a></div>`);
@@ -1108,7 +1108,7 @@ function applySiteContent(d){
   if(Array.isArray(d.jobs))JOBS=d.jobs.map(j=>({h:{ru:j.title,tj:j.titleTj||j.title},p:{ru:j.text,tj:j.textTj||j.text},t:String(j.tags||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>({ru:x,tj:x}))}));
   applyLang();
 }
-if(ONLINE)fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/site_content?id=eq.1&select=data',{headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey}}).then(r=>r.ok?r.json():[]).then(r=>{if(r&&r[0])applySiteContent(r[0].data)}).catch(()=>{});
+if(ONLINE)fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/site_content?id=eq.1&select=data',{headers:{apikey:CFG.supabaseKey,...(/^eyJ/.test(CFG.supabaseKey)?{Authorization:'Bearer '+CFG.supabaseKey}:{})}}).then(r=>r.ok?r.json():[]).then(r=>{if(r&&r[0])applySiteContent(r[0].data)}).catch(()=>{});
 applyLang();
 bindMagnet();
 startNet();

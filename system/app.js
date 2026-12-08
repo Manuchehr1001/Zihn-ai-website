@@ -553,7 +553,7 @@ async function syncLeads(manual){
   if(!ONLINE||!staffKey()||!ME||!STAFF_ROLES.includes(ME.role)||syncing)return null;
   syncing=true;syncErr='';
   try{
-    const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/get_leads',{method:'POST',headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_key:staffKey(),p_after:DB.leadSync||0})});
+    const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/get_leads',{method:'POST',headers:{apikey:CFG.supabaseKey,...(/^eyJ/.test(CFG.supabaseKey)?{Authorization:'Bearer '+CFG.supabaseKey}:{}),'Content-Type':'application/json'},body:JSON.stringify({p_key:staffKey(),p_after:DB.leadSync||0})});
     if(!r.ok)throw new Error('HTTP '+r.status);
     const rows=await r.json();let n=0;
     for(const x of rows){if(DB.leads.some(l=>l.remoteId===x.id))continue;
@@ -1073,7 +1073,7 @@ function siteContent(){
 async function publishSite(){
   if(!ONLINE){toast(t('pubOff'));return}
   if(!ownerKey()){toast(t('ownerKey')+'?');location.hash='settings';return}
-  try{const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/save_site_content',{method:'POST',headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_key:ownerKey(),p_data:siteContent()})});
+  try{const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/save_site_content',{method:'POST',headers:{apikey:CFG.supabaseKey,...(/^eyJ/.test(CFG.supabaseKey)?{Authorization:'Bearer '+CFG.supabaseKey}:{}),'Content-Type':'application/json'},body:JSON.stringify({p_key:ownerKey(),p_data:siteContent()})});
     const ok=r.ok&&(await r.json())===true;if(!ok)throw new Error(r.ok?'key':'HTTP '+r.status);DB.published=new Date().toISOString();saveDB();toast('✓ '+t('published'));render()}
   catch(e){toast('⚠ '+(e.message==='key'?t('ownerKey'):e.message))}
 }
