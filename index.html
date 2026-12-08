@@ -67,7 +67,8 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .menu a:hover{color:var(--ink)}
 .menu a.on{color:#06210f}
 .pill{position:absolute;z-index:0;top:4px;height:40px;border-radius:12px;background:var(--lime);box-shadow:0 0 24px -4px var(--lime);transition:left .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
-@media(max-width:620px){.live,.nav .login{display:none}.bar{gap:10px}}
+@media(max-width:620px){.live{display:none}.bar{gap:8px}.nav .login{padding:9px 14px;font-size:14px}}
+@media(max-width:360px){.nav .lang button{padding:6px 8px}}
 </style>
 <nav class="nav" id="nav">
   <div class="bar">
@@ -1093,6 +1094,7 @@ $('#leadForm').addEventListener('submit',async e=>{e.preventDefault();
 });
 
 /* «Войти»: на GitHub Pages и локально ведёт в папку system/, в превью claude.ai — на страницу системы */
+{/* ссылка на систему работает и без «/» в конце адреса, и с index.html */const lb=$('#loginOpen'),pth=location.pathname;if(/^https?:$/.test(location.protocol))lb.href=location.origin+pth.replace(/\/index\.html$/,'/').replace(/([^/])$/,'$1/')+'system/'}
 if(/claude|anthropic|usercontent/.test(location.hostname)){const lb=$('#loginOpen');lb.href='https://claude.ai/artifact/Y4DpTVMuyeWafJer7k8gJj';lb.target='_blank';lb.rel='noopener'}
 /* контент сайта из системы (онлайн-база): курсы, магазин, новости, вакансии */
 function applySiteContent(d){
