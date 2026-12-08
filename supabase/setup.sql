@@ -74,3 +74,30 @@ end $$;
 drop trigger if exists leads_notify on public.leads;
 create trigger leads_notify after insert on public.leads
   for each row execute function public.notify_lead();
+
+-- =========================================================
+-- 5. Сайт из системы: курсы, книги, мерч, новости, вакансии
+-- =========================================================
+create table if not exists public.site_content (
+  id         int primary key default 1 check (id = 1),
+  data       jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.site_content enable row level security;
+drop policy if exists "site can read content" on public.site_content;
+create policy "site can read content" on public.site_content for select to anon using (true);
+
+-- Ключ публикации (только руководитель). Замените значение:
+insert into public.app_secrets(key,value) values ('owner_key','ПРИДУМАЙТЕ-КЛЮЧ-ПУБЛИКАЦИИ')
+on conflict (key) do nothing;
+
+create or replace function public.save_site_content(p_key text, p_data jsonb)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if p_key is null or p_key <> (select value from public.app_secrets where key = 'owner_key') then return false; end if;
+  insert into public.site_content(id, data, updated_at) values (1, p_data, now())
+  on conflict (id) do update set data = excluded.data, updated_at = now();
+  return true;
+end $$;
+revoke all on function public.save_site_content(text, jsonb) from public;
+grant execute on function public.save_site_content(text, jsonb) to anon;

@@ -580,7 +580,7 @@ footer a:hover{color:var(--lime)}
 {
 /* ===================== ДАННЫЕ ===================== */
 const WA='992907487678';
-const COURSES=[
+let COURSES=[
  {id:'ai',cat:'ai',name:{ru:'Основы ИИ',tj:'Асосҳои зеҳни сунъӣ'},
   desc:{ru:'Промптинг, ИИ-фото в ChatGPT и Gemini, видео в Google Flow, презентации и рекламный контент для бизнеса.',tj:'Промптинг, акс бо ChatGPT ва Gemini, видео бо Google Flow, презентатсия ва контенти рекламавӣ барои бизнес.'},
   dur:{ru:'1 месяц',tj:'1 моҳ'},freq:{ru:'3 раза в неделю',tj:'3 бор дар ҳафта'},len:{ru:'1 ч 15 мин',tj:'1 соату 15 дақ'},
@@ -614,8 +614,8 @@ const COURSES=[
         tj:['Сохтори саҳифа бо HTML','CSS: ранг, шрифт, фосила','Flexbox ва Grid','Мутобиқат ба телефон','Bootstrap','Сайт-визитка','Лоиҳаи ниҳоӣ: сайти худ']},
   on:false}
 ];
-const BOOKS=COURSES.map(c=>({id:'b-'+c.id,kind:'book',img:'assets/book-'+c.id+'.webp',name:{ru:'Книга «'+c.name.ru+'»',tj:'Китоби «'+c.name.tj+'»'},sub:{ru:'Китоби роҳнамо: справочник курса с QR-кодами',tj:'Китоби роҳнамо бо QR-кодҳо'},vars:[{id:'print',ru:'Печатная',tj:'Чопӣ',price:40},{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:40}]})).concat([{id:'b-new',kind:'book',soon:true,icon:'books',name:{ru:'Новые книги',tj:'Китобҳои нав'},sub:{ru:'Готовим книги к следующим курсам',tj:'Барои курсҳои навбатӣ омода мекунем'},vars:[{id:'one',ru:'',tj:'',price:0}]}]);
-const MERCH=[
+let BOOKS=COURSES.map(c=>({id:'b-'+c.id,kind:'book',img:'assets/book-'+c.id+'.webp',name:{ru:'Книга «'+c.name.ru+'»',tj:'Китоби «'+c.name.tj+'»'},sub:{ru:'Китоби роҳнамо: справочник курса с QR-кодами',tj:'Китоби роҳнамо бо QR-кодҳо'},vars:[{id:'print',ru:'Печатная',tj:'Чопӣ',price:40},{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:40}]})).concat([{id:'b-new',kind:'book',soon:true,icon:'books',name:{ru:'Новые книги',tj:'Китобҳои нав'},sub:{ru:'Готовим книги к следующим курсам',tj:'Барои курсҳои навбатӣ омода мекунем'},vars:[{id:'one',ru:'',tj:'',price:0}]}]);
+let MERCH=[
  {id:'note',img:'assets/notebook.webp',name:{ru:'Тетрадь Zihn',tj:'Дафтари Zihn'},sub:{ru:'На кольцах, Student Edition',tj:'Ҳалқадор, Student Edition'},vars:[{id:'one',ru:'1 шт.',tj:'1 дона',price:10}]},
  {id:'tee',soon:true,icon:'tee',name:{ru:'Футболка Zihn',tj:'Футболкаи Zihn'},sub:{ru:'Хлопок, логотип на груди',tj:'Пахта, логотип дар сина'}},
  {id:'hood',soon:true,icon:'hood',name:{ru:'Худи Zihn',tj:'Худии Zihn'},sub:{ru:'Тёплое, тёмно-зелёное',tj:'Гарм, сабзи торик'}},
@@ -625,19 +625,19 @@ const MERCH=[
  {id:'pen',soon:true,icon:'pen',name:{ru:'Ручка Zihn',tj:'Қалами Zihn'},sub:{ru:'С логотипом',tj:'Бо логотип'}},
  {id:'stick',soon:true,icon:'stick',name:{ru:'Стикеры Zihn',tj:'Стикерҳои Zihn'},sub:{ru:'Для ноутбука и телефона',tj:'Барои ноутбук ва телефон'}}
 ].map(p=>({...p,kind:'merch'}));
-const PRODUCTS=[...BOOKS,...MERCH];
+let PRODUCTS=[...BOOKS,...MERCH];
 const STATS=[ /* пример: на этапе 2 значения приходят из системы */
  {v:128,k:'students.active',ru:'учатся сейчас',tj:'ҳоло таҳсил мекунанд',f:.64},
  {v:46,k:'students.graduated',ru:'окончили курс',tj:'курсро хатм карданд',f:.36},
  {v:4,k:'courses.open',ru:'курса набирают',tj:'курс қабул мекунад',f:.4},
  {v:2,k:'tracks',ru:'направления: AI и IT',tj:'самт: AI ва IT',f:1}
 ];
-const NEWS=[
+let NEWS=[
  {d:'2026-12-01',h:{ru:'Zihn AI открывается в Истаравшане',tj:'Zihn AI дар Истаравшан кушода мешавад'},p:{ru:'Первый в городе центр искусственного интеллекта и IT. Следите за датой открытия в Instagram.',tj:'Аввалин маркази зеҳни сунъӣ ва IT дар шаҳр. Санаи кушодашавиро дар Instagram пайгирӣ кунед.'},s:1},
  {d:'2026-12-03',h:{ru:'Новый курс «Программирование с 0»',tj:'Курси нав «Барномасозӣ аз 0»'},p:{ru:'JavaScript с нуля через практику и игры, подходит и школьникам. Продолжение: Front-end Level 1.',tj:'JavaScript аз сифр тавассути амалия ва бозиҳо, барои мактаббачагон ҳам. Идома: Front-end Level 1.'},s:2},
  {d:'2026-12-04',h:{ru:'Запускаем Zihn Club',tj:'Zihn Club оғоз мешавад'},p:{ru:'Клуб для лучших и самых активных студентов: скидки на курсы, бесплатные вебинары и членская карта.',tj:'Клуб барои беҳтарин ва фаъолтарин донишҷӯён: тахфиф, вебинарҳои ройгон ва корти аъзогӣ.'},s:3}
 ];
-const JOBS=[
+let JOBS=[
  {h:{ru:'Преподаватель программирования',tj:'Омӯзгори барномасозӣ'},p:{ru:'Python или JavaScript, умение объяснять просто. Можно без опыта преподавания, если сильный практик.',tj:'Python ё JavaScript, қобилияти содда фаҳмондан. Бе таҷрибаи омӯзгорӣ ҳам мумкин, агар амалкунандаи хуб бошед.'},t:[{ru:'Оффлайн',tj:'Офлайн'},{ru:'Истаравшан',tj:'Истаравшан'},{ru:'Частичная занятость',tj:'Шуғли қисман'}]},
  {h:{ru:'SMM-специалист',tj:'Мутахассиси SMM'},p:{ru:'Ведение Instagram, TikTok и YouTube центра, съёмка Reels, работа с ИИ-инструментами.',tj:'Пешбурди Instagram, TikTok ва YouTube-и марказ, сабти Reels, кор бо асбобҳои зеҳни сунъӣ.'},t:[{ru:'Гибрид',tj:'Омехта'},{ru:'Истаравшан',tj:'Истаравшан'}]}
 ];
@@ -753,7 +753,7 @@ function renderCourses(){
   $('#filters').innerHTML=cats.map(c=>`<button class="chip ${cf.cat===c[0]?'on':''}" data-cat="${c[0]}">${c[1]}</button>`).join('')+'<span style="width:8px"></span>'+fm.map(c=>`<button class="chip ${cf.fmt===c[0]?'on':''}" data-fmt="${c[0]}">${c[1]}</button>`).join('');
   const list=COURSES.filter(c=>(cf.cat==='all'||c.cat===cf.cat||c.cat2===cf.cat)&&(cf.fmt==='off'||c.on));
   $('#cgrid').innerHTML=list.length?list.map(c=>`<article class="course tilt">
-    <div class="top"><span class="tag">${c.cat2?'AI · IT':c.cat.toUpperCase()}</span><span class="tag" style="color:var(--lime)">${t('off')}</span><span class="tag" style="background:var(--lime);color:#06210f">% ${t('promoTag')}</span>${c.on?'':`<span class="tag" style="color:var(--mute)">${t('soon')}</span>`}</div>
+    <div class="top"><span class="tag">${c.cat2?'AI · IT':c.cat.toUpperCase()}</span><span class="tag" style="color:var(--lime)">${t('off')}</span>${c.promo!==false?`<span class="tag" style="background:var(--lime);color:#06210f">% ${t('promoTag')}</span>`:''}${c.on?'':`<span class="tag" style="color:var(--mute)">${t('soon')}</span>`}</div>
     <h3>${L(c.name)}</h3><p class="desc">${L(c.desc)}</p>
     <div class="meta"><div><b>${L(c.dur)}</b><span>${t('dur')}</span></div><div><b>${L(c.freq)}</b><span>${t('freq')}</span></div><div><b>${L(c.len)}</b><span>${t('len')}</span></div></div>
     <p style="font-size:15px"><span style="color:var(--mute)">${t('final')}:</span> ${L(c.final)}</p>
@@ -766,7 +766,7 @@ function openCourse(id){
   openModal(`<span class="tag">${c.cat2?'AI · IT':c.cat.toUpperCase()}</span><h3 style="margin-top:12px">${L(c.name)}</h3><p class="lead">${L(c.who)}</p>
   <div class="meta" style="margin-top:18px"><div><b>${L(c.dur)}</b><span>${t('dur')}</span></div><div><b>${L(c.freq)}</b><span>${t('freq')}</span></div><div><b>${L(c.len)}</b><span>${t('len')}</span></div></div>
   <ol class="prog">${L(c.prog).map(p=>`<li>${p}</li>`).join('')}</ol>
-  <div class="cbook"><img src="assets/book-${c.id}.webp" alt=""><div><span class="tag">${t('bookOfCourse')}</span><b>${L(PRODUCTS.find(p=>p.id==='b-'+c.id).name)}</b><span class="price">${money(40)}</span><button class="btn" data-add="b-${c.id}">+ ${t('toCart')}</button></div></div>
+  ${(bk=>bk?`<div class="cbook">${bk.img?`<img src="${esc(bk.img)}" alt="">`:''}<div><span class="tag">${t('bookOfCourse')}</span><b>${L(bk.name)}</b><span class="price">${money(bk.vars[0].price)}</span><button class="btn" data-add="${bk.id}">+ ${t('toCart')}</button></div></div>`:'')(PRODUCTS.find(p=>p.kind==='book'&&!p.soon&&p.vars&&(p.courseId?p.courseId===c.sysId:p.id==='b-'+c.id)))}
   <div class="acts"><button class="btn pri" data-apply="${c.id}">${t('apply')}</button><a class="btn" href="${wa((lang==='tj'?'Салом! Курси ':'Здравствуйте! Интересует курс ')+'«'+L(c.name)+'»')}" target="_blank" rel="noopener">WhatsApp</a></div>`);
 }
 function applyTo(id){closeModal();$('#f-course').value=id;$('#contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#f-name').focus({preventScroll:true}),600)}
@@ -810,7 +810,8 @@ const ICON={
  books:k=>`<svg viewBox="0 0 200 200"><defs>${G3(k+'a','#2a8a62','#0f4a33','#041a10')}</defs>${[0,1,2].map(i=>`<g transform="translate(${36+i*22} ${30+i*8}) rotate(${-8+i*8} 50 70)"><rect width="84" height="120" rx="6" fill="url(#${k}a)" stroke="#1c4a37"/>${[0,1,2,3,4,5,6].map(j=>`<circle cx="0" cy="${14+j*16}" r="3" fill="none" stroke="#c9d4cf" stroke-width="2"/>`).join('')}<rect x="14" y="70" width="40" height="5" rx="2.5" fill="#c8f53b" opacity="${.4+i*.3}"/>${LOGO(42,44,14)}</g>`).join('')}<text x="150" y="40" font-family="Onest" font-weight="800" font-size="26" fill="#c8f53b">+</text></svg>`
 };
 function prodCard(p){
-  if(p.soon)return `<article class="prod soon tilt"><div class="pic stage"><span class="ring"></span><span class="spark s1"></span><span class="spark s2"></span><div class="obj">${ICON[p.icon](p.id)}</div><span class="shadow"></span><span class="ribbon">${t('soon')}</span></div><div class="b"><h3>${L(p.name)}</h3><p class="sub">${L(p.sub)}</p><div class="prow"><span class="price soonp">${t('soonSub')}</span><a class="btn sm" href="${wa((lang==='tj'?'Салом! Вақте ки ':'Здравствуйте! Сообщите, когда появится ')+L(p.name)+(lang==='tj'?' ба фурӯш мебарояд, хабар диҳед.':'.'))}" target="_blank" rel="noopener">${t('notify')}</a></div></div></article>`;
+  if(!p.soon&&!p.img){const v=p.vars[0];return `<article class="prod tilt"><div class="pic stage"><span class="ring"></span><div class="obj">${(ICON[p.icon]||ICON.books)(p.id)}</div><span class="shadow"></span></div><div class="b"><h3>${L(p.name)}</h3><p class="sub">${L(p.sub)}</p><div class="prow"><span class="price">${money(v.price)}</span><button class="add" data-add="${p.id}" aria-label="${t('toCart')}">+</button></div></div></article>`}
+  if(p.soon)return `<article class="prod soon tilt"><div class="pic stage"><span class="ring"></span><span class="spark s1"></span><span class="spark s2"></span><div class="obj">${(ICON[p.icon]||ICON.books)(p.id)}</div><span class="shadow"></span><span class="ribbon">${t('soon')}</span></div><div class="b"><h3>${L(p.name)}</h3><p class="sub">${L(p.sub)}</p><div class="prow"><span class="price soonp">${t('soonSub')}</span><a class="btn sm" href="${wa((lang==='tj'?'Салом! Вақте ки ':'Здравствуйте! Сообщите, когда появится ')+L(p.name)+(lang==='tj'?' ба фурӯш мебарояд, хабар диҳед.':'.'))}" target="_blank" rel="noopener">${t('notify')}</a></div></div></article>`;
   const v=sel[p.id]||p.vars[0].id,vv=p.vars.find(x=>x.id===v);
   return `<article class="prod tilt ${p.kind==='book'?'isbook':''}"><div class="pic photo"><img src="${p.img}" alt="${esc(L(p.name))}" loading="lazy"></div><div class="b"><h3>${L(p.name)}</h3><p class="sub">${L(p.sub)}</p>${p.vars.length>1?`<div class="vars">${p.vars.map(x=>`<button class="${x.id===v?'on':''}" data-var="${p.id}:${x.id}">${x[lang]}</button>`).join('')}</div>`:''}<div class="prow"><span class="price">${money(vv.price)}</span><button class="add" data-add="${p.id}" aria-label="${t('toCart')}">+</button></div></div></article>`;
 }
@@ -1093,6 +1094,21 @@ $('#leadForm').addEventListener('submit',async e=>{e.preventDefault();
 
 /* «Войти»: на GitHub Pages и локально ведёт в папку system/, в превью claude.ai — на страницу системы */
 if(!/github\.io$|^localhost$|^127\.|^$/.test(location.hostname)){const lb=$('#loginOpen');lb.href='https://claude.ai/artifact/Y4DpTVMuyeWafJer7k8gJj';lb.target='_blank';lb.rel='noopener'}
+/* контент сайта из системы (онлайн-база): курсы, магазин, новости, вакансии */
+function applySiteContent(d){
+  if(!d||!Array.isArray(d.courses))return;
+  const durT=m=>({ru:m===1?'1 месяц':m+(m<5?' месяца':' месяцев'),tj:m+' моҳ'});
+  const frT=n=>({ru:n===1?'1 раз в неделю':n+(n<5?' раза':' раз')+' в неделю',tj:n+' бор дар ҳафта'});
+  const lnT=m=>{const h=Math.floor(m/60),mm=m%60;return {ru:[h?h+' ч':'',mm?mm+' мин':''].filter(Boolean).join(' '),tj:[h?h+' соат':'',mm?mm+' дақ':''].filter(Boolean).join(' ')}};
+  const two=(o,f)=>({ru:o?.ru||'',tj:o?.tj||o?.ru||f||''});
+  COURSES=d.courses.filter(c=>c.show).map(c=>({id:c.key||'c'+c.id,sysId:c.id,cat:c.cat,name:{ru:c.name,tj:c.nameTj||c.name},desc:two(c.desc),dur:durT(c.months||1),freq:frT((c.days||[]).length||1),len:lnT(c.len||75),who:two(c.who),final:two(c.final),prog:{ru:c.prog?.ru||[],tj:(c.prog?.tj||[]).length?c.prog.tj:(c.prog?.ru||[])},on:!!c.online,promo:!!c.promo}));
+  if(Array.isArray(d.shop))PRODUCTS=d.shop.map(p=>{const base={id:'p'+p.id,kind:p.kind,soon:p.status!=='sale',name:two(p.name),sub:two(p.sub),img:p.img||'',icon:p.icon||'books',courseId:p.courseId};if(base.soon)return base;
+    return {...base,vars:p.variants?[{id:'print',ru:'Печатная',tj:'Чопӣ',price:p.price},{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:p.price}]:[{id:'one',ru:'1 шт.',tj:'1 дона',price:p.price}]}});
+  if(Array.isArray(d.news))NEWS=d.news.map((n,i)=>({d:n.date,h:{ru:n.title,tj:n.titleTj||n.title},p:{ru:n.text,tj:n.textTj||n.text},s:i+1}));
+  if(Array.isArray(d.jobs))JOBS=d.jobs.map(j=>({h:{ru:j.title,tj:j.titleTj||j.title},p:{ru:j.text,tj:j.textTj||j.text},t:String(j.tags||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>({ru:x,tj:x}))}));
+  applyLang();
+}
+if(ONLINE)fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/site_content?id=eq.1&select=data',{headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey}}).then(r=>r.ok?r.json():[]).then(r=>{if(r&&r[0])applySiteContent(r[0].data)}).catch(()=>{});
 applyLang();
 bindMagnet();
 startNet();

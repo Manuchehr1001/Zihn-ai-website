@@ -134,6 +134,79 @@ const saveDB=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toas
 const nid=()=>(DB.seq=(DB.seq||1000)+1);
 const byId=(arr,id)=>DB[arr].find(x=>x.id===id);
 const DEMO_PASS='Zihn2026';
+/* ---------- данные по умолчанию: сайт, магазин, шаблоны ---------- */
+const SITE_DEF={
+ 'Основы ИИ':{key:'ai',nameTj:'Асосҳои зеҳни сунъӣ',len:75,days:[1,3,5],
+  desc:{ru:'Промптинг, ИИ-фото в ChatGPT и Gemini, видео в Google Flow, презентации и рекламный контент для бизнеса.',tj:'Промптинг, акс бо ChatGPT ва Gemini, видео бо Google Flow, презентатсия ва контенти рекламавӣ барои бизнес.'},
+  who:{ru:'Для всех, кто хочет зарабатывать на контенте и фрилансе',tj:'Барои ҳамае, ки мехоҳанд бо контент ва фриланс даромад гиранд'},
+  final:{ru:'Свой мини-фильм или мультфильм, созданный ИИ',tj:'Филми хурд ё мултфилми худ бо зеҳни сунъӣ'},
+  prog:{ru:['Что такое ИИ и как он работает','Промптинг: как правильно ставить задачи','ИИ-фото в ChatGPT и Gemini','Видео в Google Flow','Презентации и рекламный контент для бизнеса','Фриланс: как найти первых клиентов','Итоговый проект: свой мини-фильм'],tj:['Зеҳни сунъӣ чист ва чӣ тавр кор мекунад','Промптинг: чӣ тавр дуруст супориш додан','Акс бо ChatGPT ва Gemini','Видео бо Google Flow','Презентатсия ва контенти рекламавӣ барои бизнес','Фриланс: чӣ тавр мизоҷони аввалро ёфтан','Лоиҳаи ниҳоӣ: филми хурди худ']}},
+ 'Вайб Кодинг':{key:'vibe',nameTj:'Вайб Кодинг',len:120,days:[0],
+  desc:{ru:'Создание сайтов с помощью ИИ: Claude Code и Replit. Без долгого изучения кода, сразу к результату.',tj:'Сохтани сайт бо ёрии зеҳни сунъӣ: Claude Code ва Replit. Бе омӯзиши дарози код, рост ба натиҷа.'},
+  who:{ru:'Для тех, кто хочет делать сайты на заказ',tj:'Барои онҳое, ки мехоҳанд барои фармоишгар сайт созанд'},
+  final:{ru:'Свой готовый сайт в портфолио',tj:'Сайти тайёри худ дар портфолио'},
+  prog:{ru:['Как ИИ пишет код','Первый сайт в Replit','Claude Code: проект с нуля','Дизайн, тексты и картинки сайта','Публикация сайта в интернете','Как продавать сайты на фрилансе','Итоговый проект: свой сайт'],tj:['Зеҳни сунъӣ чӣ тавр код менависад','Сайти аввал дар Replit','Claude Code: лоиҳа аз сифр','Дизайн, матн ва расмҳои сайт','Нашри сайт дар интернет','Чӣ тавр дар фриланс сайт фурӯхтан','Лоиҳаи ниҳоӣ: сайти худ']}},
+ 'Программирование с 0':{key:'js',nameTj:'Барномасозӣ аз 0',len:75,days:[2,4,6],
+  desc:{ru:'JavaScript с нуля через практику и игры. Подходит и школьникам. Итоговый проект студент придумывает сам.',tj:'JavaScript аз сифр тавассути амалия ва бозиҳо. Барои мактаббачагон ҳам мувофиқ. Лоиҳаи ниҳоиро донишҷӯ худаш интихоб мекунад.'},
+  who:{ru:'Для новичков и школьников',tj:'Барои навомӯзон ва мактаббачагон'},
+  final:{ru:'Своя программа или игра',tj:'Барнома ё бозии худ'},
+  prog:{ru:['Как думает программист','Переменные и типы данных','Условия и логика','Циклы','Функции','Мини-игры в браузере','Итоговый проект'],tj:['Барномасоз чӣ тавр фикр мекунад','Тағйирёбандаҳо ва навъи маълумот','Шартҳо ва мантиқ','Даврҳо','Функсияҳо','Бозиҳои хурд дар браузер','Лоиҳаи ниҳоӣ']}},
+ 'Front-end Level 1':{key:'fe',nameTj:'Front-end Level 1',len:75,days:[2,4,6],
+  desc:{ru:'HTML, CSS и Bootstrap. Продолжение курса «Программирование с 0»: студенты сами верстают настоящие сайты.',tj:'HTML, CSS ва Bootstrap. Идомаи курси «Барномасозӣ аз 0»: донишҷӯён худашон сайтҳои воқеӣ месозанд.'},
+  who:{ru:'После курса «Программирование с 0»',tj:'Баъд аз курси «Барномасозӣ аз 0»'},
+  final:{ru:'Адаптивный сайт, свёрстанный своими руками',tj:'Сайти мутобиқшаванда, ки бо дасти худ сохта шудааст'},
+  prog:{ru:['Структура страницы на HTML','CSS: цвета, шрифты, отступы','Flexbox и Grid','Адаптивность под телефон','Bootstrap','Сайт-визитка','Итоговый проект: свой сайт'],tj:['Сохтори саҳифа бо HTML','CSS: ранг, шрифт, фосила','Flexbox ва Grid','Мутобиқат ба телефон','Bootstrap','Сайт-визитка','Лоиҳаи ниҳоӣ: сайти худ']}}
+};
+const blankSite=()=>({key:'',nameTj:'',len:75,days:[1,3,5],desc:{ru:'',tj:''},who:{ru:'',tj:''},final:{ru:'',tj:''},prog:{ru:[],tj:[]},online:false,show:true,promo:true});
+function defaultShop(db){
+  const out=[];let i=0;const P=x=>out.push({id:db.seq+=1,...x});
+  db.courses.forEach(c=>{const k=SITE_DEF[c.name]?.key;if(k)P({kind:'book',courseId:c.id,name:{ru:'Книга «'+c.name+'»',tj:'Китоби «'+(SITE_DEF[c.name].nameTj)+'»'},sub:{ru:'Китоби роҳнамо: справочник курса с QR-кодами',tj:'Китоби роҳнамо бо QR-кодҳо'},price:40,status:'sale',variants:true,img:'assets/book-'+k+'.webp'})});
+  P({kind:'book',name:{ru:'Новые книги',tj:'Китобҳои нав'},sub:{ru:'Готовим книги к следующим курсам',tj:'Барои курсҳои навбатӣ омода мекунем'},price:0,status:'soon',icon:'books'});
+  P({kind:'merch',name:{ru:'Тетрадь Zihn',tj:'Дафтари Zihn'},sub:{ru:'На кольцах, Student Edition',tj:'Ҳалқадор, Student Edition'},price:10,status:'sale',img:'assets/notebook.webp'});
+  [['tee','Футболка Zihn','Футболкаи Zihn','Хлопок, логотип на груди','Пахта, логотип дар сина'],['hood','Худи Zihn','Худии Zihn','Тёплое, тёмно-зелёное','Гарм, сабзи торик'],['cap','Кепка Zihn','Кепкаи Zihn','Вышитый логотип','Логотипи гулдӯзӣ'],['cup','Кружка Zihn','Пиёлаи Zihn','Керамика, 350 мл','Сафолӣ, 350 мл'],['bottle','Бутылка Zihn','Шишаи Zihn','Металл, 500 мл','Металлӣ, 500 мл'],['pen','Ручка Zihn','Қалами Zihn','С логотипом','Бо логотип'],['stick','Стикеры Zihn','Стикерҳои Zihn','Для ноутбука и телефона','Барои ноутбук ва телефон']]
+   .forEach(([ic,r,tj,sr,st])=>P({kind:'merch',name:{ru:r,tj},sub:{ru:sr,tj:st},price:0,status:'soon',icon:ic}));
+  return out;
+}
+const MSG_DEF={
+ pay:'Салом, {name}!\nБа шумо хотиррасон мекунем: пардохти курси «{course}» — {sum} то {date}.\nТашаккур! Zihn AI\n\nЗдравствуйте, {name}!\nНапоминаем: оплата курса «{course}» — {sum} до {date}.\nСпасибо! Zihn AI',
+ absent:'Салом, {name}!\n{child} имрӯз ({date}) дар дарси «{course}» ҳозир набуд. Агар савол бошад, ба мо нависед.\nZihn AI\n\nЗдравствуйте, {name}!\n{child} сегодня ({date}) не был(а) на уроке «{course}». Если есть вопросы, напишите нам.\nZihn AI',
+ lesson:'Салом, {name}!\nДарси «{course}» — {date}, соати {time}. Мо шуморо интизорем!\nZihn AI\n\nЗдравствуйте, {name}!\nУрок «{course}» — {date} в {time}. Ждём вас!\nZihn AI'
+};
+function defaultTpl(db){
+  const id=()=>db.seq+=1;
+  return {
+   sched:[['Пн · Ср · Пт · 14:00',[1,3,5],'14:00'],['Пн · Ср · Пт · 16:00',[1,3,5],'16:00'],['Вт · Чт · Сб · 15:00',[2,4,6],'15:00'],['Вт · Чт · Сб · 17:00',[2,4,6],'17:00'],['Вс · 10:00',[0],'10:00']].map(([name,days,time])=>({id:id(),name,days,time})),
+   hw:db.courses.flatMap(c=>(c.cat==='ai'?['Сгенерируйте 3 рекламных фото','Промпт для продающего поста','Мини-видео на 15 секунд']:['Калькулятор на JavaScript','Страница-визитка','Адаптивное меню']).map(title=>({id:id(),courseId:c.id,title,desc:'Выполните задание по материалам урока. Напишите ответ и прикрепите файл или фото результата.',days:5}))),
+   msg:{...MSG_DEF},
+   cert:[{id:id(),name:'Zihn AI · основной',kind:'builtin',score:true}],
+   certDefault:null,minScore:50
+  };
+}
+function migrate(db){
+  if(!db.branches||!db.branches.length){db.branches=[{id:db.seq+=1,name:'Истаравшан',city:'Истаравшан',address:'',phone:'+992 90 748 76 78'}]}
+  const b0=db.branches[0].id;
+  db.groups.forEach(g=>{if(g.branchId==null)g.branchId=b0});
+  db.students.forEach(x=>{if(x.branchId==null){const e=db.enr.find(e=>e.studentId===x.id),g=e&&db.groups.find(g=>g.id===e.groupId);x.branchId=g?g.branchId:b0}});
+  db.exps.forEach(x=>{if(x.branchId==null)x.branchId=b0});
+  db.leads.forEach(x=>{if(x.branchId==null)x.branchId=b0});
+  db.users.forEach(u=>{if(u.branchId==null&&u.role!=='director'){const st=u.studentId&&db.students.find(x=>x.id===u.studentId);u.branchId=st?st.branchId:b0}});
+  db.courses.forEach(c=>{if(!c.site)c.site={...blankSite(),...(SITE_DEF[c.name]||{}),online:false,show:true,promo:!!c.firstPrice}});
+  if(!db.shop)db.shop=defaultShop(db);
+  if(!db.tpl)db.tpl=defaultTpl(db);
+  if(!db.tpl.cert.find(x=>x.id===db.tpl.certDefault))db.tpl.certDefault=db.tpl.cert[0].id;
+  if(!db.certs)db.certs=[];
+  db.news.forEach(n=>{n.titleTj??='';n.textTj??=''});db.jobs.forEach(n=>{n.titleTj??='';n.textTj??='';n.tags??='Оффлайн, Истаравшан'});
+  db.v4=true;
+}
+/* демо: второй филиал, руководитель филиала и выданные сертификаты */
+function demoExtras(){
+  const b2={id:nid(),name:'Худжанд',city:'Худжанд',address:'',phone:''};DB.branches.push(b2);
+  const g5=DB.groups.find(g=>g.name==='VB-01');if(g5){g5.branchId=b2.id;DB.enr.filter(e=>e.groupId===g5.id).forEach(e=>{const st=byId('students',e.studentId);st.branchId=b2.id;DB.users.filter(u=>u.studentId===st.id).forEach(u=>u.branchId=b2.id)})}
+  DB.users.push({id:nid(),login:'shahlo.rahimova',pass:DEMO_PASS,role:'manager',name:'Шахло Рахимова',phone:'+992 92 000 00 05',branchId:b2.id});
+  DB.exps.push({id:nid(),date:addD(TODAY,-6),cat:'rent',amount:1500,note:'Аренда · Худжанд',courseId:null,branchId:b2.id});
+  DB.enr.filter(e=>e.status==='finished').forEach(e=>autoCert(e,true));
+}
+
 
 function seed(){
   let s=20261204;const r=()=>(s=s*16807%2147483647)/2147483647;const pick=a=>a[Math.floor(r()*a.length)];
@@ -225,7 +298,8 @@ function seed(){
   return db;
 }
 const OPEN_PRICES={'Основы ИИ':199,'Вайб Кодинг':149,'Программирование с 0':209,'Front-end Level 1':229};
-function loadDB(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}if(!DB||!DB.users||(DB.demo&&!DB.v3)){DB=seed();DB.v3=true;saveDB();return}
+function loadDB(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}if(!DB||!DB.users||(DB.demo&&!DB.v4)){DB=seed();DB.v3=true;migrate(DB);demoExtras();saveDB();return}
+  if(!DB.v4){migrate(DB);saveDB()}
   if(!DB.v3){DB.courses.forEach(c=>{if(c.firstPrice===undefined&&OPEN_PRICES[c.name]){c.price=250;c.firstPrice=OPEN_PRICES[c.name]}});DB.v3=true;saveDB()}}
 
 /* ================= ВЫЧИСЛЕНИЯ ================= */
@@ -266,16 +340,31 @@ const sumExps=per=>DB.exps.filter(p=>inPeriod(p.date,per)).reduce((a,p)=>a+p.amo
 /* ================= РОЛИ И ПРАВА ================= */
 let ME=null,P={};
 const NAV={
- director:['dash','leads','students','groups','courses','journal','homework','schedule','finance','reports','content','staff','settings'],
- admin:['leads','students','groups','schedule','payments','settings'],
+ director:['dash','branches','leads','students','groups','courses','journal','homework','schedule','finance','reports','certs','content','staff','templates','settings'],
+ manager:['dash','leads','students','groups','journal','homework','schedule','finance','reports','certs','staff','templates','settings'],
+ admin:['leads','students','groups','schedule','payments','certs','settings'],
  teacher:['groups','journal','homework','schedule','settings'],
  student:['me','mygrades','myhw','schedule','settings'],
  parent:['me','mygrades','schedule','settings']};
-const isDir=()=>ME?.role==='director';
-const ICO={reports:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6M9 9h2',dash:'M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z',leads:'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',students:'M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',groups:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',courses:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5',journal:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',homework:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',schedule:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',finance:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',payments:'M2 6h20v12H2zM2 10h20M6 15h4',content:'M3 5h18v14H3zM3 9h18M7 13h5M7 16h8',staff:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4',me:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5',mygrades:'M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9l1.2-6.9-5-4.8 6.9-.9z',myhw:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 15l2 2 4-4'};
+const isOwner=()=>ME?.role==='director';
+const isDir=()=>ME?.role==='director'||ME?.role==='manager';
+const STAFF_ROLES=['director','manager','admin'];
+const ICO={branches:'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h.01M15 11h.01',certs:'M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.5 14l-1.5 8 5-3 5 3-1.5-8',templates:'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',reports:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6M9 9h2',dash:'M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z',leads:'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',students:'M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',groups:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',courses:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5',journal:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',homework:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',schedule:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',finance:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',payments:'M2 6h20v12H2zM2 10h20M6 15h4',content:'M3 5h18v14H3zM3 9h18M7 13h5M7 16h8',staff:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4',me:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5',mygrades:'M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9l1.2-6.9-5-4.8 6.9-.9z',myhw:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 15l2 2 4-4'};
 const navLabel=v=>ME&&ME.role==='teacher'&&v==='groups'?t('n_mygroups'):t('n_'+v);
 function login(l,p){const u=DB.users.find(x=>x.login.toLowerCase()===l.trim().toLowerCase()&&x.pass===p);if(!u)return false;ME=u;try{localStorage.setItem('zihn-sys-me',u.id)}catch(e){}return true}
-function boot(){loadDB();let mid=null;try{mid=+localStorage.getItem('zihn-sys-me')}catch(e){}ME=DB.users.find(u=>u.id===mid)||null;render();setTimeout(()=>syncLeads(false),300)}
+function boot(){loadDB();try{const b=localStorage.getItem('zihn-br');P.br=!b||b==='all'?'all':+b;if(P.br!=='all'&&!DB.branches.some(x=>x.id===P.br))P.br='all'}catch(e){}let mid=null;try{mid=+localStorage.getItem('zihn-sys-me')}catch(e){}ME=DB.users.find(u=>u.id===mid)||null;render();setTimeout(()=>syncLeads(false),300)}
+/* филиал: руководитель выбирает «все» или один; остальные сотрудники видят только свой */
+const curBr=()=>!ME?'all':ME.role==='director'?(P.br||'all'):STAFF_ROLES.includes(ME.role)?(ME.branchId||'all'):'all';
+const brName=id=>DB.branches.find(b=>b.id===id)?.name||'—';
+const newBr=()=>{const b=curBr();return b==='all'?DB.branches[0]?.id:b};
+function scoped(fn){
+  const b=curBr();if(b==='all')return fn();
+  const full=DB,gids=new Set(full.groups.filter(g=>g.branchId===b).map(g=>g.id)),sids=new Set(full.students.filter(s=>s.branchId===b).map(s=>s.id));
+  full.enr.forEach(e=>{if(gids.has(e.groupId))sids.add(e.studentId)});
+  const hw=full.hw.filter(h=>gids.has(h.groupId)),hwids=new Set(hw.map(h=>h.id)),att={};for(const k in full.att)if(gids.has(+k.split('|')[0]))att[k]=full.att[k];
+  DB={...full,groups:full.groups.filter(g=>gids.has(g.id)),students:full.students.filter(s=>sids.has(s.id)),enr:full.enr.filter(e=>gids.has(e.groupId)),pays:full.pays.filter(p=>gids.has(p.groupId)),exps:full.exps.filter(x=>x.branchId===b),leads:full.leads.filter(l=>l.branchId===b),hw,subs:full.subs.filter(x=>hwids.has(x.hwId)),grades:full.grades.filter(g=>gids.has(g.groupId)),att,users:full.users.filter(u=>u.role==='director'||u.branchId===b||(u.studentId&&sids.has(u.studentId))),certs:full.certs.filter(c=>sids.has(c.studentId))};
+  try{return fn()}finally{DB=full}
+}
 function render(){
   document.documentElement.lang=lang==='tj'?'tg':'ru';
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
@@ -285,15 +374,17 @@ function render(){
   const allowed=NAV[ME.role];
   let v=(location.hash||'').slice(1);if(!allowed.includes(v))v=allowed[0];
   $('#meAv').textContent=ME.name.split(' ').map(x=>x[0]).join('').slice(0,2);
-  $('#meName').textContent=ME.name;$('#meRole').textContent=t('r_'+ME.role);
-  const newL=DB.leads.filter(l=>l.status==='new').length,newA=DB.apps.filter(a=>a.status==='new').length;
+  $('#meName').textContent=ME.name;$('#meRole').textContent=t('r_'+ME.role)+(ME.branchId&&STAFF_ROLES.includes(ME.role)?' · '+brName(ME.branchId):'');
+  const newL=scoped(()=>DB.leads.filter(l=>l.status==='new').length),newA=DB.apps.filter(a=>a.status==='new').length;
   $('#nav').innerHTML=allowed.map(k=>`<a href="#${k}" class="${k===v?'on':''}"><svg viewBox="0 0 24 24"><path d="${ICO[k]}"/></svg>${navLabel(k)}${k==='leads'&&newL?`<span class="cnt">${newL}</span>`:''}${k==='content'&&newA?`<span class="cnt">${newA}</span>`:''}</a>`).join('');
   const bar=DB.demo&&isDir()?`<div class="demoBar"><span>${t('demoBar')}</span><a class="btn sm" href="#settings">${t('toSettings')}</a></div>`:'';
-  $('#main').innerHTML=bar+VIEWS[v]();
+  const brBar=STAFF_ROLES.includes(ME.role)?`<div class="gbar"><div class="gsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" placeholder="${t('gSearch')}" autocomplete="off" aria-label="${t('gSearch')}"><kbd>/</kbd><div class="gres" id="gres" hidden></div></div>${ME.role==='director'?`<select id="brSel" class="gsel" aria-label="${t('branch')}"><option value="all">${t('allBranches')}</option>${DB.branches.map(b=>`<option value="${b.id}" ${P.br===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select>`:`<span class="brtag">${esc(brName(ME.branchId))}</span>`}</div>`:'';
+  $('#main').innerHTML=brBar+bar+(v==='branches'?VIEWS[v]():scoped(()=>VIEWS[v]()));
+  bindGbar();
   $('#nav a.on')?.scrollIntoView({inline:'center',block:'nearest'});
   after[v]?.();
 }
-const head=(k,sub,acts='')=>`<div class="top"><div><h1>${navLabel(k)}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="acts">${acts}</div></div>`;
+const head=(k,sub,acts='')=>`<div class="top"><div><h1>${navLabel(k)}${Array.isArray(T.ru['h_'+k])?` <button class="qbtn" data-act="help" data-id="${k}" aria-label="?">?</button>`:''}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="acts">${acts}</div></div>`;
 const kpi=(lbl,val,small='',color='')=>`<div class="kpi"><span>${lbl}</span><b style="${color?'color:'+color:''}">${val}</b>${small?`<small>${small}</small>`:''}</div>`;
 const hbars=(rows,max)=>{max=max||Math.max(1,...rows.map(r=>r.v));return `<div class="hb">${rows.map(r=>`<span>${esc(r.l)}</span><div class="tr"><i style="width:${Math.max(r.v?2:0,r.v/max*100)}%;background:${r.c||COL.mint}"></i></div><span class="v">${r.f??r.v}</span>`).join('')}</div>`};
 const tbl=(heads,rows,cls='stack')=>rows.length?`<div class="tw"><table class="${cls}"><thead><tr>${heads.map(h=>`<th class="${h.r?'r':''}">${h.l??h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:`<div class="tw"><div class="empty">${t('none')}</div></div>`;
@@ -338,7 +429,7 @@ VIEWS.students=()=>{
   const rows=list.sort((a,b)=>a.last.localeCompare(b.last)).map(s=>{const st=stuStatus(s.id),a=attStats(s.id).pct,b=stuBalance(s.id),gs=enrOf(s.id).map(e=>byId('groups',e.groupId)?.name).join(', ');
     return `<tr class="click" data-stu="${s.id}">${td(t('first'),`<b>${esc(stuName(s))}</b>`)}${td(t('phone'),`<span class="num">${esc(s.phone)}</span>`)}${td(t('group'),esc(gs))}${td(t('status'),badge(st))}${td(t('attendance'),pc(a),1)}${td(t('balance'),`<span style="color:${b<0?COL.amber:'inherit'}">${b<0?money(b):b>0?'+'+money(b):'0'}</span>`,1)}</tr>`});
   const cnt=k=>k==='all'?DB.students.length:k==='debt'?DB.students.filter(s=>stuBalance(s.id)<0).length:DB.students.filter(s=>stuStatus(s.id)===k).length;
-  return head('students','',`<button class="btn pri" data-act="newStudent">+ ${t('addStudent')}</button>`)+
+  return head('students','',`<button class="btn pri" data-act="addStudent">+ ${t('addStudent')}</button>`)+
   `<div class="tools"><input id="sq" placeholder="${t('search')}" value="${esc(P.q||'')}" aria-label="${t('search')}"><div class="chips">${['all','active','finished','dropped','debt'].map(k=>`<button class="chip ${f===k?'on':''}" data-sf="${k}">${k==='all'?t('all'):k==='debt'?t('debt'):t('s_'+k)} · ${cnt(k)}</button>`).join('')}</div></div>`+
   tbl([t('fullName'),t('phone'),t('group'),t('status'),{l:t('attendance'),r:1},{l:t('balance'),r:1}],rows);
 };
@@ -377,7 +468,7 @@ VIEWS.journal=()=>{
   const rows=es.map(e=>{const s=byId('students',e.studentId),k=g.id+'|'+d+'|'+e.studentId,v=DB.att[k],here=v==='p'||v==='l',gone=v==='a'||v==='e',gr=DB.grades.find(x=>x.studentId===e.studentId&&x.groupId===g.id&&x.date===d),sb=hw&&DB.subs.find(x=>x.hwId===hw.id&&x.studentId===e.studentId);
     const dis=future||gone?'disabled':'';
     return `<tr class="${gone?'off':''}">${td(t('student'),`<b>${esc(stuName(s))}</b>`)}
-    ${td(t('mark'),`<div class="pa"><button class="p ${here?'on':''}" data-att="${k}" data-v="p" ${future?'disabled':''}>✓ ${t('present')}</button><button class="a ${gone?'on':''}" data-att="${k}" data-v="a" ${future?'disabled':''}>✕ ${t('absent')}</button></div>`)}
+    ${td(t('mark'),`<div class="pa"><button class="p ${here?'on':''}" data-att="${k}" data-v="p" ${future?'disabled':''}>✓ ${t('present')}</button><button class="a ${gone?'on':''}" data-att="${k}" data-v="a" ${future?'disabled':''}>✕ ${t('absent')}</button></div>${gone&&ME.role!=='student'?' '+msgBtn('absent',e.studentId,{course:courseOf(g).name,date:fdy(d)},'✉ '+t('tellParent')):''}`)}
     ${td(t('hwPart')+' / 50',`<div class="sc"><input class="gin" type="number" min="0" max="50" inputmode="numeric" placeholder="—" data-gpart="${e.studentId}:hw" value="${gr?.hw??''}" ${dis} aria-label="${t('hwPart')}">${hw?(sb?`<button class="bd ok" data-hw="${hw.id}">${t('hwGot')} ✓</button>`:`<span class="bd out">${t('hwNo')}</span>`):''}</div>`)}
     ${td(t('actPart')+' / 50',`<input class="gin" type="number" min="0" max="50" inputmode="numeric" placeholder="—" data-gpart="${e.studentId}:act" value="${gr?.act??''}" ${dis} aria-label="${t('actPart')}">`)}
     ${td(t('total')+' / 100',gr&&here?`<b class="tot" style="color:${gcol(gr.value)}">${gr.value}</b>`:'<span style="color:var(--mute)">—</span>',1)}</tr>`});
@@ -417,7 +508,7 @@ VIEWS.schedule=()=>{
 
 /* финансы: руководитель */
 const payTable=per=>tbl([t('date'),t('student'),t('group'),t('method'),{l:t('sum'),r:1},''],DB.pays.filter(p=>inPeriod(p.date,per)).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<tr>${td(t('date'),fd(p.date))}${td(t('student'),esc(stuName(byId('students',p.studentId))))}${td(t('group'),esc(byId('groups',p.groupId)?.name||'—'))}${td(t('method'),t('m_'+p.method))}${td(t('sum'),money(p.amount),1)}${td('',isDir()?editBtns(`data-act="newPay" data-pid="${p.id}"`,`data-del="pays:${p.id}"`):'',1)}</tr>`));
-const debtTable=()=>tbl([t('student'),t('phone'),t('group'),t('due'),{l:t('debt'),r:1}],DB.enr.map(e=>({e,pi:payInfo(e)})).filter(x=>x.pi.state==='over').sort((a,b)=>b.pi.amount-a.pi.amount).map(({e,pi})=>`<tr class="click" data-stu="${e.studentId}">${td(t('student'),`<b>${esc(stuName(byId('students',e.studentId)))}</b>`)}${td(t('phone'),`<span class="num">${esc(byId('students',e.studentId)?.phone||'')}</span>`)}${td(t('group'),esc(pi.g.name))}${td(t('due'),t('overdueSince')+' '+fd(pi.date))}${td(t('debt'),`<span style="color:${COL.amber}">${money(pi.amount)}</span>`,1)}</tr>`));
+const debtTable=()=>tbl([t('student'),t('phone'),t('group'),t('due'),{l:t('debt'),r:1},''],DB.enr.map(e=>({e,pi:payInfo(e)})).filter(x=>x.pi.state==='over').sort((a,b)=>b.pi.amount-a.pi.amount).map(({e,pi})=>`<tr class="click" data-stu="${e.studentId}">${td(t('student'),`<b>${esc(stuName(byId('students',e.studentId)))}</b>`)}${td(t('phone'),`<span class="num">${esc(byId('students',e.studentId)?.phone||'')}</span>`)}${td(t('group'),esc(pi.g.name))}${td(t('due'),t('overdueSince')+' '+fd(pi.date))}${td(t('debt'),`<span style="color:${COL.amber}">${money(pi.amount)}</span>`,1)}${td('',msgBtn('pay',e.studentId,{course:pi.c.name,sum:money(pi.amount),date:fdy(pi.date)}),1)}</tr>`));
 VIEWS.finance=()=>{
   const mk=monthKeys(12).reverse(),per=P.per||ym(TODAY);
   const rev=sumPays(per),exp=sumExps(per);
@@ -451,7 +542,7 @@ const CFG=window.ZIHN_CFG||{},ONLINE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
 const staffKey=()=>{try{return localStorage.getItem('zihn-staff-key')||''}catch(e){return ''}};
 let syncing=false,lastSync=null,syncErr='';
 async function syncLeads(manual){
-  if(!ONLINE||!staffKey()||!ME||!['director','admin'].includes(ME.role)||syncing)return null;
+  if(!ONLINE||!staffKey()||!ME||!STAFF_ROLES.includes(ME.role)||syncing)return null;
   syncing=true;syncErr='';
   try{
     const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/get_leads',{method:'POST',headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_key:staffKey(),p_after:DB.leadSync||0})});
@@ -459,7 +550,7 @@ async function syncLeads(manual){
     const rows=await r.json();let n=0;
     for(const x of rows){if(DB.leads.some(l=>l.remoteId===x.id))continue;
       const c=DB.courses.find(c=>c.name===x.course);
-      DB.leads.push({id:nid(),remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,source:'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · ')});n++;
+      DB.leads.push({id:nid(),remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,branchId:DB.branches[0]?.id,source:'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · ')});n++;
       DB.leadSync=Math.max(DB.leadSync||0,x.id)}
     lastSync=new Date();if(n){saveDB();toast((lang==='tj'?'Аризаҳои нав аз сайт: ':'Новые заявки с сайта: ')+n)}else if(manual)toast(t('syncNone'));
     if(n||manual)render();return n;
@@ -532,13 +623,15 @@ VIEWS.staff=()=>{
 
 VIEWS.settings=()=>`${head('settings',t('setSub'))}<div class="g2"><div class="panel"><h2>${t('myPass')}</h2><form id="myPw" novalidate><label for="cp">${t('curPass')}</label><input id="cp" type="password" required autocomplete="current-password"><label for="np">${t('newPass')}</label><input id="np" type="password" required autocomplete="new-password"><ul class="rules" id="rules">${['len','up','low','dig'].map(k=>`<li data-r="${k}">${t('pr_'+k)}</li>`).join('')}</ul><p class="err" id="pwErr"></p><div class="fa"><button class="btn pri">${t('save')}</button></div></form>
   <h2 style="margin-top:26px">${t('language')}</h2><div class="lang" style="margin-top:12px">${['tj','ru'].map(l=>`<button data-lang="${l}" class="${l===lang?'on':''}">${l.toUpperCase()}</button>`).join('')}</div></div>
-  ${['director','admin'].includes(ME.role)?`<div class="panel"><h2>${t('syncH')}</h2><p class="sub">${ONLINE?t('syncOn'):t('syncOff')}</p>${ONLINE?`<form id="skf"><label for="skey">${t('staffKey')}</label><input id="skey" type="password" autocomplete="off" value="${esc(staffKey())}"><div class="fa"><button class="btn pri">${t('syncNow')}</button></div></form><p class="hint">${lastSync?t('syncLast')+': '+lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}${syncErr?' · ⚠ '+esc(syncErr):''}</p>`:''}</div>`:''}
+  ${isOwner()&&ONLINE?`<div class="panel"><h2>${t('publish')}</h2><form id="okf"><label for="okey">${t('ownerKey')}</label><input id="okey" type="password" autocomplete="off" value="${esc(ownerKey())}"><div class="fa"><button class="btn pri">${t('save')}</button></div></form></div>`:''}
+  ${['director','manager','admin'].includes(ME.role)?`<div class="panel"><h2>${t('syncH')}</h2><p class="sub">${ONLINE?t('syncOn'):t('syncOff')}</p>${ONLINE?`<form id="skf"><label for="skey">${t('staffKey')}</label><input id="skey" type="password" autocomplete="off" value="${esc(staffKey())}"><div class="fa"><button class="btn pri">${t('syncNow')}</button></div></form><p class="hint">${lastSync?t('syncLast')+': '+lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}${syncErr?' · ⚠ '+esc(syncErr):''}</p>`:''}</div>`:''}
   ${isDir()?`<div class="panel"><h2>${t('backup')}</h2><p class="sub">${t('dataNote')}</p><div class="fa"><button class="btn" data-act="export">${t('exportJ')}</button><button class="btn" data-act="copyAll">${t('copyJ')}</button><label class="btn" style="margin:0">${t('importJ')}<input type="file" id="imp" accept=".json" hidden></label></div>
   <h2 style="margin-top:24px">${t('clearAll')}</h2><p class="sub">${t('clearHint')}</p><div class="fa"><button class="btn dan" data-act="clear">${t('clearAll')}</button><button class="btn" data-act="resetDemo">${t('resetDemo')}</button></div></div>`:''}</div>`;
 after.settings=()=>{
   const np=$('#np'),upd=()=>{const r=passRules(np.value);document.querySelectorAll('#rules li').forEach(li=>li.classList.toggle('ok',r[li.dataset.r]))};
   np.addEventListener('input',upd);
   $('#myPw').addEventListener('submit',e=>{e.preventDefault();if($('#cp').value!==ME.pass){$('#pwErr').textContent=t('badCur');return}if(!passOK(np.value)){$('#pwErr').textContent=t('badNew');return}ME.pass=np.value;saveDB();toast(t('saved'));e.target.reset();upd();$('#pwErr').textContent=''});
+  $('#okf')?.addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('zihn-owner-key',$('#okey').value.trim())}catch(x){}toast(t('saved'))});
   $('#skf')?.addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('zihn-staff-key',$('#skey').value.trim())}catch(x){}syncLeads(true)});
   $('#imp')?.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(x=>{try{const d=JSON.parse(x);if(!d.users)throw 0;DB=d;saveDB();toast(t('saved'));render()}catch(err){toast('JSON ✗')}})});
 };
@@ -560,10 +653,11 @@ VIEWS.me=()=>{
   const lessonsP=`<div class="panel"><h2>${t('nextLessons')}</h2><div style="margin-top:12px">${nx.map(x=>`<div class="ses" style="border-left-color:${courseOf(x.g).col}"><b>${WDF[lang][pd(x.d).getDay()]}, ${fd(x.d)} · ${esc(x.g.time)}</b>${esc(courseOf(x.g).name)} · ${esc(x.g.name)}<br><span>${t('room')} ${esc(x.g.room||'—')}</span></div>`).join('')||`<p class="sub">${t('none')}</p>`}</div></div>`;
   const gradesP=`<div class="panel"><h2>${t('recentGrades')}</h2><div style="margin-top:12px">${gr.map(x=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><span>${fd(x.d)} · ${esc(x.l)}</span><b class="num" style="color:${gcol(x.v)}">${x.v}</b></div>`).join('')||`<p class="sub">${t('none')}</p>`}</div></div>`;
   const payP=`<div class="panel"><h2>${t('myPay')}</h2><div style="margin-top:12px">${es.map(payCard).join('')||`<p class="sub">${t('none')}</p>`}</div></div>`;
+  const myCertsP=`<div class="panel"><h2>🎓 ${t('myCerts')}</h2><div style="margin-top:12px">${DB.certs.filter(c=>c.studentId===s.id).map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${esc(byId('courses',c.courseId)?.name||'—')}</b><br><span class="hint">${esc(c.no)} · ${fdy(c.date)}</span></div><button class="btn sm pri" data-act="certView" data-id="${c.id}">${t('print')}</button></div>`).join('')||`<p class="sub">${t('none')}</p>`}</div></div>`;
   const hwP=`<div class="panel"><h2>${t('hwToDo')}</h2><div style="margin-top:12px">${hw.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.h.title)}</b><br><span style="font-size:13px;color:${x.h.due<TODAY?COL.coral:'var(--mute)'}">${t('due')}: ${fd(x.h.due)}</span></div><button class="btn sm pri" data-submit="${x.h.id}">${t('submit')}</button></div>`).join('')||`<p class="sub">${t('none')}</p>`}</div></div>`;
   return `<div class="top"><div><h1>${par?t('childOf')+': '+esc(stuName(s)):t('hello')+', '+esc(s.first)}</h1><p>${act.map(e=>{const g=byId('groups',e.groupId);return esc(courseOf(g).name+' · '+(g?.name||''))}).join(' · ')||'—'}${par?' · '+t('readOnly'):''}</p></div></div>
   <div class="cards">${kpi(t('myAtt'),pc(at.pct),'',at.pct>=85?COL.mint:COL.amber)}${kpi(t('myAbs'),at.a+at.e,'',at.a>3?COL.coral:'')}${kpi(t('myAvg'),avgTxt(avg),'',avg==null?'':gcol(avg))}${payK}</div>
-  <div class="g3">${par?payP+lessonsP+gradesP:lessonsP+hwP+payP}</div>${par?'':`<div class="g2" style="margin-top:14px">${gradesP}</div>`}`;
+  <div class="g3">${par?payP+lessonsP+gradesP:lessonsP+hwP+payP}</div>${par?'':`<div class="g2" style="margin-top:14px">${gradesP}${myCertsP}</div>`}${par&&DB.certs.some(c=>c.studentId===s.id)?`<div class="g2" style="margin-top:14px">${myCertsP}</div>`:''}`;
 };
 VIEWS.mygrades=()=>{
   const sid=ME.studentId;
@@ -592,6 +686,7 @@ function form(title,fields,onSave){
 }
 const inp=(id,l,type='text',v='',req=true,more='')=>`<div><label for="${id}">${l}</label><input id="${id}" type="${type}" value="${esc(v)}" ${req?'required':''} ${more}></div>`;
 const sel=(id,l,o)=>`<div><label for="${id}">${l}</label><select id="${id}">${o}</select></div>`;
+const nextLesson=g=>{for(let i=0;i<14;i++){const d=addD(TODAY,i);if(g.days.includes(pd(d).getDay()))return d}return TODAY};
 const groupOpts=cur=>DB.groups.filter(g=>gEnd(g)>=TODAY||g.id===cur).map(g=>`<option value="${g.id}" ${g.id===cur?'selected':''}>${esc(g.name)} · ${esc(courseOf(g).name)}</option>`).join('');
 function confirmDel(fn){modal(`<h2>${t('confirmDel')}</h2><p class="sub">${t('confirmDelHint')}</p><div class="fa"><button class="btn pri" id="cy">${t('yes')}</button><button class="btn" data-close>${t('cancel')}</button></div>`);$('#cy').addEventListener('click',()=>{fn();saveDB();closeM();toast(t('deleted'));render()})}
 
@@ -631,7 +726,7 @@ const ACT={
       let p=byId('users',s.parentUserId);
       if(pname&&!p){p=newUserFor(pname,'parent',s.parentPhone,{studentId:s.id});s.parentUserId=p.id;return ()=>showCreds([p])}
       if(p){if(pname)p.name=pname;p.phone=s.parentPhone}return}
-    const st={id:nid(),...data,created:TODAY};DB.students.push(st);
+    const st={id:nid(),...data,created:TODAY,branchId:byId('groups',+fv('f6'))?.branchId??newBr()};DB.students.push(st);
     const su=newUserFor(st.first+' '+st.last,'student',st.phone,{studentId:st.id});st.userId=su.id;
     let p=null;if(pname){p=newUserFor(pname,'parent',st.parentPhone,{studentId:st.id});st.parentUserId=p.id}
     if(+fv('f6'))DB.enr.push(withPrices({id:nid(),studentId:st.id,groupId:+fv('f6'),date:TODAY,status:'active'}));
@@ -650,6 +745,8 @@ const ACT={
   <div class="sec"><h3>${t('enrollments')}</h3>${es.map(e=>{const g=byId('groups',e.groupId);if(!g)return '';const pi=payInfo(e);return `<div class="lc" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><div><b>${esc(g.name)} · ${esc(courseOf(g).name)}</b><span class="meta" style="margin:0">${fd(e.date)}${e.endDate?' – '+fd(e.endDate):''}${e.status==='dropped'?' · '+t('st_'+dropStage(e))+(e.reason?' · '+t('why_'+e.reason):''):''} · ${money(enrPaid(e))} / ${money(enrDue(e))}${pi.date&&pi.state!=='closed'?' · '+(pi.state==='over'?t('overdueSince'):t('payUntil'))+' '+fd(pi.date):''}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap">${badge(e.status)}${payBadge(pi)}${e.status==='active'?`<button class="btn sm" data-ef="${e.id}">${t('markFin')}</button><button class="btn sm dan" data-ed="${e.id}">${t('markDrop')}</button>`:`<button class="btn sm" data-er="${e.id}">${t('restore')}</button>`}${isDir()?`<button class="btn sm dan" data-del="enr:${e.id}" aria-label="${t('del')}">×</button>`:''}</div></div>`}).join('')}
   <button class="btn sm" data-act="enrollMore" data-id="${id}">+ ${t('enroll')}</button></div>
   <div class="sec"><h3>${t('payments')}</h3>${pays.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${fd(p.date)} · ${esc(byId('groups',p.groupId)?.name||'')} · ${t('m_'+p.method)}</span><span style="display:flex;gap:8px;align-items:center"><b class="num">${money(p.amount)}</b>${isDir()?editBtns(`data-act="newPay" data-pid="${p.id}"`,`data-del="pays:${p.id}"`):''}</span></div>`).join('')||`<p class="sub">${t('none')}</p>`}<button class="btn sm pri" style="margin-top:10px" data-act="newPay" data-id="${id}">+ ${t('addPay')}</button></div>
+  <div class="sec"><h3>${t('n_certs')}</h3>${DB.certs.filter(c=>c.studentId===id).map(c=>`<div class="lc" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>${esc(byId('courses',c.courseId)?.name||'—')}</b><span class="meta" style="margin:0">${esc(c.no)} · ${fdy(c.date)} · ${c.score}/100</span></div><button class="btn sm pri" data-act="certView" data-id="${c.id}">${t('print')}</button></div>`).join('')||`<p class="sub">${t('none')}</p>`}</div>
+  <div class="sec"><h3>${t('write')}</h3><div class="fa" style="margin:0">${(()=>{const e=es.find(x=>x.status==='active'),g=e&&byId('groups',e.groupId),pi=e&&payInfo(e);return (pi&&pi.amount?msgBtn('pay',id,{course:courseOf(g).name,sum:money(pi.amount),date:fdy(pi.date)},'✉ '+t('m_pay')):'')+(g?msgBtn('lesson',id,{course:courseOf(g).name,date:WDF[lang][pd(nextLesson(g)).getDay()]+', '+fdy(nextLesson(g)),time:g.time},'✉ '+t('m_lesson')):'')})()||`<p class="sub">${t('noPhone')}</p>`}</div></div>
   <div class="sec"><h3>${t('access')}</h3>${[u,pu].filter(Boolean).map(x=>`<div class="lc" style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between"><div><b>${esc(x.name)}</b><span class="meta" style="margin:0">${t('r_'+x.role)} · ${t('login2')}: <span class="num" style="color:var(--ink)">${esc(x.login)}</span>${x.phone?' · '+esc(x.phone):''}</span></div><span class="rowacts"><button class="btn sm wa" data-cred="${x.id}">${t('sendAccess')}</button><button class="btn sm" data-pw="${x.id}">${t('resetPass')}</button></span></div>`).join('')}${pu?'':`<p class="hint">${t('parentAuto')}</p>`}</div>`);
  },
  enrollMore(btn){const id=+btn.dataset.id;form(t('enroll'),sel('f1',t('group'),groupOpts()),()=>{if(!+fv('f1'))return false;DB.enr.push(withPrices({id:nid(),studentId:id,groupId:+fv('f1'),date:TODAY,status:'active'}));return ()=>ACT.stuCard(id)})},
@@ -666,23 +763,31 @@ const ACT={
     if(e){$('#p2').value=e.groupId;if(!ed){const pi=payInfo(e);$('#p3').value=pi.amount||courseOf(byId('groups',e.groupId)).price;$('#pHint').textContent=pi.date?t('pay_'+pi.state)+' · '+(pi.state==='over'?t('overdueSince'):t('payUntil'))+' '+fdy(pi.date):''}}};
   $('#p1').addEventListener('change',fill);fill();
  },
- newExp(btn){const ed=btn?.dataset?.id?byId('exps',+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('addExp')),`<div class="f2">${sel('x1',t('category'),opts(EXP_CATS,ed?.cat||'rent',x=>t('c_'+x)))}${inp('x2',t('sum'),'number',ed?.amount||'',true,'min="1" step="1"')}${inp('x3',t('date'),'date',ed?.date||TODAY)}${sel('x4',t('course'),`<option value="">—</option>`+DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}</div>${inp('x5',t('note'),'text',ed?.note||'',false)}`,()=>{const x={cat:fv('x1'),amount:+fv('x2'),date:fv('x3'),courseId:fv('x4')?+fv('x4'):null,note:fv('x5')};if(ed)Object.assign(ed,x);else DB.exps.push({id:nid(),...x})})},
- newCourse(btn){const ed=btn?.dataset?.id?byId('courses',+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('addCourse')),`<div class="f2">${inp('k1',t('course'),'text',ed?.name||'')}${sel('k2',t('cat'),opts(['ai','it'],ed?.cat||'ai',x=>x.toUpperCase()))}${inp('k3',t('months'),'number',ed?.months||1,true,'min="1" max="24"')}${inp('k4',t('price'),'number',ed?.price??'',true,'min="0" step="1"')}${inp('k6',t('firstPrice'),'number',ed?.firstPrice??'',false,'min="0" step="1"')}${inp('k5',t('color'),'color',ed?.col||'#c8f53b')}</div><p class="hint">${t('firstHint')}</p>`,()=>{const c={name:fv('k1'),cat:fv('k2'),months:+fv('k3'),price:+fv('k4'),firstPrice:fv('k6')?+fv('k6'):null,col:fv('k5')};if(ed)Object.assign(ed,c);else DB.courses.push({id:nid(),...c})})},
+ newExp(btn){const ed=btn?.dataset?.id?byId('exps',+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('addExp')),`<div class="f2">${sel('x1',t('category'),opts(EXP_CATS,ed?.cat||'rent',x=>t('c_'+x)))}${inp('x2',t('sum'),'number',ed?.amount||'',true,'min="1" step="1"')}${inp('x3',t('date'),'date',ed?.date||TODAY)}${sel('x4',t('course'),`<option value="">—</option>`+DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}</div>${inp('x5',t('note'),'text',ed?.note||'',false)}${brField('xb',ed?.branchId)}`,()=>{const x={cat:fv('x1'),amount:+fv('x2'),date:fv('x3'),courseId:fv('x4')?+fv('x4'):null,note:fv('x5'),branchId:brVal('xb',ed?.branchId)};if(ed)Object.assign(ed,x);else DB.exps.push({id:nid(),...x})})},
+ newCourse(btn){const ed=btn?.dataset?.id?byId('courses',+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('addCourse')),`<div class="f2">${inp('k1',t('course'),'text',ed?.name||'')}${sel('k2',t('cat'),opts(['ai','it'],ed?.cat||'ai',x=>x.toUpperCase()))}${inp('k3',t('months'),'number',ed?.months||1,true,'min="1" max="24"')}${inp('k4',t('price'),'number',ed?.price??'',true,'min="0" step="1"')}${inp('k6',t('firstPrice'),'number',ed?.firstPrice??'',false,'min="0" step="1"')}${inp('k5',t('color'),'color',ed?.col||'#c8f53b')}${sel('k7',t('certTpl'),`<option value="">${t('certDef')}</option>`+DB.tpl.cert.map(x=>`<option value="${x.id}" ${x.id===ed?.certTpl?'selected':''}>${esc(x.name)}</option>`).join(''))}</div><p class="hint">${t('firstHint')}</p>`,()=>{const c={name:fv('k1'),cat:fv('k2'),months:+fv('k3'),price:+fv('k4'),firstPrice:fv('k6')?+fv('k6'):null,col:fv('k5'),certTpl:fv('k7')?+fv('k7'):null};if(ed)Object.assign(ed,c);else DB.courses.push({id:nid(),...c,site:{...blankSite(),nameTj:c.name}})})},
  newGroup(btn){
   const ed=btn?.dataset?.id?byId('groups',+btn.dataset.id):null,tch=DB.users.filter(u=>u.role==='teacher');
-  form((ed?t('edit'):'+ '+t('newGroup')),`<div class="f2">${inp('g1',t('name'),'text',ed?.name||'',true,'placeholder="AI-03"')}${sel('g2',t('course'),DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}${sel('g3',t('teacher'),tch.map(u=>`<option value="${u.id}" ${u.id===ed?.teacherId?'selected':''}>${esc(u.name)}</option>`).join(''))}${inp('g4',t('start'),'date',ed?.start||TODAY)}${inp('g5',t('time'),'time',ed?.time||'14:00')}${inp('g6',t('room'),'text',ed?.room||'101',false)}</div><label>${t('days')}</label><div class="chips" id="gdays">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip ${ed?.days.includes(d)?'on':''}" data-gd="${d}">${WD[lang][d]}</button>`).join('')}</div>`,()=>{
+  form((ed?t('edit'):'+ '+t('newGroup')),`<label>${t('fromTpl')}</label><div class="chips" id="gtpl">${DB.tpl.sched.map(x=>`<button type="button" class="chip" data-gt="${x.id}">${esc(x.name)}</button>`).join('')}</div><div class="f2">${inp('g1',t('name'),'text',ed?.name||'',true,'placeholder="AI-03"')}${sel('g2',t('course'),DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}${sel('g3',t('teacher'),tch.map(u=>`<option value="${u.id}" ${u.id===ed?.teacherId?'selected':''}>${esc(u.name)}</option>`).join(''))}${inp('g4',t('start'),'date',ed?.start||TODAY)}${inp('g5',t('time'),'time',ed?.time||'14:00')}${inp('g6',t('room'),'text',ed?.room||'101',false)}</div><label>${t('days')}</label><div class="chips" id="gdays">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip ${ed?.days.includes(d)?'on':''}" data-gd="${d}">${WD[lang][d]}</button>`).join('')}</div>${brField('gb',ed?.branchId)}`,()=>{
     const days=[...document.querySelectorAll('#gdays .chip.on')].map(b=>+b.dataset.gd);if(!days.length){$('#mfErr').textContent=t('days');return false}
-    const g={name:fv('g1'),courseId:+fv('g2'),teacherId:+fv('g3'),start:fv('g4'),time:fv('g5'),room:fv('g6'),days};if(ed)Object.assign(ed,g);else DB.groups.push({id:nid(),...g});
+    const g={name:fv('g1'),courseId:+fv('g2'),teacherId:+fv('g3'),start:fv('g4'),time:fv('g5'),room:fv('g6'),days,branchId:brVal('gb',ed?.branchId)};if(ed)Object.assign(ed,g);else DB.groups.push({id:nid(),...g});
   });
   $('#gdays').addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(b)b.classList.toggle('on')});
+  const setDays=(days,time)=>{document.querySelectorAll('#gdays .chip').forEach(c=>c.classList.toggle('on',days.includes(+c.dataset.gd)));if(time)$('#g5').value=time};
+  $('#gtpl').addEventListener('click',e=>{const b=e.target.closest('[data-gt]');if(!b)return;const x=DB.tpl.sched.find(x=>x.id===+b.dataset.gt);setDays(x.days,x.time);document.querySelectorAll('#gtpl .chip').forEach(c=>c.classList.toggle('on',c===b))});
+  const autoName=()=>{if(ed)return;const c=byId('courses',+fv('g2'));if(!c)return;const pre=(c.site?.key||latin(c.name).slice(0,2)).slice(0,2).toUpperCase();let n=1;while(DB.groups.some(g=>g.name===pre+'-'+pad(n)))n++;$('#g1').value=pre+'-'+pad(n);if(c.site?.days)setDays(c.site.days)};
+  $('#g2').addEventListener('change',autoName);autoName();
  },
  grpCard(id){
   const g=byId('groups',id),c=courseOf(g),es=groupEnr(id),teach=ME.role==='teacher';
   modal(`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:44px"><h2>${esc(g.name)} · ${esc(c.name)}</h2>${isDir()?`<span class="rowacts"><button class="btn sm" data-act="newGroup" data-id="${id}">✎ ${t('edit')}</button><button class="btn sm dan" data-del="groups:${id}">${t('del')}</button></span>`:''}</div><p style="color:var(--mute);margin:0">${g.days.map(d=>WD[lang][d]).join(', ')} · ${esc(g.time)} · ${t('room')} ${esc(g.room||'—')}${teach?'':' · '+esc(byId('users',g.teacherId)?.name||'')} · ${fd(g.start)} – ${fd(gEnd(g))}</p>
   <div class="sec">${tbl([t('student'),t('status'),{l:t('attendance'),r:1},{l:t('avgGrade'),r:1}],es.map(e=>{const s=byId('students',e.studentId);if(!s)return '';return `<tr class="${teach?'':'click'}" ${teach?'':`data-stu="${s.id}"`}>${td(t('student'),`<b>${esc(stuName(s))}</b>`)}${td(t('status'),badge(e.status))}${td(t('attendance'),pc(attStats(s.id,id).pct),1)}${td(t('avgGrade'),avgTxt(avgGrade(s.id,id)),1)}</tr>`}).filter(Boolean))}</div>
-  ${NAV[ME.role].includes('journal')?`<div class="fa"><a class="btn pri" href="#journal" data-jgo="${id}">${t('n_journal')} →</a></div>`:''}`);
+  <div class="fa">${NAV[ME.role].includes('journal')?`<a class="btn pri" href="#journal" data-jgo="${id}">${t('n_journal')} →</a>`:''}${isDir()&&es.some(e=>e.status==='active')?`<button class="btn" data-act="finishGroup" data-id="${id}">🎓 ${t('finishGroup')}</button>`:''}</div>`);
  },
- newHw(){const g=P.hg||myGroups()[0]?.id;form('+ '+t('newHw'),`${sel('h0',t('group'),myGroups().map(x=>`<option value="${x.id}" ${x.id===g?'selected':''}>${esc(x.name)} · ${esc(courseOf(x).name)}</option>`).join(''))}${inp('h1',t('title'))}<label for="h2">${t('desc')}</label><textarea id="h2"></textarea>${inp('h3',t('due'),'date',addD(TODAY,5))}`,()=>{DB.hw.push({id:nid(),groupId:+fv('h0'),title:fv('h1'),desc:fv('h2'),created:TODAY,due:fv('h3')})})},
+ newHw(){const g=P.hg||myGroups()[0]?.id;form('+ '+t('newHw'),`${sel('h0',t('group'),myGroups().map(x=>`<option value="${x.id}" ${x.id===g?'selected':''}>${esc(x.name)} · ${esc(courseOf(x).name)}</option>`).join(''))}<label for="htpl">${t('fromTpl')}</label><select id="htpl"></select>${inp('h1',t('title'))}<label for="h2">${t('desc')}</label><textarea id="h2"></textarea>${inp('h3',t('due'),'date',addD(TODAY,5))}<label class="chk"><input type="checkbox" id="hsave"> ${t('saveTpl')}</label>`,()=>{const gid=+fv('h0');DB.hw.push({id:nid(),groupId:gid,title:fv('h1'),desc:fv('h2'),created:TODAY,due:fv('h3')});if($('#hsave').checked)DB.tpl.hw.push({id:nid(),courseId:byId('groups',gid)?.courseId,title:fv('h1'),desc:fv('h2'),days:Math.max(1,diffD(TODAY,fv('h3')))})});
+  const fillT=()=>{const c=byId('groups',+fv('h0'))?.courseId,list=DB.tpl.hw.filter(x=>x.courseId===c);$('#htpl').innerHTML=`<option value="">— ${t('noTpl')} —</option>`+list.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')};
+  $('#h0').addEventListener('change',fillT);fillT();
+  $('#htpl').addEventListener('change',e=>{const x=DB.tpl.hw.find(x=>x.id===+e.target.value);if(!x)return;$('#h1').value=x.title;$('#h2').value=x.desc;$('#h3').value=addD(TODAY,x.days||5)});
+ },
  hwCard(id){
   const h=byId('hw',id),es=groupEnr(h.groupId).filter(e=>e.status!=='dropped'||DB.subs.some(s=>s.hwId===id&&s.studentId===e.studentId));
   modal(`<h2>${esc(h.title)}</h2><p style="color:var(--mute);margin:0">${esc(h.desc)} · ${t('due')}: ${fd(h.due)}</p><p class="hint">${t('scoreRule')} → ${t('n_journal')}</p><div class="sec">${es.map(e=>{const s=byId('students',e.studentId),sb=DB.subs.find(x=>x.hwId===id&&x.studentId===e.studentId);if(!s)return '';
@@ -710,14 +815,14 @@ const ACT={
   });
  },
  mySub(id){const sb=byId('subs',id),h=byId('hw',sb.hwId);modal(`<h2>${esc(h.title)}</h2><p class="hint">${t('hwDone')}: ${fdy(sb.date)}${sb.grade!=null?' · '+t('checked')+': '+sb.grade+'/100':''}</p>${sb.text?`<div class="sec"><h3>${t('myAnswer')}</h3><p style="overflow-wrap:anywhere">${esc(sb.text)}</p></div>`:''}${sb.files?.length?`<div class="sec"><h3>${t('files')}</h3>${fileTiles(sb.files)}</div>`:''}<div class="fa"><button class="btn" data-close>${t('close')}</button></div>`);hydrateFiles($('#ovB'))},
- newLead(btn){const ed=btn?.dataset?.id?byId('leads',+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('newLead')),`<div class="f2">${inp('l1',t('fullName'),'text',ed?.name||'')}${inp('l2',t('phone'),'tel',ed?.phone||'',true,'placeholder="+992"')}${sel('l3',t('course'),DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}${sel('l4',t('source'),opts(SRC,ed?.source||'insta',x=>t('src_'+x)))}</div>${inp('l5',t('note'),'text',ed?.note||'',false)}`,()=>{const l={name:fv('l1'),phone:fv('l2'),courseId:+fv('l3'),source:fv('l4'),note:fv('l5')};if(ed)Object.assign(ed,l);else DB.leads.push({id:nid(),...l,status:'new',date:TODAY})})},
+ newLead(btn){const ed=btn?.dataset?.id?byId('leads',+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('newLead')),`<div class="f2">${inp('l1',t('fullName'),'text',ed?.name||'')}${inp('l2',t('phone'),'tel',ed?.phone||'',true,'placeholder="+992"')}${sel('l3',t('course'),DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}${sel('l4',t('source'),opts(SRC,ed?.source||'insta',x=>t('src_'+x)))}</div>${inp('l5',t('note'),'text',ed?.note||'',false)}`,()=>{const l={name:fv('l1'),phone:fv('l2'),courseId:+fv('l3'),source:fv('l4'),note:fv('l5')};if(ed)Object.assign(ed,l);else DB.leads.push({id:nid(),...l,status:'new',date:TODAY,branchId:newBr()})})},
  leadToStudent(btn){const l=byId('leads',+btn.dataset.id),[first,...rest]=l.name.split(' ');const g=DB.groups.find(x=>x.courseId===l.courseId&&gEnd(x)>=TODAY);ACT.newStudent(null,{first,last:rest.join(' '),phone:l.phone,source:l.source,groupId:g?.id,leadId:l.id})},
- newContent(btn){const tab=P.ct||'news',ed=btn?.dataset?.id?byId(tab,+btn.dataset.id):null;form((ed?t('edit'):'+ '+(tab==='news'?t('addNews'):t('addJob'))),`${inp('c1',t('title'),'text',ed?.title||'')}<label for="c2">${t('text')}</label><textarea id="c2" required>${esc(ed?.text||'')}</textarea>`,()=>{const x={title:fv('c1'),text:fv('c2')};if(ed)Object.assign(ed,x);else DB[tab].push({id:nid(),date:TODAY,...x})})},
+ newContent(btn){const tab=P.ct==='jobs'?'jobs':'news',ed=btn?.dataset?.id?byId(tab,+btn.dataset.id):null;form((ed?t('edit'):'+ '+(tab==='news'?t('addNews'):t('addJob'))),`<div class="f2">${inp('c1',t('title'),'text',ed?.title||'')}${inp('c3',t('titleTj'),'text',ed?.titleTj||'',false)}<div><label for="c2">${t('text')}</label><textarea id="c2" required>${esc(ed?.text||'')}</textarea></div><div><label for="c4">${t('textTj')}</label><textarea id="c4">${esc(ed?.textTj||'')}</textarea></div></div>${tab==='jobs'?inp('c5',t('tags'),'text',ed?.tags||'Оффлайн, Истаравшан',false):''}`,()=>{const x={title:fv('c1'),text:fv('c2'),titleTj:fv('c3'),textTj:fv('c4')};if(tab==='jobs')x.tags=fv('c5');if(ed)Object.assign(ed,x);else DB[tab].push({id:nid(),date:TODAY,...x})})},
  newUser(btn){
   const ed=btn?.dataset?.id?byId('users',+btn.dataset.id):null;
-  form((ed?t('edit'):'+ '+t('addUser')),`<div class="f2">${inp('u1',t('first'),'text',ed?ed.name.split(' ')[0]:'')}${inp('u6',t('last'),'text',ed?ed.name.split(' ').slice(1).join(' '):'')}${sel('u2',t('role'),opts(['teacher','admin','director'],ed?.role||'teacher',x=>t('r_'+x)))}${inp('u5',t('phone'),'tel',ed?.phone||'',false,'placeholder="+992"')}${inp('u3',t('login'),'text',ed?.login||'',true,'autocomplete="off" autocapitalize="none"')}${ed?'':inp('u4',t('pass'),'text',makePass(),true,'readonly')}</div><p class="hint" id="roleHint" style="color:var(--lime)"></p><p class="hint">${t('loginAuto')} ${ed?'':t('passAuto')}</p>`,()=>{
+  form((ed?t('edit'):'+ '+t('addUser')),`<div class="f2">${inp('u1',t('first'),'text',ed?ed.name.split(' ')[0]:'')}${inp('u6',t('last'),'text',ed?ed.name.split(' ').slice(1).join(' '):'')}${sel('u2',t('role'),opts(isOwner()?['teacher','admin','manager','director']:['teacher','admin'],ed?.role||'teacher',x=>t('r_'+x)))}${inp('u5',t('phone'),'tel',ed?.phone||'',false,'placeholder="+992"')}${inp('u3',t('login'),'text',ed?.login||'',true,'autocomplete="off" autocapitalize="none"')}${ed?'':inp('u4',t('pass'),'text',makePass(),true,'readonly')}</div>${isOwner()&&DB.branches.length>1?sel('ub',t('branch'),DB.branches.map(b=>`<option value="${b.id}" ${b.id===(ed?.branchId??newBr())?'selected':''}>${esc(b.name)}</option>`).join('')):''}<p class="hint" id="roleHint" style="color:var(--lime)"></p><p class="hint">${t('loginAuto')} ${ed?'':t('passAuto')}</p>`,()=>{
     const login=fv('u3').toLowerCase();if(DB.users.some(u=>u.login===login&&u!==ed)){$('#mfErr').textContent=t('loginTaken');return false}
-    const x={name:(fv('u1')+' '+fv('u6')).trim(),role:fv('u2'),phone:fv('u5'),login};
+    const x={name:(fv('u1')+' '+fv('u6')).trim(),role:fv('u2'),phone:fv('u5'),login};x.branchId=x.role==='director'?null:($('#ub')?+fv('ub'):(ed?.branchId??newBr()));
     if(ed){Object.assign(ed,x);return}
     const u={id:nid(),...x,pass:fv('u4')};DB.users.push(u);return ()=>showCreds([u]);
   });
@@ -729,13 +834,14 @@ const ACT={
  allPresent(){const g=byId('groups',P.jg);groupEnr(g.id).filter(e=>e.date<=P.jd&&!(e.status==='dropped'&&e.endDate<P.jd)).forEach(e=>{const k=g.id+'|'+P.jd+'|'+e.studentId;if(!DB.att[k])DB.att[k]='p'});saveDB();render();toast(t('saved'))},
  export(){const blob=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zihn-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove()},
  async copyAll(){try{await navigator.clipboard.writeText(JSON.stringify(DB));toast(t('copied'))}catch(e){toast('✗')}},
- clear(){confirmDel(()=>{DB={seq:2000,demo:false,users:[{id:1,login:'rahbar',pass:DEMO_PASS,role:'director',name:'Руководитель Zihn',phone:''}],courses:DB.courses.map(c=>({...c})),groups:[],students:[],enr:[],att:{},grades:[],hw:[],subs:[],pays:[],exps:[],leads:[],news:DB.news,jobs:DB.jobs,apps:[]};ME=DB.users[0];try{localStorage.setItem('zihn-sys-me',1)}catch(e){}})},
- resetDemo(){DB=seed();saveDB();ME=DB.users.find(u=>u.login==='rahbar');try{localStorage.setItem('zihn-sys-me',ME.id)}catch(e){}render();toast(t('saved'))}
+ clear(){confirmDel(()=>{DB={seq:2000,demo:false,users:[{id:1,login:'rahbar',pass:DEMO_PASS,role:'director',name:'Руководитель Zihn',phone:''}],courses:DB.courses.map(c=>({...c})),groups:[],students:[],enr:[],att:{},grades:[],hw:[],subs:[],pays:[],exps:[],leads:[],news:DB.news,jobs:DB.jobs,apps:[],branches:DB.branches.slice(0,1),shop:DB.shop,tpl:DB.tpl,certs:[]};migrate(DB);ME=DB.users[0];try{localStorage.setItem('zihn-sys-me',1)}catch(e){}})},
+ resetDemo(){DB=seed();DB.v3=true;migrate(DB);demoExtras();saveDB();ME=DB.users.find(u=>u.login==='rahbar');try{localStorage.setItem('zihn-sys-me',ME.id)}catch(e){}render();toast(t('saved'))}
 };
 
 /* удаление: только руководитель */
 function doDelete(kind,id){
   if(!isDir()||!DB[kind])return;
+  if(kind==='certs'){confirmDel(()=>{DB.certs=DB.certs.filter(c=>c.id!==id)});return}
   confirmDel(()=>{
     if(kind==='students'){const s=byId('students',id);if(s)DB.users=DB.users.filter(u=>u.id!==s.userId&&u.id!==s.parentUserId);DB.enr=DB.enr.filter(e=>e.studentId!==id);DB.pays=DB.pays.filter(p=>p.studentId!==id);DB.grades=DB.grades.filter(g=>g.studentId!==id);DB.subs=DB.subs.filter(x=>x.studentId!==id);for(const k in DB.att)if(+k.split('|')[2]===id)delete DB.att[k]}
     if(kind==='groups'){DB.enr=DB.enr.filter(e=>e.groupId!==id);DB.hw=DB.hw.filter(h=>h.groupId!==id);for(const k in DB.att)if(+k.split('|')[0]===id)delete DB.att[k]}
@@ -743,6 +849,245 @@ function doDelete(kind,id){
     DB[kind]=DB[kind].filter(x=>x.id!==id);
   });
 }
+
+/* ================= ТЕКСТЫ НОВЫХ РАЗДЕЛОВ ================= */
+Object.assign(T.ru,{r_manager:'Руководитель филиала',rd_manager:'Свой филиал: всё, кроме сайта и других филиалов',n_branches:'Филиалы',n_certs:'Сертификаты',n_templates:'Шаблоны',
+ gSearch:'Поиск студента: имя, фамилия или телефон',branch:'Филиал',allBranches:'Все филиалы',brSub:'Каждый филиал работает отдельно, а здесь общая картина',addBranch:'Филиал',city:'Город',address:'Адрес',open:'Открыть',staffN:'Сотрудников',groupsN:'Групп',brNotEmpty:'В филиале есть группы или сотрудники. Сначала перенесите их.',
+ fromTpl:'Из шаблона',noTpl:'без шаблона',saveTpl:'Сохранить как шаблон',tplSub:'Готовые заготовки, чтобы не писать всё заново',t_sched:'Расписание',t_hw:'Домашние задания',t_msg:'Сообщения',t_cert:'Сертификаты',addTpl:'Шаблон',tplName:'Название',vars:'Подставляется само',m_pay:'Напоминание об оплате',m_absent:'Пропуск урока (родителю)',m_lesson:'Напоминание об уроке',remind:'Напомнить',tellParent:'Сообщить родителю',write:'Написать',
+ addFind:'Найдите студента в базе',addFindSub:'Если человек уже учился у нас, не регистрируйте заново: найдите и запишите в новую группу.',addNew:'Новый студент',notFound:'Не найден в базе. Нажмите «Новый студент».',enrollHere:'Записать',already:'уже учится в этой группе',studiedAt:'Учился',
+ certsSub:'Выдаются сами, когда студент оканчивает курс с баллом от {n} из 100',issued:'Выданы',notIssued:'Без сертификата',certNo:'Номер',print:'Печать',withScore:'С баллом',noScore:'Без балла',certTpl:'Шаблон сертификата',certDef:'Основной шаблон',certGiven:'Сертификат выдан',certDenied:'Сертификат не выдан: балл {s} меньше {n}',giveAnyway:'Выдать вручную',finishGroup:'Завершить курс для группы',finishGroupQ:'Отметить всех, кто учится, как окончивших? Сертификаты выдадутся тем, у кого балл от {n}.',myCerts:'Мои сертификаты',minScore:'Минимальный балл для сертификата',
+ tplBuiltin:'Встроенный дизайн Zihn',tplImage:'Свой шаблон (картинка)',bgImg:'Картинка шаблона (A4 горизонтально)',fields:'Поля на шаблоне',f_name:'Имя',f_course:'Курс',f_score:'Балл',f_date:'Дата',f_no:'Номер',posX:'X, %',posY:'Y, %',fsize:'Размер',fcolor:'Цвет',preview:'Предпросмотр',setDefault:'Сделать основным',isDefault:'Основной',
+ siteSub:'Всё, что видно на сайте: курсы, книги, мерч, новости и вакансии',s_courses:'Курсы',s_shop:'Книги и мерч',publish:'Опубликовать на сайте',published:'Опубликовано на сайте',pubNever:'Ещё не публиковалось',pubOff:'Онлайн-база не подключена: изменения сохранятся здесь и появятся на сайте после подключения (SETUP.md).',ownerKey:'Ключ публикации',onSite:'На сайте',hidden:'Скрыт',siteEdit:'Страница курса на сайте',nameTj:'Название (тоҷикӣ)',descRu:'Описание (рус.)',descTj:'Описание (тоҷ.)',whoRu:'Для кого (рус.)',whoTj:'Для кого (тоҷ.)',finalRu:'Итоговый проект (рус.)',finalTj:'Итоговый проект (тоҷ.)',progRu:'Программа (рус.), каждый урок с новой строки',progTj:'Программа (тоҷ.), каждый урок с новой строки',lessonMin:'Длина урока, минут',onlineToo:'Есть онлайн-версия',showSite:'Показывать на сайте',promoOn:'Метка «скидка на 1-й месяц»',
+ product:'Товар',kind:'Вид',k_book:'Книга',k_merch:'Мерч',st_sale:'В продаже',st_soon:'Скоро',img:'Фото',imgHint:'PNG или JPG, лучше на прозрачном фоне',variants:'Печатная и электронная версии',nameRu:'Название (рус.)',subRu:'Подпись (рус.)',subTj:'Подпись (тоҷ.)',titleTj:'Заголовок (тоҷ.)',textTj:'Текст (тоҷ.)',tags:'Метки через запятую',
+ helpT:'Как пользоваться',
+ h_students:['Сверху есть поиск: начните писать имя или телефон.','«+ Студент» сначала ищет человека в базе. Нашли — записывайте в группу без новой регистрации.','Нажмите на строку, чтобы открыть карточку: оплаты, баллы, доступ, сообщения.'],
+ h_groups:['«+ Группа»: выберите курс, и система сама предложит название и дни.','Шаблон расписания ставит дни и время одним нажатием.','В карточке группы есть кнопка «Завершить курс»: всем выдаются сертификаты.'],
+ h_journal:['Выберите день урока в ленте сверху.','Отметьте «Был / Не был». Кнопка «Все были» отмечает всех сразу.','Поставьте баллы: ДЗ до 50 и активность до 50. Итог считается сам.'],
+ h_homework:['«+ Задание»: выберите группу и шаблон, текст подставится сам.','Отметьте «Сохранить как шаблон», чтобы использовать задание в следующих группах.'],
+ h_certs:['Сертификат выдаётся сам, когда студента отмечают «Окончил» и его балл от минимального.','Нажмите «Печать», выберите «с баллом» или «без балла».','Свой дизайн сертификата добавляется в разделе «Шаблоны».'],
+ h_templates:['Расписание: готовые дни и время для новых групп.','Домашние задания: библиотека заданий по курсам.','Сообщения: тексты для WhatsApp, имя и сумма подставятся сами.','Сертификаты: основной дизайн и ваши шаблоны.'],
+ h_content:['Измените курс, книгу или товар и нажмите «Сохранить».','Когда всё готово, нажмите «Опубликовать на сайте».'],
+ h_branches:['Выберите филиал вверху, чтобы видеть только его данные.','«Все филиалы» показывает общую картину центра.','Руководителю филиала создайте вход в «Сотрудниках» с ролью «Руководитель филиала».'],
+ h_finance:['«+ Оплата»: выберите студента, сумма подставится сама.','В «Должниках» есть кнопка «Напомнить», она отправляет сообщение в WhatsApp.'],
+ h_leads:['Заявки с сайта приходят сюда сами.','«Записать →» создаёт студента из заявки.']
+});
+Object.assign(T.tj,{r_manager:'Роҳбари филиал',rd_manager:'Филиали худ: ҳама чиз, ғайр аз сайт ва филиалҳои дигар',n_branches:'Филиалҳо',n_certs:'Сертификатҳо',n_templates:'Қолабҳо',
+ gSearch:'Ҷустуҷӯи донишҷӯ: ном, насаб ё телефон',branch:'Филиал',allBranches:'Ҳамаи филиалҳо',brSub:'Ҳар филиал алоҳида кор мекунад, дар ин ҷо манзараи умумӣ',addBranch:'Филиал',city:'Шаҳр',address:'Суроға',open:'Кушодан',staffN:'Кормандон',groupsN:'Гурӯҳҳо',brNotEmpty:'Дар филиал гурӯҳ ё корманд ҳаст. Аввал онҳоро интиқол диҳед.',
+ fromTpl:'Аз қолаб',noTpl:'бе қолаб',saveTpl:'Ҳамчун қолаб нигоҳ доштан',tplSub:'Тайёрҳо, то ҳама чизро аз нав нанависед',t_sched:'Ҷадвал',t_hw:'Вазифаҳои хонагӣ',t_msg:'Паёмҳо',t_cert:'Сертификатҳо',addTpl:'Қолаб',tplName:'Ном',vars:'Худкор гузошта мешавад',m_pay:'Хотиррасонии пардохт',m_absent:'Ғоиб будан (ба волидайн)',m_lesson:'Хотиррасонии дарс',remind:'Хотиррасон кардан',tellParent:'Ба волидайн хабар додан',write:'Навиштан',
+ addFind:'Донишҷӯро дар пойгоҳ ёбед',addFindSub:'Агар шахс аллакай дар мо хонда бошад, аз нав сабт накунед: ёбед ва ба гурӯҳи нав сабт кунед.',addNew:'Донишҷӯи нав',notFound:'Дар пойгоҳ ёфт нашуд. «Донишҷӯи нав»-ро пахш кунед.',enrollHere:'Сабт кардан',already:'аллакай дар ин гурӯҳ мехонад',studiedAt:'Хондааст',
+ certsSub:'Вақте донишҷӯ курсро бо холи аз {n} аз 100 хатм мекунад, худкор дода мешавад',issued:'Дода шуд',notIssued:'Бе сертификат',certNo:'Рақам',print:'Чоп',withScore:'Бо хол',noScore:'Бе хол',certTpl:'Қолаби сертификат',certDef:'Қолаби асосӣ',certGiven:'Сертификат дода шуд',certDenied:'Сертификат дода нашуд: хол {s} аз {n} кам аст',giveAnyway:'Дастӣ додан',finishGroup:'Курсро барои гурӯҳ анҷом додан',finishGroupQ:'Ҳамаи таҳсилкунандагонро хатмкарда қайд кунем? Сертификат ба онҳое дода мешавад, ки холашон аз {n} аст.',myCerts:'Сертификатҳои ман',minScore:'Холи ҳадди ақал барои сертификат',
+ tplBuiltin:'Дизайни дохилии Zihn',tplImage:'Қолаби худ (расм)',bgImg:'Расми қолаб (A4 уфуқӣ)',fields:'Майдонҳо дар қолаб',f_name:'Ном',f_course:'Курс',f_score:'Хол',f_date:'Сана',f_no:'Рақам',posX:'X, %',posY:'Y, %',fsize:'Андоза',fcolor:'Ранг',preview:'Пешнамоиш',setDefault:'Асосӣ кардан',isDefault:'Асосӣ',
+ siteSub:'Ҳар он чи дар сайт дида мешавад: курсҳо, китобҳо, мерч, хабарҳо ва ҷойҳои корӣ',s_courses:'Курсҳо',s_shop:'Китоб ва мерч',publish:'Дар сайт нашр кардан',published:'Дар сайт нашр шуд',pubNever:'Ҳанӯз нашр нашудааст',pubOff:'Пойгоҳи онлайн пайваст нест: тағйирот дар ин ҷо нигоҳ дошта мешавад ва пас аз пайвастшавӣ дар сайт пайдо мешавад (SETUP.md).',ownerKey:'Калиди нашр',onSite:'Дар сайт',hidden:'Пинҳон',siteEdit:'Саҳифаи курс дар сайт',nameTj:'Ном (тоҷикӣ)',descRu:'Тавсиф (рус.)',descTj:'Тавсиф (тоҷ.)',whoRu:'Барои кӣ (рус.)',whoTj:'Барои кӣ (тоҷ.)',finalRu:'Лоиҳаи ниҳоӣ (рус.)',finalTj:'Лоиҳаи ниҳоӣ (тоҷ.)',progRu:'Барнома (рус.), ҳар дарс дар сатри нав',progTj:'Барнома (тоҷ.), ҳар дарс дар сатри нав',lessonMin:'Давомнокии дарс, дақиқа',onlineToo:'Версияи онлайн ҳаст',showSite:'Дар сайт нишон додан',promoOn:'Нишони «тахфиф барои моҳи 1»',
+ product:'Мол',kind:'Намуд',k_book:'Китоб',k_merch:'Мерч',st_sale:'Дар фурӯш',st_soon:'Ба наздикӣ',img:'Акс',imgHint:'PNG ё JPG, беҳтараш бо заминаи шаффоф',variants:'Версияҳои чопӣ ва электронӣ',nameRu:'Ном (рус.)',subRu:'Тавзеҳ (рус.)',subTj:'Тавзеҳ (тоҷ.)',titleTj:'Сарлавҳа (тоҷ.)',textTj:'Матн (тоҷ.)',tags:'Нишонаҳо бо вергул',
+ helpT:'Чӣ тавр истифода бурдан',
+ h_students:['Дар боло ҷустуҷӯ ҳаст: ном ё телефонро нависед.','«+ Донишҷӯ» аввал шахсро дар пойгоҳ меҷӯяд. Ёфтед — бе сабти нав ба гурӯҳ сабт кунед.','Ба сатр пахш кунед, то корт кушода шавад: пардохт, хол, дастрасӣ, паёмҳо.'],
+ h_groups:['«+ Гурӯҳ»: курсро интихоб кунед, система ном ва рӯзҳоро худ пешниҳод мекунад.','Қолаби ҷадвал рӯз ва вақтро бо як пахш мегузорад.','Дар корти гурӯҳ тугмаи «Курсро анҷом додан» ҳаст: ба ҳама сертификат дода мешавад.'],
+ h_journal:['Рӯзи дарсро дар навори боло интихоб кунед.','«Ҳозир / Ғоиб»-ро қайд кунед. «Ҳама ҳозир буданд» ҳамаро якбора қайд мекунад.','Хол гузоред: вазифа то 50 ва фаъолнокӣ то 50. Ҳамагӣ худкор ҳисоб мешавад.'],
+ h_homework:['«+ Вазифа»: гурӯҳ ва қолабро интихоб кунед, матн худ пур мешавад.','«Ҳамчун қолаб нигоҳ доштан»-ро қайд кунед, то вазифаро дар гурӯҳҳои оянда истифода баред.'],
+ h_certs:['Сертификат вақте худкор дода мешавад, ки донишҷӯ «Хатм кард» қайд шавад ва холаш аз ҳадди ақал бошад.','«Чоп»-ро пахш кунед, «бо хол» ё «бе хол»-ро интихоб кунед.','Дизайни худро дар қисми «Қолабҳо» илова кунед.'],
+ h_templates:['Ҷадвал: рӯз ва вақти тайёр барои гурӯҳҳои нав.','Вазифаҳои хонагӣ: китобхонаи вазифаҳо аз рӯи курс.','Паёмҳо: матнҳо барои WhatsApp, ном ва маблағ худ гузошта мешаванд.','Сертификатҳо: дизайни асосӣ ва қолабҳои шумо.'],
+ h_content:['Курс, китоб ё молро тағйир диҳед ва «Нигоҳ доштан»-ро пахш кунед.','Вақте ҳама тайёр шуд, «Дар сайт нашр кардан»-ро пахш кунед.'],
+ h_branches:['Филиалро дар боло интихоб кунед, то танҳо маълумоти онро бинед.','«Ҳамаи филиалҳо» манзараи умумиро нишон медиҳад.','Барои роҳбари филиал дар «Кормандон» бо нақши «Роҳбари филиал» вуруд созед.'],
+ h_finance:['«+ Пардохт»: донишҷӯро интихоб кунед, маблағ худ пур мешавад.','Дар «Қарздорон» тугмаи «Хотиррасон кардан» ҳаст, он ба WhatsApp паём мефиристад.'],
+ h_leads:['Аризаҳо аз сайт ба ин ҷо худ меоянд.','«Сабт кардан →» аз ариза донишҷӯ месозад.']
+});
+
+/* ================= ФИЛИАЛЫ ================= */
+const brField=(id,cur)=>isOwner()&&DB.branches.length>1&&(curBr()==='all'||cur!=null)?sel(id,t('branch'),DB.branches.map(b=>`<option value="${b.id}" ${b.id===(cur??newBr())?'selected':''}>${esc(b.name)}</option>`).join('')):'';
+const brVal=(id,cur)=>$('#'+id)?+fv(id):(cur??newBr());
+VIEWS.branches=()=>{
+  const cur=ym(TODAY);
+  const card=b=>{P.br=b.id;const r=scoped(()=>({act:new Set(DB.enr.filter(e=>e.status==='active').map(e=>e.studentId)).size,groups:DB.groups.filter(g=>gEnd(g)>=TODAY).length,rev:sumPays(cur),exp:sumExps(cur),debt:DB.enr.reduce((a,e)=>a+Math.max(0,enrDue(e)-enrPaid(e)),0),staff:DB.users.filter(u=>['manager','admin','teacher'].includes(u.role)).length}));P.br='all';
+    return `<div class="panel brc"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h2>${esc(b.name)}</h2><p class="sub" style="margin:4px 0 0">${esc([b.city,b.address,b.phone].filter(Boolean).join(' · '))}</p></div>${editBtns(`data-act="newBranch" data-id="${b.id}"`,DB.branches.length>1?`data-delbr="${b.id}"`:'')}</div>
+    <div class="cards" style="margin:14px 0 10px">${kpi(t('active'),r.act)}${kpi(t('groupsN'),r.groups)}${kpi(t('revMonth'),money(r.rev),'',COL.lime)}${kpi(t('profit'),money(r.rev-r.exp),'',r.rev-r.exp>=0?COL.mint:COL.coral)}${kpi(t('debts'),money(r.debt),'',COL.amber)}${kpi(t('staffN'),r.staff)}</div>
+    <button class="btn pri" data-gobr="${b.id}">${t('open')} →</button></div>`};
+  const saved=P.br;const out=head('branches',t('brSub'),`<button class="btn pri" data-act="newBranch">+ ${t('addBranch')}</button>`)+`<div class="g2">${DB.branches.map(card).join('')}</div>`;P.br=saved;return out;
+};
+ACT.newBranch=btn=>{const ed=btn?.dataset?.id?DB.branches.find(b=>b.id===+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('addBranch')),`<div class="f2">${inp('b1',t('name'),'text',ed?.name||'')}${inp('b2',t('city'),'text',ed?.city||'',false)}${inp('b3',t('address'),'text',ed?.address||'',false)}${inp('b4',t('phone'),'tel',ed?.phone||'',false)}</div>`,()=>{const x={name:fv('b1'),city:fv('b2'),address:fv('b3'),phone:fv('b4')};if(ed)Object.assign(ed,x);else DB.branches.push({id:nid(),...x})})};
+
+/* ================= ПОИСК СВЕРХУ ================= */
+function searchStudents(q,all){
+  const s=q.trim().toLowerCase(),dg=s.replace(/\D/g,'');if(s.length<2&&dg.length<3)return [];
+  const list=all?DB.students:scoped(()=>DB.students.slice());
+  return list.filter(x=>(x.first+' '+x.last+' '+(x.patr||'')).toLowerCase().includes(s)||(dg.length>=3&&String(x.phone).replace(/\D/g,'').includes(dg))||byId('users',x.userId)?.login.includes(s)).slice(0,8);
+}
+const stuLine=x=>{const es=enrOf(x.id),last=es[es.length-1],g=last&&byId('groups',last.groupId);return `<b>${esc(stuName(x))}</b><span>${esc(x.phone)} · ${g?esc(g.name+' · '+courseOf(g).name):'—'}${DB.branches.length>1?' · '+esc(brName(x.branchId)):''}</span>`};
+function bindGbar(){
+  const q=$('#gq'),res=$('#gres');if(!q)return;
+  q.addEventListener('input',()=>{const r=searchStudents(q.value,isOwner());res.hidden=!q.value.trim();res.innerHTML=r.length?r.map(x=>`<button class="gr" data-stu="${x.id}">${stuLine(x)}${badge(stuStatus(x.id))}</button>`).join(''):`<p class="sub" style="margin:10px">${t('notFound')}</p>`});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){res.querySelector('.gr')?.click()}if(e.key==='Escape'){q.value='';res.hidden=true}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.gsearch'))res.hidden=true},{once:true});
+  $('#brSel')?.addEventListener('change',e=>{P.br=e.target.value==='all'?'all':+e.target.value;try{localStorage.setItem('zihn-br',P.br)}catch(x){}render()});
+}
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,textarea,select')&&$('#gq')){e.preventDefault();$('#gq').focus()}});
+
+/* ================= «+ СТУДЕНТ»: СНАЧАЛА ПОИСК В БАЗЕ ================= */
+ACT.addStudent=()=>{
+  modal(`<h2>+ ${t('addStudent')}</h2><p class="sub">${t('addFindSub')}</p><div class="gsearch big"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="aq" placeholder="${t('gSearch')}" autocomplete="off"></div><div id="ares" class="ares"></div><div class="fa"><button class="btn pri" id="anew">+ ${t('addNew')}</button><button class="btn" data-close>${t('cancel')}</button></div>`);
+  const q=$('#aq'),draw=()=>{const r=searchStudents(q.value,true);$('#ares').innerHTML=q.value.trim()?(r.length?r.map(x=>`<div class="ar">${stuLine(x).replace('<b>','<div><b>').replace(/<\/span>$/,'</span></div>')}<button class="btn sm pri" data-enrx="${x.id}">${t('enrollHere')} →</button></div>`).join(''):`<p class="sub">${t('notFound')}</p>`):''};
+  q.addEventListener('input',draw);
+  $('#anew').addEventListener('click',()=>{const [first,...rest]=q.value.trim().split(/\s+/);const isPhone=/\d{5,}/.test(q.value);ACT.newStudent(null,isPhone?{phone:q.value.trim()}:{first:first||'',last:rest.join(' ')})});
+};
+ACT.enrollExisting=sid=>{const s=byId('students',sid);form(t('enroll')+': '+esc(stuName(s)),sel('f1',t('group'),scoped(()=>groupOpts())),()=>{const gid=+fv('f1');if(!gid)return false;if(DB.enr.some(e=>e.studentId===sid&&e.groupId===gid&&e.status==='active')){$('#mfErr').textContent=t('already');return false}DB.enr.push(withPrices({id:nid(),studentId:sid,groupId:gid,date:TODAY,status:'active'}));return ()=>ACT.stuCard(sid)})};
+
+/* ================= СООБЩЕНИЯ ПО ШАБЛОНУ ================= */
+const fillMsg=(tpl,v)=>String(tpl||'').replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);
+const waTo=(phone,text)=>{const d=phoneDigits(phone);return d?`https://wa.me/${d}?text=${encodeURIComponent(text)}`:''};
+function msgFor(kind,sid,extra={}){
+  const s=byId('students',sid),pu=byId('users',s?.parentUserId),toParent=kind==='absent'||!!pu?.phone&&kind!=='lesson';
+  const name=toParent&&pu?pu.name:stuName(s),phone=toParent&&s?.parentPhone?s.parentPhone:s?.phone;
+  return {phone,text:fillMsg(DB.tpl.msg[kind],{name,child:stuName(s),...extra})};
+}
+const msgBtn=(kind,sid,extra,label)=>{const m=msgFor(kind,sid,extra),h=waTo(m.phone,m.text);return h?`<a class="btn sm wa" href="${h}" target="_blank" rel="noopener">${label||t('remind')}</a>`:''};
+
+/* ================= СЕРТИФИКАТЫ ================= */
+const minScore=()=>DB.tpl?.minScore??50;
+function autoCert(e,silent){
+  if(DB.certs.some(c=>c.enrId===e.id))return 'had';
+  const sc=avgGrade(e.studentId,e.groupId);
+  if(sc==null||sc<minScore()){if(!silent)toast(t('certDenied').replace('{s}',sc??'—').replace('{n}',minScore()));return null}
+  issueCert(e,sc);if(!silent)toast(t('certGiven'));return true;
+}
+function issueCert(e,sc){
+  const g=byId('groups',e.groupId),y=(e.endDate||TODAY).slice(0,4),n=DB.certs.filter(c=>c.no.includes('-'+y+'-')).length+1;
+  const c={id:nid(),no:'ZIHN-'+y+'-'+String(n).padStart(4,'0'),studentId:e.studentId,enrId:e.id,groupId:e.groupId,courseId:g?.courseId,date:e.endDate||TODAY,score:sc??avgGrade(e.studentId,e.groupId),start:e.date};DB.certs.push(c);return c;
+}
+function finishEnr(en){en.status='finished';en.endDate=TODAY;autoCert(en,false)}
+const certTplFor=c=>{if(c._tpl)return DB.tpl.cert.find(x=>x.id===c._tpl)||DB.tpl.cert[0];const co=byId('courses',c.courseId);return DB.tpl.cert.find(x=>x.id===co?.certTpl)||DB.tpl.cert.find(x=>x.id===DB.tpl.certDefault)||DB.tpl.cert[0]};
+function certData(c){const s=byId('students',c.studentId),co=byId('courses',c.courseId)||{name:'—',months:1},d=pd(c.date);return {name:stuName(s),courseRu:co.name,courseTj:co.site?.nameTj||co.name,months:co.months,no:c.no,date:pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear(),period:c.start?fd(c.start)+' – '+fdy(c.date):fdy(c.date),score:c.score}}
+function certHTML(c,withScore){
+  const tp=certTplFor(c),x=certData(c);
+  if(tp.kind==='image'){
+    const f=tp.fields||{},span=(k,v)=>f[k]&&f[k].on!==false?`<span style="left:${f[k].x}%;top:${f[k].y}%;font-size:${f[k].size}cqw;color:${esc(f[k].color||'#111')}">${esc(v)}</span>`:'';
+    return `<div class="cert img" style="background-image:url('${tp.bg}')">${span('name',x.name)}${span('course',x.courseTj+' · '+x.courseRu)}${withScore?span('score',x.score+'/100'):''}${span('date',x.date)}${span('no','№ '+x.no)}</div>`;
+  }
+  const mt=x.months===1?'1 моҳ · 1 месяц':x.months+' моҳ · '+x.months+(x.months<5?' месяца':' месяцев');
+  return `<div class="cert bi"><div class="cfr"><div class="ccorner a"></div><div class="ccorner b"></div>
+   <div class="ctop"><div class="clogo">Zihn<sup>ai</sup></div><div class="cno">№ ${esc(x.no)}</div></div>
+   <div class="cttl">СЕРТИФИКАТ</div><div class="csub">Ин сертификат тасдиқ мекунад, ки · Настоящим подтверждается, что</div>
+   <div class="cname">${esc(x.name)}</div>
+   <div class="ctext">курси «${esc(x.courseTj)}»-ро бомуваффақият хатм кард<span>успешно окончил(а) курс «${esc(x.courseRu)}»</span></div>
+   <div class="cmeta"><div><b>${mt}</b><span>Давомнокӣ · Длительность</span></div><div><b>${esc(x.period)}</b><span>Давраи таҳсил · Период обучения</span></div>${withScore?`<div><b>${x.score}/100</b><span>Хол · Итоговый балл</span></div>`:''}</div>
+   <div class="cfoot"><div class="csign"><i></i>Роҳбари марказ · Руководитель центра</div><div class="cseal"><b>Zihn AI</b><span>INTELLIGENCE · EDUCATION · TECHNOLOGY</span></div><div class="csign r"><i></i>${x.date}<br>Сана · Дата</div></div>
+  </div></div>`;
+}
+function printCert(id,withScore){
+  const c=byId('certs',id);let pa=$('#printArea');if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.appendChild(pa)}
+  pa.innerHTML=certHTML(c,withScore);document.body.classList.add('pcert');const old=document.title;document.title=c.no+' '+certData(c).name;
+  setTimeout(()=>{try{window.print()}catch(e){toast(rt('pdfHint'))}setTimeout(()=>{document.body.classList.remove('pcert');document.title=old},600)},300);
+}
+ACT.certView=btn=>{const c=byId('certs',+btn.dataset.id);let ws=c.showScore??certTplFor(c).score??true;
+  const draw=()=>{$('#cprev').innerHTML=certHTML(c,ws);document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',(b.dataset.cs==='1')===ws))};
+  modal(`<h2>${esc(certData(c).name)} · ${esc(c.no)}</h2><div class="chips" style="margin:8px 0 12px"><button class="chip" data-cs="1">${t('withScore')}</button><button class="chip" data-cs="0">${t('noScore')}</button></div><div id="cprev" class="cprev"></div><div class="fa"><button class="btn pri" id="cprint">🖨 ${t('print')} / PDF</button>${isDir()?`<button class="btn dan" data-del="certs:${c.id}">${t('del')}</button>`:''}</div>`);
+  draw();$('#ovB').addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(b){ws=b.dataset.cs==='1';c.showScore=ws;saveDB();draw()}});
+  $('#cprint').addEventListener('click',()=>printCert(c.id,ws));
+};
+VIEWS.certs=()=>{
+  const tab=P.cert||'given',q=(P.cq||'').toLowerCase();
+  const given=DB.certs.slice().sort((a,b)=>b.date.localeCompare(a.date)).filter(c=>!q||stuName(byId('students',c.studentId)).toLowerCase().includes(q)||c.no.toLowerCase().includes(q));
+  const denied=DB.enr.filter(e=>e.status==='finished'&&!DB.certs.some(c=>c.enrId===e.id));
+  return head('certs',t('certsSub').replace('{n}',minScore()))+
+  `<div class="tools"><div class="chips">${[['given',t('issued')+' · '+DB.certs.length],['no',t('notIssued')+' · '+denied.length]].map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-certtab="${k}">${l}</button>`).join('')}</div>${tab==='given'?`<input id="cq" placeholder="${t('gSearch')}" value="${esc(P.cq||'')}">`:''}</div>`+
+  (tab==='given'?tbl([t('certNo'),t('fullName'),t('course'),t('group'),{l:t('grade'),r:1},t('date'),''],given.map(c=>`<tr>${td(t('certNo'),`<span class="num">${esc(c.no)}</span>`)}${td(t('fullName'),`<b>${esc(stuName(byId('students',c.studentId)))}</b>`)}${td(t('course'),esc(byId('courses',c.courseId)?.name||'—'))}${td(t('group'),esc(byId('groups',c.groupId)?.name||'—'))}${td(t('grade'),`<b style="color:${gcol(c.score)}">${c.score}</b>`,1)}${td(t('date'),fdy(c.date))}${td('',`<button class="btn sm pri" data-act="certView" data-id="${c.id}">${t('print')}</button>`,1)}</tr>`))
+   :tbl([t('fullName'),t('course'),{l:t('grade'),r:1},t('date'),''],denied.map(e=>{const sc=avgGrade(e.studentId,e.groupId);return `<tr>${td(t('fullName'),`<b>${esc(stuName(byId('students',e.studentId)))}</b>`)}${td(t('course'),esc(courseOf(byId('groups',e.groupId)).name))}${td(t('grade'),`<b style="color:${sc==null?'inherit':gcol(sc)}">${sc??'—'}</b>`,1)}${td(t('date'),fdy(e.endDate))}${td('',isDir()?`<button class="btn sm" data-certforce="${e.id}">${t('giveAnyway')}</button>`:'',1)}</tr>`})));
+};
+after.certs=()=>{const q=$('#cq');if(q)q.addEventListener('input',()=>{P.cq=q.value;const p=q.selectionStart;render();const n=$('#cq');n.focus();n.setSelectionRange(p,p)})};
+ACT.finishGroup=btn=>{const gid=+btn.dataset.id;modal(`<h2>${t('finishGroup')}</h2><p class="sub">${t('finishGroupQ').replace('{n}',minScore())}</p><div class="fa"><button class="btn pri" id="fgy">✓ ${t('finishGroup')}</button><button class="btn" data-close>${t('cancel')}</button></div>`);
+  $('#fgy').addEventListener('click',()=>{let ok=0,no=0;groupEnr(gid).filter(e=>e.status==='active').forEach(e=>{e.status='finished';e.endDate=TODAY;autoCert(e,true)?ok++:no++});saveDB();closeM();render();toast(`✓ ${t('certGiven')}: ${ok} · ${t('notIssued')}: ${no}`)})};
+
+/* ================= ШАБЛОНЫ ================= */
+VIEWS.templates=()=>{
+  const tab=P.tt||'sched',T2=DB.tpl;
+  const tabs=`<div class="chips" style="margin-bottom:14px">${['sched','hw','msg','cert'].map(k=>`<button class="chip ${tab===k?'on':''}" data-tt="${k}">${t('t_'+k)}</button>`).join('')}</div>`;
+  let body='';
+  if(tab==='sched')body=`<div class="top" style="margin:0 0 10px"><p>${t('t_sched')}</p><button class="btn pri" data-act="tplSched">+ ${t('addTpl')}</button></div>`+tbl([t('tplName'),t('days'),t('time'),''],T2.sched.map(x=>`<tr>${td(t('tplName'),`<b>${esc(x.name)}</b>`)}${td(t('days'),x.days.map(d=>WD[lang][d]).join(', '))}${td(t('time'),`<span class="num">${esc(x.time)}</span>`)}${td('',editBtns(`data-act="tplSched" data-id="${x.id}"`,`data-deltpl="sched:${x.id}"`),1)}</tr>`));
+  if(tab==='hw')body=`<div class="top" style="margin:0 0 10px"><p>${t('t_hw')}</p><button class="btn pri" data-act="tplHw">+ ${t('addTpl')}</button></div>`+tbl([t('course'),t('title'),t('due'),''],T2.hw.map(x=>`<tr>${td(t('course'),esc(byId('courses',x.courseId)?.name||'—'))}${td(t('title'),`<b>${esc(x.title)}</b><br><span class="hint">${esc(x.desc)}</span>`)}${td(t('due'),'+'+(x.days||5))}${td('',editBtns(`data-act="tplHw" data-id="${x.id}"`,`data-deltpl="hw:${x.id}"`),1)}</tr>`));
+  if(tab==='msg')body=`<form id="msgf">${['pay','lesson','absent'].map(k=>`<div class="panel" style="margin-bottom:12px"><h3>${t('m_'+k)}</h3><p class="hint">${t('vars')}: {name} {child} {course} {sum} {date} {time}</p><textarea id="m_${k}" rows="8">${esc(T2.msg[k])}</textarea></div>`).join('')}<div class="fa"><button class="btn pri">${t('save')}</button></div></form>`;
+  if(tab==='cert')body=`<div class="top" style="margin:0 0 10px"><div><p>${t('t_cert')}</p></div><button class="btn pri" data-act="tplCert">+ ${t('tplImage')}</button></div>
+    <div class="panel" style="margin-bottom:12px"><form id="minf" class="tools" style="margin:0;align-items:end"><label style="margin:0;flex:1 1 220px">${t('minScore')}<input id="mins" type="number" min="0" max="100" value="${minScore()}"></label><button class="btn pri">${t('save')}</button></form></div>
+    <div class="gcards">${T2.cert.map(x=>`<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${esc(x.name)}</b>${x.id===T2.certDefault?`<span class="bd ok">${t('isDefault')}</span>`:`<button class="btn sm" data-certdef="${x.id}">${t('setDefault')}</button>`}</div><div class="cprev sm" style="margin:12px 0">${certHTML({id:0,no:'ZIHN-2026-0001',studentId:DB.students[0]?.id,courseId:DB.courses[0]?.id,groupId:null,date:TODAY,start:addD(TODAY,-30),score:87,_tpl:x.id},true)}</div><p class="hint">${x.kind==='builtin'?t('tplBuiltin'):t('tplImage')}</p>${x.kind==='image'?editBtns(`data-act="tplCert" data-id="${x.id}"`,`data-deltpl="cert:${x.id}"`):''}</div>`).join('')}</div>`;
+  return head('templates',t('tplSub'))+tabs+body;
+};
+/* предпросмотр конкретного шаблона */
+const _certTplFor=certTplFor;
+after.templates=()=>{
+  $('#msgf')?.addEventListener('submit',e=>{e.preventDefault();['pay','lesson','absent'].forEach(k=>DB.tpl.msg[k]=$('#m_'+k).value);saveDB();toast(t('saved'))});
+  $('#minf')?.addEventListener('submit',e=>{e.preventDefault();DB.tpl.minScore=Math.max(0,Math.min(100,+$('#mins').value||50));saveDB();toast(t('saved'));render()});
+};
+ACT.tplSched=btn=>{const ed=btn?.dataset?.id?DB.tpl.sched.find(x=>x.id===+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('addTpl')),`${inp('s1',t('tplName'),'text',ed?.name||'',true,'placeholder="Пн · Ср · Пт · 14:00"')}${inp('s2',t('time'),'time',ed?.time||'14:00')}<label>${t('days')}</label><div class="chips" id="sdays">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip ${ed?.days.includes(d)?'on':''}" data-gd="${d}">${WD[lang][d]}</button>`).join('')}</div>`,()=>{const days=[...document.querySelectorAll('#sdays .chip.on')].map(b=>+b.dataset.gd);if(!days.length)return false;const x={name:fv('s1'),time:fv('s2'),days};if(ed)Object.assign(ed,x);else DB.tpl.sched.push({id:nid(),...x})});$('#sdays').addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(b)b.classList.toggle('on')})};
+ACT.tplHw=btn=>{const ed=btn?.dataset?.id?DB.tpl.hw.find(x=>x.id===+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('addTpl')),`${sel('w0',t('course'),DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}${inp('w1',t('title'),'text',ed?.title||'')}<label for="w2">${t('desc')}</label><textarea id="w2">${esc(ed?.desc||'')}</textarea>${inp('w3',t('due')+' (+дней)','number',ed?.days||5,true,'min="1" max="60"')}`,()=>{const x={courseId:+fv('w0'),title:fv('w1'),desc:fv('w2'),days:+fv('w3')||5};if(ed)Object.assign(ed,x);else DB.tpl.hw.push({id:nid(),...x})})};
+const toDataURL=(file,max,q=.86,type='image/webp')=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL(type,q))};img.onerror=rej;img.src=URL.createObjectURL(file)});
+ACT.tplCert=btn=>{
+  const ed=btn?.dataset?.id?DB.tpl.cert.find(x=>x.id===+btn.dataset.id):null;
+  const F=JSON.parse(JSON.stringify(ed?.fields||{name:{x:50,y:46,size:4.2,color:'#0f4a33'},course:{x:50,y:58,size:2.2,color:'#222222'},score:{x:50,y:66,size:1.8,color:'#222222'},date:{x:22,y:86,size:1.4,color:'#222222'},no:{x:78,y:86,size:1.3,color:'#555555'}}));let bg=ed?.bg||'';
+  const row=k=>`<tr><td><b>${t('f_'+k)}</b></td>${['x','y','size'].map(p=>`<td><input class="gin" type="number" step="${p==='size'?0.1:1}" data-cf="${k}:${p}" value="${F[k][p]}"></td>`).join('')}<td><input type="color" data-cf="${k}:color" value="${F[k].color}" style="width:52px;padding:2px"></td></tr>`;
+  modal(`<h2>${ed?t('edit'):'+ '+t('tplImage')}</h2>${inp('ct1',t('tplName'),'text',ed?.name||'')}<label class="chk"><input type="checkbox" id="ct2" ${ed?.score!==false?'checked':''}> ${t('withScore')}</label>
+   <label for="ctimg">${t('bgImg')}</label><input type="file" id="ctimg" accept="image/*">
+   <h3 style="margin:14px 0 6px">${t('fields')}</h3><div class="tw"><table><thead><tr><th></th><th>${t('posX')}</th><th>${t('posY')}</th><th>${t('fsize')}</th><th>${t('fcolor')}</th></tr></thead><tbody>${['name','course','score','date','no'].map(row).join('')}</tbody></table></div>
+   <h3 style="margin:14px 0 6px">${t('preview')}</h3><div class="cprev" id="ctprev"></div>
+   <div class="fa"><button class="btn pri" id="ctsave">${t('save')}</button><button class="btn" data-close>${t('cancel')}</button></div>`);
+  const draw=()=>{const tmp={id:-1,kind:'image',bg,fields:F};const old=DB.tpl.cert;DB.tpl.cert=[tmp,...old];const sav=DB.tpl.certDefault;DB.tpl.certDefault=-1;$('#ctprev').innerHTML=bg?certHTML({id:0,no:'ZIHN-2026-0001',studentId:DB.students[0]?.id,courseId:null,date:TODAY,score:87},$('#ct2').checked):`<p class="sub" style="padding:20px">${t('bgImg')}</p>`;DB.tpl.cert=old;DB.tpl.certDefault=sav};
+  $('#ovB').addEventListener('input',e=>{const c=e.target.dataset.cf;if(c){const [k,p]=c.split(':');F[k][p]=p==='color'?e.target.value:+e.target.value;draw()}});
+  $('#ct2').addEventListener('change',draw);
+  $('#ctimg').addEventListener('change',async e=>{const f=e.target.files[0];if(f){bg=await toDataURL(f,2200,.9,'image/jpeg');draw()}});
+  $('#ctsave').addEventListener('click',()=>{if(!bg||!fv('ct1')){toast(t('bgImg'));return}const x={name:fv('ct1'),kind:'image',bg,fields:F,score:$('#ct2').checked};if(ed)Object.assign(ed,x);else DB.tpl.cert.push({id:nid(),...x});saveDB();closeM();render();toast(t('saved'))});
+  draw();
+};
+
+/* ================= САЙТ: КУРСЫ, МАГАЗИН, НОВОСТИ ================= */
+const ownerKey=()=>{try{return localStorage.getItem('zihn-owner-key')||''}catch(e){return ''}};
+const imgSrc=p=>!p?'':/^data:/.test(p)?p:'../'+p;
+function siteContent(){
+  return {v:1,updated:new Date().toISOString(),
+   courses:DB.courses.map(c=>({id:c.id,name:c.name,cat:c.cat,months:c.months,promo:!!(c.site?.promo&&c.firstPrice&&c.firstPrice<c.price),...c.site})),
+   shop:DB.shop,news:DB.news.map(n=>({...n})),jobs:DB.jobs.map(n=>({...n}))};
+}
+async function publishSite(){
+  if(!ONLINE){toast(t('pubOff'));return}
+  if(!ownerKey()){toast(t('ownerKey')+'?');location.hash='settings';return}
+  try{const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/save_site_content',{method:'POST',headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_key:ownerKey(),p_data:siteContent()})});
+    const ok=r.ok&&(await r.json())===true;if(!ok)throw new Error(r.ok?'key':'HTTP '+r.status);DB.published=new Date().toISOString();saveDB();toast('✓ '+t('published'));render()}
+  catch(e){toast('⚠ '+(e.message==='key'?t('ownerKey'):e.message))}
+}
+const ICON_LIST=['tee','hood','cap','cup','bottle','pen','stick','books'];
+VIEWS.content=()=>{
+  const tab=P.ct||'courses';
+  const pub=`<div class="pubbar"><div><b>${DB.published?t('published')+': '+new Date(DB.published).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):t('pubNever')}</b>${ONLINE?'':`<span class="hint">${t('pubOff')}</span>`}</div><button class="btn pri" data-act="publish">⇪ ${t('publish')}</button></div>`;
+  const tabs=`<div class="chips" style="margin-bottom:12px">${[['courses',t('s_courses')],['shop',t('s_shop')],['news',t('news')],['jobs',t('jobs')],['apps',t('apps')+' · '+DB.apps.length]].map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-ct="${k}">${l}</button>`).join('')}</div>`;
+  let body='';
+  if(tab==='courses')body=`<div class="gcards">${DB.courses.map(c=>{const s=c.site||{};return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2 style="border-left:4px solid ${esc(c.col)};padding-left:10px">${esc(c.name)}</h2><span class="bd ${s.show?'ok':''}">${s.show?t('onSite'):t('hidden')}</span></div><p class="sub" style="margin:8px 0">${esc(s.desc?.ru||'—')}</p><p class="hint">${c.months} ${t('months').toLowerCase()} · ${(s.days||[]).map(d=>WD[lang][d]).join(', ')} · ${s.len||75} мин · ${(s.prog?.ru||[]).length} ${t('lesson').toLowerCase()}</p><div class="fa"><button class="btn pri" data-act="siteCourse" data-id="${c.id}">✎ ${t('siteEdit')}</button><button class="btn" data-act="newCourse" data-id="${c.id}">${t('price')}</button></div></div>`}).join('')}</div>`;
+  if(tab==='shop')body=`<div class="top" style="margin:0 0 10px"><p>${t('s_shop')}</p><button class="btn pri" data-act="product">+ ${t('product')}</button></div><div class="pgrid">${DB.shop.map(p=>`<div class="pc"><div class="pimg">${p.img?`<img src="${esc(imgSrc(p.img))}" alt="">`:`<span class="ic">${esc(p.icon||'—')}</span>`}</div><div class="pb"><span class="bd ${p.status==='sale'?'ok':'warn'}">${t('st_'+p.status)}</span> <span class="bd">${t('k_'+p.kind)}</span><b>${esc(p.name.ru)}</b><span class="hint">${esc(p.sub?.ru||'')}</span><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px"><b class="num">${p.status==='sale'?money(p.price):'—'}</b>${editBtns(`data-act="product" data-id="${p.id}"`,`data-delshop="${p.id}"`)}</div></div></div>`).join('')}</div>`;
+  if(tab==='news'||tab==='jobs')body=`<div class="top" style="margin:0 0 10px"><p>${t(tab)}</p><button class="btn pri" data-act="newContent">+ ${tab==='news'?t('addNews'):t('addJob')}</button></div>`+tbl([t('date'),t('title'),t('text'),''],DB[tab].slice().sort((a,b)=>b.date.localeCompare(a.date)).map(n=>`<tr>${td(t('date'),fd(n.date))}${td(t('title'),`<b>${esc(n.title)}</b>${n.titleTj?`<br><span class="hint">${esc(n.titleTj)}</span>`:''}`)}${td(t('text'),esc(n.text))}${td('',editBtns(`data-act="newContent" data-id="${n.id}"`,`data-del="${tab}:${n.id}"`),1)}</tr>`));
+  if(tab==='apps')body=tbl([t('date'),t('fullName'),t('jobs'),t('note'),t('cv'),t('status'),''],DB.apps.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(a=>`<tr>${td(t('date'),fd(a.date))}${td(t('fullName'),`<b>${esc(a.name)}</b><br><span class="num" style="color:var(--mute)">${esc(a.phone)}</span>`)}${td(t('jobs'),esc(byId('jobs',a.jobId)?.title||'—'))}${td(t('note'),esc(a.about))}${td(t('cv'),`<span class="num">${esc(a.file||'—')}</span>`)}${td(t('status'),`<select class="gsel" data-app="${a.id}" aria-label="${t('status')}">${opts(['new','viewed','invited','rejected'],a.status,x=>({new:t('l_new'),viewed:lang==='tj'?'Дида шуд':'Просмотрен',invited:lang==='tj'?'Даъват шуд':'Приглашён',rejected:t('l_lost')})[x])}</select>`)}${td('',editBtns('',`data-del="apps:${a.id}"`),1)}</tr>`));
+  return head('content',t('siteSub'))+pub+tabs+body;
+};
+ACT.publish=()=>publishSite();
+ACT.siteCourse=btn=>{
+  const c=byId('courses',+btn.dataset.id),s=c.site||blankSite();
+  const ta=(id,l,v,rows=3)=>`<div><label for="${id}">${l}</label><textarea id="${id}" rows="${rows}">${esc(v||'')}</textarea></div>`;
+  form(t('siteEdit')+': '+esc(c.name),`<div class="f2">${inp('sc0',t('nameTj'),'text',s.nameTj||c.name)}${inp('sc1',t('lessonMin'),'number',s.len||75,true,'min="20" max="300"')}</div>
+   <label>${t('days')}</label><div class="chips" id="scd">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip ${(s.days||[]).includes(d)?'on':''}" data-gd="${d}">${WD[lang][d]}</button>`).join('')}</div>
+   <div class="f2">${ta('sc2',t('descRu'),s.desc?.ru)}${ta('sc3',t('descTj'),s.desc?.tj)}${ta('sc4',t('whoRu'),s.who?.ru,2)}${ta('sc5',t('whoTj'),s.who?.tj,2)}${ta('sc6',t('finalRu'),s.final?.ru,2)}${ta('sc7',t('finalTj'),s.final?.tj,2)}${ta('sc8',t('progRu'),(s.prog?.ru||[]).join('\n'),7)}${ta('sc9',t('progTj'),(s.prog?.tj||[]).join('\n'),7)}</div>
+   <label class="chk"><input type="checkbox" id="scs" ${s.show?'checked':''}> ${t('showSite')}</label><label class="chk"><input type="checkbox" id="sco" ${s.online?'checked':''}> ${t('onlineToo')}</label><label class="chk"><input type="checkbox" id="scp" ${s.promo?'checked':''}> ${t('promoOn')}</label>`,()=>{
+    const lines=id=>$('#'+id).value.split('\n').map(x=>x.trim()).filter(Boolean);
+    c.site={...s,nameTj:fv('sc0'),len:+fv('sc1')||75,days:[...document.querySelectorAll('#scd .chip.on')].map(b=>+b.dataset.gd),desc:{ru:fv('sc2'),tj:fv('sc3')},who:{ru:fv('sc4'),tj:fv('sc5')},final:{ru:fv('sc6'),tj:fv('sc7')},prog:{ru:lines('sc8'),tj:lines('sc9')},show:$('#scs').checked,online:$('#sco').checked,promo:$('#scp').checked};
+  });
+  $('#scd').addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(b)b.classList.toggle('on')});
+};
+ACT.product=btn=>{
+  const ed=btn?.dataset?.id?DB.shop.find(x=>x.id===+btn.dataset.id):null;let img=ed?.img||'';
+  form((ed?t('edit'):'+ '+t('product')),`<div class="f2">${sel('p_k',t('kind'),opts(['book','merch'],ed?.kind||'merch',x=>t('k_'+x)))}${sel('p_s',t('status'),opts(['sale','soon'],ed?.status||'sale',x=>t('st_'+x)))}${inp('p_n',t('nameRu'),'text',ed?.name?.ru||'')}${inp('p_nt',t('nameTj'),'text',ed?.name?.tj||'',false)}${inp('p_sr',t('subRu'),'text',ed?.sub?.ru||'',false)}${inp('p_st',t('subTj'),'text',ed?.sub?.tj||'',false)}${inp('p_p',t('price')+' (сом.)','number',ed?.price??'',false,'min="0" step="1"')}${sel('p_c',t('course'),`<option value="">—</option>`+DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}${sel('p_i','3D',`<option value="">—</option>`+opts(ICON_LIST,ed?.icon||''))}</div>
+   <label class="chk"><input type="checkbox" id="p_v" ${ed?.variants?'checked':''}> ${t('variants')}</label>
+   <label for="p_f">${t('img')}</label><div class="pimg big" id="p_prev">${img?`<img src="${esc(imgSrc(img))}" alt="">`:''}</div><input type="file" id="p_f" accept="image/*"><p class="hint">${t('imgHint')}</p>`,()=>{
+    const x={kind:fv('p_k'),status:fv('p_s'),name:{ru:fv('p_n'),tj:fv('p_nt')||fv('p_n')},sub:{ru:fv('p_sr'),tj:fv('p_st')||fv('p_sr')},price:+fv('p_p')||0,courseId:fv('p_c')?+fv('p_c'):null,icon:fv('p_i')||null,variants:$('#p_v').checked,img};
+    if(x.status==='sale'&&!x.price){$('#mfErr').textContent=t('price');return false}
+    if(ed)Object.assign(ed,x);else DB.shop.push({id:nid(),...x});
+  });
+  $('#p_f').addEventListener('change',async e=>{const f=e.target.files[0];if(f){img=await toDataURL(f,700);$('#p_prev').innerHTML=`<img src="${img}" alt="">`}});
+};
+
+/* ================= ПОМОЩЬ НА СТРАНИЦАХ ================= */
+ACT.help=btn=>{const k=btn.dataset.id,list=t('h_'+k);modal(`<h2>${t('helpT')}: ${navLabel(k)}</h2><ol class="prog helpl">${(Array.isArray(list)?list:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="fa"><button class="btn pri" data-close>OK</button></div>`)};
 
 /* ================= СОБЫТИЯ ================= */
 document.addEventListener('click',e=>{
@@ -752,6 +1097,15 @@ document.addEventListener('click',e=>{
   if(d.demo){const u=byId('users',+d.demo);$('#lg').value=u.login;$('#lp').value=u.pass;$('#loginForm').requestSubmit();return}
   if(d.act&&ACT[d.act]){ACT[d.act](b);return}
   if(d.del){const [k,i]=d.del.split(':');doDelete(k,+i);return}
+  if(d.enrx){ACT.enrollExisting(+d.enrx);return}
+  if(d.gobr){P.br=+d.gobr;try{localStorage.setItem('zihn-br',P.br)}catch(x){}location.hash='dash';render();return}
+  if(d.delbr){const id=+d.delbr;if(DB.groups.some(g=>g.branchId===id)||DB.users.some(u=>u.branchId===id&&STAFF_ROLES.includes(u.role))){toast(t('brNotEmpty'));return}confirmDel(()=>{DB.branches=DB.branches.filter(b=>b.id!==id)});return}
+  if(d.deltpl){const [k,i]=d.deltpl.split(':');confirmDel(()=>{DB.tpl[k]=DB.tpl[k].filter(x=>x.id!==+i)});return}
+  if(d.delshop){confirmDel(()=>{DB.shop=DB.shop.filter(x=>x.id!==+d.delshop)});return}
+  if(d.certdef){DB.tpl.certDefault=+d.certdef;saveDB();render();return}
+  if(d.certtab){P.cert=d.certtab;render();return}
+  if(d.certforce){const en=byId('enr',+d.certforce);issueCert(en);saveDB();render();toast(t('certGiven'));return}
+  if(d.tt){P.tt=d.tt;render();return}
   if(d.delhw){if(isDir()||ME.role==='teacher')confirmDel(()=>{DB.hw=DB.hw.filter(x=>x.id!==+d.delhw);DB.subs=DB.subs.filter(x=>x.hwId!==+d.delhw)});return}
   if(d.cred){showCreds([byId('users',+d.cred)]);return}
   if(d.copy){const u=byId('users',+d.copy);(navigator.clipboard?navigator.clipboard.writeText(credText(u)):Promise.reject()).then(()=>toast(t('copied')),()=>toast('✗'));return}
@@ -772,7 +1126,7 @@ document.addEventListener('click',e=>{
   if(d.wo!==undefined){P.wo=d.wo==='0'?0:(P.wo||0)+(+d.wo);render();return}
   if(d.att){const cur=DB.att[d.att],same=(d.v==='p'&&(cur==='p'||cur==='l'))||(d.v==='a'&&(cur==='a'||cur==='e'));if(same)delete DB.att[d.att];else DB.att[d.att]=d.v;
     if(d.v==='a'&&!same){const [g,dd,sid]=d.att.split('|');DB.grades=DB.grades.filter(x=>!(x.groupId===+g&&x.date===dd&&x.studentId===+sid))}saveDB();render();return}
-  if(d.ef){const en=byId('enr',+d.ef);en.status='finished';en.endDate=TODAY;saveDB();render();ACT.stuCard(en.studentId);return}
+  if(d.ef){const en=byId('enr',+d.ef);finishEnr(en);saveDB();render();ACT.stuCard(en.studentId);return}
   if(d.er){const en=byId('enr',+d.er);en.status='active';delete en.endDate;delete en.reason;saveDB();render();ACT.stuCard(en.studentId);return}
   if(d.ed){const en=byId('enr',+d.ed);form(t('markDrop'),`<div class="f2">${sel('d1',t('reason'),opts(WHY,'time',x=>t('why_'+x)))}${inp('d2',t('date'),'date',TODAY)}</div>`,()=>{en.status='dropped';en.endDate=fv('d2');en.reason=fv('d1');return ()=>ACT.stuCard(en.studentId)});return}
 });
@@ -798,7 +1152,7 @@ $('#loginForm').addEventListener('submit',e=>{e.preventDefault();if(login($('#lg
 let netOn=false;
 function renderLogin(){
   const pick=r=>DB.users.find(u=>u.role===r&&(r==='student'||r==='parent'?u.demo:true));
-  $('#demoBtns').innerHTML=DB.demo?['director','admin','teacher','student','parent'].map(r=>{const u=pick(r);return u?`<button type="button" class="chip" data-demo="${u.id}">${t('r_'+r)} · <span class="num">${esc(u.login)}</span></button>`:''}).join(''):'';
+  $('#demoBtns').innerHTML=DB.demo?['director','manager','admin','teacher','student','parent'].map(r=>{const u=pick(r);return u?`<button type="button" class="chip" data-demo="${u.id}">${t('r_'+r)} · <span class="num">${esc(u.login)}</span></button>`:''}).join(''):'';
   $('.demo').hidden=!DB.demo;
   if(netOn)return;netOn=true;
   const cv=$('#lnet'),ctx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,N=[];
