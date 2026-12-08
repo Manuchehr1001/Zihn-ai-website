@@ -40,7 +40,8 @@ const passOK=p=>Object.values(passRules(p)).every(Boolean);
 const fatherFrom=pat=>{const s=String(pat||'').trim();if(!s)return '';const r=s.replace(/(овна|евна|ична|ович|евич|ич)$/i,'');return r&&r!==s?r:''};
 const maleLast=l=>String(l||'').replace(/(ов|ев|ин)а$/i,'$1');
 const phoneDigits=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===9)d='992'+d;return d.length>=11?d:''};
-const SYS_URL=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://manuchehr1001.github.io/Zihn-ai-website/system/';
+/* на GitHub Pages или своём домене ссылка берётся с текущего адреса; в предпросмотре — адрес GitHub Pages */
+const SYS_URL=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname)?location.origin+location.pathname:'https://manuchehr1001.github.io/Zihn-ai-website/system/';
 
 /* файлы ДЗ: IndexedDB (до 25 МБ) */
 const IDB={db:null,
@@ -77,7 +78,7 @@ coursesSub:'Курсы, длительность и цена в месяц',addC
 contentSub:'Новости, вакансии и отклики на сайте',news:'Новости',jobs:'Вакансии',apps:'Отклики',text:'Текст',addNews:'Новость',addJob:'Вакансия',cv:'Резюме',
 staffSub:'Кто работает в центре и что ему доступно',role:'Роль',addUser:'Сотрудник',resetPass:'Новый пароль',loginTaken:'Такой логин уже есть',loginAuto:'Логин создаётся из имени латиницей, можно изменить.',passAuto:'Пароль создаётся автоматически.',
 rd_director:'Всё: финансы, сотрудники, курсы, изменение и удаление любых данных',rd_admin:'Заявки, запись студентов, группы, расписание, приём оплат',rd_teacher:'Свои группы: посещаемость, баллы, домашние задания, расписание',
-setSub:'Язык, пароль и данные',syncH:'Заявки с сайта',syncOn:'Заявки с сайта приходят сюда автоматически, проверка каждую минуту. Введите staff-ключ из настройки базы.',syncOff:'Онлайн-база ещё не подключена: заявки с сайта пока приходят в WhatsApp. Настройка описана в файле SETUP.md.',staffKey:'Staff-ключ',syncNow:'Сохранить и проверить',syncLast:'Последняя проверка',syncNone:'Новых заявок нет',language:'Язык',myPass:'Сменить пароль',curPass:'Текущий пароль',newPass:'Новый пароль',badCur:'Текущий пароль неверный',badNew:'Пароль не подходит под правила',pr_len:'Не меньше 6 символов',pr_up:'Хотя бы одна большая буква',pr_low:'Хотя бы одна маленькая буква',pr_dig:'Хотя бы одна цифра',backup:'Резервная копия',exportJ:'Скачать копию',importJ:'Загрузить копию',copyJ:'Скопировать данные',resetDemo:'Вернуть демо-данные',clearAll:'Очистить и начать работу',clearHint:'Удалит все демо-данные. Останется вход руководителя: rahbar / Zihn2026. Сразу смените пароль.',dataNote:'Сейчас данные хранятся в этом браузере. Чтобы учителя, студенты и родители входили со своих телефонов, систему подключают к онлайн-базе (следующий этап).',
+setSub:'Язык, пароль и данные',syncH:'Заявки с сайта',syncOn:'Заявки с сайта приходят сюда автоматически, проверка каждую минуту. Введите staff-ключ из настройки базы.',syncOff:'Онлайн-база ещё не подключена: заявки с сайта пока приходят в WhatsApp. Настройка описана в файле SETUP.md.',staffKey:'Staff-ключ',syncNow:'Сохранить и проверить',syncLast:'Последняя проверка',syncNone:'Новых заявок нет',language:'Язык',myPass:'Сменить пароль',profile:'Мой профиль',profSub:'Имя, телефон и логин. Логин пишется латиницей, без пробелов.',regH:'Регистрация руководителя',regSub:'Впишите свои данные и придумайте свой логин и пароль, как у других сотрудников. Временный пароль после этого перестанет работать.',regBtn:'Зарегистрироваться',later:'Позже',badLg:'Логин: латинские буквы, цифры и точка, от 3 символов',myId:'Мой ID',idLogin:'Ваш ID — это и ваш логин для входа',passAgain:'Повторите пароль',passDiff:'Пароли не совпадают',curPass:'Текущий пароль',newPass:'Новый пароль',badCur:'Текущий пароль неверный',badNew:'Пароль не подходит под правила',pr_len:'Не меньше 6 символов',pr_up:'Хотя бы одна большая буква',pr_low:'Хотя бы одна маленькая буква',pr_dig:'Хотя бы одна цифра',backup:'Резервная копия',exportJ:'Скачать копию',importJ:'Загрузить копию',copyJ:'Скопировать данные',resetDemo:'Вернуть демо-данные',clearAll:'Очистить и начать работу',clearHint:'Удалит все демо-данные. Останется вход руководителя: rahbar / Zihn2026. Сразу смените пароль.',dataNote:'Сейчас данные хранятся в этом браузере. Чтобы учителя, студенты и родители входили со своих телефонов, систему подключают к онлайн-базе (следующий этап).',
 credTitle:'Доступ готов',credSub:'Отправьте логин и пароль человеку. После входа он сам сменит пароль в настройках.',sendWa:'WhatsApp',sendSms:'SMS',copy:'Копировать текст',copied:'Скопировано',noPhone:'Телефон не указан: скопируйте текст и отправьте сами',
 hello:'Салом',myAtt:'Посещаемость',myAbs:'Пропуски',myAvg:'Средний балл',myPay:'Оплата',nextLessons:'Ближайшие занятия',recentGrades:'Последние оценки',hwToDo:'Задания к сдаче',childOf:'Ребёнок',readOnly:'Только просмотр',
 pay_ok:'Оплачено',pay_soon:'Скоро оплата',pay_over:'Просрочено',pay_done:'Курс оплачен',pay_closed:'Закрыто',nextPay:'Следующая оплата',payUntil:'до',overdueSince:'срок был',monthsPaid:'Оплачено месяцев',noDebt:'Долгов нет',perMonth:'мес.',
@@ -110,7 +111,7 @@ coursesSub:'Курсҳо, давомнокӣ ва нархи моҳона',addCo
 contentSub:'Хабарҳо, ҷойҳои корӣ ва аризаҳо дар сайт',news:'Хабарҳо',jobs:'Ҷойҳои корӣ',apps:'Аризаҳо',text:'Матн',addNews:'Хабар',addJob:'Ҷойи корӣ',cv:'Резюме',
 staffSub:'Кӣ дар марказ кор мекунад ва ба чӣ дастрасӣ дорад',role:'Нақш',addUser:'Корманд',resetPass:'Пароли нав',loginTaken:'Чунин логин аллакай ҳаст',loginAuto:'Логин аз ном бо ҳарфҳои лотинӣ сохта мешавад, тағйир додан мумкин.',passAuto:'Парол худкор сохта мешавад.',
 rd_director:'Ҳама чиз: молия, кормандон, курсҳо, тағйир ва нест кардани ҳар маълумот',rd_admin:'Аризаҳо, сабти донишҷӯён, гурӯҳҳо, ҷадвал, қабули пардохт',rd_teacher:'Гурӯҳҳои худ: ҳозиршавӣ, хол, вазифаи хонагӣ, ҷадвал',
-setSub:'Забон, парол ва маълумот',syncH:'Аризаҳо аз сайт',syncOn:'Аризаҳо аз сайт ба ин ҷо худкор меоянд, санҷиш ҳар дақиқа. Staff-калидро аз танзимоти пойгоҳ ворид кунед.',syncOff:'Пойгоҳи онлайн ҳоло пайваст нашудааст: аризаҳо аз сайт ҳоло ба WhatsApp меоянд. Танзим дар файли SETUP.md навишта шудааст.',staffKey:'Staff-калид',syncNow:'Нигоҳ доштан ва санҷидан',syncLast:'Санҷиши охирин',syncNone:'Аризаи нав нест',language:'Забон',myPass:'Иваз кардани парол',curPass:'Пароли ҳозира',newPass:'Пароли нав',badCur:'Пароли ҳозира нодуруст аст',badNew:'Парол ба қоидаҳо мувофиқ нест',pr_len:'На камтар аз 6 аломат',pr_up:'Ақаллан як ҳарфи калон',pr_low:'Ақаллан як ҳарфи хурд',pr_dig:'Ақаллан як рақам',backup:'Нусхаи эҳтиётӣ',exportJ:'Боргирии нусха',importJ:'Боркунии нусха',copyJ:'Нусхабардории маълумот',resetDemo:'Баргардондани маълумоти намунавӣ',clearAll:'Тоза кардан ва оғози кор',clearHint:'Ҳамаи маълумоти намунавӣ нест мешавад. Вуруди роҳбар мемонад: rahbar / Zihn2026. Паролро фавран иваз кунед.',dataNote:'Ҳоло маълумот дар ҳамин браузер нигоҳ дошта мешавад. Барои он ки омӯзгорон, донишҷӯён ва волидон аз телефонҳои худ ворид шаванд, система ба пойгоҳи онлайн пайваст мешавад (марҳилаи навбатӣ).',
+setSub:'Забон, парол ва маълумот',syncH:'Аризаҳо аз сайт',syncOn:'Аризаҳо аз сайт ба ин ҷо худкор меоянд, санҷиш ҳар дақиқа. Staff-калидро аз танзимоти пойгоҳ ворид кунед.',syncOff:'Пойгоҳи онлайн ҳоло пайваст нашудааст: аризаҳо аз сайт ҳоло ба WhatsApp меоянд. Танзим дар файли SETUP.md навишта шудааст.',staffKey:'Staff-калид',syncNow:'Нигоҳ доштан ва санҷидан',syncLast:'Санҷиши охирин',syncNone:'Аризаи нав нест',language:'Забон',myPass:'Иваз кардани парол',profile:'Профили ман',profSub:'Ном, телефон ва логин. Логин бо ҳарфҳои лотинӣ, бе фосила навишта мешавад.',regH:'Бақайдгирии роҳбар',regSub:'Маълумоти худро нависед ва мисли дигар кормандон логин ва пароли худро гузоред. Пароли муваққатӣ баъд аз ин кор намекунад.',regBtn:'Ба қайд гирифтан',later:'Баъдтар',badLg:'Логин: ҳарфҳои лотинӣ, рақам ва нуқта, аз 3 аломат',myId:'ID-и ман',idLogin:'ID-и шумо логини воридшавии шумо ҳам ҳаст',passAgain:'Паролро такрор кунед',passDiff:'Паролҳо мувофиқ нестанд',curPass:'Пароли ҳозира',newPass:'Пароли нав',badCur:'Пароли ҳозира нодуруст аст',badNew:'Парол ба қоидаҳо мувофиқ нест',pr_len:'На камтар аз 6 аломат',pr_up:'Ақаллан як ҳарфи калон',pr_low:'Ақаллан як ҳарфи хурд',pr_dig:'Ақаллан як рақам',backup:'Нусхаи эҳтиётӣ',exportJ:'Боргирии нусха',importJ:'Боркунии нусха',copyJ:'Нусхабардории маълумот',resetDemo:'Баргардондани маълумоти намунавӣ',clearAll:'Тоза кардан ва оғози кор',clearHint:'Ҳамаи маълумоти намунавӣ нест мешавад. Вуруди роҳбар мемонад: rahbar / Zihn2026. Паролро фавран иваз кунед.',dataNote:'Ҳоло маълумот дар ҳамин браузер нигоҳ дошта мешавад. Барои он ки омӯзгорон, донишҷӯён ва волидон аз телефонҳои худ ворид шаванд, система ба пойгоҳи онлайн пайваст мешавад (марҳилаи навбатӣ).',
 credTitle:'Дастрасӣ тайёр аст',credSub:'Логин ва паролро ба шахс фиристед. Пас аз вуруд ӯ паролро дар танзимот худаш иваз мекунад.',sendWa:'WhatsApp',sendSms:'SMS',copy:'Нусхабардории матн',copied:'Нусхабардорӣ шуд',noPhone:'Телефон нишон дода нашудааст: матнро нусха карда худатон фиристед',
 hello:'Салом',myAtt:'Ҳозиршавӣ',myAbs:'Ғоибиҳо',myAvg:'Холи миёна',myPay:'Пардохт',nextLessons:'Дарсҳои наздик',recentGrades:'Баҳоҳои охирин',hwToDo:'Вазифаҳо барои супоридан',childOf:'Фарзанд',readOnly:'Танҳо барои дидан',
 pay_ok:'Пардохт шуд',pay_soon:'Пардохт наздик аст',pay_over:'Мӯҳлат гузашт',pay_done:'Курс пурра пардохт шуд',pay_closed:'Баста',nextPay:'Пардохти навбатӣ',payUntil:'то',overdueSince:'мӯҳлат буд',monthsPaid:'Моҳҳои пардохтшуда',noDebt:'Қарз нест',perMonth:'моҳ',
@@ -298,14 +299,20 @@ function seed(){
   return db;
 }
 const OPEN_PRICES={'Основы ИИ':199,'Вайб Кодинг':149,'Программирование с 0':209,'Front-end Level 1':229};
-function loadDB(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}if(!DB||!DB.users||(DB.demo&&!DB.v4)){DB=seed();DB.v3=true;migrate(DB);demoExtras();saveDB();return}
+function loadDB(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}if(!DB||!DB.users||(DB.demo&&!DB.v4)){DB=seed();DB.v3=true;migrate(DB);demoExtras();assignCodes(DB);saveDB();return}
   if(!DB.v4){migrate(DB);saveDB()}
+  if(assignCodes(DB))saveDB();
   if(!DB.v3){DB.courses.forEach(c=>{if(c.firstPrice===undefined&&OPEN_PRICES[c.name]){c.price=250;c.firstPrice=OPEN_PRICES[c.name]}});DB.v3=true;saveDB()}}
 
 /* ================= ВЫЧИСЛЕНИЯ ================= */
 const courseOf=g=>(g&&byId('courses',g.courseId))||{name:'—',months:1,price:0,col:'#93bba6',cat:'ai'};
 const gEnd=g=>addD(g.start,courseOf(g).months*30);
 const stuName=s=>s?s.first+' '+s.last:'—';
+/* личный ID студента: Z + год + номер (Z260001). Он же логин; у родителя ID + P */
+function nextCode(db){db.codeSeq=(db.codeSeq||0)+1;return 'Z'+String(new Date().getFullYear()).slice(2)+String(db.codeSeq).padStart(4,'0')}
+function assignCodes(db){let ch=false;db.students.slice().sort((a,b)=>(a.created||'').localeCompare(b.created||'')||a.id-b.id).forEach(x=>{if(x.code)return;x.code=nextCode(db);ch=true;
+  const su=db.users.find(u=>u.id===x.userId),pu=db.users.find(u=>u.id===x.parentUserId);if(su)su.login=x.code;if(pu)pu.login=x.code+'P'});return ch}
+const idTag=s=>s?.code?`<span class="idt num">${esc(s.code)}</span>`:'';
 const sessions=(g,until=TODAY)=>{const out=[],end=gEnd(g),stop=until<end?until:end;for(let d=g.start;d<=stop;d=addD(d,1))if(g.days.includes(pd(d).getDay()))out.push(d);return out};
 const allSessions=g=>sessions(g,gEnd(g));
 const enrOf=sid=>DB.enr.filter(e=>e.studentId===sid);
@@ -368,7 +375,7 @@ function scoped(fn){
 function render(){
   document.documentElement.lang=lang==='tj'?'tg':'ru';
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
-  document.querySelectorAll('.lang').forEach(el=>el.innerHTML=['tj','ru'].map(l=>`<button data-lang="${l}" class="${l===lang?'on':''}">${l.toUpperCase()}</button>`).join(''));
+  document.querySelectorAll('.lang').forEach(el=>el.innerHTML=['tj','ru'].map(l=>`<button type="button" data-lang="${l}" class="${l===lang?'on':''}">${l.toUpperCase()}</button>`).join(''));
   if(!ME){$('#loginView').hidden=false;$('#appView').hidden=true;renderLogin();return}
   $('#loginView').hidden=true;$('#appView').hidden=false;
   const allowed=NAV[ME.role];
@@ -383,6 +390,7 @@ function render(){
   bindGbar();
   $('#nav a.on')?.scrollIntoView({inline:'center',block:'nearest'});
   after[v]?.();
+  if(needSetup()&&!P.setupShown&&!$('#ov').classList.contains('on')){P.setupShown=1;ACT.setup()}
 }
 const head=(k,sub,acts='')=>`<div class="top"><div><h1>${navLabel(k)}${Array.isArray(T.ru['h_'+k])?` <button class="qbtn" data-act="help" data-id="${k}" aria-label="?">?</button>`:''}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="acts">${acts}</div></div>`;
 const kpi=(lbl,val,small='',color='')=>`<div class="kpi"><span>${lbl}</span><b style="${color?'color:'+color:''}">${val}</b>${small?`<small>${small}</small>`:''}</div>`;
@@ -424,10 +432,10 @@ VIEWS.leads=()=>head('leads',t('leadsSub'),`<button class="btn pri" data-act="ne
 
 VIEWS.students=()=>{
   const q=(P.q||'').toLowerCase(),f=P.f||'all';
-  let list=DB.students.filter(s=>!q||(s.first+' '+s.last+' '+s.phone).toLowerCase().includes(q));
+  let list=DB.students.filter(s=>!q||(s.first+' '+s.last+' '+s.phone+' '+(s.code||'')).toLowerCase().includes(q));
   if(f==='debt')list=list.filter(s=>stuBalance(s.id)<0);else if(f!=='all')list=list.filter(s=>stuStatus(s.id)===f);
   const rows=list.sort((a,b)=>a.last.localeCompare(b.last)).map(s=>{const st=stuStatus(s.id),a=attStats(s.id).pct,b=stuBalance(s.id),gs=enrOf(s.id).map(e=>byId('groups',e.groupId)?.name).join(', ');
-    return `<tr class="click" data-stu="${s.id}">${td(t('first'),`<b>${esc(stuName(s))}</b>`)}${td(t('phone'),`<span class="num">${esc(s.phone)}</span>`)}${td(t('group'),esc(gs))}${td(t('status'),badge(st))}${td(t('attendance'),pc(a),1)}${td(t('balance'),`<span style="color:${b<0?COL.amber:'inherit'}">${b<0?money(b):b>0?'+'+money(b):'0'}</span>`,1)}</tr>`});
+    return `<tr class="click" data-stu="${s.id}">${td(t('first'),`<b>${esc(stuName(s))}</b> ${idTag(s)}`)}${td(t('phone'),`<span class="num">${esc(s.phone)}</span>`)}${td(t('group'),esc(gs))}${td(t('status'),badge(st))}${td(t('attendance'),pc(a),1)}${td(t('balance'),`<span style="color:${b<0?COL.amber:'inherit'}">${b<0?money(b):b>0?'+'+money(b):'0'}</span>`,1)}</tr>`});
   const cnt=k=>k==='all'?DB.students.length:k==='debt'?DB.students.filter(s=>stuBalance(s.id)<0).length:DB.students.filter(s=>stuStatus(s.id)===k).length;
   return head('students','',`<button class="btn pri" data-act="addStudent">+ ${t('addStudent')}</button>`)+
   `<div class="tools"><input id="sq" placeholder="${t('search')}" value="${esc(P.q||'')}" aria-label="${t('search')}"><div class="chips">${['all','active','finished','dropped','debt'].map(k=>`<button class="chip ${f===k?'on':''}" data-sf="${k}">${k==='all'?t('all'):k==='debt'?t('debt'):t('s_'+k)} · ${cnt(k)}</button>`).join('')}</div></div>`+
@@ -617,12 +625,16 @@ VIEWS.content=()=>{
 VIEWS.staff=()=>{
   const us=DB.users.filter(u=>!['student','parent'].includes(u.role));
   return head('staff',t('staffSub'),`<button class="btn pri" data-act="newUser">+ ${t('addUser')}</button>`)+
-  `<div class="cards">${['director','admin','teacher'].map(r=>kpi(t('r_'+r),us.filter(u=>u.role===r).length,t('rd_'+r))).join('')}</div>`+
+  `<div class="cards">${['director','manager','admin','teacher'].map(r=>kpi(t('r_'+r),us.filter(u=>u.role===r).length,t('rd_'+r))).join('')}</div>`+
   tbl([t('fullName'),t('role'),t('login'),t('phone'),''],us.map(u=>`<tr>${td(t('fullName'),`<b>${esc(u.name)}</b>`)}${td(t('role'),`<span class="bd">${t('r_'+u.role)}</span>`)}${td(t('login'),`<span class="num">${esc(u.login)}</span>`)}${td(t('phone'),`<span class="num">${esc(u.phone||'')}</span>`)}${td('',`<span class="rowacts"><button class="btn sm wa" data-cred="${u.id}">${t('sendAccess')}</button><button class="btn sm" data-pw="${u.id}">${t('resetPass')}</button>${editBtns(`data-act="newUser" data-id="${u.id}"`,u.id!==ME.id?`data-del="users:${u.id}"`:'')}</span>`,1)}</tr>`));
 };
 
-VIEWS.settings=()=>`${head('settings',t('setSub'))}<div class="g2"><div class="panel"><h2>${t('myPass')}</h2><form id="myPw" novalidate><label for="cp">${t('curPass')}</label><input id="cp" type="password" required autocomplete="current-password"><label for="np">${t('newPass')}</label><input id="np" type="password" required autocomplete="new-password"><ul class="rules" id="rules">${['len','up','low','dig'].map(k=>`<li data-r="${k}">${t('pr_'+k)}</li>`).join('')}</ul><p class="err" id="pwErr"></p><div class="fa"><button class="btn pri">${t('save')}</button></div></form>
-  <h2 style="margin-top:26px">${t('language')}</h2><div class="lang" style="margin-top:12px">${['tj','ru'].map(l=>`<button data-lang="${l}" class="${l===lang?'on':''}">${l.toUpperCase()}</button>`).join('')}</div></div>
+const okLogin=l=>/^[a-z0-9][a-z0-9._-]{2,}$/i.test(l);
+const profPanel=()=>{const staff=!['student','parent'].includes(ME.role),st=ME.studentId&&byId('students',ME.studentId);
+  return `<div class="panel"><h2>${t('profile')}</h2>${needSetup()?`<div class="promo" style="margin:10px 0"><span>${t('regSub')}</span> <button class="btn sm pri" data-act="setup">${t('regBtn')}</button></div>`:''}${staff?`<p class="sub">${t('profSub')}</p><form id="profF" novalidate><div class="f2">${inp('pf1',t('first'),'text',ME.name.split(' ')[0])}${inp('pf2',t('last'),'text',ME.name.split(' ').slice(1).join(' '),false)}${inp('pf3',t('phone'),'tel',ME.phone||'',false,'placeholder="+992"')}${inp('pf4',t('login'),'text',ME.login,true,'autocomplete="off" autocapitalize="none"')}</div><p class="err" id="pfErr"></p><div class="fa"><button class="btn pri">${t('save')}</button></div></form>`
+  :`<div class="lc"><b>${esc(ME.name)}</b><span class="meta" style="margin:0">${st&&ME.role==='student'?t('myId')+': ':t('login')+': '}<span class="idt num">${esc(ME.login)}</span></span></div><p class="hint">${t('idLogin')}</p>`}</div>`};
+VIEWS.settings=()=>`${head('settings',t('setSub'))}<div class="g2">${profPanel()}<div class="panel"><h2>${t('myPass')}</h2><form id="myPw" novalidate><label for="cp">${t('curPass')}</label><input id="cp" type="password" required autocomplete="current-password"><label for="np">${t('newPass')}</label><input id="np" type="password" required autocomplete="new-password"><ul class="rules" id="rules">${['len','up','low','dig'].map(k=>`<li data-r="${k}">${t('pr_'+k)}</li>`).join('')}</ul><p class="err" id="pwErr"></p><div class="fa"><button class="btn pri">${t('save')}</button></div></form>
+  <h2 style="margin-top:26px">${t('language')}</h2><div class="lang" style="margin-top:12px">${['tj','ru'].map(l=>`<button type="button" data-lang="${l}" class="${l===lang?'on':''}">${l.toUpperCase()}</button>`).join('')}</div></div>
   ${isOwner()&&ONLINE?`<div class="panel"><h2>${t('publish')}</h2><form id="okf"><label for="okey">${t('ownerKey')}</label><input id="okey" type="password" autocomplete="off" value="${esc(ownerKey())}"><div class="fa"><button class="btn pri">${t('save')}</button></div></form></div>`:''}
   ${['director','manager','admin'].includes(ME.role)?`<div class="panel"><h2>${t('syncH')}</h2><p class="sub">${ONLINE?t('syncOn'):t('syncOff')}</p>${ONLINE?`<form id="skf"><label for="skey">${t('staffKey')}</label><input id="skey" type="password" autocomplete="off" value="${esc(staffKey())}"><div class="fa"><button class="btn pri">${t('syncNow')}</button></div></form><p class="hint">${lastSync?t('syncLast')+': '+lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}${syncErr?' · ⚠ '+esc(syncErr):''}</p>`:''}</div>`:''}
   ${isDir()?`<div class="panel"><h2>${t('backup')}</h2><p class="sub">${t('dataNote')}</p><div class="fa"><button class="btn" data-act="export">${t('exportJ')}</button><button class="btn" data-act="copyAll">${t('copyJ')}</button><label class="btn" style="margin:0">${t('importJ')}<input type="file" id="imp" accept=".json" hidden></label></div>
@@ -631,6 +643,9 @@ after.settings=()=>{
   const np=$('#np'),upd=()=>{const r=passRules(np.value);document.querySelectorAll('#rules li').forEach(li=>li.classList.toggle('ok',r[li.dataset.r]))};
   np.addEventListener('input',upd);
   $('#myPw').addEventListener('submit',e=>{e.preventDefault();if($('#cp').value!==ME.pass){$('#pwErr').textContent=t('badCur');return}if(!passOK(np.value)){$('#pwErr').textContent=t('badNew');return}ME.pass=np.value;saveDB();toast(t('saved'));e.target.reset();upd();$('#pwErr').textContent=''});
+  $('#profF')?.addEventListener('submit',e=>{e.preventDefault();const lg=fv('pf4').toLowerCase();
+    if(!fv('pf1')){$('#pfErr').textContent=t('first');return}if(!okLogin(lg)){$('#pfErr').textContent=t('badLg');return}if(DB.users.some(u=>u!==ME&&u.login.toLowerCase()===lg)){$('#pfErr').textContent=t('loginTaken');return}
+    ME.name=(fv('pf1')+' '+fv('pf2')).trim();ME.phone=fv('pf3');ME.login=lg;saveDB();toast(t('saved'));render()});
   $('#okf')?.addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('zihn-owner-key',$('#okey').value.trim())}catch(x){}toast(t('saved'))});
   $('#skf')?.addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('zihn-staff-key',$('#skey').value.trim())}catch(x){}syncLeads(true)});
   $('#imp')?.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(x=>{try{const d=JSON.parse(x);if(!d.users)throw 0;DB=d;saveDB();toast(t('saved'));render()}catch(err){toast('JSON ✗')}})});
@@ -655,7 +670,7 @@ VIEWS.me=()=>{
   const payP=`<div class="panel"><h2>${t('myPay')}</h2><div style="margin-top:12px">${es.map(payCard).join('')||`<p class="sub">${t('none')}</p>`}</div></div>`;
   const myCertsP=`<div class="panel"><h2>🎓 ${t('myCerts')}</h2><div style="margin-top:12px">${DB.certs.filter(c=>c.studentId===s.id).map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${esc(byId('courses',c.courseId)?.name||'—')}</b><br><span class="hint">${esc(c.no)} · ${fdy(c.date)}</span></div><button class="btn sm pri" data-act="certView" data-id="${c.id}">${t('print')}</button></div>`).join('')||`<p class="sub">${t('none')}</p>`}</div></div>`;
   const hwP=`<div class="panel"><h2>${t('hwToDo')}</h2><div style="margin-top:12px">${hw.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.h.title)}</b><br><span style="font-size:13px;color:${x.h.due<TODAY?COL.coral:'var(--mute)'}">${t('due')}: ${fd(x.h.due)}</span></div><button class="btn sm pri" data-submit="${x.h.id}">${t('submit')}</button></div>`).join('')||`<p class="sub">${t('none')}</p>`}</div></div>`;
-  return `<div class="top"><div><h1>${par?t('childOf')+': '+esc(stuName(s)):t('hello')+', '+esc(s.first)}</h1><p>${act.map(e=>{const g=byId('groups',e.groupId);return esc(courseOf(g).name+' · '+(g?.name||''))}).join(' · ')||'—'}${par?' · '+t('readOnly'):''}</p></div></div>
+  return `<div class="top"><div><h1>${par?t('childOf')+': '+esc(stuName(s)):t('hello')+', '+esc(s.first)} ${idTag(s)}</h1><p>${act.map(e=>{const g=byId('groups',e.groupId);return esc(courseOf(g).name+' · '+(g?.name||''))}).join(' · ')||'—'}${par?' · '+t('readOnly'):''}</p></div></div>
   <div class="cards">${kpi(t('myAtt'),pc(at.pct),'',at.pct>=85?COL.mint:COL.amber)}${kpi(t('myAbs'),at.a+at.e,'',at.a>3?COL.coral:'')}${kpi(t('myAvg'),avgTxt(avg),'',avg==null?'':gcol(avg))}${payK}</div>
   <div class="g3">${par?payP+lessonsP+gradesP:lessonsP+hwP+payP}</div>${par?'':`<div class="g2" style="margin-top:14px">${gradesP}${myCertsP}</div>`}${par&&DB.certs.some(c=>c.studentId===s.id)?`<div class="g2" style="margin-top:14px">${myCertsP}</div>`:''}`;
 };
@@ -724,11 +739,11 @@ const ACT={
     const data={first:fv('f1'),last:fv('f2'),patr:fv('f7'),phone:fv('f3'),parentPhone:fv('f4'),source:fv('f5')},pname=fv('f8');
     if(s){Object.assign(s,data);const su=byId('users',s.userId);if(su){su.name=s.first+' '+s.last;su.phone=s.phone}
       let p=byId('users',s.parentUserId);
-      if(pname&&!p){p=newUserFor(pname,'parent',s.parentPhone,{studentId:s.id});s.parentUserId=p.id;return ()=>showCreds([p])}
+      if(pname&&!p){p=newUserFor(pname,'parent',s.parentPhone,{studentId:s.id,...(s.code?{login:s.code+'P'}:{})});s.parentUserId=p.id;return ()=>showCreds([p])}
       if(p){if(pname)p.name=pname;p.phone=s.parentPhone}return}
-    const st={id:nid(),...data,created:TODAY,branchId:byId('groups',+fv('f6'))?.branchId??newBr()};DB.students.push(st);
-    const su=newUserFor(st.first+' '+st.last,'student',st.phone,{studentId:st.id});st.userId=su.id;
-    let p=null;if(pname){p=newUserFor(pname,'parent',st.parentPhone,{studentId:st.id});st.parentUserId=p.id}
+    const st={id:nid(),...data,created:TODAY,code:nextCode(DB),branchId:byId('groups',+fv('f6'))?.branchId??newBr()};DB.students.push(st);
+    const su=newUserFor(st.first+' '+st.last,'student',st.phone,{studentId:st.id,login:st.code});st.userId=su.id;
+    let p=null;if(pname){p=newUserFor(pname,'parent',st.parentPhone,{studentId:st.id,login:st.code+'P'});st.parentUserId=p.id}
     if(+fv('f6'))DB.enr.push(withPrices({id:nid(),studentId:st.id,groupId:+fv('f6'),date:TODAY,status:'active'}));
     if(pre.leadId){const l=byId('leads',pre.leadId);if(l)l.status='enrolled'}
     return ()=>showCreds([su,p]);
@@ -739,7 +754,7 @@ const ACT={
  },
  stuCard(id){
   const s=byId('students',id);if(!s)return;const u=byId('users',s.userId),pu=byId('users',s.parentUserId),es=enrOf(id),pays=DB.pays.filter(p=>p.studentId===id).sort((a,b)=>b.date.localeCompare(a.date)),at=attStats(id),bal=stuBalance(id);
-  modal(`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:44px"><h2>${esc(stuName(s))}</h2><span class="rowacts"><button class="btn sm" data-act="newStudent" data-id="${id}">✎ ${t('edit')}</button>${isDir()?`<button class="btn sm dan" data-del="students:${id}">${t('del')}</button>`:''}</span></div>
+  modal(`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:44px"><h2>${esc(stuName(s))} ${idTag(s)}</h2><span class="rowacts"><button class="btn sm" data-act="newStudent" data-id="${id}">✎ ${t('edit')}</button>${isDir()?`<button class="btn sm dan" data-del="students:${id}">${t('del')}</button>`:''}</span></div>
   <p style="color:var(--mute);margin:0">${s.patr?esc(s.patr)+' · ':''}<span class="num">${esc(s.phone)}</span> · ${t('src_'+s.source)}</p>
   <div class="cards" style="margin:16px 0 0">${kpi(t('attendance'),pc(at.pct))}${kpi(t('absences'),at.a)}${kpi(t('avgGrade'),avgTxt(avgGrade(id)))}${kpi(t('balance'),money(bal),'',bal<0?COL.amber:COL.mint)}</div>
   <div class="sec"><h3>${t('enrollments')}</h3>${es.map(e=>{const g=byId('groups',e.groupId);if(!g)return '';const pi=payInfo(e);return `<div class="lc" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><div><b>${esc(g.name)} · ${esc(courseOf(g).name)}</b><span class="meta" style="margin:0">${fd(e.date)}${e.endDate?' – '+fd(e.endDate):''}${e.status==='dropped'?' · '+t('st_'+dropStage(e))+(e.reason?' · '+t('why_'+e.reason):''):''} · ${money(enrPaid(e))} / ${money(enrDue(e))}${pi.date&&pi.state!=='closed'?' · '+(pi.state==='over'?t('overdueSince'):t('payUntil'))+' '+fd(pi.date):''}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap">${badge(e.status)}${payBadge(pi)}${e.status==='active'?`<button class="btn sm" data-ef="${e.id}">${t('markFin')}</button><button class="btn sm dan" data-ed="${e.id}">${t('markDrop')}</button>`:`<button class="btn sm" data-er="${e.id}">${t('restore')}</button>`}${isDir()?`<button class="btn sm dan" data-del="enr:${e.id}" aria-label="${t('del')}">×</button>`:''}</div></div>`}).join('')}
@@ -834,8 +849,8 @@ const ACT={
  allPresent(){const g=byId('groups',P.jg);groupEnr(g.id).filter(e=>e.date<=P.jd&&!(e.status==='dropped'&&e.endDate<P.jd)).forEach(e=>{const k=g.id+'|'+P.jd+'|'+e.studentId;if(!DB.att[k])DB.att[k]='p'});saveDB();render();toast(t('saved'))},
  export(){const blob=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zihn-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove()},
  async copyAll(){try{await navigator.clipboard.writeText(JSON.stringify(DB));toast(t('copied'))}catch(e){toast('✗')}},
- clear(){confirmDel(()=>{DB={seq:2000,demo:false,users:[{id:1,login:'rahbar',pass:DEMO_PASS,role:'director',name:'Руководитель Zihn',phone:''}],courses:DB.courses.map(c=>({...c})),groups:[],students:[],enr:[],att:{},grades:[],hw:[],subs:[],pays:[],exps:[],leads:[],news:DB.news,jobs:DB.jobs,apps:[],branches:DB.branches.slice(0,1),shop:DB.shop,tpl:DB.tpl,certs:[]};migrate(DB);ME=DB.users[0];try{localStorage.setItem('zihn-sys-me',1)}catch(e){}})},
- resetDemo(){DB=seed();DB.v3=true;migrate(DB);demoExtras();saveDB();ME=DB.users.find(u=>u.login==='rahbar');try{localStorage.setItem('zihn-sys-me',ME.id)}catch(e){}render();toast(t('saved'))}
+ clear(){confirmDel(()=>{DB={seq:2000,demo:false,users:[{id:1,login:'rahbar',pass:DEMO_PASS,role:'director',name:'Руководитель Zihn',phone:'',setup:1}],codeSeq:0,courses:DB.courses.map(c=>({...c})),groups:[],students:[],enr:[],att:{},grades:[],hw:[],subs:[],pays:[],exps:[],leads:[],news:DB.news,jobs:DB.jobs,apps:[],branches:DB.branches.slice(0,1),shop:DB.shop,tpl:DB.tpl,certs:[]};migrate(DB);ME=DB.users[0];try{localStorage.setItem('zihn-sys-me',1)}catch(e){}})},
+ resetDemo(){DB=seed();DB.v3=true;migrate(DB);demoExtras();assignCodes(DB);saveDB();ME=DB.users.find(u=>u.login==='rahbar');try{localStorage.setItem('zihn-sys-me',ME.id)}catch(e){}render();toast(t('saved'))}
 };
 
 /* удаление: только руководитель */
@@ -852,7 +867,7 @@ function doDelete(kind,id){
 
 /* ================= ТЕКСТЫ НОВЫХ РАЗДЕЛОВ ================= */
 Object.assign(T.ru,{r_manager:'Руководитель филиала',rd_manager:'Свой филиал: всё, кроме сайта и других филиалов',n_branches:'Филиалы',n_certs:'Сертификаты',n_templates:'Шаблоны',
- gSearch:'Поиск студента: имя, фамилия или телефон',branch:'Филиал',allBranches:'Все филиалы',brSub:'Каждый филиал работает отдельно, а здесь общая картина',addBranch:'Филиал',city:'Город',address:'Адрес',open:'Открыть',staffN:'Сотрудников',groupsN:'Групп',brNotEmpty:'В филиале есть группы или сотрудники. Сначала перенесите их.',
+ gSearch:'Поиск студента: ID, имя или телефон',branch:'Филиал',allBranches:'Все филиалы',brSub:'Каждый филиал работает отдельно, а здесь общая картина',addBranch:'Филиал',city:'Город',address:'Адрес',open:'Открыть',staffN:'Сотрудников',groupsN:'Групп',brNotEmpty:'В филиале есть группы или сотрудники. Сначала перенесите их.',
  fromTpl:'Из шаблона',noTpl:'без шаблона',saveTpl:'Сохранить как шаблон',tplSub:'Готовые заготовки, чтобы не писать всё заново',t_sched:'Расписание',t_hw:'Домашние задания',t_msg:'Сообщения',t_cert:'Сертификаты',addTpl:'Шаблон',tplName:'Название',vars:'Подставляется само',m_pay:'Напоминание об оплате',m_absent:'Пропуск урока (родителю)',m_lesson:'Напоминание об уроке',remind:'Напомнить',tellParent:'Сообщить родителю',write:'Написать',
  addFind:'Найдите студента в базе',addFindSub:'Если человек уже учился у нас, не регистрируйте заново: найдите и запишите в новую группу.',addNew:'Новый студент',notFound:'Не найден в базе. Нажмите «Новый студент».',enrollHere:'Записать',already:'уже учится в этой группе',studiedAt:'Учился',
  certsSub:'Выдаются сами, когда студент оканчивает курс с баллом от {n} из 100',issued:'Выданы',notIssued:'Без сертификата',certNo:'Номер',print:'Печать',withScore:'С баллом',noScore:'Без балла',certTpl:'Шаблон сертификата',certDef:'Основной шаблон',certGiven:'Сертификат выдан',certDenied:'Сертификат не выдан: балл {s} меньше {n}',giveAnyway:'Выдать вручную',finishGroup:'Завершить курс для группы',finishGroupQ:'Отметить всех, кто учится, как окончивших? Сертификаты выдадутся тем, у кого балл от {n}.',myCerts:'Мои сертификаты',minScore:'Минимальный балл для сертификата',
@@ -872,7 +887,7 @@ Object.assign(T.ru,{r_manager:'Руководитель филиала',rd_manag
  h_leads:['Заявки с сайта приходят сюда сами.','«Записать →» создаёт студента из заявки.']
 });
 Object.assign(T.tj,{r_manager:'Роҳбари филиал',rd_manager:'Филиали худ: ҳама чиз, ғайр аз сайт ва филиалҳои дигар',n_branches:'Филиалҳо',n_certs:'Сертификатҳо',n_templates:'Қолабҳо',
- gSearch:'Ҷустуҷӯи донишҷӯ: ном, насаб ё телефон',branch:'Филиал',allBranches:'Ҳамаи филиалҳо',brSub:'Ҳар филиал алоҳида кор мекунад, дар ин ҷо манзараи умумӣ',addBranch:'Филиал',city:'Шаҳр',address:'Суроға',open:'Кушодан',staffN:'Кормандон',groupsN:'Гурӯҳҳо',brNotEmpty:'Дар филиал гурӯҳ ё корманд ҳаст. Аввал онҳоро интиқол диҳед.',
+ gSearch:'Ҷустуҷӯи донишҷӯ: ID, ном ё телефон',branch:'Филиал',allBranches:'Ҳамаи филиалҳо',brSub:'Ҳар филиал алоҳида кор мекунад, дар ин ҷо манзараи умумӣ',addBranch:'Филиал',city:'Шаҳр',address:'Суроға',open:'Кушодан',staffN:'Кормандон',groupsN:'Гурӯҳҳо',brNotEmpty:'Дар филиал гурӯҳ ё корманд ҳаст. Аввал онҳоро интиқол диҳед.',
  fromTpl:'Аз қолаб',noTpl:'бе қолаб',saveTpl:'Ҳамчун қолаб нигоҳ доштан',tplSub:'Тайёрҳо, то ҳама чизро аз нав нанависед',t_sched:'Ҷадвал',t_hw:'Вазифаҳои хонагӣ',t_msg:'Паёмҳо',t_cert:'Сертификатҳо',addTpl:'Қолаб',tplName:'Ном',vars:'Худкор гузошта мешавад',m_pay:'Хотиррасонии пардохт',m_absent:'Ғоиб будан (ба волидайн)',m_lesson:'Хотиррасонии дарс',remind:'Хотиррасон кардан',tellParent:'Ба волидайн хабар додан',write:'Навиштан',
  addFind:'Донишҷӯро дар пойгоҳ ёбед',addFindSub:'Агар шахс аллакай дар мо хонда бошад, аз нав сабт накунед: ёбед ва ба гурӯҳи нав сабт кунед.',addNew:'Донишҷӯи нав',notFound:'Дар пойгоҳ ёфт нашуд. «Донишҷӯи нав»-ро пахш кунед.',enrollHere:'Сабт кардан',already:'аллакай дар ин гурӯҳ мехонад',studiedAt:'Хондааст',
  certsSub:'Вақте донишҷӯ курсро бо холи аз {n} аз 100 хатм мекунад, худкор дода мешавад',issued:'Дода шуд',notIssued:'Бе сертификат',certNo:'Рақам',print:'Чоп',withScore:'Бо хол',noScore:'Бе хол',certTpl:'Қолаби сертификат',certDef:'Қолаби асосӣ',certGiven:'Сертификат дода шуд',certDenied:'Сертификат дода нашуд: хол {s} аз {n} кам аст',giveAnyway:'Дастӣ додан',finishGroup:'Курсро барои гурӯҳ анҷом додан',finishGroupQ:'Ҳамаи таҳсилкунандагонро хатмкарда қайд кунем? Сертификат ба онҳое дода мешавад, ки холашон аз {n} аст.',myCerts:'Сертификатҳои ман',minScore:'Холи ҳадди ақал барои сертификат',
@@ -903,15 +918,28 @@ VIEWS.branches=()=>{
     <button class="btn pri" data-gobr="${b.id}">${t('open')} →</button></div>`};
   const saved=P.br;const out=head('branches',t('brSub'),`<button class="btn pri" data-act="newBranch">+ ${t('addBranch')}</button>`)+`<div class="g2">${DB.branches.map(card).join('')}</div>`;P.br=saved;return out;
 };
+/* регистрация руководителя: при первом входе с временным паролем */
+const needSetup=()=>ME&&(ME.setup||(!DB.demo&&ME.role==='director'&&ME.pass===DEMO_PASS));
+ACT.setup=()=>{
+  modal(`<h2>${t('regH')}</h2><p class="sub">${t('regSub')}</p><form id="regF" novalidate><div class="f2">${inp('r1',t('first'),'text',ME.setup?'':ME.name.split(' ')[0])}${inp('r2',t('last'),'text',ME.setup?'':ME.name.split(' ').slice(1).join(' '))}${inp('r3',t('phone'),'tel',ME.phone||'',false,'placeholder="+992"')}${inp('r4',t('login'),'text','',true,'autocomplete="off" autocapitalize="none"')}${inp('r5',t('newPass'),'password','',true,'autocomplete="new-password"')}${inp('r6',t('passAgain'),'password','',true,'autocomplete="new-password"')}</div>
+  <ul class="rules" id="rRules">${['len','up','low','dig'].map(k=>`<li data-r="${k}">${t('pr_'+k)}</li>`).join('')}</ul><p class="err" id="rErr"></p><div class="fa"><button class="btn pri">${t('regBtn')}</button><button type="button" class="btn" data-close>${t('later')}</button></div></form>`);
+  const lg=$('#r4');let manual=false;lg.addEventListener('input',()=>{manual=true});
+  const auto=()=>{if(!manual)lg.value=makeLogin(fv('r1'),fv('r2'),DB.users.filter(u=>u!==ME))};$('#r1').addEventListener('input',auto);$('#r2').addEventListener('input',auto);
+  $('#r5').addEventListener('input',()=>{const r=passRules($('#r5').value);document.querySelectorAll('#rRules li').forEach(li=>li.classList.toggle('ok',r[li.dataset.r]))});
+  $('#regF').addEventListener('submit',e=>{e.preventDefault();const L=fv('r4').toLowerCase(),pw=$('#r5').value,err=m=>{$('#rErr').textContent=m};
+    if(!fv('r1'))return err(t('first'));if(!okLogin(L))return err(t('badLg'));if(DB.users.some(u=>u!==ME&&u.login.toLowerCase()===L))return err(t('loginTaken'));
+    if(!passOK(pw))return err(t('badNew'));if(pw!==$('#r6').value)return err(t('passDiff'));
+    Object.assign(ME,{name:(fv('r1')+' '+fv('r2')).trim(),phone:fv('r3'),login:L,pass:pw});delete ME.setup;saveDB();closeM();render();showCreds([ME])});
+};
 ACT.newBranch=btn=>{const ed=btn?.dataset?.id?DB.branches.find(b=>b.id===+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('addBranch')),`<div class="f2">${inp('b1',t('name'),'text',ed?.name||'')}${inp('b2',t('city'),'text',ed?.city||'',false)}${inp('b3',t('address'),'text',ed?.address||'',false)}${inp('b4',t('phone'),'tel',ed?.phone||'',false)}</div>`,()=>{const x={name:fv('b1'),city:fv('b2'),address:fv('b3'),phone:fv('b4')};if(ed)Object.assign(ed,x);else DB.branches.push({id:nid(),...x})})};
 
 /* ================= ПОИСК СВЕРХУ ================= */
 function searchStudents(q,all){
   const s=q.trim().toLowerCase(),dg=s.replace(/\D/g,'');if(s.length<2&&dg.length<3)return [];
   const list=all?DB.students:scoped(()=>DB.students.slice());
-  return list.filter(x=>(x.first+' '+x.last+' '+(x.patr||'')).toLowerCase().includes(s)||(dg.length>=3&&String(x.phone).replace(/\D/g,'').includes(dg))||byId('users',x.userId)?.login.includes(s)).slice(0,8);
+  return list.filter(x=>(x.first+' '+x.last+' '+(x.patr||'')).toLowerCase().includes(s)||(dg.length>=3&&String(x.phone).replace(/\D/g,'').includes(dg))||(x.code||'').toLowerCase().includes(s)||(byId('users',x.userId)?.login||'').toLowerCase().includes(s)).slice(0,8);
 }
-const stuLine=x=>{const es=enrOf(x.id),last=es[es.length-1],g=last&&byId('groups',last.groupId);return `<b>${esc(stuName(x))}</b><span>${esc(x.phone)} · ${g?esc(g.name+' · '+courseOf(g).name):'—'}${DB.branches.length>1?' · '+esc(brName(x.branchId)):''}</span>`};
+const stuLine=x=>{const es=enrOf(x.id),last=es[es.length-1],g=last&&byId('groups',last.groupId);return `<b>${esc(stuName(x))} ${idTag(x)}</b><span>${esc(x.phone)} · ${g?esc(g.name+' · '+courseOf(g).name):'—'}${DB.branches.length>1?' · '+esc(brName(x.branchId)):''}</span>`};
 function bindGbar(){
   const q=$('#gq'),res=$('#gres');if(!q)return;
   q.addEventListener('input',()=>{const r=searchStudents(q.value,isOwner());res.hidden=!q.value.trim();res.innerHTML=r.length?r.map(x=>`<button class="gr" data-stu="${x.id}">${stuLine(x)}${badge(stuStatus(x.id))}</button>`).join(''):`<p class="sub" style="margin:10px">${t('notFound')}</p>`});
