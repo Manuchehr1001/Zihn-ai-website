@@ -276,3 +276,9 @@ begin
     'history_versions', (select count(*) from sys_history));
 end $$;
 grant execute on function public.sys_export(text) to anon, authenticated;
+
+-- 14. Служебные функции (триггеры и проверка сеанса) снаружи не вызываются
+revoke execute on function public.notify_lead() from public, anon, authenticated;
+revoke execute on function public.sys_keep_history() from public, anon, authenticated;
+revoke execute on function public.sys_sess(text) from public, anon, authenticated;
+notify pgrst, 'reload schema';
