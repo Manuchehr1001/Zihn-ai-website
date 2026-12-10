@@ -282,3 +282,25 @@ revoke execute on function public.notify_lead() from public, anon, authenticated
 revoke execute on function public.sys_keep_history() from public, anon, authenticated;
 revoke execute on function public.sys_sess(text) from public, anon, authenticated;
 notify pgrst, 'reload schema';
+
+-- 15. Ежедневные полные копии базы (pg_cron, 21:00 UTC): все копии за 30 дней + копия на 1-е число каждого месяца навсегда
+create extension if not exists pg_cron;
+create table if not exists public.sys_snapshots (day date primary key, made_at timestamptz not null default now(), rows int not null, data jsonb not null);
+alter table public.sys_snapshots enable row level security;
+create or replace function public.sys_make_snapshot() returns int
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  select count(*) into n from sys_rows;
+  insert into sys_snapshots(day, rows, data)
+  values (current_date, n, jsonb_build_object('made_at', now(),
+    'rows', (select coalesce(jsonb_agg(to_jsonb(r)), '[]'::jsonb) from sys_rows r),
+    'site', (select coalesce(jsonb_agg(to_jsonb(l)), '[]'::jsonb) from leads l)))
+  on conflict (day) do update set made_at = now(), rows = excluded.rows, data = excluded.data;
+  delete from sys_snapshots where day < current_date - 30 and extract(day from day) <> 1;
+  return n;
+end $$;
+revoke execute on function public.sys_make_snapshot() from public, anon, authenticated;
+select cron.unschedule(jobid) from cron.job where jobname = 'zihn-daily-snapshot';
+select cron.schedule('zihn-daily-snapshot', '0 21 * * *', 'select public.sys_make_snapshot()');
+-- (в sys_push добавлена защита: не больше 200 удалений за один запрос — см. миграцию zihn_daily_snapshots_and_delete_guard)
