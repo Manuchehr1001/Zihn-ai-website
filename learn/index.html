@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zihn Online — онлайн-курсы по ИИ и программированию</title>
+<meta name="description" content="Zihn Online — онлайн-курсы Zihn AI: видеоуроки, тесты после каждого урока, итоговый проект, сертификат и рейтинг учеников. Учитесь в своём темпе с телефона или компьютера.">
+<meta property="og:title" content="Zihn Online — онлайн-курсы Zihn AI">
+<meta property="og:description" content="Видеоуроки, тесты, проект и сертификат. Первый урок бесплатно.">
+<meta name="theme-color" content="#04130d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@1,700&family=JetBrains+Mono:wght@500;700&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  warm and motivating: a learner's own space, never a control panel
+   IDEA   a path you walk: lesson → test → next lesson → project → certificate, with points and a place in the rating
+   COLOUR the center's deep green ground, lime for action and progress, mint for passed, amber for waiting, coral for mistakes
+   TYPE   Unbounded headings, Onest text, JetBrains Mono for points and numbers
+   LAYOUT phone first: one column, sticky bottom tabs; on laptop the lesson list sits beside the video */
+:root{color-scheme:dark;--bg:#04130d;--bg2:#082419;--bg3:#0d3324;--line:#174532;--ink:#eaf7ef;--mute:#93bba6;--lime:#c8f53b;--mint:#5ef0b4;--amber:#ffb85c;--coral:#ff7a6b;--r:16px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+@media(min-width:900px){body{padding-bottom:0}}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1{font-size:clamp(26px,4vw,40px)}h2{font-size:clamp(19px,2.4vw,24px)}h3{font-size:16px}
+p{margin:0}
+a{color:var(--lime)}
+.num{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea,select{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px rgba(200,245,59,.15)}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .15s,border-color .15s,background .15s}
+.btn:hover{border-color:var(--mint)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--lime);border-color:var(--lime);color:#06210f}
+.btn.pri:hover{background:#d6ff55}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.full{width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+.sub{color:var(--mute)}
+.hint{color:var(--mute);font-size:14px}
+.err{color:var(--coral);font-size:14px;min-height:20px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--bg3);color:var(--mute)}
+.tag.lime{background:rgba(200,245,59,.14);color:var(--lime)}.tag.mint{background:rgba(94,240,180,.14);color:var(--mint)}.tag.amber{background:rgba(255,184,92,.14);color:var(--amber)}.tag.coral{background:rgba(255,122,107,.14);color:var(--coral)}
+
+/* верхняя панель */
+.top{position:sticky;top:0;z-index:30;background:rgba(4,19,13,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{font:italic 700 24px Gelasio,serif;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:baseline;gap:6px}
+.logo b{font:700 11px Onest;color:var(--bg);background:var(--lime);padding:2px 7px;border-radius:6px;letter-spacing:.06em;font-style:normal;transform:translateY(-4px)}
+.tabs{display:flex;gap:4px;margin-left:12px}
+.tabs a{padding:9px 14px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+.tabs a.on,.tabs a:hover{color:var(--ink);background:var(--bg2)}
+.sp{flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer;color:var(--mute)}
+.lang button.on{background:var(--bg3);color:var(--lime)}
+.me{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);padding:4px 4px 4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
+.me .xp{font-size:13px;line-height:1.15;text-align:right}.me .xp b{display:block;color:var(--lime)}
+@media(max-width:899px){.tabs{display:none}.me .xp{display:none}.me{padding:3px}}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 14px Unbounded;background:var(--bg3);color:var(--lime);overflow:hidden;border:1px solid var(--line)}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.lg{width:96px;height:96px;font-size:32px;border:2px solid var(--lime);box-shadow:0 0 0 6px rgba(200,245,59,.08)}
+/* нижние вкладки на телефоне */
+.btabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(8,36,25,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.btabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
+.btabs a.on{color:var(--lime)}
+.btabs svg{width:22px;height:22px}
+@media(min-width:900px){.btabs{display:none}}
+
+main{padding:28px 0 60px}
+.hero{display:grid;gap:18px;padding:30px;border-radius:24px;background:radial-gradient(120% 140% at 100% 0%,rgba(200,245,59,.16),transparent 55%),linear-gradient(135deg,var(--bg2),var(--bg3));border:1px solid var(--line);margin-bottom:28px;position:relative;overflow:hidden}
+.hero p{color:var(--mute);max-width:620px;font-size:17px}
+.hero .stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:4px}
+.hero .stats div{font-size:14px;color:var(--mute)}.hero .stats b{display:block;font:700 24px 'JetBrains Mono';color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 30px}
+.step{padding:14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.step b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.step i{font-style:normal;font:700 12px 'JetBrains Mono';color:var(--lime)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--mint)}
+.cover{aspect-ratio:16/9;background:linear-gradient(135deg,var(--c1,#0d3324),var(--c2,#174532));position:relative;display:grid;place-items:center;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.cover .ttl{font:800 clamp(20px,3vw,26px) Unbounded;padding:16px;text-align:center;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4);position:relative}
+.cover .tag{position:absolute;top:12px;left:12px}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.price{font:700 22px 'JetBrains Mono';color:var(--lime)}.price s{font-size:14px;color:var(--mute);margin-left:6px}
+.bar{height:8px;border-radius:99px;background:var(--bg3);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--lime));border-radius:99px;transition:width .6s}
+
+/* страница курса */
+.chead{display:grid;gap:24px;grid-template-columns:1fr;margin-bottom:26px}
+@media(min-width:900px){.chead{grid-template-columns:1.3fr 1fr;align-items:start}}
+.chead .cover{border-radius:20px}
+.buybox{padding:22px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);display:grid;gap:14px;position:sticky;top:84px}
+.buybox ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--mute);font-size:15px}
+.buybox li::before{content:'✓ ';color:var(--mint);font-weight:700}
+.lessons{display:grid;gap:8px}
+.lrow{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+a.lrow:hover{border-color:var(--mint)}
+.lrow .n{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font:700 14px 'JetBrains Mono';background:var(--bg3);color:var(--mute)}
+.lrow.done .n{background:rgba(94,240,180,.16);color:var(--mint)}.lrow.cur .n{background:var(--lime);color:#06210f}
+.lrow.lock{opacity:.55}
+.lrow .t{flex:1}.lrow .t small{display:block;color:var(--mute);font-size:13px}
+.panel{padding:22px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+.section{margin-top:28px}.section>h2{margin-bottom:14px}
+
+/* урок */
+.lgrid{display:grid;gap:22px}
+@media(min-width:1000px){.lgrid{grid-template-columns:1fr 320px;align-items:start}}
+.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wm{position:absolute;z-index:2;pointer-events:none;font:600 13px 'JetBrains Mono';color:rgba(255,255,255,.34);text-shadow:0 1px 2px rgba(0,0,0,.5);transition:top 1.2s,left 1.2s;white-space:nowrap;user-select:none}
+.side{display:grid;gap:8px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.side .lrow{padding:10px 12px}
+.quiz{display:grid;gap:16px}
+.qq{padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.qq h3{font-family:Onest;font-weight:600;font-size:16px;letter-spacing:0;margin-bottom:10px;line-height:1.45}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);margin-top:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--mint)}
+.opt input{width:20px;height:20px;min-height:0;accent-color:var(--lime);flex:none;margin:0}
+.opt.ok{border-color:var(--mint);background:rgba(94,240,180,.08)}.opt.bad{border-color:var(--coral);background:rgba(255,122,107,.08)}
+.qq.wrong{border-color:var(--coral)}
+.result{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--bg2)}
+.result .big{font:800 44px 'JetBrains Mono'}
+.result.pass{border-color:var(--mint);background:linear-gradient(135deg,rgba(94,240,180,.12),var(--bg2))}
+.result.fail{border-color:var(--coral)}
+
+/* профиль, рейтинг */
+.pgrid{display:grid;gap:18px}
+@media(min-width:900px){.pgrid{grid-template-columns:340px 1fr;align-items:start}}
+.who{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.lvl{font:700 13px Onest;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%}
+.kpi{padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-align:left}
+.kpi span{font-size:13px;color:var(--mute)}.kpi b{display:block;font:700 22px 'JetBrains Mono'}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cc{padding:16px;border-radius:16px;border:1px solid rgba(200,245,59,.35);background:linear-gradient(135deg,rgba(200,245,59,.1),var(--bg2));text-decoration:none;color:var(--ink);display:grid;gap:4px}
+.cc:hover{border-color:var(--lime)}
+.ltabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-weight:600;font-size:14px}
+.chip.on{background:var(--lime);color:#06210f;border-color:var(--lime)}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-bottom:18px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:18px 18px 10px 10px;background:var(--bg2);border:1px solid var(--line);text-align:center}
+.pod .place{font:800 28px Unbounded}
+.pod.p1{padding-top:26px;border-color:var(--lime);background:linear-gradient(180deg,rgba(200,245,59,.14),var(--bg2))}.pod.p1 .place{color:var(--lime)}
+.pod.p2 .place{color:#d7e3dc}.pod.p3 .place{color:var(--amber)}
+.pod b{font-size:14px}
+.rrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);margin-bottom:8px}
+.rrow.me{border-color:var(--lime);background:rgba(200,245,59,.08)}
+.rrow .pl{width:36px;font:700 16px 'JetBrains Mono';color:var(--mute);text-align:center}
+.rrow .nm{flex:1}.rrow .nm small{display:block;color:var(--mute);font-size:12px}
+.rrow .pt{font:700 16px 'JetBrains Mono';color:var(--lime)}
+.mine{padding:16px 18px;border-radius:16px;border:1px dashed var(--lime);margin-bottom:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* окна */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(1,8,5,.72);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.md{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:22px;background:var(--bg2);border:1px solid var(--line);padding:24px;transform:translateY(12px);transition:transform .25s}
+.ov.on .md{transform:none}
+.md .x{float:right;border:0;background:var(--bg3);width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:18px}
+.auth{max-width:980px;margin:0 auto;display:grid;gap:22px}
+@media(min-width:900px){.auth{grid-template-columns:1fr 1fr;align-items:center}}
+.auth .pitch{display:grid;gap:14px}
+.auth .pitch ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.auth .pitch li{display:flex;gap:12px;align-items:flex-start;color:var(--mute)}.auth .pitch li b{color:var(--ink);display:block}
+.auth .pitch li span:first-child{font-size:22px;line-height:1;width:30px;flex:none;text-align:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:6px}
+.seg button{border:0;background:transparent;padding:10px;border-radius:9px;font-weight:700;cursor:pointer;color:var(--mute)}
+.seg button.on{background:var(--bg3);color:var(--ink)}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:6px;height:36px;border:0;background:transparent;color:var(--mute);cursor:pointer;padding:0 10px}
+.drop{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1.5px dashed var(--line);cursor:pointer}
+.drop:hover{border-color:var(--lime)}
+.payinfo{padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);white-space:pre-line;font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:60;padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(min-width:900px){.toast{bottom:28px}}
+.xpfly{position:fixed;z-index:61;left:50%;top:40%;transform:translate(-50%,0);font:800 44px 'JetBrains Mono';color:var(--lime);text-shadow:0 0 30px rgba(200,245,59,.6);pointer-events:none;animation:fly 1.6s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,30px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-120px) scale(1)}}
+.conf{position:fixed;z-index:60;width:9px;height:14px;top:-20px;pointer-events:none;animation:fall linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.xpfly,.conf{display:none}}
+.empty{padding:34px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.skel{height:220px;border-radius:var(--r);background:linear-gradient(90deg,var(--bg2),var(--bg3),var(--bg2));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);text-decoration:none;margin-bottom:16px;font-weight:600}
+.back:hover{color:var(--ink)}
+/* сертификат */
+.certpage{background:#f6f3ea;color:#14221b;border-radius:18px;aspect-ratio:1.414;width:min(1000px,100%);margin:0 auto;padding:5% 6%;position:relative;display:flex;flex-direction:column;container-type:inline-size;border:10px solid #0b2a1e;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.certpage .brand{font:italic 700 4cqw Gelasio,serif}.certpage .brand sup{font:700 1.4cqw Onest;color:#2e7d32}
+.certpage .k{font:700 1.4cqw Onest;letter-spacing:.3em;text-transform:uppercase;color:#4c6b5c;margin-top:4cqw}
+.certpage .nm{font:700 5.2cqw Unbounded;margin:1.6cqw 0;color:#0b2a1e}
+.certpage .tx{font-size:1.9cqw;color:#33493e;max-width:75%}
+.certpage .crs{font:700 2.8cqw Unbounded;color:#1b5e20;margin-top:1cqw}
+.certpage .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:1.4cqw;color:#4c6b5c;gap:3cqw}
+.certpage .ft b{display:block;color:#14221b;font-size:1.7cqw}
+.certpage .seal{position:absolute;right:6%;top:9%;width:15cqw;height:15cqw;border-radius:50%;border:.5cqw double #1b5e20;display:grid;place-items:center;text-align:center;font:700 1.3cqw Onest;color:#1b5e20;transform:rotate(-12deg)}
+@media print{@page{size:A4 landscape;margin:0}body{background:#fff;padding:0}.top,.btabs,.noprint,.toast{display:none!important}main{padding:0}.wrap{max-width:none;padding:0}.certpage{width:100vw;border-radius:0;box-shadow:none;border-width:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../" id="toSite" title="Zihn AI">Zihn <b>ONLINE</b></a>
+  <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Язык"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="tj">TJ</button></div>
+  <span id="meBox"></span>
+</div></header>
+<main><div class="wrap" id="view"></div></main>
+<nav class="btabs" id="btabs" aria-label="Разделы"></nav>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="md" id="md"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../config.js"></script>
+<script>
+{
+'use strict';
+const CFG=window.ZIHN_CFG||{},SB=(CFG.supabaseUrl||'').replace(/\/$/,''),ONLINE=!!(SB&&CFG.supabaseKey);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let lang='ru';try{lang=localStorage.getItem('zihn-lang')==='tj'?'tj':'ru'}catch(e){}
+const T={ru:{
+  courses:'Курсы',my:'Моё обучение',top:'Рейтинг',profile:'Профиль',login:'Войти',
+  heroH:'Учитесь ИИ и программированию — онлайн, в своём темпе',heroP:'Видеоуроки от преподавателей Zihn AI, короткий тест после каждого урока, итоговый проект и сертификат. Набирайте очки, повышайте уровень и поднимайтесь в рейтинге.',
+  stCourses:'курсов',stStudents:'учеников',stFree:'первый урок',stFreeV:'бесплатно',
+  s1:'Регистрация',s1p:'30 секунд: имя, телефон, пароль',s2:'Оплата',s2p:'перевод и фото чека',s3:'Уроки и тесты',s3p:'видео + тест, порог 70%',s4:'Проект',s4p:'итоговая работа',s5:'Сертификат',s5p:'в профиле навсегда',
+  lessonsN:'уроков',min:'мин',buy:'Купить курс',bought:'Куплено',cont:'Продолжить',start:'Начать',wait:'Оплата проверяется',tryFree:'Смотреть бесплатный урок',
+  inside:'Программа курса',free:'Бесплатно',projectH:'Итоговый проект',certH:'Сертификат',forever:'Доступ навсегда',youGet:'Что вы получите',
+  g1:'Все видеоуроки курса',g2:'Тест после каждого урока',g3:'Проверка итогового проекта преподавателем',g4:'Именной сертификат Zihn AI',g5:'Очки, уровень и место в рейтинге',
+  authH1:'Добро пожаловать в Zihn Online',reg:'Регистрация',signIn:'Вход',name:'Имя и фамилия',phone:'Телефон',pass:'Пароль',pass6:'Не меньше 6 символов',show:'Показать',hide:'Скрыть',
+  regBtn:'Создать аккаунт',loginBtn:'Войти',haveAcc:'Уже есть аккаунт?',noAcc:'Ещё нет аккаунта?',
+  p1:'Первый урок бесплатно',p1p:'Попробуйте до покупки',p2:'Только ваш аккаунт',p2p:'Аккаунт работает на одном устройстве — им не сможет пользоваться никто другой',p3:'Сертификат и рейтинг',p3p:'Ваши достижения видны в профиле',
+  e_name:'Напишите имя и фамилию',e_phone:'Проверьте номер телефона',e_pass:'Пароль — не меньше 6 символов',e_exists:'Этот номер уже зарегистрирован — войдите',e_bad:'Неверный телефон или пароль',e_blocked:'Аккаунт заблокирован. Свяжитесь с центром',
+  e_locked:'Этот урок откроется после покупки курса',e_order:'Сначала сдайте тест предыдущего урока',e_pending:'Ваша оплата уже на проверке',e_owned:'Курс уже куплен',e_receipt:'Прикрепите фото чека',e_lessons:'Сначала пройдите все уроки',e_empty:'Добавьте ссылку или файл',e_exists2:'Проект уже отправлен',e_net:'Нет связи с сервером. Проверьте интернет',e_auth:'Вы вошли в аккаунт на другом устройстве. Войдите снова',e_offline:'Платформа работает на сайте Zihn AI',e_notfound:'Не найдено',
+  payH:'Оплата курса',payStep1:'1. Переведите сумму',payStep2:'2. Прикрепите фото или скрин чека',payStep3:'3. Отправьте — доступ откроется после проверки',payNote:'Комментарий (необязательно)',send:'Отправить',pickFile:'Выбрать файл',card:'Оплата картой онлайн',soon:'скоро',
+  payOkH:'Оплата отправлена!',payOkP:'Мы проверим чек и откроем курс. Обычно это занимает до часа в рабочее время. Курс появится в «Моё обучение».',ok:'Понятно',
+  lesson:'Урок',quizH:'Тест по уроку',quizP:'Ответьте на вопросы. Чтобы открыть следующий урок, нужно {n}% и больше. Пересдавать можно сколько угодно.',check:'Проверить ответы',answerAll:'Ответьте на все вопросы',
+  passH:'Отлично! Тест сдан',failH:'Пока не хватает',score:'Ваш результат',next:'Следующий урок',retry:'Пройти ещё раз',toProject:'К итоговому проекту',noQuiz:'В этом уроке нет теста — урок засчитан после просмотра.',markDone:'Урок просмотрен',
+  best:'Лучший результат',locked:'Закрыт',done:'Пройден',
+  projP:'Сдайте свою работу: ссылку (GitHub, Google Диск, сайт) или файл. Преподаватель проверит её и выдаст сертификат.',link:'Ссылка на проект',file:'Файл (до 25 МБ)',note:'Комментарий',sendProj:'Отправить проект',
+  projWait:'Проект отправлен и ждёт проверки',projOk:'Проект принят!',projNo:'Проект нужно доработать',feedback:'Комментарий преподавателя',projAfter:'Откроется, когда все уроки будут пройдены',
+  level:'Уровень',xp:'Очки',rank:'Место',streak:'Дней подряд',avg:'Средний балл',certs:'Мои сертификаты',noCerts:'Здесь появятся ваши сертификаты',
+  myCourses:'Мои курсы',noCourses:'Вы ещё не купили курсы',noCoursesP:'Выберите курс и начните с бесплатного урока',toCatalog:'Выбрать курс',pending:'Ждут подтверждения',rejected:'Оплата не подтверждена — свяжитесь с центром',
+  topH:'Рейтинг учеников',topP:'Очки за уроки, тесты и проекты. Учитесь — и поднимайтесь выше!',all:'Все время',month:'Этот месяц',byCourse:'По курсу',youAre:'Вы на',place:'месте',pts:'очков',noTop:'Рейтинг пока пуст — станьте первым!',notInTop:'Пройдите первый урок, чтобы попасть в рейтинг',
+  edit:'Изменить',save:'Сохранить',photo:'Фото',chPass:'Сменить пароль',oldPass:'Текущий пароль',newPass:'Новый пароль',logout:'Выйти',saved:'Сохранено',wrongOld:'Текущий пароль неверный',
+  toNext:'до уровня',max:'Максимальный уровень!',since:'С нами с',
+  certK:'Сертификат',certT:'подтверждает, что прошёл(ла) онлайн-курс',certOf:'и успешно защитил(а) итоговый проект',certNo:'№',certDate:'Дата',certScore:'Балл за проект',certCheck:'Проверка подлинности',print:'Печать / PDF',certNF:'Сертификат с таким номером не найден',
+  lessonsDone:'уроков пройдено',of:'из',welcome:'Добро пожаловать',signOutQ:'Выйти из аккаунта?'
+},tj:{
+  courses:'Курсҳо',my:'Таҳсили ман',top:'Рейтинг',profile:'Профил',login:'Ворид шудан',
+  heroH:'ЗС ва барномасозиро онлайн, бо суръати худ омӯзед',heroP:'Видеодарсҳо аз устодони Zihn AI, тести кӯтоҳ баъд аз ҳар дарс, лоиҳаи ниҳоӣ ва сертификат. Хол ҷамъ кунед, сатҳро баланд бардоред ва дар рейтинг боло равед.',
+  stCourses:'курс',stStudents:'хонанда',stFree:'дарси аввал',stFreeV:'ройгон',
+  s1:'Бақайдгирӣ',s1p:'30 сония: ном, телефон, парол',s2:'Пардохт',s2p:'интиқол ва акси чек',s3:'Дарсҳо ва тестҳо',s3p:'видео + тест, ҳадди 70%',s4:'Лоиҳа',s4p:'кори ниҳоӣ',s5:'Сертификат',s5p:'дар профил абадан',
+  lessonsN:'дарс',min:'дақ',buy:'Харидани курс',bought:'Харида шуд',cont:'Идома додан',start:'Оғоз',wait:'Пардохт санҷида мешавад',tryFree:'Дидани дарси ройгон',
+  inside:'Барномаи курс',free:'Ройгон',projectH:'Лоиҳаи ниҳоӣ',certH:'Сертификат',forever:'Дастрасӣ абадан',youGet:'Шумо чӣ мегиред',
+  g1:'Ҳамаи видеодарсҳои курс',g2:'Тест баъд аз ҳар дарс',g3:'Санҷиши лоиҳаи ниҳоӣ аз ҷониби устод',g4:'Сертификати номии Zihn AI',g5:'Хол, сатҳ ва ҷой дар рейтинг',
+  authH1:'Хуш омадед ба Zihn Online',reg:'Бақайдгирӣ',signIn:'Ворид шудан',name:'Ном ва насаб',phone:'Телефон',pass:'Парол',pass6:'На камтар аз 6 аломат',show:'Нишон додан',hide:'Пинҳон',
+  regBtn:'Сохтани аккаунт',loginBtn:'Ворид шудан',haveAcc:'Аккаунт доред?',noAcc:'Аккаунт надоред?',
+  p1:'Дарси аввал ройгон',p1p:'Пеш аз харид санҷед',p2:'Танҳо аккаунти шумо',p2p:'Аккаунт дар як дастгоҳ кор мекунад — каси дигар истифода бурда наметавонад',p3:'Сертификат ва рейтинг',p3p:'Дастовардҳои шумо дар профил намоёнанд',
+  e_name:'Ном ва насабро нависед',e_phone:'Рақами телефонро санҷед',e_pass:'Парол — на камтар аз 6 аломат',e_exists:'Ин рақам аллакай сабт шудааст — ворид шавед',e_bad:'Телефон ё парол нодуруст',e_blocked:'Аккаунт баста шудааст. Бо марказ тамос гиред',
+  e_locked:'Ин дарс баъд аз харидани курс кушода мешавад',e_order:'Аввал тести дарси қаблиро супоред',e_pending:'Пардохти шумо аллакай дар санҷиш аст',e_owned:'Курс аллакай харида шудааст',e_receipt:'Акси чекро замима кунед',e_lessons:'Аввал ҳамаи дарсҳоро гузаред',e_empty:'Пайванд ё файл илова кунед',e_exists2:'Лоиҳа аллакай фиристода шудааст',e_net:'Бо сервер пайваст нест. Интернетро санҷед',e_auth:'Шумо аз дастгоҳи дигар ворид шудед. Аз нав ворид шавед',e_offline:'Платформа дар сайти Zihn AI кор мекунад',e_notfound:'Ёфт нашуд',
+  payH:'Пардохти курс',payStep1:'1. Маблағро гузаронед',payStep2:'2. Акс ё скриншоти чекро замима кунед',payStep3:'3. Фиристед — дастрасӣ баъд аз санҷиш кушода мешавад',payNote:'Шарҳ (ихтиёрӣ)',send:'Фиристодан',pickFile:'Интихоби файл',card:'Пардохт бо корт онлайн',soon:'ба наздикӣ',
+  payOkH:'Пардохт фиристода шуд!',payOkP:'Мо чекро месанҷем ва курсро мекушоем. Одатан то як соат дар вақти корӣ. Курс дар «Таҳсили ман» пайдо мешавад.',ok:'Фаҳмо',
+  lesson:'Дарс',quizH:'Тести дарс',quizP:'Ба саволҳо ҷавоб диҳед. Барои кушодани дарси навбатӣ {n}% ва зиёда лозим аст. Такрор супоридан мумкин аст.',check:'Санҷидани ҷавобҳо',answerAll:'Ба ҳамаи саволҳо ҷавоб диҳед',
+  passH:'Офарин! Тест супорида шуд',failH:'Ҳоло кам аст',score:'Натиҷаи шумо',next:'Дарси навбатӣ',retry:'Боз гузаштан',toProject:'Ба лоиҳаи ниҳоӣ',noQuiz:'Дар ин дарс тест нест — дарс баъд аз тамошо ҳисоб мешавад.',markDone:'Дарс тамошо шуд',
+  best:'Беҳтарин натиҷа',locked:'Баста',done:'Гузашт',
+  projP:'Кори худро супоред: пайванд (GitHub, Google Drive, сайт) ё файл. Устод онро месанҷад ва сертификат медиҳад.',link:'Пайванди лоиҳа',file:'Файл (то 25 МБ)',note:'Шарҳ',sendProj:'Фиристодани лоиҳа',
+  projWait:'Лоиҳа фиристода шуд ва санҷишро интизор аст',projOk:'Лоиҳа қабул шуд!',projNo:'Лоиҳаро бояд такмил дод',feedback:'Шарҳи устод',projAfter:'Вақте ки ҳамаи дарсҳо гузаронида шаванд, кушода мешавад',
+  level:'Сатҳ',xp:'Хол',rank:'Ҷой',streak:'Рӯз пай дар пай',avg:'Баҳои миёна',certs:'Сертификатҳои ман',noCerts:'Сертификатҳои шумо дар ин ҷо пайдо мешаванд',
+  myCourses:'Курсҳои ман',noCourses:'Шумо ҳоло курс нахаридаед',noCoursesP:'Курсро интихоб кунед ва аз дарси ройгон оғоз намоед',toCatalog:'Интихоби курс',pending:'Тасдиқро интизоранд',rejected:'Пардохт тасдиқ нашуд — бо марказ тамос гиред',
+  topH:'Рейтинги хонандагон',topP:'Хол барои дарсҳо, тестҳо ва лоиҳаҳо. Омӯзед — ва боло равед!',all:'Тамоми вақт',month:'Ҳамин моҳ',byCourse:'Аз рӯи курс',youAre:'Шумо дар ҷойи',place:'',pts:'хол',noTop:'Рейтинг ҳоло холӣ аст — аввалин шавед!',notInTop:'Дарси аввалро гузаред, то ба рейтинг дароед',
+  edit:'Тағйир',save:'Нигоҳ доштан',photo:'Сурат',chPass:'Иваз кардани парол',oldPass:'Пароли ҷорӣ',newPass:'Пароли нав',logout:'Баромадан',saved:'Нигоҳ дошта шуд',wrongOld:'Пароли ҷорӣ нодуруст аст',
+  toNext:'то сатҳи',max:'Сатҳи олӣ!',since:'Бо мо аз',
+  certK:'Сертификат',certT:'тасдиқ мекунад, ки курси онлайнро гузаштааст',certOf:'ва лоиҳаи ниҳоиро бомуваффақият ҳимоя кардааст',certNo:'№',certDate:'Сана',certScore:'Баҳо барои лоиҳа',certCheck:'Санҷиши ҳаққоният',print:'Чоп / PDF',certNF:'Сертификат бо ин рақам ёфт нашуд',
+  lessonsDone:'дарс гузашт',of:'аз',welcome:'Хуш омадед',signOutQ:'Аз аккаунт бароед?'
+}};
+const t=k=>(T[lang]&&T[lang][k])??T.ru[k]??k;
+const L=x=>x&&typeof x==='object'?(x[lang]||x.ru||x.tj||''):(x||'');
+const LV={ru:['Новичок','Практик','Профи','Эксперт','Мастер ИИ'],tj:['Навкор','Амалкунанда','Касбӣ','Коршинос','Устоди ЗС']};
+const lvName=n=>LV[lang][Math.max(1,Math.min(5,n))-1];
+const money=n=>(+n||0).toLocaleString('ru-RU')+(lang==='tj'?' сом.':' сом.');
+const fdate=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString(lang==='tj'?'ru-RU':'ru-RU',{day:'numeric',month:'long',year:'numeric'})};
+const ini=n=>String(n||'?').split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();
+const ava=(u,cls='')=>`<span class="av ${cls}" aria-hidden="true">${u&&u.av?`<img src="${esc(u.av)}" alt="">`:esc(ini(u&&u.name))}</span>`;
+const PAL=[['#0f5132','#1f9d55'],['#3b2a7a','#7c5cff'],['#7a2a3b','#ff6b8a'],['#0b4a6b','#2bb3e6'],['#6b4a0b','#f0a92b'],['#1d3a2f','#5ef0b4']];
+const pal=c=>c.color?[c.color,c.color2||c.color]:PAL[(+c.id||0)%PAL.length];
+
+/* ---------- сервер ---------- */
+let TOK=null;try{TOK=localStorage.getItem('zihn-ol-tok')}catch(e){}
+const H=()=>({apikey:CFG.supabaseKey,...(/^eyJ/.test(CFG.supabaseKey||'')?{Authorization:'Bearer '+CFG.supabaseKey}:{}),'Content-Type':'application/json'});
+async function rpc(fn,args){
+  if(!ONLINE)throw new Error('offline');
+  let r;try{r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:H(),body:JSON.stringify(args||{})})}catch(e){throw new Error('net')}
+  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+  if(!r.ok){const m=(j&&j.message)||('HTTP '+r.status);if(m==='auth'&&TOK){setTok(null);ME=null;toast(t('e_auth'));go('#/auth')}throw new Error(m)}
+  return j;
+}
+async function upload(folder,file){
+  const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'bin';
+  const path='ol/'+folder+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
+  const r=await fetch(SB+'/storage/v1/object/zihn/'+path,{method:'POST',headers:{...H(),'Content-Type':file.type||'application/octet-stream'},body:file});
+  if(!r.ok)throw new Error('upload');return SB+'/storage/v1/object/public/zihn/'+path;
+}
+const errText=e=>{const m=String(e&&e.message||e);return T.ru['e_'+m]?t('e_'+m):m==='exists'?t('e_exists'):m==='net'?t('e_net'):m==='offline'?t('e_offline'):m};
+function setTok(v){TOK=v;try{v?localStorage.setItem('zihn-ol-tok',v):localStorage.removeItem('zihn-ol-tok')}catch(e){}}
+
+/* ---------- состояние ---------- */
+let ME=null,CAT=null;
+async function loadMe(){if(!TOK){ME=null;return}try{ME=await rpc('ol_me',{p_token:TOK})}catch(e){ME=null}}
+async function loadCat(){try{CAT=await rpc('ol_catalog',{p_token:TOK||null})}catch(e){CAT={courses:[],settings:{},err:errText(e)}}}
+const course=id=>(CAT&&CAT.courses||[]).find(c=>String(c.id)===String(id));
+const prog=(cid,lid)=>(ME&&ME.progress||[]).find(p=>String(p.c)===String(cid)&&p.l===lid);
+const passedN=c=>c.lessons.filter(l=>prog(c.id,l.id)?.passed).length;
+const pct=c=>c.lessons.length?Math.round(passedN(c)/c.lessons.length*100):0;
+const orderOf=cid=>(ME&&ME.orders||[]).find(o=>String(o.c)===String(cid));
+const projOf=cid=>(ME&&ME.projects||[]).find(p=>String(p.c)===String(cid));
+const certOf=cid=>(ME&&ME.certs||[]).find(p=>String(p.c)===String(cid));
+const nextLesson=c=>c.lessons.find(l=>!prog(c.id,l.id)?.passed)||c.lessons[c.lessons.length-1];
+const durTotal=c=>c.lessons.reduce((a,l)=>a+(+l.dur||0),0);
+
+/* ---------- интерфейс ---------- */
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),3200)}
+function modal(html){$('#md').innerHTML=`<button class="x" data-close aria-label="Закрыть">✕</button>`+html;$('#ov').classList.add('on');setTimeout(()=>$('#md').querySelector('input,textarea,button.btn')?.focus(),50)}
+function closeM(){$('#ov').classList.remove('on')}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('[data-close]'))closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+function celebrate(xp){
+  if(xp){const d=document.createElement('div');d.className='xpfly';d.textContent='+'+xp+' XP';document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
+  const cs=['#c8f53b','#5ef0b4','#ffb85c','#7cc4ff','#ff7a6b'];
+  for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%5];c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
+}
+const ICO={courses:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z',my:'M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z',top:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3',profile:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
+function chrome(route){
+  document.documentElement.lang=lang==='tj'?'tg':'ru';
+  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  const items=[['courses','#/'],['my','#/my'],['top','#/top'],['profile','#/me']],cur=route==='c'||route==='l'||route===''?'courses':route==='me'||route==='cert'?'profile':route;
+  $('#tabs').innerHTML=items.slice(0,3).map(([k,h])=>`<a href="${h}" class="${cur===k?'on':''}">${t(k)}</a>`).join('');
+  $('#btabs').innerHTML=items.map(([k,h])=>`<a href="${h}" class="${cur===k?'on':''}">${svg(k)}<span>${t(k)}</span></a>`).join('');
+  $('#meBox').innerHTML=ME?`<a class="me" href="#/me" aria-label="${t('profile')}"><span class="xp"><b class="num">${ME.xp} XP</b>${lvName(ME.level.n)}</span>${ava(ME)}</a>`:`<a class="btn sm pri" href="#/auth">${t('login')}</a>`;
+}
+const go=h=>{if(location.hash===h)render();else location.hash=h};
+
+/* ---------- экраны ---------- */
+const V={};
+V.catalog=()=>{
+  const cs=CAT.courses||[];
+  return `<section class="hero"><h1>${t('heroH')}</h1><p>${t('heroP')}</p>
+    <div class="stats"><div><b>${cs.length}</b>${t('stCourses')}</div><div><b>${CAT.students||0}</b>${t('stStudents')}</div><div><b>${t('stFreeV')}</b>${t('stFree')}</div></div>
+    ${ME?'':`<div><a class="btn pri" href="#/auth">${t('regBtn')}</a></div>`}</section>
+  <div class="steps">${[1,2,3,4,5].map(i=>`<div class="step"><i>0${i}</i><b>${t('s'+i)}</b>${t('s'+i+'p')}</div>`).join('')}</div>
+  ${CAT.err?`<div class="empty"><b>${esc(CAT.err)}</b></div>`:!cs.length?`<div class="empty"><b>${lang==='tj'?'Курсҳо ба наздикӣ':'Курсы скоро появятся'}</b></div>`:`<div class="grid">${cs.map(card).join('')}</div>`}`;
+};
+function cover(c,big){const [a,b]=pal(c);return `<div class="cover" style="--c1:${esc(a)};--c2:${esc(b)}">${c.cover?`<img src="${esc(c.cover)}" alt="" loading="lazy">`:`<span class="ttl">${esc(L(c.title))}</span>`}${c.owned?`<span class="tag mint">✓ ${t('bought')}</span>`:c.lessons.some(l=>l.free)?`<span class="tag lime">${t('free')}: 1 ${t('lesson').toLowerCase()}</span>`:''}</div>`}
+function card(c){
+  const p=c.owned?pct(c):0,o=orderOf(c.id);
+  return `<a class="card" href="#/c/${c.id}">${cover(c)}<div class="body"><h3>${esc(L(c.title))}</h3><p class="sub" style="font-size:15px">${esc(L(c.short))}</p>
+   <div class="meta"><span>🎬 ${c.lessons.length} ${t('lessonsN')}</span>${durTotal(c)?`<span>⏱ ${durTotal(c)} ${t('min')}</span>`:''}<span>🏅 ${t('certH')}</span></div>
+   ${c.owned?`<div class="bar"><i style="width:${p}%"></i></div><div class="foot"><span class="hint">${passedN(c)} ${t('of')} ${c.lessons.length} ${t('lessonsDone')}</span><span class="btn sm pri">${p?t('cont'):t('start')}</span></div>`
+     :`<div class="foot"><span class="price">${money(c.price)}${c.oldPrice?`<s>${money(c.oldPrice)}</s>`:''}</span>${o&&o.status==='new'?`<span class="tag amber">${t('wait')}</span>`:`<span class="btn sm">${t('buy')}</span>`}</div>`}</div></a>`;
+}
+V.course=id=>{
+  const c=course(id);if(!c)return `<div class="empty"><b>${t('e_notfound')}</b></div>`;
+  const o=orderOf(c.id),pr=projOf(c.id),ce=certOf(c.id),all=c.owned&&passedN(c)===c.lessons.length&&c.lessons.length>0;
+  const nl=c.owned?nextLesson(c):c.lessons.find(l=>l.free);
+  const cta=c.owned?(nl?`<a class="btn pri full" href="#/l/${c.id}/${nl.id}">${pct(c)?t('cont'):t('start')} →</a>`:'')
+    :o&&o.status==='new'?`<span class="tag amber" style="justify-content:center;padding:12px">⏳ ${t('wait')}</span>`
+    :`<button class="btn pri full" data-buy="${c.id}">${t('buy')} · ${money(c.price)}</button>`;
+  let unlocked=true;
+  const rows=c.lessons.map((l,i)=>{const p=prog(c.id,l.id),can=(c.owned&&unlocked)||l.free;const st=p?.passed?'done':can?(c.owned&&unlocked&&!p?.passed?'cur':''):'lock';
+    if(c.owned&&!p?.passed)unlocked=false;
+    const inner=`<span class="n">${p?.passed?'✓':i+1}</span><span class="t">${esc(L(l.title))}<small>${l.dur?l.dur+' '+t('min')+' · ':''}${l.q?l.q+(lang==='tj'?' савол':' вопр.'):''}${p?.best?' · '+t('best')+': '+p.best+'%':''}</small></span>${l.free&&!c.owned?`<span class="tag lime">${t('free')}</span>`:st==='lock'?'🔒':st==='done'?`<span class="tag mint">${t('done')}</span>`:'▶'}`;
+    return can?`<a class="lrow ${st}" href="#/l/${c.id}/${l.id}">${inner}</a>`:`<div class="lrow lock">${inner}</div>`}).join('');
+  return `<a class="back" href="#/">← ${t('courses')}</a>
+  <div class="chead"><div>${cover(c,1)}<h1 style="margin-top:20px">${esc(L(c.title))}</h1><p class="sub" style="margin-top:10px;font-size:17px;white-space:pre-line">${esc(L(c.desc)||L(c.short))}</p></div>
+   <aside class="buybox">${c.owned?`<div><span class="hint">${passedN(c)} ${t('of')} ${c.lessons.length} ${t('lessonsDone')}</span><div class="bar" style="margin-top:8px"><i style="width:${pct(c)}%"></i></div></div>`:`<div class="price" style="font-size:30px">${money(c.price)}${c.oldPrice?`<s>${money(c.oldPrice)}</s>`:''}</div><span class="tag mint" style="justify-self:start">♾ ${t('forever')}</span>`}
+    ${cta}${!c.owned&&c.lessons.some(l=>l.free)?`<a class="btn ghost full" href="#/l/${c.id}/${c.lessons.find(l=>l.free).id}">▶ ${t('tryFree')}</a>`:''}
+    ${o&&o.status==='rejected'&&!c.owned?`<p class="err">${t('rejected')}</p>`:''}
+    <h3 style="margin-top:6px">${t('youGet')}</h3><ul>${['g1','g2','g3','g4','g5'].map(k=>`<li>${t(k)}</li>`).join('')}</ul></aside></div>
+  <section class="section"><h2>${t('inside')} · ${c.lessons.length} ${t('lessonsN')}</h2><div class="lessons">${rows}</div></section>
+  <section class="section" id="proj"><h2>🎯 ${t('projectH')}</h2><div class="panel">${L(c.project)?`<p style="white-space:pre-line;margin-bottom:14px">${esc(L(c.project))}</p>`:''}${projBlock(c,all,pr,ce)}</div></section>`;
+};
+function projBlock(c,all,pr,ce){
+  if(ce)return `<div class="result pass"><span style="font-size:40px">🏅</span><div><b>${t('projOk')}</b><p class="hint">${t('certNo')} ${esc(ce.no)}${ce.score!=null?' · '+ce.score+'/100':''}</p></div><a class="btn pri" href="#/cert/${esc(ce.no)}" style="margin-left:auto">${t('certH')}</a></div>`;
+  if(pr&&pr.status==='submitted')return `<div class="result"><span style="font-size:34px">⏳</span><div><b>${t('projWait')}</b><p class="hint">${fdate(pr.at)}</p></div></div>`;
+  if(!c.owned||!all)return `<p class="hint">🔒 ${t('projAfter')}</p>`;
+  return `${pr&&pr.status==='rejected'?`<div class="result fail" style="margin-bottom:14px"><div><b>${t('projNo')}</b>${pr.feedback?`<p class="hint">${t('feedback')}: ${esc(pr.feedback)}</p>`:''}</div></div>`:''}
+   <p class="hint">${t('projP')}</p><form id="pf" novalidate><label for="pl">${t('link')}</label><input id="pl" type="url" placeholder="https://" inputmode="url">
+   <label for="pfile">${t('file')}</label><label class="drop" for="pfile" style="margin:0"><span>📎</span><span id="pfn">${t('pickFile')}</span></label><input id="pfile" type="file" hidden>
+   <label for="pn">${t('note')}</label><textarea id="pn" maxlength="2000"></textarea><p class="err" id="perr"></p><button class="btn pri">${t('sendProj')}</button></form>`;
+}
+function bindCourse(id){
+  const f=$('#pf');if(!f)return;
+  $('#pfile').addEventListener('change',e=>{const x=e.target.files[0];$('#pfn').textContent=x?x.name:t('pickFile')});
+  f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('.btn.pri'),file=$('#pfile').files[0],link=$('#pl').value.trim();
+    if(!link&&!file){$('#perr').textContent=t('e_empty');return}if(file&&file.size>25*1024*1024){$('#perr').textContent='25 MB max';return}
+    b.disabled=true;try{const url=file?await upload('projects',file):'';await rpc('ol_project',{p_token:TOK,p_course:+id,p_link:link,p_file:url,p_file_name:file?file.name:'',p_note:$('#pn').value});
+      await loadMe();toast(t('projWait'));render()}catch(err){$('#perr').textContent=errText(err).replace('exists',t('e_exists2'));b.disabled=false}});
+}
+function buy(id){
+  if(!ME){sessionStorage.setItem('zihn-after','#/c/'+id);go('#/auth');return}
+  const c=course(id),st=CAT.settings||{};
+  modal(`<h2>${t('payH')}</h2><p class="sub" style="margin:6px 0 16px">${esc(L(c.title))} · <b class="num" style="color:var(--lime)">${money(c.price)}</b></p>
+   <h3>${t('payStep1')}</h3><div class="payinfo" style="margin:8px 0 16px">${esc(lang==='tj'?(st.payTj||st.pay||''):(st.pay||''))}</div>
+   <h3>${t('payStep2')}</h3><label class="drop" for="rc" style="margin:8px 0 0"><span>🧾</span><span id="rcn">${t('pickFile')}</span></label><input id="rc" type="file" accept="image/*,application/pdf" hidden>
+   <label for="rn">${t('payNote')}</label><input id="rn" maxlength="300">
+   <p class="hint" style="margin-top:14px">${t('payStep3')}</p><p class="err" id="berr"></p>
+   <button class="btn pri full" id="bgo">${t('send')}</button>
+   <button class="btn ghost full" disabled style="margin-top:10px">💳 ${t('card')} — ${t('soon')}</button>`);
+  $('#rc').addEventListener('change',e=>{const x=e.target.files[0];$('#rcn').textContent=x?x.name:t('pickFile')});
+  $('#bgo').addEventListener('click',async()=>{const f=$('#rc').files[0],b=$('#bgo');if(!f){$('#berr').textContent=t('e_receipt');return}if(f.size>10*1024*1024){$('#berr').textContent='10 MB max';return}
+    b.disabled=true;try{const url=await upload('receipts',f);await rpc('ol_buy',{p_token:TOK,p_course:+id,p_method:'manual',p_receipt:url,p_note:$('#rn').value});await loadMe();
+      modal(`<div style="text-align:center;font-size:56px">✅</div><h2 style="text-align:center">${t('payOkH')}</h2><p class="sub" style="text-align:center;margin:10px 0 18px">${t('payOkP')}</p><button class="btn pri full" data-close>${t('ok')}</button>`);render()}
+    catch(err){$('#berr').textContent=errText(err);b.disabled=false}});
+}
+/* урок + тест */
+let LS=null;
+V.lesson=(cid,lid)=>{
+  const c=course(cid);if(!c)return `<div class="empty"><b>${t('e_notfound')}</b></div>`;
+  if(!LS||LS.key!==cid+'/'+lid){LS={key:cid+'/'+lid,loading:true};rpc('ol_lesson',{p_token:TOK,p_course:+cid,p_lesson:lid}).then(d=>{LS={key:cid+'/'+lid,d,ans:[]};render()}).catch(e=>{LS={key:cid+'/'+lid,err:errText(e)};render()})}
+  const i=c.lessons.findIndex(l=>l.id===lid),meta=c.lessons[i]||{};
+  const side=`<aside class="side">${c.lessons.map((l,k)=>{const p=prog(c.id,l.id);return `<a class="lrow ${l.id===lid?'cur':p?.passed?'done':''}" href="#/l/${c.id}/${l.id}"><span class="n">${p?.passed?'✓':k+1}</span><span class="t">${esc(L(l.title))}</span></a>`}).join('')}<a class="lrow" href="#/c/${c.id}#proj"><span class="n">🎯</span><span class="t">${t('projectH')}</span></a></aside>`;
+  const head=`<a class="back" href="#/c/${c.id}">← ${esc(L(c.title))}</a>`;
+  if(LS.loading)return head+`<div class="skel" style="aspect-ratio:16/9;height:auto"></div>`;
+  if(LS.err)return head+`<div class="empty"><b>${esc(LS.err)}</b>${!c.owned?`<p style="margin-top:12px"><button class="btn pri" data-buy="${c.id}">${t('buy')}</button></p>`:''}</div>`;
+  const d=LS.d,R=LS.res,need=(CAT.settings&&CAT.settings.pass)||70;
+  return head+`<div class="lgrid"><div>
+   <div class="player" id="player">${player(d.video)}<span class="wm" id="wm">${esc('Zihn · ID '+ME.id+' · +'+ME.phone)}</span></div>
+   <p class="hint" style="margin-top:14px">${t('lesson')} ${i+1} ${t('of')} ${c.lessons.length}${meta.dur?' · '+meta.dur+' '+t('min'):''}</p>
+   <h1 style="font-size:clamp(22px,3vw,30px);margin-top:4px">${esc(L(d.title))}</h1>
+   ${L(d.desc)?`<p class="sub" style="margin-top:10px;white-space:pre-line">${linkify(L(d.desc))}</p>`:''}
+   <section class="section"><div class="panel">${d.quiz.length?`<h2>📝 ${t('quizH')}</h2><p class="hint" style="margin:6px 0 16px">${t('quizP').replace('{n}',need)}${d.progress?.best?' · '+t('best')+': '+d.progress.best+'%':''}</p>
+    <form id="qf" class="quiz" novalidate>${d.quiz.map((q,k)=>`<fieldset class="qq ${R&&R.wrong.includes(k)?'wrong':''}" style="margin:0"><legend class="sr" hidden>${k+1}</legend><h3>${k+1}. ${esc(L(q.q))}</h3>${(q.o||[]).map((o,j)=>{const chosen=LS.ans[k]===j,cls=R&&R.answers?(R.answers[k]===j?'ok':chosen?'bad':''):R&&chosen?(R.wrong.includes(k)?'bad':'ok'):'';
+      return `<label class="opt ${cls}"><input type="radio" name="q${k}" value="${j}" ${chosen?'checked':''} ${R&&R.passed?'disabled':''}><span>${esc(L(o))}</span></label>`}).join('')}</fieldset>`).join('')}
+     ${R?resultBox(R,c,i):`<p class="err" id="qerr"></p><button class="btn pri">${t('check')}</button>`}</form>`
+    :`<p class="sub">${t('noQuiz')}</p>${d.progress?.passed?nextBtn(c,i):`<button class="btn pri" id="seen" style="margin-top:14px">✓ ${t('markDone')}</button>`}`}</div></section>
+  </div>${side}</div>`;
+};
+const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+function player(v){
+  if(!v)return '';const id=String(v.id||'');
+  if(v.p==='yt')return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1" title="video" allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  if(v.p==='bunny')return `<iframe src="https://iframe.mediadelivery.net/embed/${encodeURIComponent(v.lib||'')}/${encodeURIComponent(id)}?autoplay=false&preload=true${v.token?'&token='+encodeURIComponent(v.token)+'&expires='+encodeURIComponent(v.expires||''):''}" title="video" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>`;
+  if(v.p==='url')return `<video src="${esc(v.id)}" controls controlslist="nodownload" playsinline oncontextmenu="return false"></video>`;
+  return '';
+}
+const nextBtn=(c,i)=>c.lessons[i+1]?`<a class="btn pri" href="#/l/${c.id}/${c.lessons[i+1].id}">${t('next')} →</a>`:`<a class="btn pri" href="#/c/${c.id}#proj">🎯 ${t('toProject')}</a>`;
+function resultBox(R,c,i){
+  return `<div class="result ${R.passed?'pass':'fail'}"><span class="big num" style="color:${R.passed?'var(--mint)':'var(--coral)'}">${R.score}%</span><div style="flex:1;min-width:180px"><b style="font-size:18px">${R.passed?t('passH'):t('failH')}</b><p class="hint">${t('score')}: ${R.ok}/${R.n}${R.passed?'':` · ${lang==='tj'?'лозим':'нужно'} ${R.need}%`}${R.xp?` · <b style="color:var(--lime)">+${R.xp} XP</b>`:''}</p></div>
+   ${R.passed?(c.owned||c.lessons[i+1]?.free?nextBtn(c,i):`<button type="button" class="btn pri" data-buy="${c.id}">${t('buy')}</button>`):`<button type="button" class="btn" id="retry">↻ ${t('retry')}</button>`}</div>`;
+}
+function bindLesson(cid,lid){
+  const wm=$('#wm');if(wm){const mv=()=>{wm.style.top=(8+Math.random()*78)+'%';wm.style.left=(4+Math.random()*60)+'%'};mv();clearInterval(bindLesson.t);bindLesson.t=setInterval(()=>{if(!document.body.contains(wm))return clearInterval(bindLesson.t);mv()},7000)}
+  const f=$('#qf');
+  if(f){f.addEventListener('change',e=>{const m=/^q(\d+)$/.exec(e.target.name);if(m)LS.ans[+m[1]]=+e.target.value});
+    f.addEventListener('submit',async e=>{e.preventDefault();const n=LS.d.quiz.length;if(LS.ans.filter(x=>x!=null).length<n){$('#qerr').textContent=t('answerAll');return}
+      const b=f.querySelector('.btn.pri');b.disabled=true;
+      try{const R=await rpc('ol_quiz',{p_token:TOK,p_course:+cid,p_lesson:lid,p_answers:Array.from({length:n},(_,k)=>LS.ans[k])});LS.res=R;await loadMe();render();
+        if(R.passed)celebrate(R.xp);setTimeout(()=>$('.result')?.scrollIntoView({behavior:'smooth',block:'center'}),60)}catch(err){$('#qerr').textContent=errText(err);b.disabled=false}});}
+  $('#retry')?.addEventListener('click',()=>{LS.res=null;LS.ans=[];render();setTimeout(()=>$('#qf')?.scrollIntoView({behavior:'smooth'}),60)});
+  $('#seen')?.addEventListener('click',async()=>{try{const R=await rpc('ol_quiz',{p_token:TOK,p_course:+cid,p_lesson:lid,p_answers:[]});LS.res=null;await loadMe();LS.d.progress={passed:true,best:100};render();celebrate(R.xp)}catch(err){toast(errText(err))}});
+}
+/* моё обучение */
+V.my=()=>{
+  const cs=(CAT.courses||[]).filter(c=>c.owned),pend=(ME.orders||[]).filter(o=>o.status==='new');
+  return `<h1>${t('my')}</h1><p class="sub" style="margin:6px 0 22px">${t('welcome')}, ${esc(ME.name.split(' ')[0])}! 🔥 ${ME.streak} · ${ME.xp} XP · ${lvName(ME.level.n)}</p>
+   ${pend.length?`<div class="panel" style="margin-bottom:18px"><h3>⏳ ${t('pending')}</h3>${pend.map(o=>`<p class="hint" style="margin-top:6px">${esc(L(course(o.c)?.title))} · ${money(o.amount)} · ${fdate(o.at)}</p>`).join('')}</div>`:''}
+   <h2 style="margin-bottom:14px">${t('myCourses')}</h2>${cs.length?`<div class="grid">${cs.map(card).join('')}</div>`:`<div class="empty"><b>${t('noCourses')}</b>${t('noCoursesP')}<p style="margin-top:14px"><a class="btn pri" href="#/">${t('toCatalog')}</a></p></div>`}
+   <section class="section"><h2>🏅 ${t('certs')}</h2>${certList()}</section>`;
+};
+const certList=()=>(ME.certs||[]).length?`<div class="certs">${ME.certs.map(c=>`<a class="cc" href="#/cert/${esc(c.no)}"><span style="font-size:28px">🏅</span><b>${esc(L(course(c.c)?.title)||'Zihn Online')}</b><span class="hint">${esc(c.no)} · ${fdate(c.at)}${c.score!=null?' · '+c.score+'/100':''}</span></a>`).join('')}</div>`:`<div class="empty">${t('noCerts')}</div>`;
+/* рейтинг */
+let TOPS={scope:'all',data:null};
+V.top=()=>{
+  if(!TOPS.data||TOPS.key!==TOPS.scope){TOPS.key=TOPS.scope;TOPS.data=null;rpc('ol_leaders',{p_token:TOK,p_scope:TOPS.scope}).then(d=>{TOPS.data=d;render()}).catch(e=>{TOPS.data={rows:[],err:errText(e)};render()})}
+  const d=TOPS.data,rows=d?d.rows:[],cs=CAT.courses||[];
+  const pod=rows.slice(0,3),order=[pod[1],pod[0],pod[2]];
+  return `<h1>🏆 ${t('topH')}</h1><p class="sub" style="margin:6px 0 20px">${t('topP')}</p>
+   <div class="ltabs"><button class="chip ${TOPS.scope==='all'?'on':''}" data-scope="all">${t('all')}</button><button class="chip ${TOPS.scope==='month'?'on':''}" data-scope="month">${t('month')}</button>${cs.map(c=>`<button class="chip ${TOPS.scope===String(c.id)?'on':''}" data-scope="${c.id}">${esc(L(c.title))}</button>`).join('')}</div>
+   ${!d?`<div class="skel"></div>`:d.err?`<div class="empty">${esc(d.err)}</div>`:!rows.length?`<div class="empty"><b>${t('noTop')}</b></div>`:`
+   ${d.me?`<div class="mine">${ava(ME)}<b>${t('youAre')} <span class="num" style="color:var(--lime);font-size:20px">${d.me.place}</span> ${t('place')}</b><span class="hint">${d.me.pts} ${t('pts')}</span></div>`:`<div class="mine"><span>${t('notInTop')}</span></div>`}
+   <div class="podium">${order.map((r,k)=>r?`<div class="pod p${r.place<=3?r.place:3}"><span class="place">${['🥈','🥇','🥉'][k]}</span>${ava(r,'')}<b>${esc(r.name)}</b><span class="num" style="color:var(--lime)">${r.pts}</span><span class="hint" style="font-size:12px">${lvName(r.level)}</span></div>`:'<div></div>').join('')}</div>
+   ${rows.slice(3).map(r=>`<div class="rrow ${r.me?'me':''}"><span class="pl">${r.place}</span>${ava(r)}<span class="nm"><b>${esc(r.name)}</b><small>${lvName(r.level)}${r.certs?' · 🏅 '+r.certs:''}</small></span><span class="pt">${r.pts}</span></div>`).join('')}`}`;
+};
+/* профиль */
+V.me=()=>{
+  const lv=ME.level,next=lv.to,prc=next?Math.round((ME.xp-lv.from)/(next-lv.from)*100):100;
+  return `<div class="pgrid"><div class="panel who">${ava(ME,'lg')}<label class="btn sm" style="margin:0">📷 ${t('photo')}<input type="file" id="avf" accept="image/*" hidden></label>
+    <h2>${esc(ME.name)}</h2><span class="hint">+${esc(ME.phone)} · ID ${ME.id}</span><span class="lvl">${t('level')} ${lv.n} · ${lvName(lv.n)}</span>
+    <div style="width:100%"><div class="bar"><i style="width:${prc}%"></i></div><p class="hint" style="margin-top:6px">${next?`${ME.xp} / ${next} XP · ${t('toNext')} «${lvName(lv.n+1)}»`:t('max')}</p></div>
+    <div class="kpis"><div class="kpi"><span>${t('xp')}</span><b>${ME.xp}</b></div><div class="kpi"><span>${t('rank')}</span><b>${ME.xp?ME.rank:'—'}<small class="hint" style="font-size:13px"> / ${ME.total}</small></b></div><div class="kpi"><span>🔥 ${t('streak')}</span><b>${ME.streak}</b></div><div class="kpi"><span>${t('avg')}</span><b>${ME.avgScore!=null?ME.avgScore+'%':'—'}</b></div></div>
+    <p class="hint">${t('since')} ${fdate(ME.since)}</p></div>
+   <div><section><h2 style="margin-bottom:14px">🏅 ${t('certs')}</h2>${certList()}</section>
+    <section class="section"><div class="panel"><h2>${t('edit')}</h2><form id="nf"><label for="nn">${t('name')}</label><input id="nn" value="${esc(ME.name)}" maxlength="80"><button class="btn" style="margin-top:12px">${t('save')}</button></form></div></section>
+    <section class="section"><div class="panel"><h2>${t('chPass')}</h2><form id="cpf"><label for="op">${t('oldPass')}</label><input id="op" type="password" autocomplete="current-password"><label for="np">${t('newPass')}</label><input id="np" type="password" autocomplete="new-password" minlength="6"><p class="err" id="cperr"></p><button class="btn">${t('save')}</button></form></div></section>
+    <section class="section"><button class="btn full" id="lo">⎋ ${t('logout')}</button></section></div></div>`;
+};
+function bindMe(){
+  $('#avf')?.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const b=await square(f);const url=await upload('av',new File([b],'a.webp',{type:'image/webp'}));await rpc('ol_profile_save',{p_token:TOK,p_name:null,p_av:url});await loadMe();toast(t('saved'));render()}catch(err){toast(errText(err))}});
+  $('#nf')?.addEventListener('submit',async e=>{e.preventDefault();try{await rpc('ol_profile_save',{p_token:TOK,p_name:$('#nn').value,p_av:null});await loadMe();toast(t('saved'));render()}catch(err){toast(errText(err))}});
+  $('#cpf')?.addEventListener('submit',async e=>{e.preventDefault();if($('#np').value.length<6){$('#cperr').textContent=t('e_pass');return}try{const ok=await rpc('ol_pass',{p_token:TOK,p_old:$('#op').value,p_new:$('#np').value});if(!ok){$('#cperr').textContent=t('wrongOld');return}e.target.reset();$('#cperr').textContent='';toast(t('saved'))}catch(err){$('#cperr').textContent=errText(err)}});
+  $('#lo')?.addEventListener('click',async()=>{if(!confirm(t('signOutQ')))return;try{await rpc('ol_logout',{p_token:TOK})}catch(e){}setTok(null);ME=null;await loadCat();go('#/')});
+}
+const square=(file,size=320)=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=size;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,size,size);c.toBlob(b=>b?res(b):rej(new Error('img')),'image/webp',.86)};img.onerror=()=>rej(new Error('img'));img.src=URL.createObjectURL(file)});
+/* вход и регистрация */
+let AM='reg';
+V.auth=()=>{
+  if(ME){go(sessionStorage.getItem('zihn-after')||'#/');return ''}
+  return `<div class="auth"><div class="pitch"><h1>${t('authH1')}</h1><ul>
+    <li><span>🎁</span><span><b>${t('p1')}</b>${t('p1p')}</span></li><li><span>🔒</span><span><b>${t('p2')}</b>${t('p2p')}</span></li><li><span>🏅</span><span><b>${t('p3')}</b>${t('p3p')}</span></li></ul></div>
+   <div class="panel"><div class="seg" role="tablist"><button type="button" class="${AM==='reg'?'on':''}" data-am="reg" role="tab">${t('reg')}</button><button type="button" class="${AM==='in'?'on':''}" data-am="in" role="tab">${t('signIn')}</button></div>
+    <form id="af" novalidate>${AM==='reg'?`<label for="an">${t('name')}</label><input id="an" autocomplete="name" maxlength="80" required>`:''}
+     <label for="ap">${t('phone')}</label><input id="ap" type="tel" inputmode="tel" autocomplete="tel" value="+992 " required>
+     <label for="aw">${t('pass')}</label><div class="pw"><input id="aw" type="password" autocomplete="${AM==='reg'?'new-password':'current-password'}" required minlength="6" placeholder="${t('pass6')}"><button type="button" id="sw">${t('show')}</button></div>
+     <p class="err" id="aerr"></p><button class="btn pri full">${AM==='reg'?t('regBtn'):t('loginBtn')}</button>
+     <p class="hint" style="text-align:center;margin-top:14px">${AM==='reg'?t('haveAcc'):t('noAcc')} <a href="#" data-am="${AM==='reg'?'in':'reg'}">${AM==='reg'?t('signIn'):t('reg')}</a></p></form></div></div>`;
+};
+function bindAuth(){
+  $$('[data-am]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();AM=b.dataset.am;render()}));
+  $('#sw')?.addEventListener('click',()=>{const i=$('#aw');i.type=i.type==='password'?'text':'password';$('#sw').textContent=i.type==='password'?t('show'):t('hide')});
+  $('#af')?.addEventListener('submit',async e=>{e.preventDefault();const err=m=>{$('#aerr').textContent=m},ph=$('#ap').value,pw=$('#aw').value;
+    if(AM==='reg'&&$('#an').value.trim().split(/\s+/).join('').length<2)return err(t('e_name'));
+    if(ph.replace(/\D/g,'').length<9)return err(t('e_phone'));if(pw.length<6)return err(t('e_pass'));
+    const b=e.target.querySelector('.btn.pri');b.disabled=true;
+    try{const r=AM==='reg'?await rpc('ol_register',{p_name:$('#an').value,p_phone:ph,p_pass:pw}):await rpc('ol_login',{p_phone:ph,p_pass:pw});
+      if(!r||!r.token){err(t('e_bad'));b.disabled=false;return}
+      setTok(r.token);await Promise.all([loadMe(),loadCat()]);const to=sessionStorage.getItem('zihn-after')||'#/';sessionStorage.removeItem('zihn-after');toast(t('welcome')+', '+ME.name.split(' ')[0]+'!');go(to)}
+    catch(x){err(errText(x));b.disabled=false}});
+}
+/* сертификат (открыт для всех, по номеру) */
+let CERT={};
+V.cert=no=>{
+  if(!CERT[no]){CERT[no]={loading:1};rpc('ol_cert',{p_no:no}).then(d=>{CERT[no]=d||{nf:1};render()}).catch(()=>{CERT[no]={nf:1};render()})}
+  const c=CERT[no];if(c.loading)return `<div class="skel" style="height:420px"></div>`;
+  if(c.nf)return `<div class="empty"><b>${t('certNF')}</b>${esc(no)}</div>`;
+  const url=location.origin+location.pathname+'#/cert/'+encodeURIComponent(no);
+  return `<div class="noprint" style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap"><a class="back" href="${ME?'#/me':'#/'}" style="margin:0">← ${ME?t('profile'):t('courses')}</a><button class="btn pri" onclick="print()">🖨 ${t('print')}</button></div>
+  <article class="certpage"><div class="brand">Zihn<sup>ai</sup> <span style="font:600 1.4cqw Onest;color:#4c6b5c;font-style:normal">ONLINE</span></div>
+   <div class="seal">ZIHN AI<br>ONLINE<br>${new Date(c.at).getFullYear()}</div>
+   <div class="k">${t('certK')}</div><div class="nm">${esc(c.name)}</div><div class="tx">${t('certT')}</div><div class="crs">«${esc(L(c.course))}»</div><div class="tx" style="margin-top:1cqw">${c.lessons} ${t('lessonsN')} · ${t('certOf')}</div>
+   <div class="ft"><div><b>${fdate(c.at)}</b>${t('certDate')}</div>${c.score!=null?`<div><b>${c.score} / 100</b>${t('certScore')}</div>`:''}<div><b>${esc(c.no)}</b>${t('certNo')}</div><div style="max-width:34%"><b style="font-size:1.2cqw;word-break:break-all">${esc(url)}</b>${t('certCheck')}</div></div></article>`;
+};
+
+/* ---------- роутер ---------- */
+async function render(){
+  const h=location.hash.replace(/^#\/?/,'').split('#')[0],[r,a,b]=h.split('/');let html='';
+  const needAuth=['my','me','l'].includes(r);
+  if(needAuth&&!ME){sessionStorage.setItem('zihn-after',location.hash);chrome('auth');$('#view').innerHTML=V.auth();bindAuth();return}
+  chrome(r||'');
+  if(!CAT&&r!=='cert'){$('#view').innerHTML=`<div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>`;return}
+  if(r==='c')html=V.course(a);else if(r==='l')html=V.lesson(a,b);else if(r==='my')html=V.my();else if(r==='top')html=V.top();else if(r==='me')html=V.me();else if(r==='auth')html=V.auth();else if(r==='cert')html=V.cert(decodeURIComponent(a||''));else html=V.catalog();
+  if(html==='')return;
+  $('#view').innerHTML=html;
+  if(r==='c')bindCourse(a);if(r==='l')bindLesson(a,b);if(r==='me')bindMe();if(r==='auth')bindAuth();
+  $$('[data-buy]').forEach(x=>x.addEventListener('click',()=>buy(x.dataset.buy)));
+  $$('[data-scope]').forEach(x=>x.addEventListener('click',()=>{TOPS.scope=x.dataset.scope;render()}));
+  if(location.hash.endsWith('#proj'))setTimeout(()=>$('#proj')?.scrollIntoView({behavior:'smooth'}),80);
+}
+window.addEventListener('hashchange',()=>{window.scrollTo({top:0});render()});
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('zihn-lang',lang)}catch(e){}render()}));
+/* логотип ведёт на главный сайт; в предпросмотре — на страницу сайта */
+if(/claude|anthropic|usercontent/.test(location.hostname)||!/^https?:$/.test(location.protocol)){$('#toSite').href='https://claude.ai/artifact/WCztMg9wWYvYxnPN3sN83z';$('#toSite').target='_blank'}
+(async()=>{render();await Promise.all([loadMe(),loadCat()]);render();
+  setInterval(async()=>{if(TOK&&document.visibilityState==='visible'){const was=ME&&ME.access.length;await loadMe();if(!ME)return;if(ME.access.length!==was){await loadCat();render()}else chrome((location.hash.replace(/^#\/?/,'').split('/')[0])||'')}},45000)})();
+}
+</script>
+</body>
+</html>
