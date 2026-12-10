@@ -96,7 +96,12 @@ create table if not exists public.ol_settings (id int primary key default 1 chec
 insert into public.ol_settings (id, data) values (1, jsonb_build_object(
   'pay', 'Переведите сумму на номер +992 00 000 00 00 (Алиф или Эсхата) и приложите фото чека.',
   'payTj', 'Маблағро ба рақами +992 00 000 00 00 (Алиф ё Эсхата) гузаронед ва акси чекро замима кунед.',
-  'pass', 70)) on conflict (id) do nothing;
+  'certMin', 60, 'wTests', 50, 'tries', 3)) on conflict (id) do nothing;
+-- правило сертификата: итог = тесты (wTests %) + проект; итог от certMin из 100 — сертификат. Порога на тестах нет.
+update public.ol_settings set data = (data - 'pass') || jsonb_build_object(
+  'certMin', coalesce((data->>'certMin')::int, 60), 'wTests', coalesce((data->>'wTests')::int, 50), 'tries', coalesce((data->>'tries')::int, 3)) where id = 1;
+alter table public.ol_projects add column if not exists tests int;
+alter table public.ol_projects add column if not exists total int;
 
 alter table public.ol_users    enable row level security;
 alter table public.ol_sessions enable row level security;
@@ -124,6 +129,16 @@ create or replace function public.ol_level(p_xp int) returns jsonb language sql 
               when p_xp >= 200  then jsonb_build_object('n', 2, 'from', 200,  'to', 600)
               else jsonb_build_object('n', 1, 'from', 0, 'to', 200) end;
 $$;
+
+-- балл за тесты курса из 100: среднее лучших результатов по урокам с тестом (не сдан — 0)
+create or replace function public.ol_tests_score(p_user bigint, p_course bigint) returns int
+language sql stable security definer set search_path = public as $$
+  select case when count(*) = 0 then 100 else round(avg(coalesce(p.best, 0)))::int end
+    from ol_courses c, jsonb_array_elements(coalesce(c.data->'lessons', '[]'::jsonb)) l
+    left join ol_progress p on p.user_id = p_user and p.course_id = p_course and p.lesson_id = l->>'id'
+   where c.id = p_course and jsonb_array_length(coalesce(l->'quiz', '[]'::jsonb)) > 0;
+$$;
+revoke execute on function public.ol_tests_score(bigint, bigint) from public, anon, authenticated;
 
 -- курс без ответов на тесты и без видео (для каталога)
 create or replace function public.ol_public_course(c public.ol_courses, p_owned boolean) returns jsonb
@@ -185,20 +200,21 @@ $$;
 -- ---------- профиль ----------
 create or replace function public.ol_me(p_token text) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare uid bigint := ol_uid(p_token); u ol_users; rnk int; total int;
+declare uid bigint := ol_uid(p_token); u ol_users; rnk int; nusers int;
 begin
   if uid is null then raise exception 'auth'; end if;
   select * into u from ol_users where id = uid;
   select count(*) + 1 into rnk from ol_users where xp > u.xp and not blocked;
-  select count(*) into total from ol_users where xp > 0 and not blocked;
+  select count(*) into nusers from ol_users where xp > 0 and not blocked;
   return jsonb_build_object(
     'id', u.id, 'name', u.name, 'phone', u.phone, 'av', u.av, 'xp', u.xp, 'streak',
       case when u.last_day >= current_date - 1 then u.streak else 0 end,
-    'level', ol_level(u.xp), 'rank', rnk, 'total', greatest(total, 1), 'since', u.created_at,
+    'level', ol_level(u.xp), 'rank', rnk, 'total', greatest(nusers, 1), 'since', u.created_at,
     'access', (select coalesce(jsonb_agg(course_id), '[]'::jsonb) from ol_access where user_id = uid),
     'progress', (select coalesce(jsonb_agg(jsonb_build_object('c', course_id, 'l', lesson_id, 'best', best, 'passed', passed)), '[]'::jsonb) from ol_progress where user_id = uid),
     'orders', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'c', course_id, 'status', status, 'at', created_at, 'amount', amount) order by id desc), '[]'::jsonb) from ol_orders where user_id = uid),
-    'projects', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'c', course_id, 'status', status, 'score', score, 'feedback', feedback, 'link', link, 'file', file_name, 'at', created_at) order by id desc), '[]'::jsonb) from ol_projects where user_id = uid),
+    'projects', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'c', course_id, 'status', status, 'score', score, 'tests', tests, 'total', total, 'feedback', feedback, 'link', link, 'file', file_name, 'at', created_at) order by id desc), '[]'::jsonb) from ol_projects where user_id = uid),
+    'tests', (select coalesce(jsonb_object_agg(course_id, ol_tests_score(uid, course_id)), '{}'::jsonb) from ol_access where user_id = uid),
     'certs', (select coalesce(jsonb_agg(jsonb_build_object('no', no, 'c', course_id, 'score', score, 'at', issued_at) order by id), '[]'::jsonb) from ol_certs where user_id = uid),
     'avgScore', (select round(avg(best)) from ol_progress where user_id = uid and passed));
 end $$;
@@ -257,14 +273,16 @@ begin
   return jsonb_build_object('id', l->>'id', 'title', l->'title', 'desc', l->'desc', 'dur', l->'dur', 'video', l->'video', 'idx', idx,
     'quiz', (select coalesce(jsonb_agg(jsonb_build_object('q', q->'q', 'o', q->'o') order by n), '[]'::jsonb)
                from jsonb_array_elements(coalesce(l->'quiz', '[]'::jsonb)) with ordinality as z(q, n)),
-    'progress', (select jsonb_build_object('best', best, 'passed', passed, 'tries', tries) from ol_progress where user_id = uid and course_id = p_course and lesson_id = p_lesson));
+    'progress', (select jsonb_build_object('best', best, 'passed', passed, 'tries', tries) from ol_progress where user_id = uid and course_id = p_course and lesson_id = p_lesson),
+    'maxTries', coalesce((select (data->>'tries')::int from ol_settings where id = 1), 3));
 end $$;
 
--- тест: проверка на сервере, порог из настроек (70%), XP за первый успешный результат
+-- тест: проверка на сервере. Порога нет — после ответа открывается следующий урок.
+-- Пересдать можно до tries раз (по умолчанию 3), засчитывается лучший результат. Верные ответы не показываются.
 create or replace function public.ol_quiz(p_token text, p_course bigint, p_lesson text, p_answers jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare uid bigint := ol_uid(p_token); c ol_courses; l jsonb; qz jsonb; n int; ok int := 0; i int; score int; need int;
-        was boolean; best0 int; wrong jsonb := '[]'::jsonb; xp int := 0;
+declare uid bigint := ol_uid(p_token); c ol_courses; l jsonb; qz jsonb; n int; ok int := 0; i int; score int; maxt int;
+        was boolean; best0 int; tries0 int; wrong jsonb := '[]'::jsonb; xp int := 0; best1 int;
 begin
   if uid is null then raise exception 'auth'; end if;
   select * into c from ol_courses where id = p_course and published and not deleted;
@@ -272,24 +290,24 @@ begin
   if l is null then raise exception 'notfound'; end if;
   if not exists (select 1 from ol_access where user_id = uid and course_id = p_course) and not coalesce((l->>'free')::boolean, false) then raise exception 'locked'; end if;
   qz := coalesce(l->'quiz', '[]'::jsonb); n := jsonb_array_length(qz);
+  maxt := coalesce((select (data->>'tries')::int from ol_settings where id = 1), 3);
+  select passed, best, tries into was, best0, tries0 from ol_progress where user_id = uid and course_id = p_course and lesson_id = p_lesson;
+  if n > 0 and coalesce(tries0, 0) >= maxt then raise exception 'tries'; end if;
   for i in 0 .. n - 1 loop
     if (p_answers->>i) is not null and (p_answers->>i)::int = (qz->i->>'a')::int then ok := ok + 1;
     else wrong := wrong || to_jsonb(i); end if;
   end loop;
   score := case when n = 0 then 100 else round(ok * 100.0 / n) end;
-  need := coalesce((select (data->>'pass')::int from ol_settings where id = 1), 70);
-  select passed, best into was, best0 from ol_progress where user_id = uid and course_id = p_course and lesson_id = p_lesson;
   insert into ol_progress(user_id, course_id, lesson_id, best, passed, tries, done_at)
-  values (uid, p_course, p_lesson, score, score >= need, 1, case when score >= need then now() end)
+  values (uid, p_course, p_lesson, score, true, 1, now())
   on conflict (user_id, course_id, lesson_id) do update set best = greatest(ol_progress.best, excluded.best),
-    passed = ol_progress.passed or excluded.passed, tries = ol_progress.tries + 1,
-    done_at = coalesce(ol_progress.done_at, excluded.done_at);
-  if score >= need and not coalesce(was, false) then
-    xp := 10 + round(score * 20 / 100.0);
-    perform ol_add_xp(uid, p_course, xp, 'lesson');
-  end if;
-  return jsonb_build_object('score', score, 'passed', score >= need, 'need', need, 'ok', ok, 'n', n, 'wrong', wrong, 'xp', xp,
-    'answers', case when score >= need then (select jsonb_agg((q->>'a')::int order by k) from jsonb_array_elements(qz) with ordinality as w(q, k)) end);
+    passed = true, tries = ol_progress.tries + 1, done_at = coalesce(ol_progress.done_at, excluded.done_at);
+  best1 := greatest(coalesce(best0, 0), score);
+  -- очки: 10 за урок + до 20 за результат; при улучшении результата — разница
+  xp := (case when coalesce(was, false) then 0 else 10 end) + round(best1 * 20 / 100.0)::int - round(coalesce(best0, 0) * 20 / 100.0)::int;
+  if xp > 0 then perform ol_add_xp(uid, p_course, xp, 'lesson'); else xp := 0; end if;
+  return jsonb_build_object('score', score, 'best', best1, 'ok', ok, 'n', n, 'wrong', wrong, 'xp', xp,
+    'triesLeft', greatest(maxt - coalesce(tries0, 0) - 1, 0), 'tests', ol_tests_score(uid, p_course));
 end $$;
 
 -- ---------- покупка ----------
@@ -386,7 +404,8 @@ begin
                   'method', o.method, 'receipt', o.receipt_url, 'note', o.note, 'status', o.status, 'at', o.created_at, 'by', o.decided_by, 'dat', o.decided_at) order by o.id desc), '[]'::jsonb)
                   from ol_orders o join ol_users u on u.id = o.user_id),
     'projects',(select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'user', p.user_id, 'name', u.name, 'phone', u.phone, 'c', p.course_id, 'link', p.link, 'file', p.file_url,
-                  'fileName', p.file_name, 'note', p.note, 'status', p.status, 'score', p.score, 'feedback', p.feedback, 'at', p.created_at) order by p.id desc), '[]'::jsonb)
+                  'fileName', p.file_name, 'note', p.note, 'status', p.status, 'score', p.score, 'feedback', p.feedback, 'at', p.created_at,
+                  'tests', coalesce(p.tests, ol_tests_score(p.user_id, p.course_id)), 'total', p.total) order by p.id desc), '[]'::jsonb)
                   from ol_projects p join ol_users u on u.id = p.user_id),
     'users',   (select coalesce(jsonb_agg(jsonb_build_object('id', u.id, 'name', u.name, 'phone', u.phone, 'xp', u.xp, 'level', (ol_level(u.xp)->>'n')::int, 'blocked', u.blocked,
                   'at', u.created_at, 'last', u.last_day,
@@ -444,22 +463,31 @@ begin
   return true;
 end $$;
 
+-- оценка проекта: итог = тесты × wTests% + проект × (100 − wTests)%; от certMin (60) — сертификат
 create or replace function public.ol_admin_project(p_token text, p_id bigint, p_approve boolean, p_score int, p_feedback text) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare s sys_sessions := ol_staff(p_token, array['director', 'manager', 'teacher']); p ol_projects; cno text; n int;
+        st jsonb; w int; mn int; ts int; tot int; sc int := greatest(0, least(100, coalesce(p_score, 0)));
 begin
   select * into p from ol_projects where id = p_id;
   if p.id is null then raise exception 'notfound'; end if;
-  update ol_projects set status = case when p_approve then 'approved' else 'rejected' end, score = p_score,
-         feedback = left(p_feedback, 2000), reviewed_by = s.user_id, reviewed_at = now() where id = p_id;
-  if p_approve and not exists (select 1 from ol_certs where user_id = p.user_id and course_id = p.course_id) then
-    select count(*) + 1 into n from ol_certs where extract(year from issued_at) = extract(year from now());
-    cno := 'ZO-' || to_char(now(), 'YYYY') || '-' || lpad(n::text, 4, '0');
-    while exists (select 1 from ol_certs where no = cno) loop n := n + 1; cno := 'ZO-' || to_char(now(), 'YYYY') || '-' || lpad(n::text, 4, '0'); end loop;
-    insert into ol_certs(no, user_id, course_id, score) values (cno, p.user_id, p.course_id, p_score);
-    perform ol_add_xp(p.user_id, p.course_id, 100 + greatest(coalesce(p_score, 0) - 50, 0), 'project');
+  select data into st from ol_settings where id = 1;
+  w := coalesce((st->>'wTests')::int, 50); mn := coalesce((st->>'certMin')::int, 60);
+  ts := ol_tests_score(p.user_id, p.course_id);
+  tot := round((ts * w + sc * (100 - w)) / 100.0);
+  update ol_projects set status = case when p_approve then 'approved' else 'rejected' end, score = sc, tests = ts,
+         total = case when p_approve then tot end, feedback = left(p_feedback, 2000), reviewed_by = s.user_id, reviewed_at = now() where id = p_id;
+  if p_approve then
+    perform ol_add_xp(p.user_id, p.course_id, 50 + sc, 'project');
+    if tot >= mn and not exists (select 1 from ol_certs where user_id = p.user_id and course_id = p.course_id) then
+      select count(*) + 1 into n from ol_certs where extract(year from issued_at) = extract(year from now());
+      cno := 'ZO-' || to_char(now(), 'YYYY') || '-' || lpad(n::text, 4, '0');
+      while exists (select 1 from ol_certs where no = cno) loop n := n + 1; cno := 'ZO-' || to_char(now(), 'YYYY') || '-' || lpad(n::text, 4, '0'); end loop;
+      insert into ol_certs(no, user_id, course_id, score) values (cno, p.user_id, p.course_id, tot);
+      perform ol_add_xp(p.user_id, p.course_id, 100, 'cert');
+    end if;
   end if;
-  return jsonb_build_object('cert', cno);
+  return jsonb_build_object('cert', cno, 'tests', ts, 'total', tot, 'min', mn);
 end $$;
 
 create or replace function public.ol_admin_user(p_token text, p_user bigint, p_blocked boolean, p_new_pass text) returns boolean
