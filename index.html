@@ -98,7 +98,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
     <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-t="nAbout">О нас</span></a>
     <a href="#stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="nStats">Цифры</span></a>
     <a href="#courses"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 3 9 3 12 0v-5"/></svg><span data-t="nCourses">Курсы</span></a>
-    <a class="learnLink" href="learn/"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5l4.5 2.5-4.5 2.5z"/></svg><span data-t="nOnline">Онлайн</span></a>
+    <a href="#online"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5l4.5 2.5-4.5 2.5z"/></svg><span data-t="nOnline">Онлайн-курсы</span></a>
     <a href="#quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><span data-t="nQuiz">Тест</span></a>
     <a href="#lab"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18 9.5l-4.2 1.7L12 16l-1.8-4.8L6 9.5l4.2-1.7zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span data-t="nLab">Промпт-лаб</span></a>
     <a href="#shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span data-t="nShop">Магазин</span></a>
@@ -243,9 +243,73 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
     </div>
     <div class="promo"><span class="pct">%</span><div><b data-t="promoH">Скидка в честь открытия центра</b><p data-t="promoP">На первый месяц обучения действуют скидки по всем курсам. Узнайте цену в WhatsApp или Direct.</p></div><a class="btn pri" href="https://wa.me/992907487678" target="_blank" rel="noopener" data-t="promoBtn">Узнать цену</a></div>
     <div class="cgrid" id="cgrid"></div>
-    <a class="olcard learnLink" href="learn/"><span class="olic">▶</span><div><b data-t="olH">Zihn Online — онлайн-курсы</b><p data-t="olP">Видеоуроки, тест после каждого урока, итоговый проект и сертификат. Учитесь в своём темпе, набирайте очки и поднимайтесь в рейтинге. Первый урок — бесплатно.</p></div><span class="btn pri" data-t="olBtn">Начать онлайн</span></a>
   </div>
 </section>
+
+<section class="band online" id="online">
+  <div class="wrap">
+    <div class="ongrid">
+      <div class="ontext">
+        <span class="onsoon"><i></i><span data-t="onTag">Скоро старт</span></span>
+        <h2 data-t="onH">Онлайн-курсы Zihn — учитесь где угодно и когда угодно</h2>
+        <p class="lead" data-t="onP">Скоро откроются новые курсы в формате онлайн. Смотрите видеоуроки в удобное время с телефона или компьютера, сдавайте тесты после уроков, защитите свой главный проект и получите сертификат Zihn AI.</p>
+        <div class="onfeat">
+          <div><span>🎬</span><b data-t="onF1">Видеоуроки 24/7</b><p data-t="onF1p">Уроки в записи от преподавателей Zihn — смотрите в любое время, сколько угодно раз.</p></div>
+          <div><span>📝</span><b data-t="onF2">Тест после урока</b><p data-t="onF2p">Короткая проверка после каждого урока — закрепляете знания и набираете баллы.</p></div>
+          <div><span>🎯</span><b data-t="onF3">Главный проект</b><p data-t="onF3p">В конце курса — своя работа, которую проверит преподаватель.</p></div>
+          <div><span>🏅</span><b data-t="onF4">Сертификат и рейтинг</b><p data-t="onF4p">Итог 60 из 100 и выше — именной сертификат. Соревнуйтесь в рейтинге учеников.</p></div>
+        </div>
+        <ol class="onsteps"><li data-t="onS1">Регистрация</li><li data-t="onS2">Выбор курса</li><li data-t="onS3">Оплата</li><li data-t="onS4">Уроки и тесты</li><li data-t="onS5">Сертификат</li></ol>
+        <p class="onlock" data-t="onLock">🔒 Личный доступ: купленный курс открыт только вам — аккаунт работает на одном устройстве.</p>
+        <div class="onacts"><a class="btn pri learnLink" data-learn="#/auth" href="learn/#/auth" data-t="onGo">Начать учиться онлайн</a><a class="btn learnLink" href="learn/" data-t="onSee">Смотреть курсы</a></div>
+      </div>
+      <div class="onmock" aria-hidden="true">
+        <div class="onphone">
+          <div class="onvid"><span class="onplay">▶</span><span class="onwm">Zihn · ID 1024</span><span class="ontime">12:40</span></div>
+          <div class="onrow"><b data-t="onM1">Урок 3 · Промпты для ИИ</b><span>XP +28</span></div>
+          <div class="onbar"><i></i></div>
+          <div class="onq"><span class="onok">✓</span><span data-t="onM2">Тест сдан · 90%</span></div>
+          <div class="oncert"><span>🏅</span><div><b data-t="onM3">Сертификат</b><small data-t="onM4">Итог 86 / 100</small></div></div>
+          <div class="onrank"><span>🏆</span><span data-t="onM5">Вы на 3 месте в рейтинге</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.online{position:relative;overflow:hidden}
+.online::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60%;height:120%;background:radial-gradient(closest-side,rgba(200,245,59,.13),transparent);pointer-events:none}
+.ongrid{display:grid;gap:40px;align-items:center;grid-template-columns:1fr}
+@media(min-width:960px){.ongrid{grid-template-columns:1.25fr .75fr}}
+.onsoon{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(200,245,59,.14);color:var(--lime);font:700 13px Onest,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.onsoon i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(200,245,59,.6);animation:onpulse 1.8s infinite}
+@keyframes onpulse{70%{box-shadow:0 0 0 10px rgba(200,245,59,0)}100%{box-shadow:0 0 0 0 rgba(200,245,59,0)}}
+.ontext h2{margin:16px 0 12px}
+.onfeat{display:grid;grid-template-columns:1fr;gap:12px;margin:26px 0}
+@media(min-width:600px){.onfeat{grid-template-columns:1fr 1fr}}
+.onfeat div{padding:16px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.onfeat span{font-size:24px}.onfeat b{display:block;margin:6px 0 4px;font:700 16px Unbounded,sans-serif}.onfeat p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+.onsteps{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;counter-reset:s}
+.onsteps li{counter-increment:s;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.onsteps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#06210f;font:700 12px 'JetBrains Mono',monospace}
+.onlock{color:var(--mute);font-size:14px;margin:0 0 20px}
+.onacts{display:flex;flex-wrap:wrap;gap:12px}
+.onmock{display:flex;justify-content:center}
+.onphone{width:min(320px,100%);padding:16px;border-radius:32px;background:linear-gradient(160deg,#0d3324,#061a12);border:1px solid rgba(200,245,59,.3);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 6px rgba(255,255,255,.02);display:grid;gap:12px;animation:onfloat 6s ease-in-out infinite}
+@keyframes onfloat{50%{transform:translateY(-10px)}}
+.onvid{position:relative;aspect-ratio:16/9;border-radius:18px;background:linear-gradient(135deg,#1f9d55,#0b4a6b);display:grid;place-items:center;overflow:hidden}
+.onplay{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);color:#06210f;display:grid;place-items:center;font-size:18px;padding-left:3px}
+.onwm{position:absolute;left:10px;top:8px;font:600 10px 'JetBrains Mono',monospace;color:rgba(255,255,255,.55)}
+.ontime{position:absolute;right:10px;bottom:8px;font:600 11px 'JetBrains Mono',monospace;color:#fff;background:rgba(0,0,0,.4);padding:2px 6px;border-radius:6px}
+.onrow{display:flex;justify-content:space-between;gap:8px;font-size:14px}.onrow span{color:var(--lime);font:700 13px 'JetBrains Mono',monospace}
+.onbar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.onbar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,#5ef0b4,#c8f53b);border-radius:9px;animation:ongrow 3s ease-out infinite alternate}
+@keyframes ongrow{from{width:30%}to{width:78%}}
+.onq,.onrank{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);font-size:14px}
+.onq .onok{flex:none;width:22px;height:22px;border-radius:50%;background:#5ef0b4;color:#06210f;display:grid;place-items:center;font-size:12px;font-weight:700}
+.oncert{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#f6f3ea;color:#14221b}.oncert span{font-size:26px}.oncert b{display:block;font:700 15px Unbounded,sans-serif}.oncert small{color:#4c6b5c}
+@media(prefers-reduced-motion:reduce){.onphone,.onbar i,.onsoon i{animation:none}}
+</style>
 
 <style>
 .quiz{background:var(--bg)}
@@ -670,7 +734,7 @@ st1:'курса уже набирают',st2:'направления: AI и IT',
 aboutWord:'«Зеҳн» по-таджикски — ум, разум. Мы учим пользоваться искусственным интеллектом и технологиями так, чтобы это стало профессией и доходом.',
 aboutH:'Учим не «про ИИ», а работать с ним',aboutP:'Каждый урок это практика. Каждый курс заканчивается собственным проектом, который можно показать заказчику или работодателю.',
 dirAiH:'Искусственный интеллект',dirAiP:'Промптинг, ИИ-фото и видео, презентации, рекламный контент для бизнеса и фриланс.',dirItH:'Программирование',dirItP:'JavaScript с нуля, сайты на HTML, CSS и Bootstrap, создание сайтов с помощью ИИ.',
-promoH:'Скидка в честь открытия центра',promoP:'На первый месяц обучения действуют скидки по всем курсам. Узнайте цену в WhatsApp или Direct.',promoBtn:'Узнать цену',promoTag:'скидка на 1-й месяц',cH:'Курсы',cP:'Оффлайн-уроки в Истаравшане и онлайн-курсы на платформе Zihn Online: проходите в любое время, итоговый проект в конце.',nOnline:'Онлайн',olH:'Zihn Online — онлайн-курсы',olP:'Видеоуроки, тест после каждого урока, итоговый проект и сертификат. Учитесь в своём темпе, набирайте очки и поднимайтесь в рейтинге. Первый урок — бесплатно.',olBtn:'Начать онлайн',
+promoH:'Скидка в честь открытия центра',promoP:'На первый месяц обучения действуют скидки по всем курсам. Узнайте цену в WhatsApp или Direct.',promoBtn:'Узнать цену',promoTag:'скидка на 1-й месяц',cH:'Курсы',cP:'Оффлайн-уроки в Истаравшане и онлайн-курсы на платформе Zihn Online: проходите в любое время, итоговый проект в конце.',nOnline:'Онлайн-курсы',onTag:'Скоро старт',onH:'Онлайн-курсы Zihn — учитесь где угодно и когда угодно',onP:'Скоро откроются новые курсы в формате онлайн. Смотрите видеоуроки в удобное время с телефона или компьютера, сдавайте тесты после уроков, защитите свой главный проект и получите сертификат Zihn AI.',onF1:'Видеоуроки 24/7',onF1p:'Уроки в записи от преподавателей Zihn — смотрите в любое время, сколько угодно раз.',onF2:'Тест после урока',onF2p:'Короткая проверка после каждого урока — закрепляете знания и набираете баллы.',onF3:'Главный проект',onF3p:'В конце курса — своя работа, которую проверит преподаватель.',onF4:'Сертификат и рейтинг',onF4p:'Итог 60 из 100 и выше — именной сертификат. Соревнуйтесь в рейтинге учеников.',onS1:'Регистрация',onS2:'Выбор курса',onS3:'Оплата',onS4:'Уроки и тесты',onS5:'Сертификат',onLock:'🔒 Личный доступ: купленный курс открыт только вам — аккаунт работает на одном устройстве.',onGo:'Начать учиться онлайн',onSee:'Смотреть курсы',onM1:'Урок 3 · Промпты для ИИ',onM2:'Тест сдан · 90%',onM3:'Сертификат',onM4:'Итог 86 / 100',onM5:'Вы на 3 месте в рейтинге',olH:'Zihn Online — онлайн-курсы',olP:'Видеоуроки, тест после каждого урока, итоговый проект и сертификат. Учитесь в своём темпе, набирайте очки и поднимайтесь в рейтинге. Первый урок — бесплатно.',olBtn:'Начать онлайн',
 all:'Все',off:'Оффлайн',on:'Онлайн',soon:'онлайн скоро',dur:'длительность',freq:'занятия',len:'урок',more:'Программа',apply:'Записаться',ask:'Узнать цену',final:'Итоговый проект',noC:'Онлайн-курсы скоро появятся. Подпишитесь на @zihn_ai, чтобы не пропустить.',
 qH:'Какой курс подходит именно вам?',qP:'Четыре вопроса, меньше минуты. Подберём курс под вашу цель и уровень.',qRes:'Вам подходит',qAgain:'Пройти заново',qOf:'Вопрос',
 labH:'Промпт-конструктор',labP:'Попробуйте главный навык курса «Основы ИИ»: соберите правильный запрос для ChatGPT или Gemini за 20 секунд.',copy:'Скопировать промпт',labMore:'Научиться на курсе',copied:'Промпт скопирован',
@@ -699,7 +763,7 @@ st1:'курс аллакай қабул мекунад',st2:'самт: AI ва I
 aboutWord:'«Зеҳн» яъне ақл ва фаҳм. Мо истифодаи зеҳни сунъӣ ва технологияҳоро тавре меомӯзонем, ки он ба касб ва даромад табдил ёбад.',
 aboutH:'Мо на «дар бораи ЗС», балки кор бо онро меомӯзонем',aboutP:'Ҳар дарс амалия аст. Ҳар курс бо лоиҳаи худ анҷом меёбад, ки онро ба фармоишгар ё корфармо нишон додан мумкин аст.',
 dirAiH:'Зеҳни сунъӣ',dirAiP:'Промптинг, акс ва видео бо ЗС, презентатсия, контенти рекламавӣ барои бизнес ва фриланс.',dirItH:'Барномасозӣ',dirItP:'JavaScript аз сифр, сайтҳо бо HTML, CSS ва Bootstrap, сохтани сайт бо ёрии ЗС.',
-promoH:'Тахфиф ба ифтихори кушодашавии марказ',promoP:'Барои моҳи аввали таҳсил ба ҳамаи курсҳо тахфиф амал мекунад. Нархро дар WhatsApp ё Direct пурсед.',promoBtn:'Нархро пурсед',promoTag:'тахфиф барои моҳи 1',cH:'Курсҳо',cP:'Дарсҳои офлайн дар Истаравшан ва курсҳои онлайн дар платформаи Zihn Online: дар вақти дилхоҳ омӯзед, дар охир лоиҳаи ниҳоӣ.',nOnline:'Онлайн',olH:'Zihn Online — курсҳои онлайн',olP:'Видеодарсҳо, тест баъд аз ҳар дарс, лоиҳаи ниҳоӣ ва сертификат. Бо суръати худ омӯзед, хол ҷамъ кунед ва дар рейтинг боло равед. Дарси аввал — ройгон.',olBtn:'Оғози онлайн',
+promoH:'Тахфиф ба ифтихори кушодашавии марказ',promoP:'Барои моҳи аввали таҳсил ба ҳамаи курсҳо тахфиф амал мекунад. Нархро дар WhatsApp ё Direct пурсед.',promoBtn:'Нархро пурсед',promoTag:'тахфиф барои моҳи 1',cH:'Курсҳо',cP:'Дарсҳои офлайн дар Истаравшан ва курсҳои онлайн дар платформаи Zihn Online: дар вақти дилхоҳ омӯзед, дар охир лоиҳаи ниҳоӣ.',nOnline:'Курсҳои онлайн',onTag:'Ба наздикӣ оғоз',onH:'Курсҳои онлайни Zihn — дар ҳар ҷо ва ҳар вақт омӯзед',onP:'Ба наздикӣ курсҳои нав дар формати онлайн кушода мешаванд. Видеодарсҳоро дар вақти қулай аз телефон ё компютер тамошо кунед, баъд аз дарсҳо тест супоред, лоиҳаи асосии худро ҳимоя кунед ва сертификати Zihn AI гиред.',onF1:'Видеодарсҳо 24/7',onF1p:'Дарсҳои сабтшуда аз устодони Zihn — дар ҳар вақт, чанд маротиба ки хоҳед.',onF2:'Тест баъд аз дарс',onF2p:'Санҷиши кӯтоҳ баъд аз ҳар дарс — дониш мустаҳкам ва хол ҷамъ мешавад.',onF3:'Лоиҳаи асосӣ',onF3p:'Дар охири курс — кори худатон, ки устод месанҷад.',onF4:'Сертификат ва рейтинг',onF4p:'Ҷамъ аз 60 аз 100 ва боло — сертификати номӣ. Дар рейтинги хонандагон рақобат кунед.',onS1:'Бақайдгирӣ',onS2:'Интихоби курс',onS3:'Пардохт',onS4:'Дарсҳо ва тестҳо',onS5:'Сертификат',onLock:'🔒 Дастрасии шахсӣ: курси харидашуда танҳо барои шумо кушода аст — аккаунт дар як дастгоҳ кор мекунад.',onGo:'Оғози омӯзиши онлайн',onSee:'Дидани курсҳо',onM1:'Дарси 3 · Промптҳо барои ЗС',onM2:'Тест супорида шуд · 90%',onM3:'Сертификат',onM4:'Ҷамъ 86 / 100',onM5:'Шумо дар ҷойи 3-юми рейтинг',olH:'Zihn Online — курсҳои онлайн',olP:'Видеодарсҳо, тест баъд аз ҳар дарс, лоиҳаи ниҳоӣ ва сертификат. Бо суръати худ омӯзед, хол ҷамъ кунед ва дар рейтинг боло равед. Дарси аввал — ройгон.',olBtn:'Оғози онлайн',
 all:'Ҳама',off:'Офлайн',on:'Онлайн',soon:'онлайн ба наздикӣ',dur:'давомнокӣ',freq:'машғулият',len:'дарс',more:'Барнома',apply:'Сабти ном',ask:'Нархро пурсед',final:'Лоиҳаи ниҳоӣ',noC:'Курсҳои онлайн ба наздикӣ. Ба @zihn_ai обуна шавед, то аз даст надиҳед.',
 qH:'Кадом курс маҳз ба шумо мувофиқ аст?',qP:'Чор савол, камтар аз як дақиқа. Курсро аз рӯи ҳадаф ва сатҳи шумо интихоб мекунем.',qRes:'Ба шумо мувофиқ аст',qAgain:'Аз нав гузаштан',qOf:'Савол',
 labH:'Конструктори промпт',labP:'Маҳорати асосии курси «Асосҳои ЗС»-ро санҷед: дар 20 сония барои ChatGPT ё Gemini дархости дуруст созед.',copy:'Нусхабардории промпт',labMore:'Дар курс омӯхтан',copied:'Промпт нусхабардорӣ шуд',
@@ -1049,7 +1113,7 @@ function startStats(){
   io.observe($('#sgrid'));
 }
 /* меню: подсветка текущего раздела и бегущая «таблетка» */
-const SECS=['top','about','stats','courses','quiz','lab','shop','club','news','jobs','contact'];
+const SECS=['top','about','stats','courses','online','quiz','lab','shop','club','news','jobs','contact'];
 let curSec='top';
 function movePill(){
   const a=document.querySelector(`#menu a[href="#${curSec}"]`),p=$('#pill');if(!a)return;
@@ -1124,8 +1188,8 @@ $('#leadForm').addEventListener('submit',async e=>{e.preventDefault();
 });
 
 /* «Войти»: на GitHub Pages и локально ведёт в папку system/, в превью claude.ai — на страницу системы */
-{/* ссылка на систему работает и без «/» в конце адреса, и с index.html */const lb=$('#loginOpen'),pth=location.pathname;if(/^https?:$/.test(location.protocol)){const base=location.origin+pth.replace(/\/index\.html$/,'/').replace(/([^/])$/,'$1/');lb.href=base+'system/';document.querySelectorAll('.learnLink').forEach(a=>a.href=base+'learn/')}}
-if(/claude|anthropic|usercontent/.test(location.hostname)){const lb=$('#loginOpen');lb.href='https://claude.ai/artifact/Y4DpTVMuyeWafJer7k8gJj';lb.target='_blank';lb.rel='noopener';document.querySelectorAll('.learnLink').forEach(a=>{a.href='https://manuchehr1001.github.io/Zihn-ai-website/learn/';a.target='_blank';a.rel='noopener'})}
+{/* ссылка на систему работает и без «/» в конце адреса, и с index.html */const lb=$('#loginOpen'),pth=location.pathname;if(/^https?:$/.test(location.protocol)){const base=location.origin+pth.replace(/\/index\.html$/,'/').replace(/([^/])$/,'$1/');lb.href=base+'system/';document.querySelectorAll('.learnLink').forEach(a=>a.href=base+'learn/'+(a.dataset.learn||''))}}
+if(/claude|anthropic|usercontent/.test(location.hostname)){const lb=$('#loginOpen');lb.href='https://claude.ai/artifact/Y4DpTVMuyeWafJer7k8gJj';lb.target='_blank';lb.rel='noopener';document.querySelectorAll('.learnLink').forEach(a=>{a.href='https://manuchehr1001.github.io/Zihn-ai-website/learn/'+(a.dataset.learn||'');a.target='_blank';a.rel='noopener'})}
 /* контент сайта из системы (онлайн-база): курсы, магазин, новости, вакансии */
 function applySiteContent(d){
   if(!d||!Array.isArray(d.courses))return;
