@@ -128,3 +128,15 @@ end $$;
 grant execute on function public.sys_backups_list(text), public.sys_backup_get(text, date) to anon, authenticated;
 
 notify pgrst, 'reload schema';
+
+-- Цифры для сайта («Zihn в цифрах»): только количества, без личных данных
+create or replace function public.site_stats() returns jsonb
+language sql stable security definer set search_path=public as $$
+  select jsonb_build_object(
+    'students',(select count(*) from sys_rows where coll='students' and not deleted),
+    'active',(select count(distinct data->>'studentId') from sys_rows where coll='enr' and not deleted and data->>'status'='active'),
+    'finished',(select count(distinct data->>'studentId') from sys_rows where coll='enr' and not deleted and data->>'status'='finished'),
+    'courses',(select count(*) from sys_rows where coll='courses' and not deleted));
+$$;
+revoke all on function public.site_stats() from public;
+grant execute on function public.site_stats() to anon, authenticated;
