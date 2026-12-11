@@ -103,7 +103,6 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
     <span class="pill" id="pill"></span>
     <a href="#top"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span data-t="nHome">Главная</span></a>
     <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-t="nAbout">О нас</span></a>
-    <a href="#stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="nStats">Цифры</span></a>
     <a href="#courses"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 3 9 3 12 0v-5"/></svg><span data-t="nCourses">Курсы</span></a>
     <a href="#online"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5l4.5 2.5-4.5 2.5z"/></svg><span data-t="nOnline">Онлайн-курсы</span></a>
     <a href="#quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><span data-t="nQuiz">Тест</span></a>
@@ -144,37 +143,6 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
   </div>
 </header>
 
-<style>
-.stats{position:relative;overflow:hidden;background:#020d08;border-block:1px solid var(--line)}
-.stats::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;mask-image:radial-gradient(80% 90% at 50% 50%,#000 30%,transparent)}
-.stats::after{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--mint) 9%,transparent),transparent);animation:scan 6s linear infinite;pointer-events:none}
-@keyframes scan{to{top:100%}}
-.stats .wrap{position:relative}
-.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.stat{position:relative;padding:22px 20px 20px;border-radius:20px;background:color-mix(in srgb,var(--bg2) 80%,transparent);border:1px solid var(--line);overflow:hidden}
-.stat .k{display:flex;justify-content:space-between;align-items:center;font:500 12px 'JetBrains Mono',monospace;color:var(--mute);margin-bottom:14px}
-.stat .k span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.stat .k i{flex:none;margin-left:8px;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
-.odo{display:flex;align-items:flex-end;font:800 clamp(44px,5.4vw,72px)/1 'JetBrains Mono',ui-monospace,monospace;color:var(--lime);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--lime) 40%,transparent));letter-spacing:-.04em;height:1em;overflow:hidden}
-.odo .d{display:inline-block;height:1em;overflow:hidden}
-.odo .d span{display:flex;flex-direction:column;transition:transform 2.2s cubic-bezier(.15,.85,.25,1)}
-.odo .d span b{height:1em;font-weight:800}
-.odo .s{font-size:.5em;margin-left:4px;align-self:flex-start;margin-top:.15em}
-.stat .lbl{margin-top:12px;font-weight:600;font-size:16px}
-.leds{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin-top:16px}
-.leds i{height:8px;border-radius:2px;background:var(--bg3);transition:background .2s,box-shadow .2s}
-.leds i.on{background:var(--mint);box-shadow:0 0 8px color-mix(in srgb,var(--mint) 70%,transparent)}
-.stat .sub{font:500 12px 'JetBrains Mono',monospace;color:var(--mute);margin-top:8px}
-@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.stat{padding:18px 14px}.odo{font-size:40px}}
-</style>
-<section class="band stats" id="stats">
-  <div class="wrap">
-    <div class="head"><div><h2 data-t="sH">Zihn в цифрах</h2><p class="lead" style="margin-top:10px" data-t="sP">Цифры обновляются автоматически из системы центра.</p></div></div>
-    <div class="sgrid" id="sgrid"></div>
-    <p class="sample" data-t="sNote">Цифры примерные. После открытия здесь будут настоящие данные из системы.</p>
-  </div>
-</section>
 
 <style>
 .about{background:var(--bg)}
@@ -732,12 +700,6 @@ let MERCH=[
  {id:'stick',soon:true,icon:'stick',name:{ru:'Стикеры Zihn',tj:'Стикерҳои Zihn'},sub:{ru:'Для ноутбука и телефона',tj:'Барои ноутбук ва телефон'}}
 ].map(p=>({...p,kind:'merch'}));
 let PRODUCTS=[...BOOKS,...MERCH];
-const STATS=[ /* пример: на этапе 2 значения приходят из системы */
- {v:128,k:'students.active',ru:'учатся сейчас',tj:'ҳоло таҳсил мекунанд',f:.64},
- {v:46,k:'students.graduated',ru:'окончили курс',tj:'курсро хатм карданд',f:.36},
- {v:4,k:'courses.open',ru:'курса набирают',tj:'курс қабул мекунад',f:.4},
- {v:2,k:'tracks',ru:'направления: AI и IT',tj:'самт: AI ва IT',f:1}
-];
 let NEWS=[
  {d:'2026-12-01',h:{ru:'Zihn AI открывается в Истаравшане',tj:'Zihn AI дар Истаравшан кушода мешавад'},p:{ru:'Первый в городе центр искусственного интеллекта и IT. Следите за датой открытия в Instagram.',tj:'Аввалин маркази зеҳни сунъӣ ва IT дар шаҳр. Санаи кушодашавиро дар Instagram пайгирӣ кунед.'},s:1},
  {d:'2026-12-03',h:{ru:'Новый курс «Программирование с 0»',tj:'Курси нав «Барномасозӣ аз 0»'},p:{ru:'JavaScript с нуля через практику и игры, подходит и школьникам. Продолжение: Front-end Level 1.',tj:'JavaScript аз сифр тавассути амалия ва бозиҳо, барои мактаббачагон ҳам. Идома: Front-end Level 1.'},s:2},
@@ -850,7 +812,7 @@ function applyLang(){
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   $('#feats').innerHTML=FEATS[lang].map((f,i)=>`<div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${FICONS[i]}"/></svg><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
   $('#f-course').innerHTML=COURSES.map(c=>`<option value="${c.id}">${L(c.name)}</option>`).join('');
-  renderStats();renderCourses();renderQuiz();renderLab();renderShop();renderNews();renderJobs();renderCart();renderBot(true);
+  renderCourses();renderQuiz();renderLab();renderShop();renderNews();renderJobs();renderCart();renderBot(true);
   setTimeout(movePill,60);
   if(typer)typer(L({ru:'ИИ и IT: профессия, которая приносит доход',tj:'ЗС ва IT: касбе, ки даромад меорад'}));
 }
@@ -955,7 +917,6 @@ function checkout(){
     let saved=false;
     if(ONLINE){sb.disabled=true;sb.textContent=t('sending');
       try{await sbInsert({kind:'order',name,phone,data:{no,sum,delivery:del,pay,items:rows.map(r=>({id:r.p.id,name:(r.p.name&&r.p.name.ru)||L(r.p.name),variant:(r.v&&r.v.ru)||r.v.id,q:r.q,price:r.v.price,sum:r.sum}))}});saved=true}catch(err){}}
-    try{localStorage.setItem('zihn-applicant',JSON.stringify({name,phone}))}catch(x){}
     openModal(`<span class="tag">${no}</span><h3 style="margin-top:12px">${t('payH')} ${no}</h3><p class="lead">${saved?esc(t('coInSys').replace('{n}',no)):t('payP')}</p>
     <div class="req"><div><b>${t('alif')}</b><span>${t('reqSoon')}</span></div><div><b>${t('esh')}</b><span>${t('reqSoon')}</span></div></div>
     <div style="display:flex;justify-content:space-between;font-weight:800;font-size:22px"><span>${t('total')}</span><span>${money(sum)}</span></div>
@@ -1118,24 +1079,7 @@ function startNet(){
   };
   frame();
 }
-let statsShown=false;
-function renderStats(){
-  $('#sgrid').innerHTML=STATS.map(x=>`<div class="stat"><div class="k"><span>${x.k}</span><i></i></div><div class="odo" aria-label="${x.v}">${String(x.v).split('').map(d=>`<span class="d"><span data-d="${d}">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<b>${n}</b>`).join('')}</span></span>`).join('')}</div><div class="lbl">${L(x)}</div><div class="leds" data-f="${x.f}">${'<i></i>'.repeat(20)}</div></div>`).join('');
-  if(statsShown)rollStats(true);
-}
-function rollStats(now){
-  document.querySelectorAll('.odo').forEach((o,oi)=>o.querySelectorAll('[data-d]').forEach((sp,i)=>{
-    if(now||RM){sp.style.transition='none'}else{sp.style.transitionDelay=(oi*.15+i*.12)+'s'}
-    sp.style.transform=`translateY(-${sp.dataset.d}em)`}));
-  document.querySelectorAll('.leds').forEach((l,li)=>{const n=Math.round(+l.dataset.f*20);[...l.children].forEach((c,i)=>{if(i>=n)return;if(now||RM)c.classList.add('on');else setTimeout(()=>c.classList.add('on'),300+li*150+i*70)})});
-}
-function startStats(){
-  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();statsShown=true;
-    requestAnimationFrame(()=>rollStats(false))}},{threshold:.35});
-  io.observe($('#sgrid'));
-}
-/* меню: подсветка текущего раздела и бегущая «таблетка» */
-const SECS=['top','about','stats','courses','online','quiz','lab','shop','club','news','jobs','contact'];
+const SECS=['top','about','courses','online','quiz','lab','shop','club','news','jobs','contact'];
 let curSec='top';
 function movePill(){
   const a=document.querySelector(`#menu a[href="#${curSec}"]`),p=$('#pill');if(!a)return;
@@ -1192,12 +1136,11 @@ const CFG=window.ZIHN_CFG||{},ONLINE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
 const SBU=(CFG.supabaseUrl||'').replace(/\/$/,''),SBH=()=>({apikey:CFG.supabaseKey,...(/^eyJ/.test(CFG.supabaseKey||'')?{Authorization:'Bearer '+CFG.supabaseKey}:{})});
 async function sbInsert(row){const r=await fetch(SBU+'/rest/v1/leads',{method:'POST',headers:{...SBH(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({lang,...row})});if(!r.ok)throw new Error('HTTP '+r.status)}
 async function sbUpload(path,file){const r=await fetch(SBU+'/storage/v1/object/zihn/'+path,{method:'POST',headers:{...SBH(),'Content-Type':file.type||'application/octet-stream'},body:file});if(!r.ok)throw new Error('HTTP '+r.status);return SBU+'/storage/v1/object/public/zihn/'+path}
-try{const me=JSON.parse(localStorage.getItem('zihn-applicant')||'null');if(me){$('#f-name').value=me.name||'';$('#f-phone').value=me.phone||''}}catch(e){}
+try{localStorage.removeItem('zihn-applicant')}catch(e){}
 $('#leadForm').addEventListener('submit',async e=>{e.preventDefault();
   const f=e.target,btn=f.querySelector('button'),c=COURSES.find(x=>x.id===$('#f-course').value),fmt=$('#f-fmt'),age=$('#f-age');
   const name=$('#f-name').value.trim(),phone=$('#f-phone').value.trim(),note=$('#f-msg').value.trim();
   if(!name||phone.replace(/\D/g,'').length<7){(name?$('#f-phone'):$('#f-name')).focus();return}
-  try{localStorage.setItem('zihn-applicant',JSON.stringify({name,phone}))}catch(x){}
   const msg=`${lang==='tj'?'Ариза барои курс':'Заявка на курс'}: ${L(c.name)}\n${t('fName')}: ${name}\n${t('fPhone')}: ${phone}\n${t('fFmt')}: ${fmt.options[fmt.selectedIndex].text}\n${t('fAge')}: ${age.options[age.selectedIndex].text}\n${note}`;
   if(!ONLINE){sentModal(msg);$('#f-msg').value='';return}
   btn.disabled=true;const old=btn.textContent;btn.textContent=t('sending');
@@ -1230,7 +1173,7 @@ if(ONLINE)fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/site_content?id=eq.1
 applyLang();
 bindMagnet();
 startNet();
-startStats();
+
 $('#flipc').addEventListener('click',()=>$('#flipc').classList.toggle('on'));
 addEventListener('scroll',spy,{passive:true});
 addEventListener('resize',movePill);
