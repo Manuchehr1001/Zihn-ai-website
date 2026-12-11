@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zihn AI — ИИ-центр в Истаравшане: курсы ИИ и программирования</title>
 <meta name="description" content="Zihn AI (Зиҳн) — первый ИИ-центр в Истаравшане, Таджикистан. Курсы искусственного интеллекта, вайб-кодинга, программирования с нуля и фронтенда для детей и взрослых. Маркази зеҳни сунъӣ дар Истаравшан.">
-<link rel="canonical" href="https://manuchehr1001.github.io/Zihn-ai-website/">
+<link rel="canonical" href="https://zihnai.org/">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -16,15 +16,15 @@
 <meta property="og:site_name" content="Zihn AI">
 <meta property="og:title" content="Zihn AI — ИИ-центр в Истаравшане">
 <meta property="og:description" content="Курсы искусственного интеллекта и программирования в Истаравшане. Запись онлайн.">
-<meta property="og:url" content="https://manuchehr1001.github.io/Zihn-ai-website/">
-<meta property="og:image" content="https://manuchehr1001.github.io/Zihn-ai-website/assets/og-zihn.jpg">
+<meta property="og:url" content="https://zihnai.org/">
+<meta property="og:image" content="https://zihnai.org/assets/og-zihn.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://manuchehr1001.github.io/Zihn-ai-website/assets/og-zihn.jpg">
+<meta name="twitter:image" content="https://zihnai.org/assets/og-zihn.jpg">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="tg_TJ">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Zihn AI","alternateName":["Zihn","Зиҳн","Zihn AI центр","ИИ-центр Истаравшан"],"description":"Первый ИИ-центр в Истаравшане: курсы искусственного интеллекта и программирования.","url":"https://manuchehr1001.github.io/Zihn-ai-website/","logo":"https://manuchehr1001.github.io/Zihn-ai-website/assets/icon-512.png","image":"https://manuchehr1001.github.io/Zihn-ai-website/assets/og-zihn.jpg","telephone":"+992907487678","address":{"@type":"PostalAddress","addressLocality":"Истаравшан","addressRegion":"Согдийская область","addressCountry":"TJ"},"areaServed":"Таджикистан","sameAs":["https://www.instagram.com/zihn_ai","https://www.instagram.com/zihn_education","https://www.instagram.com/zihn_merch","https://www.instagram.com/zihn_club"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Zihn AI","alternateName":["Zihn","Зиҳн","Zihn AI центр","ИИ-центр Истаравшан"],"description":"Первый ИИ-центр в Истаравшане: курсы искусственного интеллекта и программирования.","url":"https://zihnai.org/","logo":"https://zihnai.org/assets/icon-512.png","image":"https://zihnai.org/assets/og-zihn.jpg","telephone":"+992907487678","address":{"@type":"PostalAddress","addressLocality":"Истаравшан","addressRegion":"Согдийская область","addressCountry":"TJ"},"areaServed":"Таджикистан","sameAs":["https://www.instagram.com/zihn_ai","https://www.instagram.com/zihn_education","https://www.instagram.com/zihn_merch","https://www.instagram.com/zihn_club"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@1,700&family=JetBrains+Mono:wght@500;700;800&family=Onest:wght@400;500;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
@@ -1216,7 +1216,7 @@ $('#leadForm').addEventListener('submit',async e=>{e.preventDefault();
 
 /* «Войти»: на GitHub Pages и локально ведёт в папку system/, в превью claude.ai — на страницу системы */
 {/* ссылка на систему работает и без «/» в конце адреса, и с index.html */const lb=$('#loginOpen'),pth=location.pathname;if(/^https?:$/.test(location.protocol)){const base=location.origin+pth.replace(/\/index\.html$/,'/').replace(/([^/])$/,'$1/');lb.href=base+'system/';document.querySelectorAll('.learnLink').forEach(a=>a.href=base+'learn/'+(a.dataset.learn||''))}}
-if(/claude|anthropic|usercontent/.test(location.hostname)){const lb=$('#loginOpen');lb.href='https://claude.ai/artifact/Y4DpTVMuyeWafJer7k8gJj';lb.target='_blank';lb.rel='noopener';document.querySelectorAll('.learnLink').forEach(a=>{a.href='https://manuchehr1001.github.io/Zihn-ai-website/learn/'+(a.dataset.learn||'');a.target='_blank';a.rel='noopener'})}
+if(/claude|anthropic|usercontent/.test(location.hostname)){const lb=$('#loginOpen');lb.href='https://claude.ai/artifact/Y4DpTVMuyeWafJer7k8gJj';lb.target='_blank';lb.rel='noopener';document.querySelectorAll('.learnLink').forEach(a=>{a.href='https://zihnai.org/learn/'+(a.dataset.learn||'');a.target='_blank';a.rel='noopener'})}
 /* контент сайта из системы (онлайн-база): курсы, магазин, новости, вакансии */
 function applySiteContent(d){
   if(!d||!Array.isArray(d.courses))return;

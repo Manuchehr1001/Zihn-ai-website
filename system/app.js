@@ -45,7 +45,7 @@ const phoneDigits=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===9)d='9
 /* логотип и «На сайт» ведут на главный сайт: рядом с системой (../) или, в предпросмотре, на страницу сайта */
 const IS_PREVIEW=!/^https?:$/.test(location.protocol)||/claude|anthropic|usercontent/.test(location.hostname);
 document.querySelectorAll('a.siteLink').forEach(a=>{if(IS_PREVIEW&&/^https?:$/.test(location.protocol)){a.href='https://claude.ai/artifact/WCztMg9wWYvYxnPN3sN83z';a.target='_blank';a.rel='noopener'}else a.href=new URL('../',location.href).href});
-const SYS_URL=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname)?location.origin+location.pathname:'https://manuchehr1001.github.io/Zihn-ai-website/system/';
+const SYS_URL=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname)?location.origin+location.pathname:'https://zihnai.org/system/';
 
 /* файлы ДЗ: IndexedDB (до 25 МБ) */
 const IDB={db:null,
