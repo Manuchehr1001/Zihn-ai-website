@@ -77,7 +77,7 @@ course:'Курс',group:'Группа',groups:'Группы',teacher:'Учите
 s_active:'Учится',s_finished:'Окончил',s_dropped:'Ушёл',debt:'Долг',all:'Все',search:'Поиск по имени или телефону',addStudent:'Студент',
 first:'Имя',last:'Фамилия',patr:'Отчество',fullName:'Имя и фамилия',phone:'Телефон',parent:'Родитель',parentName:'Имя родителя',parentPhone:'Телефон родителя',parentAuto:'Имя родителя заполняется само по отчеству студента, можно исправить. Логин и пароль родителя создаются автоматически.',source:'Источник',status:'Статус',attendance:'Посещаемость',balance:'Баланс',date:'Дата',sum:'Сумма',note:'Комментарий',method:'Способ',category:'Категория',
 save:'Сохранить',cancel:'Отмена',del:'Удалить',edit:'Изменить',close:'Закрыть',saved:'Сохранено',deleted:'Удалено',confirmDel:'Точно удалить?',confirmDelHint:'Это действие нельзя отменить.',yes:'Да, удалить',
-enroll:'Записать в группу',markFin:'Окончил',markDrop:'Ушёл',restore:'Вернуть',reason:'Причина ухода',addPay:'Оплата',enrollments:'Обучение',payments:'Оплаты',avgGrade:'Средний балл',absences:'Пропуски',access:'Доступ в систему',sendAccess:'Отправить доступ',
+enroll:'Записать в группу',discH:'Скидка',discPct:'Скидка, %',discWhy:'Причина скидки',dw_raffle:'Розыгрыш',dw_top:'Отличник',dw_other:'Другое',discScope:'Скидка действует',ds_all:'На весь курс',ds_first:'Только на 1-й месяц',discNote:'Комментарий (необязательно)',dcBase:'Обычная цена',dcMon:'мес',dcFirst:'1-й месяц',dcNext:'Следующие месяцы',dcTotal:'Итого за курс',dcSave:'Экономия',dcPay:'К оплате',dcNoStack:'Скидки не складываются: в 1-й месяц берётся самая выгодная цена (скидка открытия или эта).',dcPick:'Выберите группу — посчитаем сумму.',discEdit:'Скидка',discNone:'Без скидки (0%)',discChanged:'Скидка изменена — суммы пересчитаны.',markFin:'Окончил',markDrop:'Ушёл',restore:'Вернуть',reason:'Причина ухода',addPay:'Оплата',enrollments:'Обучение',payments:'Оплаты',avgGrade:'Средний балл',absences:'Пропуски',access:'Доступ в систему',sendAccess:'Отправить доступ',
 why_price:'Дорого',why_time:'Нет времени',why_hard:'Сложно',why_far:'Далеко',why_move:'Переезд',why_other:'Другое',
 src_insta:'Instagram',src_site:'Сайт',src_wa:'WhatsApp',src_friend:'Знакомые',src_event:'Воркшоп/событие',
 newGroup:'Группа',name:'Название',days:'Дни',time:'Время',start:'Начало',room:'Аудитория',lessonsDone:'уроков проведено',
@@ -117,7 +117,7 @@ course:'Курс',group:'Гурӯҳ',groups:'Гурӯҳҳо',teacher:'Омӯзг
 s_active:'Таҳсил мекунад',s_finished:'Хатм кард',s_dropped:'Рафт',debt:'Қарз',all:'Ҳама',search:'Ҷустуҷӯ аз рӯи ном ё телефон',addStudent:'Донишҷӯ',
 first:'Ном',last:'Насаб',patr:'Номи падар',fullName:'Ному насаб',phone:'Телефон',parent:'Волидайн',parentName:'Номи волидайн',parentPhone:'Телефони волидайн',parentAuto:'Номи волидайн аз рӯи номи падари донишҷӯ худкор пур мешавад, тағйир додан мумкин. Логин ва пароли волидайн худкор сохта мешаванд.',source:'Манбаъ',status:'Ҳолат',attendance:'Ҳозиршавӣ',balance:'Баланс',date:'Сана',sum:'Маблағ',note:'Шарҳ',method:'Усул',category:'Категория',
 save:'Нигоҳ доштан',cancel:'Бекор',del:'Нест кардан',edit:'Тағйир',close:'Пӯшидан',saved:'Нигоҳ дошта шуд',deleted:'Нест шуд',confirmDel:'Дар ҳақиқат нест кунем?',confirmDelHint:'Ин амалро баргардондан ғайриимкон аст.',yes:'Ҳа, нест кун',
-enroll:'Ба гурӯҳ сабт кардан',markFin:'Хатм кард',markDrop:'Рафт',restore:'Баргардондан',reason:'Сабаби рафтан',addPay:'Пардохт',enrollments:'Таҳсил',payments:'Пардохтҳо',avgGrade:'Холи миёна',absences:'Ғоибиҳо',access:'Дастрасӣ ба система',sendAccess:'Фиристодани дастрасӣ',
+enroll:'Ба гурӯҳ сабт кардан',discH:'Тахфиф',discPct:'Тахфиф, %',discWhy:'Сабаби тахфиф',dw_raffle:'Қуръакашӣ',dw_top:'Аълохон',dw_other:'Дигар',discScope:'Тахфиф амал мекунад',ds_all:'Ба тамоми курс',ds_first:'Танҳо ба моҳи 1',discNote:'Шарҳ (ихтиёрӣ)',dcBase:'Нархи муқаррарӣ',dcMon:'моҳ',dcFirst:'Моҳи 1',dcNext:'Моҳҳои баъдӣ',dcTotal:'Ҳамагӣ барои курс',dcSave:'Сарфа',dcPay:'Барои пардохт',dcNoStack:'Тахфифҳо ҷамъ намешаванд: дар моҳи 1 нархи аз ҳама арзон гирифта мешавад (тахфифи кушодашавӣ ё ҳамин).',dcPick:'Гурӯҳро интихоб кунед — маблағро ҳисоб мекунем.',discEdit:'Тахфиф',discNone:'Бе тахфиф (0%)',discChanged:'Тахфиф иваз шуд — маблағҳо аз нав ҳисоб шуданд.',markFin:'Хатм кард',markDrop:'Рафт',restore:'Баргардондан',reason:'Сабаби рафтан',addPay:'Пардохт',enrollments:'Таҳсил',payments:'Пардохтҳо',avgGrade:'Холи миёна',absences:'Ғоибиҳо',access:'Дастрасӣ ба система',sendAccess:'Фиристодани дастрасӣ',
 why_price:'Гарон',why_time:'Вақт нест',why_hard:'Душвор',why_far:'Дур',why_move:'Кӯчидан',why_other:'Дигар',
 src_insta:'Instagram',src_site:'Сайт',src_wa:'WhatsApp',src_friend:'Шиносон',src_event:'Воркшоп/чорабинӣ',
 newGroup:'Гурӯҳ',name:'Ном',days:'Рӯзҳо',time:'Вақт',start:'Оғоз',room:'Синфхона',lessonsDone:'дарс гузашт',
@@ -904,7 +904,28 @@ function credCard(u){
   <div class="acts">${d?`<a class="btn sm wa" href="https://wa.me/${d}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${t('sendWa')}</a><a class="btn sm" href="sms:+${d}?body=${encodeURIComponent(txt)}">${t('sendSms')}</a>`:''}<button type="button" class="btn sm" data-copy="${u.id}">${t('copy')}</button></div>${d?'':`<p class="hint">${t('noPhone')}</p>`}</div>`;
 }
 const showCreds=users=>modal(`<h2>${t('credTitle')}</h2><p class="sub">${t('credSub')}</p>${users.filter(Boolean).map(credCard).join('')}<div class="fa"><button class="btn pri" data-close>${t('close')}</button></div>`);
-function withPrices(e){const c=courseOf(byId('groups',e.groupId));e.p0=c.firstPrice||c.price;e.p=c.price;return e}
+/* цены записи с учётом скидки (розыгрыш, отличник…) */
+function discPrices(c,d){const price=+c.price||0,first=+(c.firstPrice||c.price)||0,pct=Math.max(0,Math.min(100,+d?.pct||0));
+  if(!pct)return {p0:first,p:price};const off=Math.round(price*(100-pct)/100);
+  return {p0:Math.min(first,off),p:d.scope==='first'?price:off}}
+function withPrices(e,d){const c=courseOf(byId('groups',e.groupId));const pr=discPrices(c,d);e.p0=pr.p0;e.p=pr.p;
+  if(d&&+d.pct>0)e.disc={pct:Math.min(100,+d.pct),why:d.why||'other',scope:d.scope||'all',note:d.note||''};else delete e.disc;return e}
+function discBlock(cur){const d=cur||{};return `<div class="sec" style="margin-top:16px"><h3>${t('discH')}</h3><div class="f2">
+  ${inp('d1',t('discPct'),'number',d.pct||'',false,'min="0" max="100" step="1" placeholder="0" inputmode="numeric"')}
+  ${sel('d2',t('discWhy'),['raffle','top','other'].map(x=>`<option value="${x}" ${d.why===x?'selected':''}>${t('dw_'+x)}</option>`).join(''))}
+  ${sel('d3',t('discScope'),['all','first'].map(x=>`<option value="${x}" ${d.scope===x?'selected':''}>${t('ds_'+x)}</option>`).join(''))}
+  ${inp('d4',t('discNote'),'text',d.note||'',false)}</div><div id="dcalc" class="dcalc"></div></div>`}
+const discVal=()=>({pct:+fv('d1')||0,why:fv('d2'),scope:fv('d3'),note:fv('d4')});
+function bindDisc(gsel,fixedGroup){const box=$('#dcalc');if(!box)return;
+  const upd=()=>{const gid=fixedGroup||+($('#'+gsel)?.value||0),g=byId('groups',gid);if(!g){box.innerHTML=`<span class="hint">${t('dcPick')}</span>`;return}
+    const c=courseOf(g),d=discVal(),pr=discPrices(c,d),base=discPrices(c,null),m=c.months||1,tot=pr.p0+pr.p*(m-1),tot0=base.p0+base.p*(m-1);
+    const row=(l,v,b)=>`<div class="dr"><span>${l}</span><b${b?' class="big"':''}>${v}</b></div>`;
+    box.innerHTML=row(t('dcBase'),money(c.price)+' / '+t('dcMon')+(base.p0!==c.price?' · '+t('dcFirst')+' '+money(base.p0):''))
+      +(d.pct>0?row(t('dcFirst')+' — '+t('dcPay'),money(pr.p0))+(m>1?row(t('dcNext'),money(pr.p)+' / '+t('dcMon')):''):'')
+      +row(t('dcTotal')+' ('+m+' '+t('dcMon')+')',(d.pct>0&&tot!==tot0?`<s>${money(tot0)}</s> `:'')+money(tot),1)
+      +(d.pct>0&&tot0>tot?row(t('dcSave'),money(tot0-tot)):'')
+      +(d.pct>0&&base.p0<c.price?`<p class="hint" style="margin:6px 0 0">${t('dcNoStack')}</p>`:'')};
+  ['d1','d2','d3'].forEach(i=>$('#'+i)?.addEventListener('input',upd));if(gsel)$('#'+gsel)?.addEventListener('change',upd);upd()}
 function newUserFor(name,role,phone,extra){const [f,...l]=String(name).trim().split(/\s+/);const u={id:nid(),login:makeLogin(f,l.join(' '),DB.users),pass:makePass(),role,name:String(name).trim(),phone,...extra};DB.users.push(u);return u}
 
 /* файлы: ссылки и превью из IndexedDB */
@@ -921,7 +942,7 @@ const ACT={
   const s=btn?.dataset?.id?byId('students',+btn.dataset.id):null,pu=s?byId('users',s.parentUserId):null;
   const ph={};let resv=null;if(TOK&&!s)rpc('sys_next_code',{p_token:TOK}).then(v=>{resv=v}).catch(()=>{});
   form((s?t('edit')+': '+esc(stuName(s)):'+ '+t('addStudent')),`<div class="f2">${inp('f1',t('first'),'text',s?.first||pre.first||'')}${inp('f2',t('last'),'text',s?.last||pre.last||'')}${inp('f7',t('patr'),'text',s?.patr||'',false,'placeholder="Рустамович"')}${inp('f3',t('phone'),'tel',s?.phone||pre.phone||'',true,'placeholder="+992"')}
-   ${sel('f5',t('source'),opts(SRC,s?.source||pre.source||'insta',x=>t('src_'+x)))}${s?'':sel('f6',t('group'),groupOpts(pre.groupId))}</div>
+   ${sel('f5',t('source'),opts(SRC,s?.source||pre.source||'insta',x=>t('src_'+x)))}${s?'':sel('f6',t('group'),groupOpts(pre.groupId))}</div>${s?'':discBlock()}
    <div class="sec" style="margin-top:16px"><h3>${t('photoOpt')}</h3>${photoField('fph',s?byId('users',s.userId):null)}</div>
    <div class="sec" style="margin-top:16px"><h3>${t('parent')}</h3><div class="f2">${inp('f8',t('parentName'),'text',pu?.name||'',false)}${inp('f4',t('parentPhone'),'tel',s?.parentPhone||'',false,'placeholder="+992"')}</div><p class="hint">${t('parentAuto')}</p></div>`,()=>{
     const data={first:fv('f1'),last:fv('f2'),patr:fv('f7'),phone:fv('f3'),parentPhone:fv('f4'),source:fv('f5')},pname=fv('f8');
@@ -933,12 +954,12 @@ const ACT={
     const st={id:nid(),...data,created:TODAY,code,branchId:byId('groups',+fv('f6'))?.branchId??newBr()};DB.students.push(st);
     const su=newUserFor(st.first+' '+st.last,'student',st.phone,{studentId:st.id,login:st.code});st.userId=su.id;
     let p=null;if(pname){p=newUserFor(pname,'parent',st.parentPhone,{studentId:st.id,login:st.code+'P'});st.parentUserId=p.id}
-    if(+fv('f6'))DB.enr.push(withPrices({id:nid(),studentId:st.id,groupId:+fv('f6'),date:TODAY,status:'active'}));
+    if(+fv('f6'))DB.enr.push(withPrices({id:nid(),studentId:st.id,groupId:+fv('f6'),date:TODAY,status:'active'},discVal()));
     if(pre.leadId){const l=byId('leads',pre.leadId);if(l)l.status='enrolled'}
     if(ph.file)setAvatar(su,ph.file).then(render);
     return ()=>showCreds([su,p]);
   });
-  bindPhoto('fph',ph);
+  bindPhoto('fph',ph);if(!s)bindDisc('f6');
   const el=$('#f8');el.dataset.auto=pu?'0':'1';
   const auto=()=>{const f=fatherFrom(fv('f7'));if(f&&el.dataset.auto==='1')el.value=f+' '+maleLast(fv('f2'))};
   $('#f7').addEventListener('input',auto);$('#f2').addEventListener('input',auto);el.addEventListener('input',()=>{el.dataset.auto='0'});
@@ -948,14 +969,15 @@ const ACT={
   modal(`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:44px"><h2 style="display:flex;align-items:center;gap:12px">${ava(u,'md')}<span>${esc(stuName(s))} ${idTag(s)}</span></h2><span class="rowacts"><button class="btn sm" data-act="newStudent" data-id="${id}">✎ ${t('edit')}</button>${isDir()?`<button class="btn sm dan" data-del="students:${id}">${t('del')}</button>`:''}</span></div>
   <p style="color:var(--mute);margin:0">${s.patr?esc(s.patr)+' · ':''}<span class="num">${esc(s.phone)}</span> · ${t('src_'+s.source)}</p>
   <div class="cards" style="margin:16px 0 0">${kpi(t('attendance'),pc(at.pct))}${kpi(t('absences'),at.a)}${kpi(t('avgGrade'),avgTxt(avgGrade(id)))}${kpi(t('balance'),money(bal),'',bal<0?COL.amber:COL.mint)}</div>
-  <div class="sec"><h3>${t('enrollments')}</h3>${es.map(e=>{const g=byId('groups',e.groupId);if(!g)return '';const pi=payInfo(e);return `<div class="lc" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><div><b>${esc(g.name)} · ${esc(courseOf(g).name)}</b><span class="meta" style="margin:0">${fd(e.date)}${e.endDate?' – '+fd(e.endDate):''}${e.status==='dropped'?' · '+t('st_'+dropStage(e))+(e.reason?' · '+t('why_'+e.reason):''):''} · ${money(enrPaid(e))} / ${money(enrDue(e))}${pi.date&&pi.state!=='closed'?' · '+(pi.state==='over'?t('overdueSince'):t('payUntil'))+' '+fd(pi.date):''}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap">${badge(e.status)}${payBadge(pi)}${e.status==='active'?`<button class="btn sm" data-ef="${e.id}">${t('markFin')}</button><button class="btn sm dan" data-ed="${e.id}">${t('markDrop')}</button>`:`<button class="btn sm" data-er="${e.id}">${t('restore')}</button>`}${isDir()?`<button class="btn sm dan" data-del="enr:${e.id}" aria-label="${t('del')}">×</button>`:''}</div></div>`}).join('')}
+  <div class="sec"><h3>${t('enrollments')}</h3>${es.map(e=>{const g=byId('groups',e.groupId);if(!g)return '';const pi=payInfo(e);return `<div class="lc" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><div><b>${esc(g.name)} · ${esc(courseOf(g).name)}</b><span class="meta" style="margin:0">${fd(e.date)}${e.endDate?' – '+fd(e.endDate):''}${e.status==='dropped'?' · '+t('st_'+dropStage(e))+(e.reason?' · '+t('why_'+e.reason):''):''} · ${money(enrPaid(e))} / ${money(enrDue(e))}${pi.date&&pi.state!=='closed'?' · '+(pi.state==='over'?t('overdueSince'):t('payUntil'))+' '+fd(pi.date):''}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap">${badge(e.status)}${payBadge(pi)}${e.disc?`<span class="bd disc" title="${esc(t('ds_'+e.disc.scope)+(e.disc.note?' · '+e.disc.note:''))}">−${e.disc.pct}% · ${t('dw_'+e.disc.why)}</span>`:''}${e.status==='active'?`<button class="btn sm" data-act="enrDisc" data-id="${e.id}">${t('discEdit')}</button><button class="btn sm" data-ef="${e.id}">${t('markFin')}</button><button class="btn sm dan" data-ed="${e.id}">${t('markDrop')}</button>`:`<button class="btn sm" data-er="${e.id}">${t('restore')}</button>`}${isDir()?`<button class="btn sm dan" data-del="enr:${e.id}" aria-label="${t('del')}">×</button>`:''}</div></div>`}).join('')}
   <button class="btn sm" data-act="enrollMore" data-id="${id}">+ ${t('enroll')}</button></div>
   <div class="sec"><h3>${t('payments')}</h3>${pays.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${fd(p.date)} · ${esc(byId('groups',p.groupId)?.name||'')} · ${t('m_'+p.method)}</span><span style="display:flex;gap:8px;align-items:center"><b class="num">${money(p.amount)}</b>${isDir()?editBtns(`data-act="newPay" data-pid="${p.id}"`,`data-del="pays:${p.id}"`):''}</span></div>`).join('')||`<p class="sub">${t('none')}</p>`}<button class="btn sm pri" style="margin-top:10px" data-act="newPay" data-id="${id}">+ ${t('addPay')}</button></div>
   <div class="sec"><h3>${t('n_certs')}</h3>${DB.certs.filter(c=>c.studentId===id).map(c=>`<div class="lc" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>${esc(byId('courses',c.courseId)?.name||'—')}</b><span class="meta" style="margin:0">${esc(c.no)} · ${fdy(c.date)} · ${c.score}/100</span></div><button class="btn sm pri" data-act="certView" data-id="${c.id}">${t('print')}</button></div>`).join('')||`<p class="sub">${t('none')}</p>`}</div>
   <div class="sec"><h3>${t('write')}</h3><div class="fa" style="margin:0">${(()=>{const e=es.find(x=>x.status==='active'),g=e&&byId('groups',e.groupId),pi=e&&payInfo(e);return (pi&&pi.amount?msgBtn('pay',id,{course:courseOf(g).name,sum:money(pi.amount),date:fdy(pi.date)},'✉ '+t('m_pay')):'')+(g?msgBtn('lesson',id,{course:courseOf(g).name,date:WDF[lang][pd(nextLesson(g)).getDay()]+', '+fdy(nextLesson(g)),time:g.time},'✉ '+t('m_lesson')):'')})()||`<p class="sub">${t('noPhone')}</p>`}</div></div>
   <div class="sec"><h3>${t('access')}</h3>${[u,pu].filter(Boolean).map(x=>`<div class="lc" style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between"><div><b>${esc(x.name)}</b><span class="meta" style="margin:0">${t('r_'+x.role)} · ${t('login2')}: <span class="num" style="color:var(--ink)">${esc(x.login)}</span>${x.phone?' · '+esc(x.phone):''}</span></div><span class="rowacts"><button class="btn sm wa" data-cred="${x.id}">${t('sendAccess')}</button><button class="btn sm" data-pw="${x.id}">${t('resetPass')}</button></span></div>`).join('')}${pu?'':`<p class="hint">${t('parentAuto')}</p>`}</div>`);
  },
- enrollMore(btn){const id=+btn.dataset.id;form(t('enroll'),sel('f1',t('group'),groupOpts()),()=>{if(!+fv('f1'))return false;DB.enr.push(withPrices({id:nid(),studentId:id,groupId:+fv('f1'),date:TODAY,status:'active'}));return ()=>ACT.stuCard(id)})},
+ enrollMore(btn){const id=+btn.dataset.id;form(t('enroll'),sel('f1',t('group'),groupOpts())+discBlock(),()=>{if(!+fv('f1'))return false;DB.enr.push(withPrices({id:nid(),studentId:id,groupId:+fv('f1'),date:TODAY,status:'active'},discVal()));return ()=>ACT.stuCard(id)});bindDisc('f1')},
+ enrDisc(btn){const e=byId('enr',+btn.dataset.id);if(!e)return;const g=byId('groups',e.groupId);form(t('discH')+': '+esc(g?.name||'')+' · '+esc(courseOf(g).name),discBlock(e.disc),()=>{withPrices(e,discVal());return ()=>{toast(t('discChanged'));ACT.stuCard(e.studentId)}});bindDisc(null,e.groupId)},
  newPay(btn){
   const ed=btn?.dataset?.pid?byId('pays',+btn.dataset.pid):null,sid=ed?ed.studentId:btn?.dataset?.id?+btn.dataset.id:null,fromCard=!!btn?.closest?.('.mdl');
   const so=DB.students.slice().sort((a,b)=>a.last.localeCompare(b.last)).map(s=>`<option value="${s.id}" ${s.id===sid?'selected':''}>${esc(stuName(s))}</option>`).join('');
@@ -1365,7 +1387,7 @@ ACT.addStudent=()=>{
   q.addEventListener('input',draw);
   $('#anew').addEventListener('click',()=>{const [first,...rest]=q.value.trim().split(/\s+/);const isPhone=/\d{5,}/.test(q.value);ACT.newStudent(null,isPhone?{phone:q.value.trim()}:{first:first||'',last:rest.join(' ')})});
 };
-ACT.enrollExisting=sid=>{const s=byId('students',sid);form(t('enroll')+': '+esc(stuName(s)),sel('f1',t('group'),scoped(()=>groupOpts())),()=>{const gid=+fv('f1');if(!gid)return false;if(DB.enr.some(e=>e.studentId===sid&&e.groupId===gid&&e.status==='active')){$('#mfErr').textContent=t('already');return false}DB.enr.push(withPrices({id:nid(),studentId:sid,groupId:gid,date:TODAY,status:'active'}));return ()=>ACT.stuCard(sid)})};
+ACT.enrollExisting=sid=>{const s=byId('students',sid);form(t('enroll')+': '+esc(stuName(s)),sel('f1',t('group'),scoped(()=>groupOpts()))+discBlock(),()=>{const gid=+fv('f1');if(!gid)return false;if(DB.enr.some(e=>e.studentId===sid&&e.groupId===gid&&e.status==='active')){$('#mfErr').textContent=t('already');return false}DB.enr.push(withPrices({id:nid(),studentId:sid,groupId:gid,date:TODAY,status:'active'},discVal()));return ()=>ACT.stuCard(sid)});bindDisc('f1')};
 
 /* ================= СООБЩЕНИЯ ПО ШАБЛОНУ ================= */
 const fillMsg=(tpl,v)=>String(tpl||'').replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);
