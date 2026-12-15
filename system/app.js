@@ -86,7 +86,9 @@ hwSub:'Задания, сдача и проверка',newHw:'Задание',ti
 schedSub:'Занятия на неделю',today:'Сегодня',prevW:'← Неделя',nextW:'Неделя →',
 leadsSub:'Заявки с сайта, Instagram и WhatsApp',l_new:'Новая',l_contacted:'Связались',l_trial:'Пробный урок',l_enrolled:'Записан',l_lost:'Отказ',newLead:'Заявка',toStudent:'Записать',
 finSub:'Доходы, расходы и прибыль',paySub:'Приём оплат и должники',period:'Период',allTime:'Весь период',byCat:'Расходы по категориям',byCourse:'Прибыль по курсам',addExp:'Расход',payList:'Оплаты',expList:'Расходы',debtList:'Должники',todayPays:'Принято сегодня',monthPays:'Оплат за месяц',
-c_rent:'Аренда',c_salary:'Зарплата',c_ads:'Реклама',c_print:'Печать',c_merch:'Мерч',c_equip:'Техника',c_util:'Коммунальные',c_other:'Прочее',
+d_offline:'Оффлайн-обучение',d_online:'Онлайн-курсы',d_merch:'Мерч и книги',d_agency:'Агентство',d_club:'Zihn Club',d_general:'Общее (весь центр)',dir:'Направление',spentBy:'Кто потратил (покупал)',paidFrom:'Чьи деньги',pf_cash:'Касса центра (из доходов)',pf_own:'Свои деньги: ',pf_held:'Из вкладов, которые на руках у того, кто тратил',pfCashS:'Касса',expHint:'Пример: Шукрулло дал вам 500 сом., вы купили баннер → «Кто потратил»: вы, «Чьи деньги»: Шукрулло. Это сразу засчитается как его вклад — отдельно добавлять не нужно.',whatFor:'На что потратили',addContrib:'Вклад',contribH:'Вклады: кто сколько вложил',contribSub:'Деньги руководителей в центр — считаются отдельно от доходов',cBy:'Кто вложил',cByOther:'Другой человек',cByName:'Имя (если другой человек)',cTo:'Куда / кому передал',cTo_cash:'В кассу центра',cTo_user:'Передал: ',contribHint:'Добавляйте вклад, когда деньги дали заранее (в кассу или кому-то на руки). Если человек сам оплатил покупку — не добавляйте вклад, а в расходе выберите его в поле «Чьи деньги».',gave:'Дал деньгами',spentOwn:'Оплатил сам',invested:'Итого вложил',spent2:'Потратил (покупал)',onHands:'На руках сейчас',investedTotal:'Вложено',contribList:'Вклады',person:'Человек',byDir:'По направлениям',byDirSub:'Доход, расход и прибыль каждого направления',perD1:'Сегодня',noContrib:'Вкладов пока нет',
+n_partner:'Отчёт партнёру',r_partner:'Партнёр (просмотр)',rd_partner:'Только просмотр: доход, расходы и прибыль оффлайн-обучения и доля партнёра. Ничего не может менять, не видит учеников, онлайн-курсы, мерч и агентство.',
+ptSub:'Только оффлайн-обучение. Онлайн-курсы, мерч, агентство и клуб сюда не входят.',ptPreview:'Так этот отчёт видит партнёр. Сюда попадают оплаты учеников за курсы и только расходы с направлением «Оффлайн-обучение».',ptRev:'Доход (оплаты учеников)',ptExp:'Расходы',ptNet:'Чистая прибыль',ptShare:'Доля партнёра',ptOurs:'Остаётся Zihn AI',ptOfProfit:'от чистой прибыли',ptOfRev:'от дохода',ptSet:'Условия договора',ptPct:'Доля партнёра, %',ptBase:'Процент считается',ptName:'Название партнёра (центра)',ptNoSet:'Долю укажите в «Условиях договора»',ptLoss:'В этом периоде расходы больше дохода — доля партнёра 0.',ptExpList:'Расходы: на что потратили',ptRevC:'Доход по курсам',ptExpC:'Расходы по категориям',ptRO:'Только просмотр',ptCalc:'Как считается',ptCalcT:'Доход − Расходы = Чистая прибыль. Доля партнёра = {p}% {b}. Остаток — Zihn AI.',c_rent:'Аренда',c_salary:'Зарплата',c_ads:'Реклама',c_print:'Печать',c_merch:'Мерч',c_equip:'Техника',c_util:'Коммунальные',c_other:'Прочее',
 m_cash:'Наличные',m_alif:'Алиф',m_eskhata:'Эсхата',
 coursesSub:'Курсы, длительность и цена в месяц',addCourse:'Курс',price:'Цена в месяц',firstPrice:'1-й месяц (скидка)',firstHint:'Скидка на первый месяц. Действует для новых записей, у уже записанных цена не меняется. Оставьте пустым, если скидки нет.',firstMonth:'1-й месяц',nextMonths:'дальше',months:'Месяцев',cat:'Направление',color:'Цвет',
 contentSub:'Новости, вакансии и отклики на сайте',news:'Новости',jobs:'Вакансии',apps:'Отклики',text:'Текст',addNews:'Новость',addJob:'Вакансия',cv:'Резюме',
@@ -126,7 +128,9 @@ hwSub:'Вазифаҳо, супоридан ва санҷиш',newHw:'Вазиф
 schedSub:'Машғулиятҳои ҳафта',today:'Имрӯз',prevW:'← Ҳафта',nextW:'Ҳафта →',
 leadsSub:'Аризаҳо аз сайт, Instagram ва WhatsApp',l_new:'Нав',l_contacted:'Тамос гирифтем',l_trial:'Дарси озмоишӣ',l_enrolled:'Сабт шуд',l_lost:'Рад',newLead:'Ариза',toStudent:'Сабт кардан',
 finSub:'Даромад, хароҷот ва фоида',paySub:'Қабули пардохт ва қарздорон',period:'Давра',allTime:'Тамоми давра',byCat:'Хароҷот аз рӯи категория',byCourse:'Фоида аз рӯи курсҳо',addExp:'Хароҷот',payList:'Пардохтҳо',expList:'Хароҷотҳо',debtList:'Қарздорон',todayPays:'Имрӯз қабул шуд',monthPays:'Пардохтҳои моҳ',
-c_rent:'Иҷора',c_salary:'Музди меҳнат',c_ads:'Реклама',c_print:'Чоп',c_merch:'Мерч',c_equip:'Техника',c_util:'Коммуналӣ',c_other:'Дигар',
+d_offline:'Таҳсили офлайн',d_online:'Курсҳои онлайн',d_merch:'Мерч ва китобҳо',d_agency:'Агентӣ',d_club:'Zihn Club',d_general:'Умумӣ (тамоми марказ)',dir:'Самт',spentBy:'Кӣ харҷ кард (харид)',paidFrom:'Пули кӣ',pf_cash:'Хазинаи марказ (аз даромад)',pf_own:'Пули худ: ',pf_held:'Аз саҳмҳое, ки дар дасти харҷкунанда аст',pfCashS:'Хазина',expHint:'Мисол: Шукрулло ба шумо 500 сом. дод, шумо баннер харидед → «Кӣ харҷ кард»: шумо, «Пули кӣ»: Шукрулло. Ин дарҳол ҳамчун саҳми ӯ ҳисоб мешавад — алоҳида илова кардан лозим нест.',whatFor:'Ба чӣ харҷ шуд',addContrib:'Саҳм',contribH:'Саҳмҳо: кӣ чӣ қадар гузошт',contribSub:'Пули роҳбарон ба марказ — аз даромад алоҳида ҳисоб мешавад',cBy:'Кӣ гузошт',cByOther:'Шахси дигар',cByName:'Ном (агар шахси дигар бошад)',cTo:'Ба куҷо / ба кӣ дод',cTo_cash:'Ба хазинаи марказ',cTo_user:'Дод ба: ',contribHint:'Саҳмро вақте илова кунед, ки пул пешакӣ дода шуд (ба хазина ё ба дасти касе). Агар шахс худаш харидро пардохт карда бошад — саҳм илова накунед, дар хароҷот ӯро дар «Пули кӣ» интихоб кунед.',gave:'Бо пул дод',spentOwn:'Худаш пардохт',invested:'Ҳамагӣ гузошт',spent2:'Харҷ кард (харид)',onHands:'Ҳоло дар даст',investedTotal:'Гузошта шуд',contribList:'Саҳмҳо',person:'Шахс',byDir:'Аз рӯи самтҳо',byDirSub:'Даромад, хароҷот ва фоидаи ҳар самт',perD1:'Имрӯз',noContrib:'Ҳоло саҳм нест',
+n_partner:'Ҳисобот ба шарик',r_partner:'Шарик (танҳо дидан)',rd_partner:'Танҳо дидан: даромад, хароҷот ва фоидаи таҳсили офлайн ва ҳиссаи шарик. Ҳеҷ чизро иваз карда наметавонад, донишҷӯён, онлайн, мерч ва агентиро намебинад.',
+ptSub:'Танҳо таҳсили офлайн. Курсҳои онлайн, мерч, агентӣ ва клуб дохил намешаванд.',ptPreview:'Шарик ин ҳисоботро ҳамин тавр мебинад. Ин ҷо пардохтҳои донишҷӯён барои курсҳо ва танҳо хароҷоти самти «Таҳсили офлайн» дохил мешаванд.',ptRev:'Даромад (пардохти донишҷӯён)',ptExp:'Хароҷот',ptNet:'Фоидаи соф',ptShare:'Ҳиссаи шарик',ptOurs:'Ба Zihn AI мемонад',ptOfProfit:'аз фоидаи соф',ptOfRev:'аз даромад',ptSet:'Шартҳои шартнома',ptPct:'Ҳиссаи шарик, %',ptBase:'Фоиз ҳисоб мешавад',ptName:'Номи шарик (марказ)',ptNoSet:'Ҳиссаро дар «Шартҳои шартнома» нишон диҳед',ptLoss:'Дар ин давра хароҷот аз даромад зиёд аст — ҳиссаи шарик 0.',ptExpList:'Хароҷот: ба чӣ харҷ шуд',ptRevC:'Даромад аз рӯи курсҳо',ptExpC:'Хароҷот аз рӯи категория',ptRO:'Танҳо дидан',ptCalc:'Чӣ тавр ҳисоб мешавад',ptCalcT:'Даромад − Хароҷот = Фоидаи соф. Ҳиссаи шарик = {p}% {b}. Боқимонда — Zihn AI.',c_rent:'Иҷора',c_salary:'Музди меҳнат',c_ads:'Реклама',c_print:'Чоп',c_merch:'Мерч',c_equip:'Техника',c_util:'Коммуналӣ',c_other:'Дигар',
 m_cash:'Нақд',m_alif:'Алиф',m_eskhata:'Эсхата',
 coursesSub:'Курсҳо, давомнокӣ ва нархи моҳона',addCourse:'Курс',price:'Нархи моҳона',firstPrice:'Моҳи 1 (тахфиф)',firstHint:'Тахфиф барои моҳи аввал. Барои сабтҳои нав амал мекунад, нархи сабтшудагон тағйир намеёбад. Агар тахфиф набошад, холӣ гузоред.',firstMonth:'Моҳи 1',nextMonths:'баъд',months:'Моҳ',cat:'Самт',color:'Ранг',
 contentSub:'Хабарҳо, ҷойҳои корӣ ва аризаҳо дар сайт',news:'Хабарҳо',jobs:'Ҷойҳои корӣ',apps:'Аризаҳо',text:'Матн',addNews:'Хабар',addJob:'Ҷойи корӣ',cv:'Резюме',
@@ -331,9 +335,13 @@ function seed(){
   return db;
 }
 const OPEN_PRICES={'Основы ИИ':199,'Вайб Кодинг':149,'Программирование с 0':209,'Front-end Level 1':229};
-function loadDB(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}if(!DB||!DB.users||(DB.demo&&!DB.v4)){DB=seed();DB.v3=true;migrate(DB);demoExtras();assignCodes(DB);saveDB();return}
+function loadDB(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}if(!DB||!DB.users||(DB.demo&&!DB.v4)){DB=seed();DB.v3=true;migrate(DB);demoExtras();assignCodes(DB);saveDB()}
   if(!DB.v4){migrate(DB);saveDB()}
   if(assignCodes(DB))saveDB();
+  if(DB.demo&&!DB.users.some(u=>u.role==='partner')){DB.users.push({id:nid(),login:'partner.demo',pass:DEMO_PASS,role:'partner',name:'Партнёр (демо)',phone:'',branchId:null});
+    const L=DB.users.filter(u=>u.role==='director'||u.role==='manager');DB.exps.forEach((e,i)=>{if(!e.dir)e.dir=e.cat==='merch'?'merch':e.cat==='ads'&&i%3===0?'online':i%5===0?'general':'offline';if(L[0]&&!e.spentBy){e.spentBy=L[i%L.length].id;e.paidFrom=i%4===0?L[i%L.length].id:'cash'}});
+    if(!DB.contribs)DB.contribs=[];if(L[0])DB.contribs.push({id:nid(),by:L[0].id,byName:'',amount:3000,date:addDays(TODAY,-20),to:'cash',note:'Старт центра'},{id:nid(),by:L[L.length-1].id,byName:'',amount:500,date:addDays(TODAY,-3),to:L[0].id,note:'На баннер'});
+    DB.partner={pct:30,base:'profit',name:'Образовательный центр (демо)'};saveDB()}
   if(DB.demo&&!DB.users.some(u=>u.role==='accountant')){DB.users.push({id:nid(),login:'gulnora.saidova',pass:DEMO_PASS,role:'accountant',name:'Гулнора Саидова',phone:'+992 93 000 00 07',branchId:null});saveDB()}
   if(!DB.v3){DB.courses.forEach(c=>{if(c.firstPrice===undefined&&OPEN_PRICES[c.name]){c.price=250;c.firstPrice=OPEN_PRICES[c.name]}});DB.v3=true;saveDB()}}
 
@@ -379,7 +387,7 @@ function payInfo(e){
   return {...base,state:days<=5?'soon':'ok',amount:monthPrice(e,mp),date:next};
 }
 const monthKeys=n=>{const out=[];const d=new Date();d.setDate(1);for(let i=n-1;i>=0;i--){const x=new Date(d);x.setMonth(d.getMonth()-i);out.push(ds(x).slice(0,7))}return out};
-const inPeriod=(date,per)=>per==='all'||(per==='d7'?date>=addDays(TODAY,-6)&&date<=TODAY:per==='d30'?date>=addDays(TODAY,-29)&&date<=TODAY:per[0]==='y'?String(date).slice(0,4)===per.slice(2):ym(date)===per);
+const inPeriod=(date,per)=>per==='all'||(per==='d1'?date===TODAY:per==='d7'?date>=addDays(TODAY,-6)&&date<=TODAY:per==='d30'?date>=addDays(TODAY,-29)&&date<=TODAY:per[0]==='y'?String(date).slice(0,4)===per.slice(2):ym(date)===per);
 /* приход = оплаты за курсы + оплаченные заказы с сайта + прочие доходы; расход = расходы */
 const INC_CATS=['online','agency','smm','club','event','other'];
 const paidOrders=()=>(DB.orders||[]).filter(o=>o.status==='paid'||o.status==='done');
@@ -387,20 +395,46 @@ const inList=()=>[...DB.pays.map(p=>({date:p.date,amount:+p.amount||0,src:'cours
 const sumPays=per=>inList().filter(p=>inPeriod(p.date,per)).reduce((a,p)=>a+p.amount,0);
 const sumExps=per=>DB.exps.filter(p=>inPeriod(p.date,per)).reduce((a,p)=>a+p.amount,0);
 
+/* ===== направления, вклады, отчёт партнёру ===== */
+const EXP_DIRS=['offline','online','merch','agency','club','general'];
+const expDir=e=>EXP_DIRS.includes(e?.dir)?e.dir:'general';
+const incDir=src=>src==='courses'?'offline':src==='shop'?'merch':['online','agency','club'].includes(src)?src:'general';
+const leaders=()=>DB.users.filter(u=>u.role==='director'||u.role==='manager');
+const spenders=()=>DB.users.filter(u=>!['student','parent','partner'].includes(u.role));
+const uName=id=>byId('users',+id)?.name||'—';
+const pfLabel=e=>e.paidFrom==='held'?t('pf_held'):e.paidFrom&&e.paidFrom!=='cash'?uName(e.paidFrom):t('pfCashS');
+/* кто сколько вложил за период; «на руках» — за всё время */
+function contribStats(per){
+  const C=DB.contribs||[],X=DB.exps,m=new Map();
+  const get=(id,name)=>{const k=id?'u'+id:'n'+(name||'—');if(!m.has(k))m.set(k,{name:id?uName(id):(name||'—'),gave:0,own:0,spent:0,got:0,used:0});return m.get(k)};
+  for(const c of C)if(inPeriod(c.date,per))get(c.by,c.byName).gave+=+c.amount||0;
+  for(const e of X)if(inPeriod(e.date,per)){if(e.paidFrom&&e.paidFrom!=='cash'&&e.paidFrom!=='held')get(e.paidFrom).own+=+e.amount||0;if(e.spentBy)get(e.spentBy).spent+=+e.amount||0}
+  for(const c of C)if(c.to&&c.to!=='cash')get(c.to).got+=+c.amount||0;
+  for(const e of X)if(e.paidFrom==='held'&&e.spentBy)get(e.spentBy).used+=+e.amount||0;
+  return [...m.values()].map(p=>({...p,inv:p.gave+p.own,hands:p.got-p.used})).filter(p=>p.inv||p.spent||p.hands).sort((a,b)=>b.inv-a.inv||b.spent-a.spent)}
+/* отчёт партнёру: только оффлайн-обучение */
+function partnerData(per){
+  const pays=DB.pays.filter(p=>inPeriod(p.date,per)),xs=DB.exps.filter(e=>expDir(e)==='offline'&&inPeriod(e.date,per));
+  const rev=pays.reduce((a,p)=>a+(+p.amount||0),0),exp=xs.reduce((a,e)=>a+(+e.amount||0),0),net=rev-exp;
+  const st=DB.partner||{},pc=Math.max(0,Math.min(100,+st.pct||0)),byRev=st.base==='revenue',share=Math.max(0,Math.round((byRev?rev:net)*pc/100));
+  return {pays,xs,rev,exp,net,pc,byRev,share,ours:net-share,name:st.name||''}}
+const FPERS=()=>{const y=+TODAY.slice(0,4);return [['d1',t('perD1')],['d7',t('per7')],['d30',t('per30')],...monthKeys(12).reverse().map(k=>[k,fm(k)]),['y:'+y,t('perY')+' '+y],['y:'+(y-1),t('perY')+' '+(y-1)],['all',t('allTime')]]};
+
 /* ================= РОЛИ И ПРАВА ================= */
 let ME=null,P={};
 const NAV={
- director:['dash','branches','leads','orders','students','groups','courses','online','journal','homework','schedule','finance','reports','certs','content','staff','activity','templates','settings'],
- manager:['dash','leads','orders','students','groups','online','journal','homework','schedule','finance','reports','certs','staff','activity','templates','settings'],
+ director:['dash','branches','leads','orders','students','groups','courses','online','journal','homework','schedule','finance','partner','reports','certs','content','staff','activity','templates','settings'],
+ manager:['dash','leads','orders','students','groups','online','journal','homework','schedule','finance','partner','reports','certs','staff','activity','templates','settings'],
  admin:['leads','orders','online','students','groups','schedule','payments','certs','settings'],
- accountant:['finance','orders','online','reports','settings'],
+ accountant:['finance','partner','orders','online','reports','settings'],
+ partner:['partner','settings'],
  teacher:['groups','journal','homework','online','schedule','settings'],
  student:['me','mygrades','myhw','schedule','settings'],
  parent:['me','mygrades','schedule','settings']};
 const isOwner=()=>ME?.role==='director';
 const isDir=()=>ME?.role==='director'||ME?.role==='manager';
 const STAFF_ROLES=['director','manager','admin'];
-const ICO={online:'M2 4h20v13H2zM8 21h8M12 17v4M10 8l5 2.5-5 2.5z',activity:'M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7M3 4v5h5',orders:'M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6M10 21h.01M17 21h.01',branches:'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h.01M15 11h.01',certs:'M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.5 14l-1.5 8 5-3 5 3-1.5-8',templates:'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',reports:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6M9 9h2',dash:'M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z',leads:'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',students:'M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',groups:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',courses:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5',journal:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',homework:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',schedule:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',finance:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',payments:'M2 6h20v12H2zM2 10h20M6 15h4',content:'M3 5h18v14H3zM3 9h18M7 13h5M7 16h8',staff:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4',me:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5',mygrades:'M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9l1.2-6.9-5-4.8 6.9-.9z',myhw:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 15l2 2 4-4'};
+const ICO={partner:'M3 3v18h18M7 15l4-4 3 3 5-6M17 8h2v2',online:'M2 4h20v13H2zM8 21h8M12 17v4M10 8l5 2.5-5 2.5z',activity:'M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7M3 4v5h5',orders:'M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6M10 21h.01M17 21h.01',branches:'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h.01M15 11h.01',certs:'M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.5 14l-1.5 8 5-3 5 3-1.5-8',templates:'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',reports:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6M9 9h2',dash:'M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z',leads:'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',students:'M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',groups:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',courses:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5',journal:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',homework:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',schedule:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',finance:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',payments:'M2 6h20v12H2zM2 10h20M6 15h4',content:'M3 5h18v14H3zM3 9h18M7 13h5M7 16h8',staff:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4',me:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5',mygrades:'M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9l1.2-6.9-5-4.8 6.9-.9z',myhw:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 15l2 2 4-4'};
 const navLabel=v=>ME&&ME.role==='teacher'&&v==='groups'?t('n_mygroups'):t('n_'+v);
 function login(l,p){const u=DB.users.find(x=>x.login.toLowerCase()===l.trim().toLowerCase()&&x.pass===p);if(!u)return false;ME=u;try{localStorage.setItem('zihn-sys-me',u.id)}catch(e){}return true}
 function boot(){if(CLOUD){cloudBoot();return}loadDB();try{const b=localStorage.getItem('zihn-br');P.br=!b||b==='all'?'all':+b;if(P.br!=='all'&&!DB.branches.some(x=>x.id===P.br))P.br='all'}catch(e){}let mid=null;try{mid=+localStorage.getItem('zihn-sys-me')}catch(e){}ME=DB.users.find(u=>u.id===mid)||null;render();loadAvatars().then(()=>{if(ME)render()});setTimeout(()=>syncLeads(false),300)}
@@ -446,7 +480,7 @@ const td=(l,v,r)=>`<td data-l="${esc(l)}" class="${r?'r':''}">${v}</td>`;
 const badge=st=>`<span class="bd ${STAT_CLS[st]||''}">${t('s_'+st)}</span>`;
 const opts=(arr,cur,lab=x=>x)=>arr.map(x=>`<option value="${x}" ${String(x)===String(cur)?'selected':''}>${esc(lab(x))}</option>`).join('');
 const myGroups=()=>(ME.role==='teacher'?DB.groups.filter(g=>g.teacherId===ME.id):DB.groups.slice()).sort((a,b)=>(gEnd(b)>=TODAY)-(gEnd(a)>=TODAY)||a.time.localeCompare(b.time));
-const canFinDel=del=>ME?.role==='accountant'&&/data-del="(exps|incs|pays):/.test(del||'');
+const canFinDel=del=>ME?.role==='accountant'&&/data-del="(exps|incs|pays|contribs):/.test(del||'');
 const editBtns=(edit,del)=>`<span class="rowacts">${edit?`<button class="btn sm" ${edit} aria-label="${t('edit')}">✎</button>`:''}${del&&(isDir()||canFinDel(del))?`<button class="btn sm dan" ${del} aria-label="${t('del')}">×</button>`:''}</span>`;
 const payBadge=pi=>`<span class="bd ${pi.state==='over'?'out':pi.state==='soon'?'warn':pi.state==='closed'?'':'ok'}">${t('pay_'+pi.state)}</span>`;
 const grpSel=(id,gs,cur)=>`<select class="gsel" id="${id}" aria-label="${t('group')}">${gs.map(x=>`<option value="${x.id}" ${x.id===cur?'selected':''}>${esc(x.name)} · ${esc(courseOf(x).name)}</option>`).join('')}</select>`;
@@ -572,10 +606,10 @@ const srcName=k=>k==='courses'?t('s_courses2'):k==='shop'?t('s_shop2'):t('i_'+k)
 function dayChart(days){const mx=Math.max(1,...days.map(d=>Math.max(d.i,d.x)));
   return `<div class="dch" role="img" aria-label="${t('daysH')}">${days.map(d=>`<div class="dc ${d.d===TODAY?'tdy':''}" title="${d.t||fd(d.d)} · ${t('inc')}: ${money(d.i)} · ${t('exp1')}: ${money(d.x)}"><div class="dcb"><i style="height:${d.i/mx*100}%;background:${COL.mint}"></i><i style="height:${d.x/mx*100}%;background:${COL.coral}"></i></div><span>${d.lab??+d.d.slice(8)}</span></div>`).join('')}</div><div class="dleg"><span><i style="background:${COL.mint}"></i>${t('inc')}</span><span><i style="background:${COL.coral}"></i>${t('exp1')}</span></div>`}
 /* периоды финансов: месяц, последние 7/30 дней, год; диапазон дат и прошлый период для сравнения */
-const perLabel=per=>per==='all'?t('allTime'):per==='d7'?t('per7'):per==='d30'?t('per30'):per[0]==='y'?t('perY')+' '+per.slice(2):fm(per);
-function perRange(per){if(per==='all')return null;if(per==='d7')return [addDays(TODAY,-6),TODAY];if(per==='d30')return [addDays(TODAY,-29),TODAY];
+const perLabel=per=>per==='all'?t('allTime'):per==='d1'?t('perD1')+', '+fd(TODAY):per==='d7'?t('per7'):per==='d30'?t('per30'):per[0]==='y'?t('perY')+' '+per.slice(2):fm(per);
+function perRange(per){if(per==='all')return null;if(per==='d1')return [TODAY,TODAY];if(per==='d7')return [addDays(TODAY,-6),TODAY];if(per==='d30')return [addDays(TODAY,-29),TODAY];
   if(per[0]==='y')return [per.slice(2)+'-01-01',per.slice(2)+'-12-31'];const [y,m]=per.split('-').map(Number);return [per+'-01',per+'-'+pad(new Date(y,m,0).getDate())]}
-function prevRange(per){const r=perRange(per);if(!r)return null;if(per==='d7')return [addDays(TODAY,-13),addDays(TODAY,-7)];if(per==='d30')return [addDays(TODAY,-59),addDays(TODAY,-30)];
+function prevRange(per){const r=perRange(per);if(!r)return null;if(per==='d1')return [addDays(TODAY,-1),addDays(TODAY,-1)];if(per==='d7')return [addDays(TODAY,-13),addDays(TODAY,-7)];if(per==='d30')return [addDays(TODAY,-59),addDays(TODAY,-30)];
   if(per[0]==='y'){const y=+per.slice(2)-1;return [y+'-01-01',y+'-12-31']}const [y,m]=per.split('-').map(Number),d=new Date(y,m-2,1),k=ds(d).slice(0,7);return perRange(k)}
 const inRange=(d,r)=>r&&d>=r[0]&&d<=r[1];
 function finDays(per,ins,xs){
@@ -601,21 +635,45 @@ VIEWS.finance=()=>{
   const brs=isOwner()&&curBr()==='all'&&DB.branches.length>1?DB.branches.map(b=>{const sv=P.br;P.br=b.id;try{return scoped(()=>({l:b.name,i:sumPays(per),x:sumExps(per)}))}finally{P.br=sv}}):[];
   const act=days.filter(d=>d.i||d.x),best=act.slice().sort((a,b)=>b.i-a.i)[0],worst=act.slice().sort((a,b)=>b.x-a.x)[0];
   const tab=P.ft||'days';
+  const dirs=EXP_DIRS.map(k=>{const i=ins.filter(p=>incDir(p.src)===k).reduce((a,p)=>a+p.amount,0),x=xs.filter(e=>expDir(e)===k).reduce((a,e)=>a+e.amount,0);return {k,i,x}}).filter(d=>d.i||d.x);
+  const cs=contribStats(per),invT=cs.reduce((a,p)=>a+p.inv,0);
   const dayTable=()=>!act.length?`<div class="empty">${per==='all'?t('pickMonth'):t('noDays')}</div>`:tbl([t('date'),{l:t('inc'),r:1},{l:t('exp1'),r:1},{l:t('net'),r:1}],[...days.slice().reverse().filter(d=>d.i||d.x).map(d=>`<tr class="${d.d===TODAY?'trtoday':''}">${td(t('date'),(d.t||fd(d.d))+(d.d===TODAY?` <span class="bd ok">${t('today')}</span>`:''))}${td(t('inc'),`<span style="color:${COL.mint}">${d.i?'+'+money(d.i):'—'}</span>`,1)}${td(t('exp1'),`<span style="color:${COL.coral}">${d.x?'−'+money(d.x):'—'}</span>`,1)}${td(t('net'),`<b style="color:${d.i-d.x>=0?COL.mint:COL.coral}">${money(d.i-d.x)}</b>`,1)}</tr>`),`<tr class="trsum">${td(t('total'),`<b>${t('total')}</b>`)}${td(t('inc'),`<b style="color:${COL.mint}">+${money(rev)}</b>`,1)}${td(t('exp1'),`<b style="color:${COL.coral}">−${money(exp)}</b>`,1)}${td(t('net'),`<b style="color:${rev-exp>=0?COL.mint:COL.coral}">${money(rev-exp)}</b>`,1)}</tr>`]);
   const incTable=()=>tbl([t('date'),t('incCat'),t('note'),{l:t('sum'),r:1},''],(DB.incs||[]).filter(x=>inPeriod(x.date,per)).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr>${td(t('date'),fd(x.date))}${td(t('incCat'),t('i_'+x.cat))}${td(t('note'),esc(x.note||''))}${td(t('sum'),money(x.amount),1)}${td('',editBtns(`data-act="newInc" data-id="${x.id}"`,`data-del="incs:${x.id}"`),1)}</tr>`));
-  return head('finance',t('finSub'),`<button class="btn pri" data-act="newPay">+ ${t('addPay')}</button><button class="btn" data-act="newInc">+ ${t('addInc')}</button><button class="btn" data-act="newExp">+ ${t('addExp')}</button>`)+
-  `<div class="tools"><select class="gsel" id="per" aria-label="${t('period')}">${[['d7',t('per7')],['d30',t('per30')],...mk.map(k=>[k,fm(k)]),['y:'+TODAY.slice(0,4),t('perY')+' '+TODAY.slice(0,4)],['y:'+(+TODAY.slice(0,4)-1),t('perY')+' '+(+TODAY.slice(0,4)-1)],['all',t('allTime')]].map(([k,l])=>`<option value="${k}" ${k===per?'selected':''}>${l}</option>`).join('')}</select></div>
-  <div class="cards">${kpi(t('today'),`<span style="color:${COL.mint}">+${money(tIn)}</span>`,`${t('exp1')}: −${money(tEx)}`)}${kpi(t('revenue'),money(rev),'',COL.lime)}${kpi(t('expenses'),money(exp),'',COL.coral)}${kpi(t('profit'),money(rev-exp),rev?t('margin')+' '+pct(rev-exp,rev)+'%':'',rev-exp>=0?COL.mint:COL.coral)}${kpi(t('debts'),money(DB.enr.reduce((a,e)=>a+Math.max(0,enrDue(e)-enrPaid(e)),0)),'',COL.amber)}</div>
+  return head('finance',t('finSub'),`<button class="btn pri" data-act="newPay">+ ${t('addPay')}</button><button class="btn" data-act="newInc">+ ${t('addInc')}</button><button class="btn" data-act="newExp">+ ${t('addExp')}</button><button class="btn" data-act="newContrib">+ ${t('addContrib')}</button>`)+
+  `<div class="tools"><select class="gsel" id="per" aria-label="${t('period')}">${FPERS().map(([k,l])=>`<option value="${k}" ${k===per?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="cards">${kpi(t('today'),`<span style="color:${COL.mint}">+${money(tIn)}</span>`,`${t('exp1')}: −${money(tEx)}`)}${kpi(t('revenue'),money(rev),'',COL.lime)}${kpi(t('expenses'),money(exp),'',COL.coral)}${kpi(t('profit'),money(rev-exp),rev?t('margin')+' '+pct(rev-exp,rev)+'%':'',rev-exp>=0?COL.mint:COL.coral)}${kpi(t('debts'),money(DB.enr.reduce((a,e)=>a+Math.max(0,enrDue(e)-enrPaid(e)),0)),'',COL.amber)}${kpi(t('investedTotal'),money(invT),perLabel(per),COL.lime)}</div>
   ${per!=='all'?`<div class="panel" style="margin-bottom:16px"><h2>${t('daysH')}</h2><p class="sub">${perLabel(per)} · ${t('daysSub')}</p>${dayChart(days)}${act.length?`<p class="hint" style="margin-top:10px">${best&&best.i?`${t('bestDay')}: <b>${best.t||fd(best.d)}</b> (+${money(best.i)})`:''}${worst&&worst.x?` · ${t('worstDay')}: <b>${worst.t||fd(worst.d)}</b> (−${money(worst.x)})`:''}</p>`:''}</div>`:''}
   ${ins1.length?`<div class="panel ins" style="margin-bottom:16px"><h2>${t('insH')}</h2><ul class="insl">${ins1.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
   ${brs.length?`<div class="panel" style="margin-bottom:16px"><h2>${t('brCmp')}</h2><p class="sub">${perLabel(per)}</p>${tbl([t('branch'),{l:t('inc'),r:1},{l:t('exp1'),r:1},{l:t('net'),r:1}],brs.sort((a,b)=>(b.i-b.x)-(a.i-a.x)).map((b,ix)=>`<tr>${td(t('branch'),`<b>${esc(b.l)}</b>${ix===0&&b.i-b.x>0?` <span class="bd ok">🏆</span>`:''}`)}${td(t('inc'),`<span style="color:${COL.mint}">+${money(b.i)}</span>`,1)}${td(t('exp1'),`<span style="color:${COL.coral}">−${money(b.x)}</span>`,1)}${td(t('net'),`<b style="color:${b.i-b.x>=0?COL.mint:COL.coral}">${money(b.i-b.x)}</b>`,1)}</tr>`))}</div>`:''}
+  ${dirs.length?`<div class="panel" style="margin-bottom:16px"><h2>${t('byDir')}</h2><p class="sub">${perLabel(per)} · ${t('byDirSub')}</p>${tbl([t('dir'),{l:t('inc'),r:1},{l:t('exp1'),r:1},{l:t('net'),r:1}],dirs.map(d=>`<tr>${td(t('dir'),`<b>${t('d_'+d.k)}</b>`)}${td(t('inc'),`<span style="color:${COL.mint}">${d.i?'+'+money(d.i):'—'}</span>`,1)}${td(t('exp1'),`<span style="color:${COL.coral}">${d.x?'−'+money(d.x):'—'}</span>`,1)}${td(t('net'),`<b style="color:${d.i-d.x>=0?COL.mint:COL.coral}">${money(d.i-d.x)}</b>`,1)}</tr>`))}</div>`:''}
+  <div class="panel" style="margin-bottom:16px"><h2>${t('contribH')}</h2><p class="sub">${perLabel(per)} · ${t('contribSub')}</p>${cs.length?tbl([t('person'),{l:t('gave'),r:1},{l:t('spentOwn'),r:1},{l:t('invested'),r:1},{l:t('spent2'),r:1},{l:t('onHands'),r:1}],[...cs.map(p=>`<tr>${td(t('person'),`<b>${esc(p.name)}</b>`)}${td(t('gave'),p.gave?money(p.gave):'—',1)}${td(t('spentOwn'),p.own?money(p.own):'—',1)}${td(t('invested'),`<b style="color:${COL.lime}">${money(p.inv)}</b>`,1)}${td(t('spent2'),p.spent?money(p.spent):'—',1)}${td(t('onHands'),p.hands?`<b style="color:${p.hands>0?COL.amber:COL.coral}">${money(p.hands)}</b>`:'—',1)}</tr>`),`<tr class="trsum">${td(t('person'),`<b>${t('total')}</b>`)}${td(t('gave'),money(cs.reduce((a,p)=>a+p.gave,0)),1)}${td(t('spentOwn'),money(cs.reduce((a,p)=>a+p.own,0)),1)}${td(t('invested'),`<b style="color:${COL.lime}">${money(invT)}</b>`,1)}${td(t('spent2'),money(cs.reduce((a,p)=>a+p.spent,0)),1)}${td(t('onHands'),'',1)}</tr>`]):`<p class="sub">${t('noContrib')}</p>`}</div>
   <div class="g2"><div class="panel"><h2>${t('bySrc')}</h2><p class="sub">${perLabel(per)}</p>${srcs.length?hbars(srcs):`<p class="sub">${t('none')}</p>`}</div>
   <div class="panel"><h2>${t('topExpH')}</h2><p class="sub">${t('byCat')}</p>${cats.length?hbars(cats):`<p class="sub">${t('none')}</p>`}</div></div>
   <div class="panel" style="margin-bottom:16px"><h2>${t('byCourse')}</h2><p class="sub">${t('revenue')} − ${t('expenses').toLowerCase()}</p>${hbars(byC.map(c=>({l:c.l,v:Math.max(0,c.r-c.x),f:money(c.r-c.x),c:c.r-c.x>=0?COL.mint:COL.coral})))}</div>
-  <div class="chips" style="margin-bottom:12px">${['days','pay','inc','exp','debt'].map(k=>`<button class="chip ${tab===k?'on':''}" data-ft="${k}">${({days:t('dayList'),pay:t('payList'),inc:t('incList'),exp:t('expList'),debt:t('debtList')})[k]}</button>`).join('')}</div>`+
-  (tab==='days'?dayTable():tab==='pay'?payTable(per):tab==='inc'?incTable():tab==='exp'?tbl([t('date'),t('category'),t('note'),t('course'),{l:t('sum'),r:1},''],xs.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<tr>${td(t('date'),fd(p.date))}${td(t('category'),t('c_'+p.cat))}${td(t('note'),esc(p.note||''))}${td(t('course'),esc(byId('courses',p.courseId)?.name||'—'))}${td(t('sum'),money(p.amount),1)}${td('',editBtns(`data-act="newExp" data-id="${p.id}"`,`data-del="exps:${p.id}"`),1)}</tr>`)):debtTable());
+  <div class="chips" style="margin-bottom:12px">${['days','pay','inc','exp','contrib','debt'].map(k=>`<button class="chip ${tab===k?'on':''}" data-ft="${k}">${({days:t('dayList'),pay:t('payList'),inc:t('incList'),exp:t('expList'),contrib:t('contribList'),debt:t('debtList')})[k]}</button>`).join('')}</div>`+
+  (tab==='days'?dayTable():tab==='pay'?payTable(per):tab==='inc'?incTable():tab==='exp'?tbl([t('date'),t('dir'),t('category'),t('whatFor'),t('spentBy'),t('paidFrom'),{l:t('sum'),r:1},''],xs.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<tr>${td(t('date'),fd(p.date))}${td(t('dir'),`<span class="bd">${t('d_'+expDir(p))}</span>`)}${td(t('category'),t('c_'+p.cat))}${td(t('whatFor'),esc(p.note||'')+(p.courseId?` <span class="meta" style="display:inline">· ${esc(byId('courses',p.courseId)?.name||'')}</span>`:''))}${td(t('spentBy'),p.spentBy?esc(uName(p.spentBy)):'—')}${td(t('paidFrom'),esc(pfLabel(p)))}${td(t('sum'),money(p.amount),1)}${td('',editBtns(`data-act="newExp" data-id="${p.id}"`,`data-del="exps:${p.id}"`),1)}</tr>`)):tab==='contrib'?tbl([t('date'),t('cBy'),t('cTo'),t('note'),{l:t('sum'),r:1},''],(DB.contribs||[]).filter(c=>inPeriod(c.date,per)).sort((a,b)=>b.date.localeCompare(a.date)).map(c=>`<tr>${td(t('date'),fd(c.date))}${td(t('cBy'),`<b>${esc(c.by?uName(c.by):c.byName)}</b>`)}${td(t('cTo'),c.to==='cash'?t('cTo_cash'):t('cTo_user')+esc(uName(c.to)))}${td(t('note'),esc(c.note||''))}${td(t('sum'),money(c.amount),1)}${td('',editBtns(`data-act="newContrib" data-id="${c.id}"`,`data-del="contribs:${c.id}"`),1)}</tr>`)):debtTable());
 };
 after.finance=()=>{$('#per')?.addEventListener('change',e=>{P.per=e.target.value;render()})};
+
+/* отчёт партнёру: руководитель центра-партнёра видит только оффлайн-обучение, без права менять */
+VIEWS.partner=()=>{
+  const per=P.pper||ym(TODAY),d=partnerData(per),ro=ME.role==='partner';
+  const days=finDays(per,d.pays.map(p=>({date:p.date,amount:+p.amount||0})),d.xs),act=days.filter(x=>x.i||x.x);
+  const byC=DB.courses.map(c=>{const gs=new Set(DB.groups.filter(g=>g.courseId===c.id).map(g=>g.id));return {l:c.name,v:d.pays.filter(p=>gs.has(p.groupId)).reduce((a,p)=>a+(+p.amount||0),0),c:COL.mint}}).filter(x=>x.v).sort((a,b)=>b.v-a.v).map(x=>({...x,f:money(x.v)+' · '+pct(x.v,d.rev)+'%'}));
+  const cats=EXP_CATS.map(c=>({l:t('c_'+c),v:d.xs.filter(e=>e.cat===c).reduce((a,e)=>a+(+e.amount||0),0),c:COL.coral})).filter(x=>x.v).sort((a,b)=>b.v-a.v).map(x=>({...x,f:money(x.v)+' · '+pct(x.v,d.exp)+'%'}));
+  const calc=t('ptCalcT').replace('{p}',d.pc).replace('{b}',d.byRev?t('ptOfRev'):t('ptOfProfit'));
+  return head('partner',(d.name?`<b>${esc(d.name)}</b> · `:'')+t('ptSub'),ro?`<span class="bd ok">👁 ${t('ptRO')}</span>`:(isDir()?`<button class="btn pri" data-act="partnerSet">${t('ptSet')}</button>`:''))+
+  (ro?'':`<div class="promo" style="margin-bottom:14px"><span>${t('ptPreview')}</span></div>`)+
+  `<div class="tools"><select class="gsel" id="pper" aria-label="${t('period')}">${FPERS().map(([k,l])=>`<option value="${k}" ${k===per?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="cards">${kpi(t('ptRev'),money(d.rev),perLabel(per),COL.lime)}${kpi(t('ptExp'),money(d.exp),'',COL.coral)}${kpi(t('ptNet'),money(d.net),d.rev?t('margin')+' '+pct(d.net,d.rev)+'%':'',d.net>=0?COL.mint:COL.coral)}${kpi(t('ptShare')+(d.pc?' · '+d.pc+'%':''),money(d.share),d.pc?(d.byRev?t('ptOfRev'):t('ptOfProfit')):t('ptNoSet'),COL.amber)}${kpi(t('ptOurs'),money(d.ours),'',d.ours>=0?COL.mint:COL.coral)}</div>
+  <div class="panel" style="margin-bottom:16px"><h2>${t('ptCalc')}</h2><p class="sub" style="margin:0">${d.pc?calc:t('ptNoSet')}</p>${d.pc&&!d.byRev&&d.net<0?`<p class="hint" style="color:${COL.coral};margin-top:8px">${t('ptLoss')}</p>`:''}
+    <div class="pcalc"><span>${money(d.rev)}</span><i>−</i><span>${money(d.exp)}</span><i>=</i><b>${money(d.net)}</b>${d.pc?`<i>→</i><span>${t('ptShare')}: <b style="color:${COL.amber}">${money(d.share)}</b></span><span>Zihn AI: <b style="color:${COL.mint}">${money(d.ours)}</b></span>`:''}</div></div>
+  ${per!=='all'&&act.length?`<div class="panel" style="margin-bottom:16px"><h2>${t('daysH')}</h2><p class="sub">${perLabel(per)}</p>${dayChart(days)}</div>`:''}
+  <div class="g2"><div class="panel"><h2>${t('ptRevC')}</h2><p class="sub">${perLabel(per)}</p>${byC.length?hbars(byC):`<p class="sub">${t('none')}</p>`}</div>
+  <div class="panel"><h2>${t('ptExpC')}</h2><p class="sub">${perLabel(per)}</p>${cats.length?hbars(cats):`<p class="sub">${t('none')}</p>`}</div></div>
+  <div class="panel"><h2>${t('ptExpList')}</h2><p class="sub">${perLabel(per)}</p>${d.xs.length?tbl([t('date'),t('category'),t('whatFor'),{l:t('sum'),r:1}],[...d.xs.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr>${td(t('date'),fd(e.date))}${td(t('category'),t('c_'+e.cat))}${td(t('whatFor'),esc(e.note||'—'))}${td(t('sum'),`<span style="color:${COL.coral}">−${money(e.amount)}</span>`,1)}</tr>`),`<tr class="trsum">${td(t('date'),`<b>${t('total')}</b>`)}${td(t('category'),'')}${td(t('whatFor'),'')}${td(t('sum'),`<b style="color:${COL.coral}">−${money(d.exp)}</b>`,1)}</tr>`]):`<p class="sub">${t('none')}</p>`}</div>`;
+};
+after.partner=()=>{$('#pper')?.addEventListener('change',e=>{P.pper=e.target.value;render()})};
 
 /* оплаты: администратор */
 VIEWS.payments=()=>{
@@ -650,7 +708,7 @@ async function upFile(path,blob,type){
   if(!r.ok){let m='HTTP '+r.status;try{const j=await r.json();m=j.message||j.error||m}catch(e){}throw new Error(m)}
   return SB+'/storage/v1/object/public/zihn/'+path;
 }
-const COLLS=['incs','orders','users','courses','groups','students','enr','grades','hw','subs','pays','exps','leads','news','jobs','apps','branches','certs','shop'];
+const COLLS=['contribs','incs','orders','users','courses','groups','students','enr','grades','hw','subs','pays','exps','leads','news','jobs','apps','branches','certs','shop'];
 const hsh=x=>{let h=0x811c9dc5;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+x.length.toString(36)};
 function rowsOf(db){
   const m=new Map();
@@ -659,9 +717,10 @@ function rowsOf(db){
   if(db.tpl)m.set('meta:tpl',{coll:'meta',id:'tpl',data:db.tpl});
   if(db.published)m.set('meta:pub',{coll:'meta',id:'pub',data:db.published});
   if(db.bak)m.set('meta:bak',{coll:'meta',id:'bak',data:db.bak});
+  if(db.partner)m.set('meta:partner',{coll:'meta',id:'partner',data:db.partner});
   return m;
 }
-const emptyShell=()=>({seq:1000,demo:false,v3:true,v4:true,users:[],courses:[],groups:[],students:[],enr:[],att:{},grades:[],hw:[],subs:[],pays:[],exps:[],leads:[],orders:[],incs:[],news:[],jobs:[],apps:[],branches:[],shop:[],certs:[]});
+const emptyShell=()=>({seq:1000,demo:false,v3:true,v4:true,contribs:[],users:[],courses:[],groups:[],students:[],enr:[],att:{},grades:[],hw:[],subs:[],pays:[],exps:[],leads:[],orders:[],incs:[],news:[],jobs:[],apps:[],branches:[],shop:[],certs:[]});
 function freshDB(){const x=seed();x.v3=true;migrate(x);
   return {...emptyShell(),courses:x.courses,shop:x.shop,tpl:x.tpl,news:x.news,jobs:x.jobs,branches:x.branches.slice(0,1),seq:x.seq,
     users:[{id:1,login:'rahbar',pass:DEMO_PASS,role:'director',name:'Руководитель Zihn',phone:'',setup:1}]}}
@@ -670,7 +729,7 @@ function persist(){try{localStorage.setItem(TKEY,TOK||'');localStorage.setItem(R
 function applyRows(rows){
   for(const r of rows){const k=r.coll+':'+r.id;
     if(r.coll==='att'){if(r.deleted)delete DB.att[r.id];else DB.att[r.id]=r.data}
-    else if(r.coll==='meta'){if(r.id==='tpl'&&!r.deleted)DB.tpl=r.data;else if(r.id==='pub')DB.published=r.deleted?null:r.data;else if(r.id==='bak')DB.bak=r.deleted?null:r.data}
+    else if(r.coll==='meta'){if(r.id==='tpl'&&!r.deleted)DB.tpl=r.data;else if(r.id==='pub')DB.published=r.deleted?null:r.data;else if(r.id==='bak')DB.bak=r.deleted?null:r.data;else if(r.id==='partner')DB.partner=r.deleted?null:r.data}
     else{const a=DB[r.coll]||(DB[r.coll]=[]),i=a.findIndex(x=>String(x.id)===r.id);if(r.deleted){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=r.data;else a.push(r.data)}
     if(r.deleted)SNAP.delete(k);else SNAP.set(k,hsh(JSON.stringify(r.data)));
   }
@@ -805,12 +864,12 @@ VIEWS.content=()=>{
 VIEWS.staff=()=>{
   const us=DB.users.filter(u=>!['student','parent'].includes(u.role));
   return head('staff',t('staffSub'),`<button class="btn pri" data-act="newUser">+ ${t('addUser')}</button>`)+
-  `<div class="cards">${['director','manager','admin','accountant','teacher'].map(r=>kpi(t('r_'+r),us.filter(u=>u.role===r).length,t('rd_'+r))).join('')}</div>`+
+  `<div class="cards">${['director','manager','admin','accountant','teacher',...(us.some(u=>u.role==='partner')?['partner']:[])].map(r=>kpi(t('r_'+r),us.filter(u=>u.role===r).length,t('rd_'+r))).join('')}</div>`+
   tbl([t('fullName'),t('role'),t('login'),t('phone'),''],us.map(u=>`<tr>${td(t('fullName'),`<span class="who">${ava(u,'sm')}<b>${esc(u.name)}</b></span>`)}${td(t('role'),`<span class="bd">${t('r_'+u.role)}</span>`)}${td(t('login'),`<span class="num">${esc(u.login)}</span>`)}${td(t('phone'),`<span class="num">${esc(u.phone||'')}</span>`)}${td('',`<span class="rowacts"><button class="btn sm wa" data-cred="${u.id}">${t('sendAccess')}</button><button class="btn sm" data-pw="${u.id}">${t('resetPass')}</button>${editBtns(`data-act="newUser" data-id="${u.id}"`,u.id!==ME.id?`data-del="users:${u.id}"`:'')}</span>`,1)}</tr>`));
 };
 
 const okLogin=l=>/^[a-z0-9][a-z0-9._-]{2,}$/i.test(l);
-const profPanel=()=>{const staff=!['student','parent'].includes(ME.role),st=ME.studentId&&byId('students',ME.studentId);
+const profPanel=()=>{const staff=!['student','parent','partner'].includes(ME.role),st=ME.studentId&&byId('students',ME.studentId);
   const avBlock=`<div class="phf big">${ava(ME,'xl')}<div><b style="font-size:18px">${esc(ME.name)}</b><span class="meta" style="margin:2px 0 10px">${t('r_'+ME.role)}${ME.branchId&&STAFF_ROLES.includes(ME.role)?' · '+esc(brName(ME.branchId)):''}</span><div class="rowacts"><label class="btn sm pri" style="margin:0">${ME.av?t('chPhoto'):t('upPhoto')}<input type="file" id="myAv" accept="image/*" hidden></label>${ME.av?`<button type="button" class="btn sm" id="myAvRm">${t('rmPhoto')}</button>`:''}</div></div></div>`;
   return `<div class="panel"><h2>${t('profile')}</h2>${avBlock}${needSetup()?`<div class="promo" style="margin:10px 0"><span>${t('regSub')}</span> <button class="btn sm pri" data-act="setup">${t('regBtn')}</button></div>`:''}${staff?`<p class="sub">${t('profSub')}</p><form id="profF" novalidate><div class="f2">${inp('pf1',t('first'),'text',ME.name.split(' ')[0])}${inp('pf2',t('last'),'text',ME.name.split(' ').slice(1).join(' '),false)}${inp('pf3',t('phone'),'tel',ME.phone||'',false,'placeholder="+992"')}${inp('pf4',t('login'),'text',ME.login,true,'autocomplete="off" autocapitalize="none"')}</div><p class="err" id="pfErr"></p><div class="fa"><button class="btn pri">${t('save')}</button></div></form>`
   :`<div class="lc"><b>${esc(ME.name)}</b><span class="meta" style="margin:0">${st&&ME.role==='student'?t('myId')+': ':t('login')+': '}<span class="idt num">${esc(ME.login)}</span></span></div><p class="hint">${t('idLogin')}</p>`}</div>`};
@@ -992,7 +1051,21 @@ const ACT={
   $('#p1').addEventListener('change',fill);fill();
  },
  newInc(btn){const ed=btn?.dataset?.id?(DB.incs||[]).find(x=>x.id===+btn.dataset.id):null;if(!DB.incs)DB.incs=[];form((ed?t('edit'):'+ '+t('addInc')),`<div class="f2">${sel('n1',t('incCat'),opts(INC_CATS,ed?.cat||'agency',x=>t('i_'+x)))}${inp('n2',t('sum'),'number',ed?.amount||'',true,'min="1" step="1"')}${inp('n3',t('date'),'date',ed?.date||TODAY)}</div>${inp('n5',t('note'),'text',ed?.note||'',false)}${brField('nb',ed?.branchId)}`,()=>{const x={cat:fv('n1'),amount:+fv('n2'),date:fv('n3'),note:fv('n5'),branchId:brVal('nb',ed?.branchId)};if(ed)Object.assign(ed,x);else DB.incs.push({id:nid(),...x})})},
- newExp(btn){const ed=btn?.dataset?.id?byId('exps',+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('addExp')),`<div class="f2">${sel('x1',t('category'),opts(EXP_CATS,ed?.cat||'rent',x=>t('c_'+x)))}${inp('x2',t('sum'),'number',ed?.amount||'',true,'min="1" step="1"')}${inp('x3',t('date'),'date',ed?.date||TODAY)}${sel('x4',t('course'),`<option value="">—</option>`+DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}</div>${inp('x5',t('note'),'text',ed?.note||'',false)}${brField('xb',ed?.branchId)}`,()=>{const x={cat:fv('x1'),amount:+fv('x2'),date:fv('x3'),courseId:fv('x4')?+fv('x4'):null,note:fv('x5'),branchId:brVal('xb',ed?.branchId)};if(ed)Object.assign(ed,x);else DB.exps.push({id:nid(),...x})})},
+ newExp(btn){const ed=btn?.dataset?.id?byId('exps',+btn.dataset.id):null;
+  const pf=ed?.paidFrom??'cash',sp=ed?ed.spentBy:(spenders().some(u=>u.id===ME.id)?ME.id:null);
+  form((ed?t('edit'):'+ '+t('addExp')),`<div class="f2">${sel('x6',t('dir'),opts(EXP_DIRS,ed?expDir(ed):'offline',x=>t('d_'+x)))}${sel('x1',t('category'),opts(EXP_CATS,ed?.cat||'print',x=>t('c_'+x)))}${inp('x2',t('sum'),'number',ed?.amount||'',true,'min="1" step="1" inputmode="numeric"')}${inp('x3',t('date'),'date',ed?.date||TODAY)}</div>${inp('x5',t('whatFor'),'text',ed?.note||'',true,'placeholder="Баннер 60×160, бумага А4…"')}
+  <div class="f2">${sel('x7',t('spentBy'),`<option value="">—</option>`+spenders().map(u=>`<option value="${u.id}" ${u.id===sp?'selected':''}>${esc(u.name)}</option>`).join(''))}${sel('x8',t('paidFrom'),`<option value="cash" ${pf==='cash'?'selected':''}>${t('pf_cash')}</option>`+leaders().map(u=>`<option value="${u.id}" ${String(pf)===String(u.id)?'selected':''}>${t('pf_own')}${esc(u.name)}</option>`).join('')+`<option value="held" ${pf==='held'?'selected':''}>${t('pf_held')}</option>`)}
+  ${sel('x4',t('course'),`<option value="">—</option>`+DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}</div>${brField('xb',ed?.branchId)}<p class="hint">${t('expHint')}</p>`,()=>{
+    const v=fv('x8'),x={dir:fv('x6'),cat:fv('x1'),amount:+fv('x2'),date:fv('x3'),courseId:fv('x4')?+fv('x4'):null,note:fv('x5'),spentBy:fv('x7')?+fv('x7'):null,paidFrom:v==='cash'||v==='held'?v:+v,branchId:brVal('xb',ed?.branchId)};
+    if(ed)Object.assign(ed,x);else DB.exps.push({id:nid(),...x})})},
+ newContrib(btn){if(!DB.contribs)DB.contribs=[];const ed=btn?.dataset?.id?DB.contribs.find(x=>x.id===+btn.dataset.id):null;
+  const by=ed?(ed.by??'other'):(leaders().some(u=>u.id===ME.id)?ME.id:'other'),to=ed?.to??'cash';
+  form((ed?t('edit'):'+ '+t('addContrib')),`<div class="f2">${sel('cb1',t('cBy'),leaders().map(u=>`<option value="${u.id}" ${String(by)===String(u.id)?'selected':''}>${esc(u.name)}</option>`).join('')+`<option value="other" ${by==='other'?'selected':''}>${t('cByOther')}</option>`)}${inp('cb5',t('cByName'),'text',ed?.byName||'',false)}${inp('cb2',t('sum'),'number',ed?.amount||'',true,'min="1" step="1" inputmode="numeric"')}${inp('cb3',t('date'),'date',ed?.date||TODAY)}${sel('cb4',t('cTo'),`<option value="cash" ${to==='cash'?'selected':''}>${t('cTo_cash')}</option>`+spenders().map(u=>`<option value="${u.id}" ${String(to)===String(u.id)?'selected':''}>${t('cTo_user')}${esc(u.name)}</option>`).join(''))}${inp('cb6',t('note'),'text',ed?.note||'',false)}</div><p class="hint">${t('contribHint')}</p>`,()=>{
+    const b=fv('cb1');if(b==='other'&&!fv('cb5').trim()){$('#mfErr').textContent=t('cByName');return false}
+    const x={by:b==='other'?null:+b,byName:b==='other'?fv('cb5').trim():'',amount:+fv('cb2'),date:fv('cb3'),to:fv('cb4')==='cash'?'cash':+fv('cb4'),note:fv('cb6')};
+    if(ed)Object.assign(ed,x);else DB.contribs.push({id:nid(),...x})});
+  const tg=()=>{const w=$('#cb5').closest('div');w.hidden=$('#cb1').value!=='other'};$('#cb1').addEventListener('change',tg);tg()},
+ partnerSet(){const st=DB.partner||{};form(t('ptSet'),`<div class="f2">${inp('pt1',t('ptPct'),'number',st.pct??'',true,'min="0" max="100" step="0.5" inputmode="decimal"')}${sel('pt2',t('ptBase'),`<option value="profit" ${st.base!=='revenue'?'selected':''}>${t('ptOfProfit')}</option><option value="revenue" ${st.base==='revenue'?'selected':''}>${t('ptOfRev')}</option>`)}</div>${inp('pt3',t('ptName'),'text',st.name||'',false)}`,()=>{DB.partner={pct:+fv('pt1'),base:fv('pt2'),name:fv('pt3').trim()}})},
  newCourse(btn){const ed=btn?.dataset?.id?byId('courses',+btn.dataset.id):null;form((ed?t('edit'):'+ '+t('addCourse')),`<div class="f2">${inp('k1',t('course'),'text',ed?.name||'')}${sel('k2',t('cat'),opts(['ai','it'],ed?.cat||'ai',x=>x.toUpperCase()))}${inp('k3',t('months'),'number',ed?.months||1,true,'min="1" max="24"')}${inp('k4',t('price'),'number',ed?.price??'',true,'min="0" step="1"')}${inp('k6',t('firstPrice'),'number',ed?.firstPrice??'',false,'min="0" step="1"')}${inp('k5',t('color'),'color',ed?.col||'#c8f53b')}${sel('k7',t('certTpl'),`<option value="">${t('certDef')}</option>`+DB.tpl.cert.map(x=>`<option value="${x.id}" ${x.id===ed?.certTpl?'selected':''}>${esc(x.name)}</option>`).join(''))}</div><p class="hint">${t('firstHint')}</p>`,()=>{const c={name:fv('k1'),cat:fv('k2'),months:+fv('k3'),price:+fv('k4'),firstPrice:fv('k6')?+fv('k6'):null,col:fv('k5'),certTpl:fv('k7')?+fv('k7'):null};if(ed)Object.assign(ed,c);else DB.courses.push({id:nid(),...c,site:{...blankSite(),nameTj:c.name}})})},
  newGroup(btn){
   const ed=btn?.dataset?.id?byId('groups',+btn.dataset.id):null,tch=DB.users.filter(u=>u.role==='teacher');
@@ -1050,7 +1123,7 @@ const ACT={
  newContent(btn){const tab=P.ct==='jobs'?'jobs':'news',ed=btn?.dataset?.id?byId(tab,+btn.dataset.id):null;form((ed?t('edit'):'+ '+(tab==='news'?t('addNews'):t('addJob'))),`<div class="f2">${inp('c1',t('title'),'text',ed?.title||'')}${inp('c3',t('titleTj'),'text',ed?.titleTj||'',false)}<div><label for="c2">${t('text')}</label><textarea id="c2" required>${esc(ed?.text||'')}</textarea></div><div><label for="c4">${t('textTj')}</label><textarea id="c4">${esc(ed?.textTj||'')}</textarea></div></div>${tab==='jobs'?inp('c5',t('tags'),'text',ed?.tags||'Оффлайн, Истаравшан',false):''}`,()=>{const x={title:fv('c1'),text:fv('c2'),titleTj:fv('c3'),textTj:fv('c4')};if(tab==='jobs')x.tags=fv('c5');if(ed)Object.assign(ed,x);else DB[tab].push({id:nid(),date:TODAY,...x})})},
  newUser(btn){
   const ed=btn?.dataset?.id?byId('users',+btn.dataset.id):null,ph={};
-  form((ed?t('edit'):'+ '+t('addUser')),`<div class="f2">${inp('u1',t('first'),'text',ed?ed.name.split(' ')[0]:'')}${inp('u6',t('last'),'text',ed?ed.name.split(' ').slice(1).join(' '):'')}${sel('u2',t('role'),opts(isOwner()?['teacher','admin','accountant','manager','director']:['teacher','admin','accountant'],ed?.role||'teacher',x=>t('r_'+x)))}${inp('u5',t('phone'),'tel',ed?.phone||'',false,'placeholder="+992"')}${inp('u3',t('login'),'text',ed?.login||'',true,'autocomplete="off" autocapitalize="none"')}${ed?'':inp('u4',t('pass'),'text',makePass(),true,'readonly')}</div>${isOwner()&&DB.branches.length>1?sel('ub',t('branch'),DB.branches.map(b=>`<option value="${b.id}" ${b.id===(ed?.branchId??newBr())?'selected':''}>${esc(b.name)}</option>`).join('')):''}<div class="sec" style="margin-top:14px"><h3>${t('photoOpt')}</h3>${photoField('uph',ed)}</div><p class="hint" id="roleHint" style="color:var(--lime)"></p><p class="hint">${t('loginAuto')} ${ed?'':t('passAuto')}</p>`,()=>{
+  form((ed?t('edit'):'+ '+t('addUser')),`<div class="f2">${inp('u1',t('first'),'text',ed?ed.name.split(' ')[0]:'')}${inp('u6',t('last'),'text',ed?ed.name.split(' ').slice(1).join(' '):'')}${sel('u2',t('role'),opts(isOwner()?['teacher','admin','accountant','partner','manager','director']:['teacher','admin','accountant'],ed?.role||'teacher',x=>t('r_'+x)))}${inp('u5',t('phone'),'tel',ed?.phone||'',false,'placeholder="+992"')}${inp('u3',t('login'),'text',ed?.login||'',true,'autocomplete="off" autocapitalize="none"')}${ed?'':inp('u4',t('pass'),'text',makePass(),true,'readonly')}</div>${isOwner()&&DB.branches.length>1?sel('ub',t('branch'),DB.branches.map(b=>`<option value="${b.id}" ${b.id===(ed?.branchId??newBr())?'selected':''}>${esc(b.name)}</option>`).join('')):''}<div class="sec" style="margin-top:14px"><h3>${t('photoOpt')}</h3>${photoField('uph',ed)}</div><p class="hint" id="roleHint" style="color:var(--lime)"></p><p class="hint">${t('loginAuto')} ${ed?'':t('passAuto')}</p>`,()=>{
     const login=fv('u3').toLowerCase();if(DB.users.some(u=>u.login===login&&u!==ed)){$('#mfErr').textContent=t('loginTaken');return false}
     const x={name:(fv('u1')+' '+fv('u6')).trim(),role:fv('u2'),phone:fv('u5'),login};x.branchId=x.role==='director'?null:($('#ub')?+fv('ub'):(ed?.branchId??newBr()));
     if(ed){Object.assign(ed,x);if(ph.file)setAvatar(ed,ph.file).then(render);return}
@@ -1071,7 +1144,7 @@ const ACT={
 
 /* удаление: только руководитель */
 function doDelete(kind,id){
-  if(!(isDir()||(ME?.role==='accountant'&&['exps','incs','pays'].includes(kind)))||!DB[kind])return;
+  if(!(isDir()||(ME?.role==='accountant'&&['exps','incs','pays','contribs'].includes(kind)))||!DB[kind])return;
   if(kind==='certs'){confirmDel(()=>{DB.certs=DB.certs.filter(c=>c.id!==id)});return}
   confirmDel(()=>{
     if(kind==='students'){const s=byId('students',id);if(s)DB.users=DB.users.filter(u=>u.id!==s.userId&&u.id!==s.parentUserId);DB.enr=DB.enr.filter(e=>e.studentId!==id);DB.pays=DB.pays.filter(p=>p.studentId!==id);DB.grades=DB.grades.filter(g=>g.studentId!==id);DB.subs=DB.subs.filter(x=>x.studentId!==id);for(const k in DB.att)if(+k.split('|')[2]===id)delete DB.att[k]}
@@ -1612,7 +1685,7 @@ $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn
 let netOn=false;
 function renderLogin(){
   const pick=r=>DB.users.find(u=>u.role===r&&(r==='student'||r==='parent'?u.demo:true));
-  $('#demoBtns').innerHTML=DB.demo?['director','manager','admin','accountant','teacher','student','parent'].map(r=>{const u=pick(r);return u?`<button type="button" class="chip" data-demo="${u.id}">${t('r_'+r)} · <span class="num">${esc(u.login)}</span></button>`:''}).join(''):'';
+  $('#demoBtns').innerHTML=DB.demo?['director','manager','admin','accountant','partner','teacher','student','parent'].map(r=>{const u=pick(r);return u?`<button type="button" class="chip" data-demo="${u.id}">${t('r_'+r)} · <span class="num">${esc(u.login)}</span></button>`:''}).join(''):'';
   $('.demo').hidden=!DB.demo||CLOUD;
   if(netOn)return;netOn=true;
   const cv=$('#lnet'),ctx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,N=[];
