@@ -17,8 +17,9 @@ revoke execute on function public.sys_sess(text) from public, anon, authenticate
 
 -- 2. Загрузка данных по ролям.
 --    partner — руководитель центра-партнёра: видит ТОЛЬКО оффлайн-обучение:
---    оплаты за курсы (без имён учеников), расходы с направлением «offline», свою долю (meta:partner).
---    Ничего другого (ученики, телефоны, онлайн, мерч, агентство, вклады) ему не отправляется.
+--    сколько учеников учится (записи без имён), оплаты за курсы (без имён учеников),
+--    все расходы центра, КРОМЕ направлений online / agency / merch, и свою долю (meta:partner).
+--    Имена, телефоны учеников, онлайн, мерч, агентство и вклады ему не отправляются.
 create or replace function public.sys_pull(p_token text, p_after bigint default 0) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare s sys_sessions; mx bigint; out jsonb; sid text; gids text[]; bid text;
@@ -43,16 +44,17 @@ begin
                  when r.coll = 'courses' then jsonb_build_object('id', r.data->'id', 'name', r.data->'name', 'cat', r.data->'cat', 'col', r.data->'col', 'months', r.data->'months')
                  when r.coll = 'branches' then jsonb_build_object('id', r.data->'id', 'name', r.data->'name')
                  when r.coll = 'exps' then r.data - 'paidFrom' - 'paidName' - 'spentBy'
+                 when r.coll = 'enr' then jsonb_build_object('id', r.data->'id', 'studentId', r.data->'studentId', 'groupId', r.data->'groupId', 'date', r.data->'date', 'status', r.data->'status', 'endDate', r.data->'endDate')
                  else r.data end) x
         from sys_rows r
         cross join lateral (select r.deleted
-            or (r.coll = 'exps' and (coalesce(r.data->>'dir', '') <> 'offline' or (bid is not null and coalesce(r.data->>'branchId', '') <> bid)))
+            or (r.coll = 'exps' and (coalesce(r.data->>'dir', '') in ('online', 'agency', 'merch') or (bid is not null and coalesce(r.data->>'branchId', '') <> bid)))
             or (r.coll = 'groups' and bid is not null and coalesce(r.data->>'branchId', '') <> bid)
-            or (r.coll = 'pays' and bid is not null and not exists (select 1 from sys_rows g where g.coll = 'groups' and g.id = r.data->>'groupId' and g.data->>'branchId' = bid))
+            or (r.coll in ('pays', 'enr') and bid is not null and not exists (select 1 from sys_rows g where g.coll = 'groups' and g.id = r.data->>'groupId' and g.data->>'branchId' = bid))
           as hide) h
        where r.rev > p_after and r.rev <= mx
          and ((r.coll = 'users' and r.id = s.user_id) or (r.coll = 'meta' and r.id = 'partner')
-              or r.coll in ('courses', 'branches', 'groups', 'pays', 'exps'))) q;
+              or r.coll in ('courses', 'branches', 'groups', 'pays', 'exps', 'enr'))) q;
   else
     sid := s.student_id;
     select array_agg(distinct data->>'groupId') into gids
