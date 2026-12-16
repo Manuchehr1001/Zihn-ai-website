@@ -151,10 +151,33 @@ none:'Ҳоло холӣ',login2:'Логин',pass2:'Парол',
 msgHi:'Салом',msgReg:'Шумо дар системаи маркази зеҳни сунъии Zihn AI сабт шудед.',msgRole:'Нақш',msgChild:'Дар ин ҷо баҳо, ғоибиҳо, ҷадвал ва пардохти фарзандатонро мебинед',msgLink:'Вуруд',msgChange:'Пас аз вуруд паролро дар қисми «Танзимот» иваз кунед.'
 }};
 const t=k=>T[lang][k]??T.ru[k]??k;
+/* Telegram-бот центра: «Настройки» → «Telegram» */
+Object.assign(T.ru,{src_tg:'Telegram',tgH:'Telegram',tgSub:'Бот центра: заявки, вопросы, расписание, баллы, ДЗ и напоминания об оплате.',
+tgLink:'Подключить мой Telegram',tgRelink:'Подключить другой Telegram',tgLinked:'Ваш Telegram подключён: уведомления приходят в бот.',
+tgLinkHint:'Откроется Telegram. Нажмите «Старт» — и готово, номер вводить не нужно.',
+tgTeam:'Заявки и вопросы клиентов',tgGroupOn:'Приходят в группу менеджеров.',tgPrivate:'Сейчас приходят вам в личку. Чтобы получала вся команда, создайте группу в Telegram и добавьте туда бота — она подключится сама.',
+tgNoChat:'Нажмите «Подключить мой Telegram» выше — заявки начнут приходить вам в личку.',tgUsers:'Пользователей бота',tgChange:'Сменить бота (новый токен)',
+tgSetupP:'Бот уже готов и ждёт только своего имени в Telegram. Это делается один раз, около минуты:',
+tgS1:'Откройте @BotFather в Telegram и отправьте /newbot',tgS2:'Напишите название (например, Zihn AI) и логин, который заканчивается на bot (например, zihn_ai_bot)',
+tgS3:'BotFather пришлёт токен. Скопируйте его, вставьте ниже и нажмите «Подключить»',
+tgToken:'Токен от @BotFather',tgConnect:'Подключить',tgBad:'Это не похоже на токен. Он выглядит так: 1234567890:AAH…',
+tgWait:'Подключаю бота…',tgFail:'Telegram не принял токен. Проверьте, что скопировали его целиком.',tgDone:'Бот подключён',
+tgSoon:'Бот центра скоро появится. Руководитель подключает его здесь же.',tgPromo:'Получайте расписание, баллы и напоминания об оплате в Telegram',tgOpen:'Подключить'});
+Object.assign(T.tj,{src_tg:'Telegram',tgH:'Telegram',tgSub:'Боти марказ: аризаҳо, саволҳо, ҷадвал, баҳо, вазифаи хонагӣ ва ёдраскунии пардохт.',
+tgLink:'Telegram-и маро пайваст кунед',tgRelink:'Telegram-и дигарро пайваст кунед',tgLinked:'Telegram-и шумо пайваст аст: огоҳиҳо ба бот меоянд.',
+tgLinkHint:'Telegram кушода мешавад. «Старт»-ро пахш кунед — тамом, рақам лозим нест.',
+tgTeam:'Аризаҳо ва саволҳои мизоҷон',tgGroupOn:'Ба гурӯҳи менеҷерон меоянд.',tgPrivate:'Ҳоло ба шумо шахсан меоянд. Барои он ки тамоми даста гирад, дар Telegram гурӯҳ созед ва ботро ба он илова кунед — худаш пайваст мешавад.',
+tgNoChat:'Дар боло «Telegram-и маро пайваст кунед»-ро пахш кунед — аризаҳо ба шумо шахсан меоянд.',tgUsers:'Корбарони бот',tgChange:'Иваз кардани бот (токени нав)',
+tgSetupP:'Бот тайёр аст ва танҳо номи худро дар Telegram интизор аст. Ин як бор, тақрибан як дақиқа:',
+tgS1:'Дар Telegram @BotFather-ро кушоед ва /newbot фиристед',tgS2:'Ном (масалан, Zihn AI) ва логинеро нависед, ки бо bot тамом мешавад (масалан, zihn_ai_bot)',
+tgS3:'BotFather токен мефиристад. Онро нусха бардоред, дар поён гузоред ва «Пайваст кардан»-ро пахш кунед',
+tgToken:'Токен аз @BotFather',tgConnect:'Пайваст кардан',tgBad:'Ин ба токен монанд нест. Токен чунин аст: 1234567890:AAH…',
+tgWait:'Ботро пайваст мекунам…',tgFail:'Telegram токенро қабул накард. Санҷед, ки онро пурра нусха бардоштаед.',tgDone:'Бот пайваст шуд',
+tgSoon:'Боти марказ ба наздикӣ пайдо мешавад. Роҳбар онро дар ҳамин ҷо пайваст мекунад.',tgPromo:'Ҷадвал, баҳо ва ёдраскунии пардохтро дар Telegram гиред',tgOpen:'Пайваст кардан'});
 const STAT_CLS={active:'ok',finished:'fin',dropped:'out'};
 const EXP_CATS=['rent','salary','ads','print','merch','equip','util','other'];
 const WHY=['price','time','hard','far','move','other'];
-const SRC=['insta','site','wa','friend','event'];
+const SRC=['insta','site','tg','wa','friend','event'];
 const LSTAT=['new','contacted','trial','enrolled','lost'];
 const METH=['cash','alif','eskhata'];
 const COL={mint:'#5ef0b4',lime:'#c8f53b',amber:'#ffb85c',coral:'#ff7a6b',blue:'#7cc4ff'};
@@ -835,7 +858,7 @@ async function syncLeads(manual){
       if(kind==='order'){DB.orders.push({id:5e15+x.id,remoteId:x.id,no:dd.no||'',name:x.name,phone:x.phone,items:dd.items||[],sum:+dd.sum||0,delivery:dd.delivery||'',pay:dd.pay||'',status:'new',date:ds(new Date(x.created_at)),branchId:DB.branches[0]?.id});no++;DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
       if(kind==='job'){DB.apps.push({id:5e15+x.id,remoteId:x.id,jobId:dd.jobId||null,jobTitle:dd.job||'',name:x.name,phone:x.phone,email:dd.email||'',about:dd.about||'',link:dd.link||'',file:dd.file||'',fileUrl:x.file_url||'',status:'new',date:ds(new Date(x.created_at))});na++;DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
       const c=DB.courses.find(c=>c.name===x.course);
-      DB.leads.push({id:5e15+x.id,remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,branchId:DB.branches[0]?.id,source:'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · ')});n++;
+      DB.leads.push({id:5e15+x.id,remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,branchId:DB.branches[0]?.id,source:x.data&&x.data.source==='telegram'?'tg':'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · ')});n++;
       DB.leadSync=Math.max(DB.leadSync||0,x.id)}
     lastSync=new Date();if(n||no||na){saveDB();toast([n?(lang==='tj'?'Аризаҳои нав аз сайт: ':'Новые заявки с сайта: ')+n:'',no?t('newOrders')+no:'',na?t('newApps')+na:''].filter(Boolean).join(' · '))}else if(manual)toast(t('syncNone'));
     if(n||no||na||manual)render();return n+no+na;
@@ -913,13 +936,42 @@ const profPanel=()=>{const staff=!['student','parent','partner'].includes(ME.rol
   :`<div class="lc"><b>${esc(ME.name)}</b><span class="meta" style="margin:0">${st&&ME.role==='student'?t('myId')+': ':t('login')+': '}<span class="idt num">${esc(ME.login)}</span></span></div><p class="hint">${t('idLogin')}</p>`}</div>`};
 VIEWS.settings=()=>`${head('settings',t('setSub'))}<div class="g2">${profPanel()}<div class="panel"><h2>${t('myPass')}</h2><form id="myPw" novalidate><label for="cp">${t('curPass')}</label><input id="cp" type="password" required autocomplete="current-password"><label for="np">${t('newPass')}</label><input id="np" type="password" required autocomplete="new-password"><ul class="rules" id="rules">${['len','up','low','dig'].map(k=>`<li data-r="${k}">${t('pr_'+k)}</li>`).join('')}</ul><p class="err" id="pwErr"></p><div class="fa"><button class="btn pri">${t('save')}</button></div></form>
   <h2 style="margin-top:26px">${t('language')}</h2><div class="lang" style="margin-top:12px">${['tj','ru'].map(l=>`<button type="button" data-lang="${l}" class="${l===lang?'on':''}">${l.toUpperCase()}</button>`).join('')}</div></div>
+  ${ONLINE&&TOK?tgPanel():''}
   ${isOwner()&&ONLINE&&!TOK?`<div class="panel"><h2>${t('publish')}</h2><form id="okf"><label for="okey">${t('ownerKey')}</label><input id="okey" type="password" autocomplete="off" value="${esc(ownerKey())}"><div class="fa"><button class="btn pri">${t('save')}</button></div></form></div>`:''}
   ${['director','manager','admin'].includes(ME.role)&&!TOK?`<div class="panel"><h2>${t('syncH')}</h2><p class="sub">${ONLINE?t('syncOn'):t('syncOff')}</p>${ONLINE?`<form id="skf"><label for="skey">${t('staffKey')}</label><input id="skey" type="password" autocomplete="off" value="${esc(staffKey())}"><div class="fa"><button class="btn pri">${t('syncNow')}</button></div></form><p class="hint">${lastSync?t('syncLast')+': '+lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}${syncErr?' · ⚠ '+esc(syncErr):''}</p>`:''}</div>`:''}
   ${isOwner()&&TOK?`<div class="panel"><h2>🗄 ${t('archH')}</h2><p class="sub">${t('archP')}</p>${DB.bak?`<p class="hint">${t('archLast')}: ${new Date(DB.bak).toLocaleString('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}</p>`:''}<div class="fa"><button class="btn pri" data-act="archive">⬇ ${t('archBtn')}</button></div>
   <h2 style="margin-top:22px">🌙 ${t('snapH')}</h2><p class="sub">${t('snapP')}</p>${(P.snaps||[]).length?`<div class="snaps">${P.snaps.slice(0,40).map(x=>`<div class="snap"><span class="num">${fd(x.day)}</span><span class="hint">${x.rows} ${lang==='tj'?'сабт':'записей'}</span><button class="btn sm" data-act="snapGet" data-day="${x.day}">⬇ ${t('snapDl')}</button></div>`).join('')}</div>`:`<p class="hint">${P.snapsDone?'—':'…'}</p>`}</div>`:''}
   ${isDir()?`<div class="panel"><h2>${t('backup')}</h2><p class="sub">${t('dataNote')}</p><div class="fa"><button class="btn" data-act="export">${t('exportJ')}</button><button class="btn" data-act="copyAll">${t('copyJ')}</button><label class="btn" style="margin:0">${t('importJ')}<input type="file" id="imp" accept=".json" hidden></label></div>
   ${TOK?'':`<h2 style="margin-top:24px">${t('clearAll')}</h2><p class="sub">${t('clearHint')}</p><div class="fa"><button class="btn dan" data-act="clear">${t('clearAll')}</button><button class="btn" data-act="resetDemo">${t('resetDemo')}</button></div>`}</div>`:''}</div>`;
+/* ---------- Telegram-бот: подключение и привязка ---------- */
+async function loadTg(){try{P.tg=await rpc('sys_tg_status',{p_token:TOK})||{}}catch(e){P.tg={err:1}}if(['#settings','#me',''].includes(location.hash)||location.hash==='#'+(NAV[ME?.role]||[])[0])render()}
+const tgPanel=()=>{const g=P.tg,own=isDir();
+  const form=`<form id="tgf" novalidate style="margin-top:12px"><label for="tgtok">${t('tgToken')}</label><input id="tgtok" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="1234567890:AAH…"><p class="err" id="tgErr"></p><div class="fa"><button class="btn pri">${t('tgConnect')}</button></div></form>`;
+  let h=`<div class="panel"><h2>✈️ ${t('tgH')}</h2>`;
+  if(!g)return h+`<p class="hint">…</p></div>`;
+  if(g.bot){
+    h+=`<p class="sub">${t('tgSub')}</p><p style="margin:10px 0 4px"><a href="https://t.me/${esc(g.bot)}" target="_blank" rel="noopener"><b>@${esc(g.bot)}</b></a></p>`;
+    h+=g.linked?`<p class="hint">✅ ${t('tgLinked')}</p><div class="fa"><a class="btn sm" href="${esc(g.link)}" target="_blank" rel="noopener" data-tgl>${t('tgRelink')}</a></div>`
+      :`<div class="fa"><a class="btn pri" href="${esc(g.link)}" target="_blank" rel="noopener" data-tgl>✈️ ${t('tgLink')}</a></div><p class="hint">${t('tgLinkHint')}</p>`;
+    if(own)h+=`<h2 style="margin-top:22px">${t('tgTeam')}</h2><p class="sub">${g.staff_chat==='group'?t('tgGroupOn'):g.staff_chat==='private'?t('tgPrivate'):t('tgNoChat')}</p><p class="hint">${t('tgUsers')}: ${g.users??0}</p><details style="margin-top:12px"><summary class="hint" style="cursor:pointer">${t('tgChange')}</summary>${form}</details>`;
+  }else if(own){
+    h+=`<p class="sub">${t('tgSetupP')}</p><ol style="margin:10px 0 0 18px;padding:0;line-height:1.6"><li>${esc(t('tgS1')).replace('@BotFather','<a href="https://t.me/BotFather" target="_blank" rel="noopener"><b>@BotFather</b></a>')}</li><li>${t('tgS2')}</li><li>${t('tgS3')}</li></ol>${form}`;
+  }else h+=`<p class="sub">${t('tgSoon')}</p>`;
+  return h+`</div>`};
+function bindTg(){
+  $('[data-tgl]')?.addEventListener('click',()=>{setTimeout(()=>{P.tg=null;loadTg()},4000)});
+  $('#tgf')?.addEventListener('submit',async e=>{e.preventDefault();const v=$('#tgtok').value.trim(),btn=e.target.querySelector('button'),er=$('#tgErr');
+    if(!/^\d+:[\w-]{30,}$/.test(v)){er.textContent=t('tgBad');return}
+    btn.disabled=true;er.textContent=t('tgWait');
+    try{await rpc('sys_tg_connect',{p_token:TOK,p_bot_token:v});
+      for(let i=0;i<12;i++){await new Promise(r=>setTimeout(r,1500));const g=await rpc('sys_tg_status',{p_token:TOK});if(g&&g.bot){P.tg=g;toast('✅ '+t('tgDone')+': @'+g.bot);render();return}}
+      er.textContent=t('tgFail');btn.disabled=false;
+    }catch(x){er.textContent=/bad token/.test(x.message)?t('tgBad'):'⚠ '+x.message;btn.disabled=false}});
+}
+after.me=()=>{if(!ONLINE||!TOK)return;if(P.tg===undefined){P.tg=null;loadTg();return}
+  const g=P.tg;if(g&&g.bot&&!g.linked&&!$('#tgPromo')){$('#main .top')?.insertAdjacentHTML('afterend',`<div class="promo" id="tgPromo" style="margin:0 0 14px"><span>✈️ ${t('tgPromo')}</span> <a class="btn sm pri" href="${esc(g.link)}" target="_blank" rel="noopener" data-tgl>${t('tgOpen')}</a></div>`);bindTg()}};
 after.settings=()=>{
+  if(ONLINE&&TOK){if(P.tg===undefined){P.tg=null;loadTg()}bindTg()}
   const np=$('#np'),upd=()=>{const r=passRules(np.value);document.querySelectorAll('#rules li').forEach(li=>li.classList.toggle('ok',r[li.dataset.r]))};
   np.addEventListener('input',upd);
   $('#myPw').addEventListener('submit',e=>{e.preventDefault();if($('#cp').value!==ME.pass){$('#pwErr').textContent=t('badCur');return}if(!passOK(np.value)){$('#pwErr').textContent=t('badNew');return}ME.pass=np.value;saveDB();toast(t('saved'));e.target.reset();upd();$('#pwErr').textContent=''});
