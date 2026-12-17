@@ -185,11 +185,20 @@ async function quizAnswer(u: U, i: number, j: number, mid: number) {
   return send(u.chat_id, "🔄", inline([[ib(t.quizAgain, "qs")]]));
 }
 
-// ---------------- заявка на курс / пробный урок ----------------
+// ---------------- заявка на курс / регистрация на день открытия ----------------
+// trial=true — регистрация на день открытия (пробных уроков в центре нет): имя, телефон → билет на розыгрыш.
+async function openingInfo(u: U) {
+  const t = L(u);
+  const { data } = await SB.from("app_settings").select("value").eq("key", "opening").maybeSingle();
+  const op: any = data?.value || {};
+  const lines = [op.date ? t.opWhen(`${fdate(u, op.date)}${op.time ? ", " + op.time : ""}`) : t.opSoon];
+  if (op.place) lines.push(t.opWhere(esc(loc(u, op.place))));
+  return lines.join("\n");
+}
 async function startLead(u: U, trial: boolean, courseId?: number) {
   const t = L(u);
-  await save(u, { state: { flow: "lead", step: "name", d: { trial, courseId } } });
-  await send(u.chat_id, trial ? t.trialH : t.leadH);
+  await save(u, { state: { flow: "lead", step: "name", d: { opening: trial, courseId } } });
+  await send(u.chat_id, trial ? `${t.trialH}\n\n${await openingInfo(u)}` : t.leadH);
   const kb = u.first_name ? [[{ text: u.first_name.slice(0, 60) }]] : [];
   return send(u.chat_id, t.askName, cancelKb(u, kb));
 }
@@ -197,6 +206,7 @@ async function leadNext(u: U) {
   const t = L(u), d = u.state.d;
   if (!d.name) return send(u.chat_id, t.askName, cancelKb(u));
   if (!d.phone) return send(u.chat_id, t.askPhone, cancelKb(u, [[{ text: t.bSendPhone, request_contact: true }]]));
+  if (d.opening) return submitOpening(u);
   if (d.courseId === undefined || d.courseId === null || d.courseId === "") {
     const cs = await siteCourses();
     return send(u.chat_id, t.askCourse, inline([...cs.map((c: any) => [ib(cname(u, c), "lc:" + c.id)]), [ib(t.notSure, "lc:0")]]));
@@ -231,16 +241,29 @@ function normPhone(s: string) {
   if (x.length < 9 || x.length > 15) return null;
   return "+" + x;
 }
+async function submitOpening(u: U) {
+  const t = L(u), d = u.state.d;
+  const c: any = d.courseId ? (await siteCourses()).find((x: any) => String(x.id) === String(d.courseId)) : null;
+  const { data, error } = await SB.rpc("app_register", {
+    p_kind: "opening", p_name: d.name, p_phone: d.phone, p_course: c ? c.name : null, p_who: null, p_guests: 1,
+    p_note: `Telegram: ${u.username ? "@" + u.username : "id " + u.chat_id}`, p_lang: u.lang, p_source: "telegram",
+  });
+  await save(u, { state: {}, phone: u.phone || d.phone });
+  if (error || !data) { console.error("opening", error?.message); return send(u.chat_id, t.leadFail, mainKb(u)); }
+  if (!data.ok) return send(u.chat_id, t.opClosed, mainKb(u));
+  const n = String(data.ticket).padStart(3, "0");
+  return send(u.chat_id, data.again ? t.opAgain(n) : t.opDone(n, esc(d.name)), mainKb(u));
+}
 async function submitLead(u: U) {
   const t = L(u), d = u.state.d;
   const c: any = d.courseId ? (await siteCourses()).find((x: any) => String(x.id) === String(d.courseId)) : null;
   const tgTag = u.username ? "@" + u.username : "id " + u.chat_id;
-  const note = [d.trial ? "🎁 Пробный урок" : "", d.note || "", `Telegram: ${tgTag}`].filter(Boolean).join(" · ");
+  const note = [d.note || "", `Telegram: ${tgTag}`].filter(Boolean).join(" · ");
   const { error } = await SB.from("leads").insert({
     kind: "course", name: d.name, phone: d.phone, course: c ? c.name : null,
     format: d.format === "on" ? "Онлайн" : "Оффлайн", who: d.who === "child" ? "Ребёнок" : "Сам",
     note, lang: u.lang,
-    data: { source: "telegram", tg_chat: u.chat_id, tg_username: u.username || null, trial: !!d.trial },
+    data: { source: "telegram", tg_chat: u.chat_id, tg_username: u.username || null },
   });
   await save(u, { state: {}, phone: u.phone || d.phone });
   if (error) { console.error("lead", error.message); return send(u.chat_id, t.leadFail, mainKb(u)); }
@@ -518,7 +541,7 @@ async function onMessage(msg: any) {
     if (c === "/start") {
       if (u.isNew && !arg) return send(u.chat_id, T.ru.pickLang, inline([[ib("🇷🇺 Русский", "lang:ru"), ib("🇹🇯 Тоҷикӣ", "lang:tj")]]));
       if (arg === "apply" || arg === "lead") return startLead(u, false);
-      if (arg === "trial") return startLead(u, true);
+      if (arg === "trial" || arg === "opening") return startLead(u, true);
       if (arg === "quiz") return quizAsk(u, 0);
       if (arg === "cabinet") return openCabinet(u);
       if (arg && /^L[0-9a-f]{16,40}$/.test(arg)) return linkByCode(u, arg.slice(1));
@@ -759,7 +782,7 @@ async function setup() {
   await tg("setMyCommands", { commands: cmds("ru") });
   await tg("setMyCommands", { commands: cmds("tj"), language_code: "tg" });
   await tg("setMyShortDescription", { short_description: "Zihn AI — ИИ-центр в Истаравшане. Курсы ИИ и программирования, запись, расписание и баллы." });
-  await tg("setMyDescription", { description: "Салом! Я Zihn бот, помощник ИИ-центра Zihn AI в Истаравшане.\n\n📚 Курсы и подбор курса\n✍️ Запись и пробный урок\n💬 Чат с менеджером\n👤 Кабинет студента и родителя: расписание, баллы, ДЗ, оплата\n\nНажмите «Старт» 👇" });
+  await tg("setMyDescription", { description: "Салом! Я Zihn бот, помощник ИИ-центра Zihn AI в Истаравшане.\n\n📚 Курсы и подбор курса\n✍️ Запись на курсы\n🎉 Регистрация на день открытия и розыгрыш\n💬 Чат с менеджером\n👤 Кабинет студента и родителя: расписание, баллы, ДЗ, оплата\n\nНажмите «Старт» 👇" });
   return { ok: !!hook, bot: me ? "@" + me.username : null, webhook: FN_URL, staff_chat: !!(await staffChat()) };
 }
 
