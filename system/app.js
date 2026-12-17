@@ -152,7 +152,7 @@ msgHi:'Салом',msgReg:'Шумо дар системаи маркази зе�
 }};
 const t=k=>T[lang][k]??T.ru[k]??k;
 /* Telegram-бот центра: «Настройки» → «Telegram» */
-Object.assign(T.ru,{src_tg:'Telegram',tgH:'Telegram',tgSub:'Бот центра: заявки, вопросы, расписание, баллы, ДЗ и напоминания об оплате.',
+Object.assign(T.ru,{src_tg:'Telegram',src_app:'Приложение',tgH:'Telegram',tgSub:'Бот центра: заявки, вопросы, расписание, баллы, ДЗ и напоминания об оплате.',
 tgLink:'Подключить мой Telegram',tgRelink:'Подключить другой Telegram',tgLinked:'Ваш Telegram подключён: уведомления приходят в бот.',
 tgLinkHint:'Откроется Telegram. Нажмите «Старт» — и готово, номер вводить не нужно.',
 tgTeam:'Заявки и вопросы клиентов',tgGroupOn:'Приходят в группу менеджеров.',tgPrivate:'Сейчас приходят вам в личку. Чтобы получала вся команда, создайте группу в Telegram и добавьте туда бота — она подключится сама.',
@@ -163,7 +163,7 @@ tgS3:'BotFather пришлёт токен. Скопируйте его, вста
 tgToken:'Токен от @BotFather',tgConnect:'Подключить',tgBad:'Это не похоже на токен. Он выглядит так: 1234567890:AAH…',
 tgWait:'Подключаю бота…',tgFail:'Telegram не принял токен. Проверьте, что скопировали его целиком.',tgDone:'Бот подключён',
 tgSoon:'Бот центра скоро появится. Руководитель подключает его здесь же.',tgPromo:'Получайте расписание, баллы и напоминания об оплате в Telegram',tgOpen:'Подключить'});
-Object.assign(T.tj,{src_tg:'Telegram',tgH:'Telegram',tgSub:'Боти марказ: аризаҳо, саволҳо, ҷадвал, баҳо, вазифаи хонагӣ ва ёдраскунии пардохт.',
+Object.assign(T.tj,{src_tg:'Telegram',src_app:'Барнома',tgH:'Telegram',tgSub:'Боти марказ: аризаҳо, саволҳо, ҷадвал, баҳо, вазифаи хонагӣ ва ёдраскунии пардохт.',
 tgLink:'Telegram-и маро пайваст кунед',tgRelink:'Telegram-и дигарро пайваст кунед',tgLinked:'Telegram-и шумо пайваст аст: огоҳиҳо ба бот меоянд.',
 tgLinkHint:'Telegram кушода мешавад. «Старт»-ро пахш кунед — тамом, рақам лозим нест.',
 tgTeam:'Аризаҳо ва саволҳои мизоҷон',tgGroupOn:'Ба гурӯҳи менеҷерон меоянд.',tgPrivate:'Ҳоло ба шумо шахсан меоянд. Барои он ки тамоми даста гирад, дар Telegram гурӯҳ созед ва ботро ба он илова кунед — худаш пайваст мешавад.',
@@ -177,7 +177,7 @@ tgSoon:'Боти марказ ба наздикӣ пайдо мешавад. Р�
 const STAT_CLS={active:'ok',finished:'fin',dropped:'out'};
 const EXP_CATS=['rent','salary','ads','print','merch','equip','util','other'];
 const WHY=['price','time','hard','far','move','other'];
-const SRC=['insta','site','tg','wa','friend','event'];
+const SRC=['insta','site','tg','app','wa','friend','event'];
 const LSTAT=['new','contacted','trial','enrolled','lost'];
 const METH=['cash','alif','eskhata'];
 const COL={mint:'#5ef0b4',lime:'#c8f53b',amber:'#ffb85c',coral:'#ff7a6b',blue:'#7cc4ff'};
@@ -858,7 +858,7 @@ async function syncLeads(manual){
       if(kind==='order'){DB.orders.push({id:5e15+x.id,remoteId:x.id,no:dd.no||'',name:x.name,phone:x.phone,items:dd.items||[],sum:+dd.sum||0,delivery:dd.delivery||'',pay:dd.pay||'',status:'new',date:ds(new Date(x.created_at)),branchId:DB.branches[0]?.id});no++;DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
       if(kind==='job'){DB.apps.push({id:5e15+x.id,remoteId:x.id,jobId:dd.jobId||null,jobTitle:dd.job||'',name:x.name,phone:x.phone,email:dd.email||'',about:dd.about||'',link:dd.link||'',file:dd.file||'',fileUrl:x.file_url||'',status:'new',date:ds(new Date(x.created_at))});na++;DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
       const c=DB.courses.find(c=>c.name===x.course);
-      DB.leads.push({id:5e15+x.id,remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,branchId:DB.branches[0]?.id,source:x.data&&x.data.source==='telegram'?'tg':'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · ')});n++;
+      DB.leads.push({id:5e15+x.id,remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,branchId:DB.branches[0]?.id,source:x.data&&x.data.source==='telegram'?'tg':x.data&&x.data.source==='app'?'app':'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · ')});n++;
       DB.leadSync=Math.max(DB.leadSync||0,x.id)}
     lastSync=new Date();if(n||no||na){saveDB();toast([n?(lang==='tj'?'Аризаҳои нав аз сайт: ':'Новые заявки с сайта: ')+n:'',no?t('newOrders')+no:'',na?t('newApps')+na:''].filter(Boolean).join(' · '))}else if(manual)toast(t('syncNone'));
     if(n||no||na||manual)render();return n+no+na;
