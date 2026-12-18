@@ -769,7 +769,7 @@ async function upFile(path,blob,type){
   if(!r.ok){let m='HTTP '+r.status;try{const j=await r.json();m=j.message||j.error||m}catch(e){}throw new Error(m)}
   return SB+'/storage/v1/object/public/zihn/'+path;
 }
-const COLLS=['contribs','incs','orders','users','courses','groups','students','enr','grades','hw','subs','pays','exps','leads','news','jobs','apps','branches','certs','shop'];
+const COLLS=['contribs','incs','orders','users','courses','groups','students','enr','grades','hw','subs','pays','exps','leads','news','jobs','apps','branches','certs','shop','library','moments'];
 const hsh=x=>{let h=0x811c9dc5;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+x.length.toString(36)};
 function rowsOf(db){
   const m=new Map();
@@ -781,7 +781,7 @@ function rowsOf(db){
   if(db.partner)m.set('meta:partner',{coll:'meta',id:'partner',data:db.partner});
   return m;
 }
-const emptyShell=()=>({seq:1000,demo:false,v3:true,v4:true,contribs:[],users:[],courses:[],groups:[],students:[],enr:[],att:{},grades:[],hw:[],subs:[],pays:[],exps:[],leads:[],orders:[],incs:[],news:[],jobs:[],apps:[],branches:[],shop:[],certs:[]});
+const emptyShell=()=>({seq:1000,demo:false,v3:true,v4:true,contribs:[],users:[],courses:[],groups:[],students:[],enr:[],att:{},grades:[],hw:[],subs:[],pays:[],exps:[],leads:[],orders:[],incs:[],news:[],jobs:[],apps:[],branches:[],shop:[],certs:[],library:[],moments:[]});
 function freshDB(){const x=seed();x.v3=true;migrate(x);
   return {...emptyShell(),courses:x.courses,shop:x.shop,tpl:x.tpl,news:x.news,jobs:x.jobs,branches:x.branches.slice(0,1),seq:x.seq,
     users:[{id:1,login:'rahbar',pass:DEMO_PASS,role:'director',name:'Руководитель Zihn',phone:'',setup:1}]}}
@@ -1674,12 +1674,16 @@ const ICON_LIST=['tee','hood','cap','cup','bottle','pen','stick','books'];
 VIEWS.content=()=>{
   const tab=P.ct||'courses';
   const pub=`<div class="pubbar"><div><b>${DB.published?t('published')+': '+new Date(DB.published).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):t('pubNever')}</b>${ONLINE?'':`<span class="hint">${t('pubOff')}</span>`}</div><button class="btn pri" data-act="publish">⇪ ${t('publish')}</button></div>`;
-  const tabs=`<div class="chips" style="margin-bottom:12px">${[['courses',t('s_courses')],['shop',t('s_shop')],['news',t('news')],['jobs',t('jobs')],['apps',t('apps')+' · '+DB.apps.length]].map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-ct="${k}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="chips" style="margin-bottom:12px">${[['courses',t('s_courses')],['shop',t('s_shop')],['news',t('news')],['jobs',t('jobs')],['apps',t('apps')+' · '+DB.apps.length],['library',L2('Библиотека','Китобхона')+' · '+DB.library.length],['moments',L2('Работы студентов','Корҳои донишҷӯён')+' · '+DB.moments.length],['reviews',L2('Отзывы','Фикрҳо')],['coupons',L2('Купоны','Купонҳо')]].map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-ct="${k}">${l}</button>`).join('')}</div>`;
   let body='';
   if(tab==='courses')body=`<div class="gcards">${DB.courses.map(c=>{const s=c.site||{};return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2 style="border-left:4px solid ${esc(c.col)};padding-left:10px">${esc(c.name)}</h2><span class="bd ${s.show?'ok':''}">${s.show?t('onSite'):t('hidden')}</span></div><p class="sub" style="margin:8px 0">${esc(s.desc?.ru||'—')}</p><p class="hint">${c.months} ${t('months').toLowerCase()} · ${(s.days||[]).map(d=>WD[lang][d]).join(', ')} · ${s.len||75} мин · ${(s.prog?.ru||[]).length} ${t('lesson').toLowerCase()}</p><div class="fa"><button class="btn pri" data-act="siteCourse" data-id="${c.id}">✎ ${t('siteEdit')}</button><button class="btn" data-act="newCourse" data-id="${c.id}">${t('price')}</button></div></div>`}).join('')}</div>`;
   if(tab==='shop')body=`<div class="top" style="margin:0 0 10px"><p>${t('s_shop')}</p><button class="btn pri" data-act="product">+ ${t('product')}</button></div><div class="pgrid">${DB.shop.map(p=>`<div class="pc"><div class="pimg">${p.img?`<img src="${esc(imgSrc(p.img))}" alt="">`:`<span class="ic">${esc(p.icon||'—')}</span>`}</div><div class="pb"><span class="bd ${p.status==='sale'?'ok':'warn'}">${t('st_'+p.status)}</span> <span class="bd">${t('k_'+p.kind)}</span><b>${esc(p.name.ru)}</b><span class="hint">${esc(p.sub?.ru||'')}</span><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px"><b class="num">${p.status==='sale'?money(p.price):'—'}</b>${editBtns(`data-act="product" data-id="${p.id}"`,`data-delshop="${p.id}"`)}</div></div></div>`).join('')}</div>`;
   if(tab==='news'||tab==='jobs')body=`<div class="top" style="margin:0 0 10px"><p>${t(tab)}</p><button class="btn pri" data-act="newContent">+ ${tab==='news'?t('addNews'):t('addJob')}</button></div>`+tbl([t('date'),t('title'),t('text'),''],DB[tab].slice().sort((a,b)=>b.date.localeCompare(a.date)).map(n=>`<tr>${td(t('date'),fd(n.date))}${td(t('title'),`<b>${esc(n.title)}</b>${n.titleTj?`<br><span class="hint">${esc(n.titleTj)}</span>`:''}`)}${td(t('text'),esc(n.text))}${td('',editBtns(`data-act="newContent" data-id="${n.id}"`,`data-del="${tab}:${n.id}"`),1)}</tr>`));
   if(tab==='apps')body=tbl([t('date'),t('fullName'),t('jobs'),t('note'),t('cv'),t('status'),''],DB.apps.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(a=>`<tr>${td(t('date'),fd(a.date))}${td(t('fullName'),`<b>${esc(a.name)}</b><br><span class="num" style="color:var(--mute)">${esc(a.phone)}</span>`)}${td(t('jobs'),esc(byId('jobs',a.jobId)?.title||a.jobTitle||'—'))}${td(t('note'),`<span title="${esc(a.about)}">${esc(String(a.about||'').slice(0,160))}${String(a.about||'').length>160?'…':''}</span>${a.email?`<br><span class="hint">${esc(a.email)}</span>`:''}${a.link?`<br><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.link)}</a>`:''}`)}${td(t('cv'),a.fileUrl?`<a class="btn sm" href="${esc(a.fileUrl)}" target="_blank" rel="noopener">📎 ${esc(a.file||'CV')}</a>`:`<span class="num">${esc(a.file||'—')}</span>`)}${td(t('status'),`<select class="gsel" data-app="${a.id}" aria-label="${t('status')}">${opts(['new','viewed','invited','rejected'],a.status,x=>({new:t('l_new'),viewed:lang==='tj'?'Дида шуд':'Просмотрен',invited:lang==='tj'?'Даъват шуд':'Приглашён',rejected:t('l_lost')})[x])}</select>`)}${td('',editBtns('',`data-del="apps:${a.id}"`),1)}</tr>`));
+  if(tab==='library')body=libBody();
+  if(tab==='moments')body=momBody();
+  if(tab==='reviews')body=rvBody();
+  if(tab==='coupons')body=cpBody();
   return head('content',t('siteSub'))+pub+tabs+body;
 };
 ACT.publish=()=>publishSite();
@@ -1786,6 +1790,83 @@ function renderLogin(){
     N.forEach((a,i)=>{ctx.fillStyle=i%7?'rgba(94,240,180,.8)':'#c8f53b';ctx.beginPath();ctx.arc(a.x,a.y,i%7?1.6:3,0,7);ctx.fill()})}if(!RM)requestAnimationFrame(fr)};
   fr();
 }
+
+/* ================= ПРИЛОЖЕНИЕ: библиотека, моменты, отзывы, купоны ================= */
+const L2=(ru,tj)=>lang==='tj'?tj:ru;
+const safeName=n=>String(n||'file').toLowerCase().replace(/[^a-z0-9._-]+/g,'-').slice(-60);
+function libBody(){
+  const rows=DB.library.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  return `<div class="top" style="margin:0 0 10px"><p>${L2('Бесплатные файлы для студентов: появляются в приложении в разделе «Библиотека».','Файлҳои ройгон барои донишҷӯён: дар барнома дар бахши «Китобхона» пайдо мешаванд.')}</p><button class="btn pri" data-act="libItem">+ ${L2('Файл','Файл')}</button></div>`+
+  tbl([t('date'),t('title'),L2('Категория','Категория'),L2('Файл','Файл'),''],rows.map(x=>`<tr>${td(t('date'),fd(x.date||TODAY))}${td(t('title'),`<b>${esc(x.title)}</b>${x.titleTj?`<br><span class="hint">${esc(x.titleTj)}</span>`:''}${x.show===false?` <span class="bd warn">${t('hidden')}</span>`:''}`)}${td(L2('Категория','Категория'),esc(x.cat||'—'))}${td(L2('Файл','Файл'),`<a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">📎 ${esc(String(x.kind||'link').toUpperCase())}</a>`)}${td('',editBtns(`data-act="libItem" data-id="${x.id}"`,`data-del="library:${x.id}"`),1)}</tr>`));
+}
+function momBody(){
+  const rows=DB.moments.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  return `<div class="top" style="margin:0 0 10px"><p>${L2('Работы студентов: видны в приложении («Моменты») и на сайте.','Корҳои донишҷӯён: дар барнома («Лаҳзаҳо») ва дар сайт дида мешаванд.')}</p><button class="btn pri" data-act="moment">+ ${L2('Работа','Кор')}</button></div>`+
+  `<div class="pgrid">${rows.map(m=>`<div class="pc"><div class="pimg">${m.img?`<img src="${esc(m.img)}" alt="">`:`<span class="ic">★</span>`}</div><div class="pb">${m.show===false?`<span class="bd warn">${t('hidden')}</span>`:`<span class="bd ok">${t('onSite')}</span>`}<b>${esc(m.title)}</b><span class="hint">${esc([m.author,m.course].filter(Boolean).join(' · '))}</span><div style="display:flex;justify-content:flex-end;margin-top:6px">${editBtns(`data-act="moment" data-id="${m.id}"`,`data-del="moments:${m.id}"`)}</div></div></div>`).join('')}</div>`;
+}
+const onlineOnly=()=>`<div class="panel"><p class="sub">${L2('Этот раздел работает при входе в онлайн-систему центра.','Ин бахш ҳангоми вуруд ба системаи онлайн кор мекунад.')}</p></div>`;
+function rvBody(){
+  if(!ONLINE||!TOK)return onlineOnly();
+  if(P.rvList===undefined){P.rvList=null;rpc('sys_reviews',{p_token:TOK}).then(r=>{P.rvList=r||[];render()}).catch(e=>{P.rvList=[];toast('⚠ '+e.message)})}
+  if(!P.rvList)return `<p class="sub">…</p>`;
+  const ctxN={game:L2('игра','бозӣ'),quiz:L2('квиз','квиз'),course:L2('курс','курс'),gift:L2('подарок','тӯҳфа'),app:L2('приложение','барнома')};
+  const stN={pending:L2('Ждёт проверки','Интизори санҷиш'),published:L2('Опубликован','Нашр шуд'),hidden:L2('Скрыт','Пинҳон')};
+  return `<p class="sub" style="margin-bottom:10px">${L2('Отзывы из приложения. Опубликованные видны в приложении («Моменты») и на сайте.','Фикрҳо аз барнома. Нашршудаҳо дар барнома ва сайт дида мешаванд.')}</p>`+
+  tbl([t('date'),t('fullName'),L2('Оценка','Баҳо'),L2('Отзыв','Фикр'),t('status'),''],P.rvList.map(r=>`<tr>${td(t('date'),esc(r.date))}${td(t('fullName'),`<b>${esc(r.name)}</b><br><span class="hint">${esc(ctxN[r.ctx]||r.ctx)}${r.course?' · '+esc(r.course):''}</span>`)}${td(L2('Оценка','Баҳо'),`<span style="color:#ffd66b">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>`)}${td(L2('Отзыв','Фикр'),esc(r.text))}${td(t('status'),`<select class="gsel" data-rvst="${r.id}" aria-label="${t('status')}">${opts(['pending','published','hidden'],r.status,x=>stN[x])}</select>`)}${td('',`<button class="btn sm" data-act="rvDel" data-id="${r.id}" aria-label="${t('delete')||'×'}">✕</button>`,1)}</tr>`));
+}
+function cpBody(){
+  if(!ONLINE||!TOK)return onlineOnly();
+  if(P.cpList===undefined){P.cpList=null;rpc('sys_coupons',{p_token:TOK}).then(r=>{P.cpList=r||[];render()}).catch(e=>{P.cpList=[];toast('⚠ '+e.message)})}
+  if(!P.cpList)return `<p class="sub">…</p>`;
+  const stN={new:L2('Активен','Фаъол'),used:L2('Использован','Истифода шуд'),expired:L2('Истёк','Мӯҳлат гузашт'),cancelled:L2('Отменён','Бекор шуд')};
+  return `<div class="panel" style="margin-bottom:12px"><p class="sub">${L2('Купоны студенты получают в приложении: каждые 500 XP — подарочная коробка со скидкой 5, 10, 15 или 20% на курс. При записи отметьте купон использованным.','Купонҳоро донишҷӯён дар барнома мегиранд: ҳар 500 XP — қуттии тӯҳфа бо тахфифи 5, 10, 15 ё 20% ба курс. Ҳангоми сабти ном купонро истифодашуда қайд кунед.')}</p>
+   <form id="cpForm" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="cpCode" placeholder="ZIHN-XXXXXX" aria-label="${L2('Код купона','Рамзи купон')}" style="max-width:220px" required><button class="btn pri">${L2('Отметить использованным','Истифодашуда қайд кардан')}</button></form></div>`+
+  tbl([t('date'),t('fullName'),L2('Код','Рамз'),L2('Скидка','Тахфиф'),L2('До','То'),t('status'),''],P.cpList.map(c=>`<tr>${td(t('date'),esc(c.date))}${td(t('fullName'),esc(c.name||c.studentId))}${td(L2('Код','Рамз'),`<b class="num">${esc(c.code)}</b>`)}${td(L2('Скидка','Тахфиф'),`<b>${c.pct}%</b>`)}${td(L2('До','То'),esc(c.until))}${td(t('status'),`<span class="bd ${c.status==='new'?'ok':c.status==='used'?'':'warn'}">${stN[c.status]||c.status}${c.used?' · '+esc(c.used):''}</span>`)}${td('',c.status==='new'?`<button class="btn sm" data-act="cpUse" data-id="${esc(c.code)}">✓</button>`:c.status==='used'?`<button class="btn sm" data-act="cpUndo" data-id="${esc(c.code)}">↺</button>`:'',1)}</tr>`));
+}
+ACT.rvDel=btn=>confirmDel(async()=>{try{await rpc('sys_review_set',{p_token:TOK,p_id:+btn.dataset.id,p_status:'deleted'});P.rvList=undefined;render()}catch(e){toast('⚠ '+e.message)}});
+ACT.cpUse=async btn=>{try{const r=await rpc('sys_coupon_use',{p_token:TOK,p_code:btn.dataset.id,p_used:true});toast(r&&r.ok?'✓ '+r.pct+'%':'⚠');P.cpList=undefined;render()}catch(e){toast('⚠ '+e.message)}};
+ACT.cpUndo=async btn=>{try{await rpc('sys_coupon_use',{p_token:TOK,p_code:btn.dataset.id,p_used:false});P.cpList=undefined;render()}catch(e){toast('⚠ '+e.message)}};
+document.addEventListener('change',async e=>{
+  const id=e.target.dataset?.rvst;if(!id)return;
+  try{await rpc('sys_review_set',{p_token:TOK,p_id:+id,p_status:e.target.value});toast('✓ '+t('saved'));const r=(P.rvList||[]).find(x=>x.id===+id);if(r)r.status=e.target.value}catch(err){toast('⚠ '+err.message)}
+});
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='cpForm')return;e.preventDefault();
+  const code=$('#cpCode').value.trim();if(!code)return;
+  try{const r=await rpc('sys_coupon_use',{p_token:TOK,p_code:code,p_used:true});toast(r&&r.ok?'✓ '+code+' · '+r.pct+'%':'⚠ '+L2('Купон не найден','Купон ёфт нашуд'));P.cpList=undefined;render()}catch(err){toast('⚠ '+err.message)}
+});
+/* загрузка файла в хранилище с подписью прогресса */
+async function pickUpload(input,prefix,out,done){
+  const f=input.files[0];if(!f)return;
+  if(f.size>25*1024*1024){toast('⚠ 25 MB');return}
+  out.textContent='⏳ '+f.name;
+  try{const url=await upFile(prefix+'/'+nid()+'_'+safeName(f.name),f,f.type);done(url,f);out.innerHTML='✓ <a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(f.name)+'</a>'}
+  catch(err){out.textContent='⚠ '+err.message}
+}
+ACT.libItem=btn=>{
+  const ed=btn?.dataset?.id?DB.library.find(x=>x.id===+btn.dataset.id):null;let url=ed?.url||'',kind=ed?.kind||'';
+  const ta=(id,l,v)=>`<div><label for="${id}">${l}</label><textarea id="${id}" rows="2">${esc(v||'')}</textarea></div>`;
+  form(ed?t('edit'):'+ '+L2('Файл в библиотеку','Файл ба китобхона'),`<div class="f2">${inp('lb1',t('nameRu'),'text',ed?.title||'')}${inp('lb2',t('nameTj'),'text',ed?.titleTj||'',false)}${ta('lb3',t('descRu'),ed?.desc)}${ta('lb4',t('descTj'),ed?.descTj)}${inp('lb5',L2('Категория (например: ИИ, Веб, Книги)','Категория'),'text',ed?.cat||'',false)}${inp('lb6',L2('Или ссылка (Google Drive и т. п.)','Ё пайванд'),'url',ed&&!/supabase\.co\/storage/.test(ed.url)?ed.url:'',false)}</div>
+   <label for="lbf">${L2('Файл (PDF, DOCX, PPTX, ZIP — до 25 МБ)','Файл (то 25 МБ)')}</label><input id="lbf" type="file"><p class="hint" id="lbo">${url?'✓ '+esc(url.split('/').pop()):''}</p>
+   <label class="chk"><input type="checkbox" id="lbs" ${ed?.show===false?'':'checked'}> ${L2('Показывать в приложении','Дар барнома нишон додан')}</label>`,()=>{
+    const link=fv('lb6');if(link){url=link;kind=(/\.([a-z0-9]+)(\?|$)/i.exec(link)?.[1]||'link').toLowerCase()}
+    if(!url){$('#mfErr').textContent=L2('Добавьте файл или ссылку','Файл ё пайванд илова кунед');return false}
+    const x={title:fv('lb1'),titleTj:fv('lb2'),desc:fv('lb3'),descTj:fv('lb4'),cat:fv('lb5'),url,kind,show:$('#lbs').checked,date:ed?.date||TODAY};
+    if(ed)Object.assign(ed,x);else DB.library.push({id:nid(),...x});
+  });
+  $('#lbf').addEventListener('change',e=>pickUpload(e.target,'lib',$('#lbo'),(u,f)=>{url=u;kind=(/\.([a-z0-9]+)$/i.exec(f.name)?.[1]||'file').toLowerCase()}));
+};
+ACT.moment=btn=>{
+  const ed=btn?.dataset?.id?DB.moments.find(x=>x.id===+btn.dataset.id):null;let img=ed?.img||'';
+  const ta=(id,l,v)=>`<div><label for="${id}">${l}</label><textarea id="${id}" rows="3">${esc(v||'')}</textarea></div>`;
+  form(ed?t('edit'):'+ '+L2('Работа студента','Кори донишҷӯ'),`<div class="f2">${inp('mm1',t('nameRu'),'text',ed?.title||'')}${inp('mm2',t('nameTj'),'text',ed?.titleTj||'',false)}${ta('mm3',t('descRu'),ed?.text)}${ta('mm4',t('descTj'),ed?.textTj)}${inp('mm5',L2('Автор (имя студента)','Муаллиф'),'text',ed?.author||'',false)}${sel('mm6',t('course'),`<option value="">—</option>`+DB.courses.map(c=>`<option ${c.name===ed?.course?'selected':''}>${esc(c.name)}</option>`).join(''))}${inp('mm7',L2('Ссылка на работу (сайт, видео)','Пайванд ба кор'),'url',ed?.url||'',false)}</div>
+   <label for="mmf">${L2('Фото / скриншот работы','Акси кор')}</label><input id="mmf" type="file" accept="image/*"><div class="pimg" id="mmp" style="max-width:240px;margin-top:8px">${img?`<img src="${esc(img)}" alt="">`:''}</div><p class="hint" id="mmo"></p>
+   <label class="chk"><input type="checkbox" id="mms" ${ed?.show===false?'':'checked'}> ${L2('Показывать в приложении и на сайте','Дар барнома ва сайт нишон додан')}</label>`,()=>{
+    const x={title:fv('mm1'),titleTj:fv('mm2'),text:fv('mm3'),textTj:fv('mm4'),author:fv('mm5'),course:fv('mm6'),url:fv('mm7'),img,show:$('#mms').checked,date:ed?.date||TODAY};
+    if(ed)Object.assign(ed,x);else DB.moments.push({id:nid(),...x});
+  });
+  $('#mmf').addEventListener('change',e=>pickUpload(e.target,'moments',$('#mmo'),u=>{img=u;$('#mmp').innerHTML=`<img src="${esc(u)}" alt="">`}));
+};
 
 boot();
 }
