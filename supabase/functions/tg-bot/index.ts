@@ -104,8 +104,9 @@ function mainKb(u: U) {
     reply_markup: {
       keyboard: [
         [b(t.bCourses), b(t.bQuiz)],
-        [b(t.bApply), b(t.bTrial)],
-        [b(t.bFaq), b(t.bAsk)],
+        [b(t.bLesson), b(t.bApply)],
+        [b(t.bTrial), b(t.bFaq)],
+        [b(t.bAsk)],
         [b(t.bContacts), b(t.bNews)],
         [b(t.bCabinet), b(t.bLang)],
       ],
@@ -113,7 +114,7 @@ function mainKb(u: U) {
     },
   };
 }
-const MENU_KEYS = ["bCourses", "bQuiz", "bApply", "bTrial", "bFaq", "bAsk", "bContacts", "bNews", "bCabinet", "bLang", "bMenu", "bCancel"] as const;
+const MENU_KEYS = ["bCourses", "bQuiz", "bApply", "bLesson", "bTrial", "bFaq", "bAsk", "bContacts", "bNews", "bCabinet", "bLang", "bMenu", "bCancel"] as const;
 function menuKey(text: string) {
   for (const k of MENU_KEYS) if (text === T.ru[k] || text === T.tj[k]) return k;
   return null;
@@ -160,7 +161,7 @@ async function showCourse(u: U, id: string, mid?: number) {
     s.final ? `\n🏆 <b>${t.final}:</b> ${esc(loc(u, s.final))}` : null,
     "", t.priceNote,
   ].filter((x) => x !== null).join("\n");
-  const kb = inline([[ib(t.bApplyCourse, "ap:" + c.id)], [ib(t.bTrialCourse, "tr:" + c.id)], [ib(t.bAllCourses, "cl")]]);
+  const kb = inline([[ib(t.bLessonCourse, "ls:" + c.id)], [ib(t.bApplyCourse, "ap:" + c.id)], [ib(t.bTrialCourse, "tr:" + c.id)], [ib(t.bAllCourses, "cl")]]);
   return mid ? edit(u.chat_id, mid, txt, kb) : send(u.chat_id, txt, kb);
 }
 
@@ -195,6 +196,34 @@ async function openingInfo(u: U) {
   if (op.place) lines.push(t.opWhere(esc(loc(u, op.place))));
   return lines.join("\n");
 }
+// Настройки из системы центра («Сайт» → «Приложение и бот»): пробный урок, контакты
+async function setting(key: string): Promise<any> {
+  const { data } = await SB.from("app_settings").select("value").eq("key", key).maybeSingle();
+  return data?.value || null;
+}
+// Пробный урок: первый урок бесплатно. Имя, телефон, курс, кто учится → заявка в систему («Заявки», отметка 🎓)
+async function startLesson(u: U, courseId?: number) {
+  const t = L(u), tr = await setting("trial");
+  if (tr && tr.on === false) return send(u.chat_id, t.lessonClosed, mainKb(u));
+  const terms = tr?.text ? loc(u, tr.text) : "";
+  await save(u, { state: { flow: "lead", step: "name", d: { lesson: true, courseId } } });
+  await send(u.chat_id, `${t.lessonH}${terms ? "\n\n" + t.lessonTerms(esc(terms)) : ""}`);
+  const kb = u.first_name ? [[{ text: u.first_name.slice(0, 60) }]] : [];
+  return send(u.chat_id, t.askName, cancelKb(u, kb));
+}
+async function submitLesson(u: U) {
+  const t = L(u), d = u.state.d;
+  const c: any = d.courseId ? (await siteCourses()).find((x: any) => String(x.id) === String(d.courseId)) : null;
+  const { data, error } = await SB.rpc("app_register", {
+    p_kind: "trial", p_name: d.name, p_phone: d.phone, p_course: c ? c.name : null, p_who: d.who || null, p_guests: 1,
+    p_note: `Telegram: ${u.username ? "@" + u.username : "id " + u.chat_id}`, p_lang: u.lang, p_source: "telegram",
+  });
+  await save(u, { state: {}, phone: u.phone || d.phone });
+  if (error || !data) { console.error("lesson", error?.message); return send(u.chat_id, t.leadFail, mainKb(u)); }
+  if (!data.ok) return send(u.chat_id, t.lessonClosed, mainKb(u));
+  if (data.again) return send(u.chat_id, t.lessonAgain, mainKb(u));
+  return send(u.chat_id, t.lessonDone(esc(c ? cname(u, c) : t.notSure.replace(/^\S+\s/, "")), esc(d.phone)), mainKb(u));
+}
 async function startLead(u: U, trial: boolean, courseId?: number) {
   const t = L(u);
   await save(u, { state: { flow: "lead", step: "name", d: { opening: trial, courseId } } });
@@ -208,8 +237,13 @@ async function leadNext(u: U) {
   if (!d.phone) return send(u.chat_id, t.askPhone, cancelKb(u, [[{ text: t.bSendPhone, request_contact: true }]]));
   if (d.opening) return submitOpening(u);
   if (d.courseId === undefined || d.courseId === null || d.courseId === "") {
-    const cs = await siteCourses();
+    let cs = await siteCourses();
+    if (d.lesson) { const only = ((await setting("trial"))?.courses || []).map(String); if (only.length) cs = cs.filter((c: any) => only.includes(String(c.id))); }
     return send(u.chat_id, t.askCourse, inline([...cs.map((c: any) => [ib(cname(u, c), "lc:" + c.id)]), [ib(t.notSure, "lc:0")]]));
+  }
+  if (d.lesson) {
+    if (!d.who) return send(u.chat_id, t.askWho, inline([[ib(t.whoSelf, "lw:self"), ib(t.whoChild, "lw:child")]]));
+    return submitLesson(u);
   }
   if (!d.format) return send(u.chat_id, t.askFormat, inline([[ib(t.offline, "lf:off")], [ib(t.online, "lf:on")]]));
   if (!d.who) return send(u.chat_id, t.askWho, inline([[ib(t.whoSelf, "lw:self"), ib(t.whoChild, "lw:child")]]));
@@ -277,10 +311,11 @@ async function faqAnswer(u: U, i: number) {
   return send(u.chat_id, `<b>${esc(f[0])}</b>\n\n${esc(f[1])}\n\n<i>${L(u).faqMore}</i>`);
 }
 async function showContacts(u: U) {
-  const br: any = (await rows("branches"))[0];
-  return send(u.chat_id, L(u).contacts(esc(br?.address || "")), inline([
-    [{ text: "💬 WhatsApp", url: WA }, { text: "📸 Instagram", url: "https://instagram.com/zihn_ai" }],
-    [{ text: "🌐 zihnai.org", url: "https://zihnai.org" }],
+  const br: any = (await rows("branches"))[0], ct: any = (await setting("contacts")) || {};
+  const addr = ct.address ? loc(u, ct.address) : br?.address || "";
+  return send(u.chat_id, L(u).contacts(esc(addr), esc(ct.phone || PHONE)), inline([
+    [{ text: "💬 WhatsApp", url: ct.wa ? "https://wa.me/" + ct.wa : WA }, { text: "📸 Instagram", url: "https://instagram.com/" + (ct.ig || "zihn_ai") }],
+    [{ text: "🌐 " + String(ct.site || "https://zihnai.org").replace(/^https?:\/\//, ""), url: ct.site || "https://zihnai.org" }],
     [ib(L(u).bJobs, "jobs")],
   ]));
 }
@@ -541,7 +576,8 @@ async function onMessage(msg: any) {
     if (c === "/start") {
       if (u.isNew && !arg) return send(u.chat_id, T.ru.pickLang, inline([[ib("🇷🇺 Русский", "lang:ru"), ib("🇹🇯 Тоҷикӣ", "lang:tj")]]));
       if (arg === "apply" || arg === "lead") return startLead(u, false);
-      if (arg === "trial" || arg === "opening") return startLead(u, true);
+      if (arg === "trial" || arg === "lesson") return startLesson(u);
+      if (arg === "opening") return startLead(u, true);
       if (arg === "quiz") return quizAsk(u, 0);
       if (arg === "cabinet") return openCabinet(u);
       if (arg && /^L[0-9a-f]{16,40}$/.test(arg)) return linkByCode(u, arg.slice(1));
@@ -551,6 +587,7 @@ async function onMessage(msg: any) {
     if (c === "/cabinet") return openCabinet(u);
     if (c === "/courses") return showCourses(u);
     if (c === "/apply") return startLead(u, false);
+    if (c === "/trial") return startLesson(u);
     if (c === "/id") return send(u.chat_id, `chat_id: <code>${u.chat_id}</code>`);
     return showMenu(u);
   }
@@ -573,6 +610,7 @@ async function onMessage(msg: any) {
       case "bQuiz": return quizAsk(u, 0);
       case "bApply": return startLead(u, false);
       case "bTrial": return startLead(u, true);
+      case "bLesson": return startLesson(u);
       case "bFaq": return showFaq(u);
       case "bAsk": return startSupport(u);
       case "bContacts": return showContacts(u);
@@ -645,6 +683,7 @@ async function onCallback(q: any) {
     case "q": return quizAnswer(u, +b, +c, mid);
     case "ap": return startLead(u, false, +b || undefined);
     case "tr": return startLead(u, true, +b || undefined);
+    case "ls": return startLesson(u, +b || undefined);
     case "f": return faqAnswer(u, +b);
     case "ask": return startSupport(u);
     case "jobs": return showJobs(u);
@@ -776,13 +815,14 @@ async function setup() {
     { command: "start", description: l === "ru" ? "Главное меню" : "Менюи асосӣ" },
     { command: "courses", description: l === "ru" ? "Курсы" : "Курсҳо" },
     { command: "apply", description: l === "ru" ? "Записаться на курс" : "Сабти ном" },
+    { command: "trial", description: l === "ru" ? "Пробный урок бесплатно" : "Дарси озмоишии ройгон" },
     { command: "cabinet", description: l === "ru" ? "Мой кабинет" : "Кабинети ман" },
     { command: "lang", description: l === "ru" ? "Язык / Забон" : "Забон / Язык" },
   ];
   await tg("setMyCommands", { commands: cmds("ru") });
   await tg("setMyCommands", { commands: cmds("tj"), language_code: "tg" });
   await tg("setMyShortDescription", { short_description: "Zihn AI — ИИ-центр в Истаравшане. Курсы ИИ и программирования, запись, расписание и баллы." });
-  await tg("setMyDescription", { description: "Салом! Я Zihn бот, помощник ИИ-центра Zihn AI в Истаравшане.\n\n📚 Курсы и подбор курса\n✍️ Запись на курсы\n🎉 Регистрация на день открытия и розыгрыш\n💬 Чат с менеджером\n👤 Кабинет студента и родителя: расписание, баллы, ДЗ, оплата\n\nНажмите «Старт» 👇" });
+  await tg("setMyDescription", { description: "Салом! Я Zihn бот, помощник ИИ-центра Zihn AI в Истаравшане.\n\n📚 Курсы и подбор курса\n✍️ Запись на курсы\n🎓 Пробный урок бесплатно\n🎉 Регистрация на день открытия и розыгрыш\n💬 Чат с менеджером\n👤 Кабинет студента и родителя: расписание, баллы, ДЗ, оплата\n\nНажмите «Старт» 👇" });
   return { ok: !!hook, bot: me ? "@" + me.username : null, webhook: FN_URL, staff_chat: !!(await staffChat()) };
 }
 

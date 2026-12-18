@@ -537,7 +537,8 @@ const leadConn=()=>!STAFF_ROLES.includes(ME.role)?'':!ONLINE?`<div class="promo"
   :!TOK&&!staffKey()?`<div class="panel lkey"><h2>🔑 ${t('leadKeyH')}</h2><p class="sub">${t('leadKeyP')}</p><form id="lkf" class="lkrow"><input id="lkey" type="password" autocomplete="off" placeholder="zihn-staff-…" aria-label="${t('staffKey')}" required><button class="btn pri">${t('leadKeyBtn')}</button></form></div>`
   :`<div class="lstat"><span class="dotg"></span>${t('leadsOn')}${lastSync?' · '+lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}${syncErr?` · <b style="color:var(--coral)">⚠ ${esc(syncErr)}</b>`:''}<button class="btn sm" data-act="syncNow">↻ ${t('refresh')}</button></div>`;
 VIEWS.leads=()=>head('leads',t('leadsSub'),`<button class="btn pri" data-act="newLead">+ ${t('newLead')}</button>`)+leadConn()+
-  `<div class="kan">${LSTAT.map(s=>{const ls=DB.leads.filter(l=>l.status===s).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);return `<div class="col"><h3><span>${t('l_'+s)}</span><span class="num">${ls.length}</span></h3>${ls.map(l=>`<div class="lc"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(l.name)}</b>${editBtns(`data-act="newLead" data-id="${l.id}"`,`data-del="leads:${l.id}"`)}</div><span class="meta">${esc(l.phone)} · ${esc(byId('courses',l.courseId)?.name||'')} · ${t('src_'+l.source)} · ${fd(l.date)}</span>${l.note?`<span class="meta">${esc(l.note)}</span>`:''}<select data-lead="${l.id}" aria-label="${t('status')}">${opts(LSTAT,l.status,x=>t('l_'+x))}</select>${s!=='enrolled'&&s!=='lost'?`<button class="btn sm" style="margin-top:8px;width:100%" data-act="leadToStudent" data-id="${l.id}">${t('toStudent')} →</button>`:''}</div>`).join('')}</div>`}).join('')}</div>`;
+  `<div class="chips" style="margin-bottom:12px">${[['',t('all')],['trial','🎓 '+L2('Пробный урок','Дарси озмоишӣ')],['opening','🎉 '+L2('День открытия','Рӯзи кушодашавӣ')],['course',L2('Заявки на курс','Аризаҳо ба курс')]].map(([k,l])=>`<button class="chip ${(P.lf||'')===k?'on':''}" data-lf="${k}">${l} · ${DB.leads.filter(x=>!k||(k==='course'?!leadEv(x):leadEv(x)===k)).length}</button>`).join('')}</div>`+
+  `<div class="kan">${LSTAT.map(s=>{const ls=DB.leads.filter(l=>l.status===s&&(!P.lf||(P.lf==='course'?!leadEv(l):leadEv(l)===P.lf))).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);return `<div class="col"><h3><span>${t('l_'+s)}</span><span class="num">${ls.length}</span></h3>${ls.map(l=>`<div class="lc">${leadEv(l)?`<span class="bd ${leadEv(l)==='trial'?'ok':'warn'}" style="align-self:flex-start;margin-bottom:6px">${leadEv(l)==='trial'?'🎓 '+L2('Пробный урок','Дарси озмоишӣ'):'🎉 '+L2('Открытие','Кушодашавӣ')+(l.ticket?' · № '+String(l.ticket).padStart(3,'0'):'')}</span>`:''}<div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(l.name)}</b>${editBtns(`data-act="newLead" data-id="${l.id}"`,`data-del="leads:${l.id}"`)}</div><span class="meta">${esc(l.phone)} · ${esc(byId('courses',l.courseId)?.name||'')} · ${t('src_'+l.source)} · ${fd(l.date)}</span>${l.note?`<span class="meta">${esc(l.note)}</span>`:''}<select data-lead="${l.id}" aria-label="${t('status')}">${opts(LSTAT,l.status,x=>t('l_'+x))}</select>${s!=='enrolled'&&s!=='lost'?`<button class="btn sm" style="margin-top:8px;width:100%" data-act="leadToStudent" data-id="${l.id}">${t('toStudent')} →</button>`:''}</div>`).join('')}</div>`}).join('')}</div>`;
 
 VIEWS.students=()=>{
   const q=(P.q||'').toLowerCase(),f=P.f||'all';
@@ -858,7 +859,7 @@ async function syncLeads(manual){
       if(kind==='order'){DB.orders.push({id:5e15+x.id,remoteId:x.id,no:dd.no||'',name:x.name,phone:x.phone,items:dd.items||[],sum:+dd.sum||0,delivery:dd.delivery||'',pay:dd.pay||'',status:'new',date:ds(new Date(x.created_at)),branchId:DB.branches[0]?.id});no++;DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
       if(kind==='job'){DB.apps.push({id:5e15+x.id,remoteId:x.id,jobId:dd.jobId||null,jobTitle:dd.job||'',name:x.name,phone:x.phone,email:dd.email||'',about:dd.about||'',link:dd.link||'',file:dd.file||'',fileUrl:x.file_url||'',status:'new',date:ds(new Date(x.created_at))});na++;DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
       const c=DB.courses.find(c=>c.name===x.course);
-      DB.leads.push({id:5e15+x.id,remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,branchId:DB.branches[0]?.id,source:x.data&&x.data.source==='telegram'?'tg':x.data&&x.data.source==='app'?'app':'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · ')});n++;
+      DB.leads.push({id:5e15+x.id,remoteId:x.id,name:x.name,phone:x.phone,courseId:c?c.id:null,branchId:DB.branches[0]?.id,source:x.data&&x.data.source==='telegram'?'tg':x.data&&x.data.source==='app'?'app':'site',status:'new',date:ds(new Date(x.created_at)),note:[x.format,x.who==='Ребёнок'?(lang==='tj'?'барои фарзанд':'для ребёнка'):'',x.note].filter(Boolean).join(' · '),event:dd.event||null,ticket:dd.ticket||null});n++;
       DB.leadSync=Math.max(DB.leadSync||0,x.id)}
     lastSync=new Date();if(n||no||na){saveDB();toast([n?(lang==='tj'?'Аризаҳои нав аз сайт: ':'Новые заявки с сайта: ')+n:'',no?t('newOrders')+no:'',na?t('newApps')+na:''].filter(Boolean).join(' · '))}else if(manual)toast(t('syncNone'));
     if(n||no||na||manual)render();return n+no+na;
@@ -1674,7 +1675,7 @@ const ICON_LIST=['tee','hood','cap','cup','bottle','pen','stick','books'];
 VIEWS.content=()=>{
   const tab=P.ct||'courses';
   const pub=`<div class="pubbar"><div><b>${DB.published?t('published')+': '+new Date(DB.published).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):t('pubNever')}</b>${ONLINE?'':`<span class="hint">${t('pubOff')}</span>`}</div><button class="btn pri" data-act="publish">⇪ ${t('publish')}</button></div>`;
-  const tabs=`<div class="chips" style="margin-bottom:12px">${[['courses',t('s_courses')],['shop',t('s_shop')],['news',t('news')],['jobs',t('jobs')],['apps',t('apps')+' · '+DB.apps.length],['library',L2('Библиотека','Китобхона')+' · '+DB.library.length],['moments',L2('Работы студентов','Корҳои донишҷӯён')+' · '+DB.moments.length],['reviews',L2('Отзывы','Фикрҳо')],['coupons',L2('Купоны','Купонҳо')]].map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-ct="${k}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="chips" style="margin-bottom:12px">${[['courses',t('s_courses')],['shop',t('s_shop')],['news',t('news')],['jobs',t('jobs')],['apps',t('apps')+' · '+DB.apps.length],['library',L2('Библиотека','Китобхона')+' · '+DB.library.length],['moments',L2('Работы студентов','Корҳои донишҷӯён')+' · '+DB.moments.length],['reviews',L2('Отзывы','Фикрҳо')],['coupons',L2('Купоны','Купонҳо')],['appset','⚙ '+L2('Приложение и бот','Барнома ва бот')]].map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-ct="${k}">${l}</button>`).join('')}</div>`;
   let body='';
   if(tab==='courses')body=`<div class="gcards">${DB.courses.map(c=>{const s=c.site||{};return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2 style="border-left:4px solid ${esc(c.col)};padding-left:10px">${esc(c.name)}</h2><span class="bd ${s.show?'ok':''}">${s.show?t('onSite'):t('hidden')}</span></div><p class="sub" style="margin:8px 0">${esc(s.desc?.ru||'—')}</p><p class="hint">${c.months} ${t('months').toLowerCase()} · ${(s.days||[]).map(d=>WD[lang][d]).join(', ')} · ${s.len||75} мин · ${(s.prog?.ru||[]).length} ${t('lesson').toLowerCase()}</p><div class="fa"><button class="btn pri" data-act="siteCourse" data-id="${c.id}">✎ ${t('siteEdit')}</button><button class="btn" data-act="newCourse" data-id="${c.id}">${t('price')}</button></div></div>`}).join('')}</div>`;
   if(tab==='shop')body=`<div class="top" style="margin:0 0 10px"><p>${t('s_shop')}</p><button class="btn pri" data-act="product">+ ${t('product')}</button></div><div class="pgrid">${DB.shop.map(p=>`<div class="pc"><div class="pimg">${p.img?`<img src="${esc(imgSrc(p.img))}" alt="">`:`<span class="ic">${esc(p.icon||'—')}</span>`}</div><div class="pb"><span class="bd ${p.status==='sale'?'ok':'warn'}">${t('st_'+p.status)}</span> <span class="bd">${t('k_'+p.kind)}</span><b>${esc(p.name.ru)}</b><span class="hint">${esc(p.sub?.ru||'')}</span><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px"><b class="num">${p.status==='sale'?money(p.price):'—'}</b>${editBtns(`data-act="product" data-id="${p.id}"`,`data-delshop="${p.id}"`)}</div></div></div>`).join('')}</div>`;
@@ -1684,6 +1685,7 @@ VIEWS.content=()=>{
   if(tab==='moments')body=momBody();
   if(tab==='reviews')body=rvBody();
   if(tab==='coupons')body=cpBody();
+  if(tab==='appset')body=appSetBody();
   return head('content',t('siteSub'))+pub+tabs+body;
 };
 ACT.publish=()=>publishSite();
@@ -1747,7 +1749,8 @@ document.addEventListener('click',e=>{
   if(d.rsec){P.rs[d.rsec]=P.rs[d.rsec]?0:1;render();return}
   if(d.jday){P.jd=d.jday;render();return}
   if(d.ft){P.ft=d.ft;render();return}
-  if(d.ct){P.ct=d.ct;render();return}
+  if(d.ct){P.ct=d.ct;if(d.ct==='reviews')P.rvList=undefined;if(d.ct==='coupons')P.cpList=undefined;if(d.ct==='appset')P.aset=undefined;render();return}
+  if(d.lf!==undefined){P.lf=d.lf;render();return}
   if(d.wo!==undefined){P.wo=d.wo==='0'?0:(P.wo||0)+(+d.wo);render();return}
   if(d.att){const cur=DB.att[d.att],same=(d.v==='p'&&(cur==='p'||cur==='l'))||(d.v==='a'&&(cur==='a'||cur==='e'));if(same)delete DB.att[d.att];else DB.att[d.att]=d.v;
     if(d.v==='a'&&!same){const [g,dd,sid]=d.att.split('|');DB.grades=DB.grades.filter(x=>!(x.groupId===+g&&x.date===dd&&x.studentId===+sid))}saveDB();render();return}
@@ -1867,6 +1870,48 @@ ACT.moment=btn=>{
   });
   $('#mmf').addEventListener('change',e=>pickUpload(e.target,'moments',$('#mmo'),u=>{img=u;$('#mmp').innerHTML=`<img src="${esc(u)}" alt="">`}));
 };
+
+/* ================= ПРИЛОЖЕНИЕ, САЙТ И БОТ: настройки из системы ================= */
+const leadEv=l=>l.event||(/🎓/.test(l.note||'')?'trial':/🎉/.test(l.note||'')?'opening':'');
+function appSetBody(){
+  if(!ONLINE||!TOK)return onlineOnly();
+  if(!['director','manager','admin'].includes(ME?.role))return `<div class="panel"><p class="sub">${L2('Настройки меняют руководитель и администратор.','Танзимотро роҳбар ва маъмур иваз мекунанд.')}</p></div>`;
+  if(P.aset===undefined){P.aset=null;rpc('sys_settings',{p_token:TOK}).then(r=>{P.aset=r||{};render()}).catch(e=>{P.aset={};toast('⚠ '+e.message)})}
+  const S=P.aset;if(!S)return `<p class="sub">…</p>`;
+  const tr=S.trial||{on:true,courses:[]},op=S.opening||{},ct=S.contacts||{},ft=S.features||{},gf=S.gifts||{step:500},st=S.stats||{};
+  const ck=(id,l,on)=>`<label class="chk"><input type="checkbox" id="${id}" ${on!==false?'checked':''}> ${l}</label>`;
+  const ta=(id,l,v,r=2)=>`<div><label for="${id}">${l}</label><textarea id="${id}" rows="${r}">${esc(v||'')}</textarea></div>`;
+  const card=(title,sub,body,key)=>`<div class="panel" style="margin-bottom:14px"><h2>${title}</h2><p class="sub" style="margin:4px 0 12px">${sub}</p>${body}<div class="fa"><button class="btn pri" data-act="asetSave" data-id="${key}">${t('save')}</button></div></div>`;
+  return `<div class="cards" style="margin-bottom:14px">${kpi(L2('Записи на пробный урок','Сабтҳо ба дарси озмоишӣ'),st.trial||0,L2('за 7 дней: ','дар 7 рӯз: ')+(st.trialNew||0))}${kpi(L2('Регистрации на открытие','Сабтҳо ба кушодашавӣ'),st.opening||0,L2('билеты на розыгрыш','чиптаҳои қуръакашӣ'))}</div>
+  <p class="sub" style="margin-bottom:14px">${L2('Здесь настраиваются приложение Zihn AI, сайт и Telegram-бот. Изменения видны сразу, публиковать не нужно. Записи на пробный урок и день открытия приходят в «Заявки» с отметкой 🎓 / 🎉.','Дар ин ҷо барнома, сайт ва Telegram-бот танзим мешаванд. Тағйирот фавран дида мешавад. Сабтҳо ба «Аризаҳо» бо аломати 🎓 / 🎉 меоянд.')}</p>`+
+  card('🎓 '+L2('Пробный урок','Дарси озмоишӣ'),L2('Запись в приложении, на сайте и в боте. Если выключить — кнопки записи пропадут везде.','Сабт дар барнома, сайт ва бот. Агар хомӯш кунед — тугмаҳо дар ҳама ҷо пинҳон мешаванд.'),
+    ck('as_tr_on',L2('Запись на пробный урок открыта','Сабт ба дарси озмоишӣ кушода аст'),tr.on)+
+    `<label>${L2('Для каких курсов (ничего не выбрано — для всех)','Барои кадом курсҳо (ҳеҷ — барои ҳама)')}</label><div class="chips" id="as_tr_c">${DB.courses.map(c=>`<button type="button" class="chip ${(tr.courses||[]).includes(c.id)?'on':''}" data-gd="${c.id}">${esc(c.name)}</button>`).join('')}</div>`+
+    `<div class="f2">${ta('as_tr_ru',L2('Особые условия (рус.), например: «по субботам»','Шартҳо (рус.)'),tr.text?.ru)}${ta('as_tr_tj',L2('Особые условия (тоҷ.)','Шартҳо (тоҷ.)'),tr.text?.tj)}</div>`,'trial')+
+  card('🎉 '+L2('День открытия','Рӯзи кушодашавӣ'),L2('Дата, место и призы видны в приложении и в боте. Каждый зарегистрированный получает билет на розыгрыш.','Сана, ҷой ва ҷоизаҳо дар барнома ва бот дида мешаванд.'),
+    ck('as_op_on',L2('Регистрация открыта','Сабт кушода аст'),op.open)+
+    `<div class="f2">${inp('as_op_d',t('date'),'date',op.date||'',false)}${inp('as_op_t',L2('Время','Вақт'),'time',op.time||'',false)}${inp('as_op_pr',L2('Место (рус.)','Ҷой (рус.)'),'text',op.place?.ru||'',false)}${inp('as_op_pt',L2('Место (тоҷ.)','Ҷой (тоҷ.)'),'text',op.place?.tj||'',false)}</div>`+
+    ta('as_op_z',L2('Призы — по одному в строке, «рус. | тоҷ.»','Ҷоизаҳо — ҳар сатр як, «рус. | тоҷ.»'),(op.prizes||[]).map(p=>p.ru+(p.tj&&p.tj!==p.ru?' | '+p.tj:'')).join('\n'),4),'opening')+
+  card('📞 '+L2('Контакты','Тамос'),L2('Показываются в приложении (раздел «Контакты»), в боте и для кнопок связи.','Дар барнома («Тамос») ва бот нишон дода мешаванд.'),
+    `<div class="f2">${inp('as_c_ph',t('phone'),'text',ct.phone||'',false)}${inp('as_c_wa','WhatsApp ('+L2('номер','рақам')+')','text',ct.wa||'',false)}${inp('as_c_tg','Telegram-бот (@...)','text',ct.tg||'',false)}${inp('as_c_ig','Instagram (@...)','text',ct.ig||'',false)}${inp('as_c_si',L2('Сайт','Сайт'),'url',ct.site||'',false)}<div></div>${inp('as_c_ar',L2('Адрес (рус.)','Суроға (рус.)'),'text',ct.address?.ru||'',false)}${inp('as_c_at',L2('Адрес (тоҷ.)','Суроға (тоҷ.)'),'text',ct.address?.tj||'',false)}</div>`,'contacts')+
+  card('📱 '+L2('Разделы приложения','Бахшҳои барнома'),L2('Выключенный раздел пропадёт из меню приложения.','Бахши хомӯш аз менюи барнома пинҳон мешавад.'),
+    ck('as_f_shop',L2('Магазин','Мағоза'),ft.shop)+ck('as_f_library',L2('Библиотека','Китобхона'),ft.library)+ck('as_f_games',L2('Игры','Бозиҳо'),ft.games)+ck('as_f_feed',L2('Моменты (работы, отзывы, новости)','Лаҳзаҳо'),ft.feed)+ck('as_f_gifts',L2('Подарки и купоны','Тӯҳфаҳо ва купонҳо'),ft.gifts),'features')+
+  card('🎁 '+L2('Подарки','Тӯҳфаҳо'),L2('Сколько XP нужно студенту на одну подарочную коробку с купоном (5–20% на курс). Если уменьшить — у студентов сразу появятся новые коробки.','Барои як қуттии тӯҳфа чанд XP лозим аст.'),
+    `<div class="f2">${inp('as_g_s',L2('XP на одну коробку (100–5000)','XP барои як қуттӣ'),'number',gf.step||500,false,'min="100" max="5000" step="50"')}</div>`,'gifts');
+}
+ACT.asetSave=async btn=>{
+  const k=btn.dataset.id,chk=id=>!!$('#'+id)?.checked;let v;
+  if(k==='trial')v={on:chk('as_tr_on'),courses:[...document.querySelectorAll('#as_tr_c .chip.on')].map(b=>+b.dataset.gd),text:(fv('as_tr_ru')||fv('as_tr_tj'))?{ru:fv('as_tr_ru'),tj:fv('as_tr_tj')}:null};
+  if(k==='opening')v={open:chk('as_op_on'),date:fv('as_op_d')||null,time:fv('as_op_t')||null,place:fv('as_op_pr')?{ru:fv('as_op_pr'),tj:fv('as_op_pt')}:null,
+    prizes:$('#as_op_z').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const [ru,tj]=x.split('|').map(y=>y.trim());return {ru,tj:tj||ru}})};
+  if(k==='contacts')v={phone:fv('as_c_ph'),wa:fv('as_c_wa'),tg:fv('as_c_tg'),ig:fv('as_c_ig'),site:fv('as_c_si'),address:fv('as_c_ar')?{ru:fv('as_c_ar'),tj:fv('as_c_at')}:null};
+  if(k==='features')v={shop:chk('as_f_shop'),library:chk('as_f_library'),games:chk('as_f_games'),feed:chk('as_f_feed'),gifts:chk('as_f_gifts')};
+  if(k==='gifts')v={step:+fv('as_g_s')||500};
+  btn.disabled=true;
+  try{const r=await rpc('sys_settings_set',{p_token:TOK,p_key:k,p_value:v});P.aset[k]=r;toast('✓ '+t('saved'));render()}
+  catch(e){toast('⚠ '+e.message);btn.disabled=false}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('#as_tr_c [data-gd]');if(b)b.classList.toggle('on')});
 
 boot();
 }
