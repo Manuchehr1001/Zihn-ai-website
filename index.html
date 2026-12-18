@@ -117,6 +117,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
     <a href="#stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="nStats">Цифры</span></a>
     <a href="#courses"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 3 9 3 12 0v-5"/></svg><span data-t="nCourses">Курсы</span></a>
     <a href="#online"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5l4.5 2.5-4.5 2.5z"/></svg><span data-t="nOnline">Онлайн-курсы</span></a>
+    <a href="#app"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg><span data-t="nApp">Приложение</span></a>
     <a href="#quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><span data-t="nQuiz">Тест</span></a>
     <a href="#lab"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18 9.5l-4.2 1.7L12 16l-1.8-4.8L6 9.5l4.2-1.7zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span data-t="nLab">Промпт-лаб</span></a>
     <a href="#shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span data-t="nShop">Магазин</span></a>
@@ -350,6 +351,91 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 @media(prefers-reduced-motion:reduce){.onphone,.onbar i,.onsoon i{animation:none}}
 </style>
 
+<style>
+.appd [hidden]{display:none!important}
+.appd{background:radial-gradient(90% 70% at 85% 30%,#0f4a33 0%,var(--bg) 62%);overflow:hidden}
+.appg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.appd h2{margin:16px 0 12px}
+.appd .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.appd .chips span{padding:7px 13px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+.dtabs{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.dtabs button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;border:0;background:transparent;color:var(--mute);font:600 15px Onest,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.dtabs button svg{flex:none}
+.dtabs button.on{background:var(--lime);color:#06210f}
+.dpan{display:none;padding:clamp(18px,2.4vw,26px);border-radius:24px;background:var(--bg2);border:1px solid var(--line)}
+.dpan.on{display:block;animation:dpin .35s ease}
+@keyframes dpin{from{opacity:0;transform:translateY(6px)}}
+.dpan .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.dpan .meta2{font:500 13px 'JetBrains Mono',ui-monospace,monospace;color:var(--mute);margin:-8px 0 16px}
+.dpan ol{list-style:none;padding:0;margin:0;counter-reset:d;display:grid;gap:10px}
+.dpan li{counter-increment:d;display:flex;gap:12px;align-items:flex-start;color:var(--mute);font-size:15px;line-height:1.45}
+.dpan li::before{content:counter(d);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg3);color:var(--lime);font:700 12px 'JetBrains Mono',monospace;margin-top:-1px}
+.dpan .note{margin-top:14px;font-size:13px;color:var(--mute);opacity:.85}
+.phones{position:relative;height:clamp(440px,46vw,600px)}
+.phone{position:absolute;width:clamp(200px,21vw,280px);aspect-ratio:390/844;border-radius:clamp(28px,3vw,40px);padding:9px;background:linear-gradient(145deg,#2a6e50,#0a2c1e 40%,#041a10);box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px #1c4a37}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:clamp(20px,2.3vw,31px);display:block}
+.phone.a{left:6%;top:6%;transform:rotate(-7deg);z-index:1;opacity:.92}
+.phone.b{right:6%;top:0;transform:rotate(5deg);z-index:2}
+.appd .glow{position:absolute;inset:20% 15%;background:radial-gradient(closest-side,rgba(200,245,59,.22),transparent);filter:blur(20px)}
+@media(max-width:900px){.appg{grid-template-columns:minmax(0,1fr)}.phones{height:clamp(380px,110vw,520px);max-width:460px;width:100%;margin:0 auto;order:-1}.phone{width:clamp(170px,46vw,230px)}}
+@media(max-width:520px){.dtabs{display:flex}.dtabs button{flex:1;justify-content:center;padding:0 8px;font-size:13px;gap:6px;white-space:nowrap}.dpan .acts .btn{flex:1 1 100%;justify-content:center}}
+</style>
+<section class="band appd" id="app">
+  <div class="wrap appg">
+    <div class="reveal">
+      <span class="tag" data-t="apTag">бесплатно</span>
+      <h2 data-t="apH">Приложение Zihn AI</h2>
+      <p class="lead" data-t="apP">Расписание, баллы, домашние задания, рейтинг и игры: всё о вашей учёбе в одном приложении. Для студентов, родителей и учителей.</p>
+      <div class="chips"><span data-t="apC1">📅 Расписание и баллы</span><span data-t="apC2">📝 Домашние задания</span><span data-t="apC3">🏆 Рейтинг и призы</span><span data-t="apC4">🎮 ИИ-игры</span><span data-t="apC5">🎉 День открытия</span></div>
+      <div class="dtabs" role="tablist">
+        <button role="tab" data-dev="and"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 10h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM5 10a7 7 0 0 1 14 0M8 4l1.5 2.5M16 4l-1.5 2.5"/><circle cx="9.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="14.5" cy="7.5" r=".5" fill="currentColor"/></svg><span>Android</span></button>
+        <button role="tab" data-dev="ios"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg><span>iPhone · iPad</span></button>
+        <button role="tab" data-dev="pc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-t="apPc">Компьютер</span></button>
+      </div>
+      <div class="dpan" data-pan="and">
+        <div class="acts">
+          <a class="btn pri" id="apkBtn" href="https://github.com/Manuchehr1001/zihn-app/releases/latest/download/zihn-ai.apk" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="apDl">Скачать для Android</span></a>
+          <a class="btn" id="andPwa" href="app/?install=1"><span data-t="apInst">Установить без скачивания</span></a>
+        </div>
+        <p class="meta2" id="apkMeta" hidden></p>
+        <ol id="apkSteps" hidden><li data-t="apA1">Нажмите «Скачать для Android». Файл zihn-ai.apk сохранится в «Загрузках».</li><li data-t="apA2">Откройте файл. Если телефон спросит, разрешите установку из этого источника.</li><li data-t="apA3">Нажмите «Установить», и значок Zihn AI появится на экране.</li></ol>
+        <ol id="pwaStepsA"><li data-t="apW1">Нажмите «Установить без скачивания»: приложение откроется в Chrome.</li><li data-t="apW2">Нажмите «Установить» в окошке сверху (или в меню Chrome ⋮ → «Добавить на главный экран»).</li><li data-t="apW3">Значок Zihn AI появится на экране, приложение работает как обычное.</li></ol>
+      </div>
+      <div class="dpan" data-pan="ios">
+        <div class="acts"><a class="btn pri" href="app/?install=1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12H4v9h16v-9h-1"/></svg><span data-t="apIos">Установить на iPhone</span></a></div>
+        <ol><li data-t="apI1">Откройте эту страницу в Safari и нажмите «Установить на iPhone».</li><li data-t="apI2">Внизу нажмите «Поделиться» (квадрат со стрелкой вверх).</li><li data-t="apI3">Выберите «На экран «Домой»» и нажмите «Добавить».</li></ol>
+        <p class="note" data-t="apINote">Приложение откроется на весь экран со своим значком, как из App Store.</p>
+      </div>
+      <div class="dpan" data-pan="pc">
+        <div class="acts"><a class="btn pri" href="app/?install=1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="apPcBtn">Установить на компьютер</span></a><a class="btn" href="app/" target="_blank" rel="noopener"><span data-t="apOpen">Открыть в браузере</span></a></div>
+        <ol><li data-t="apP1">Откройте приложение в Chrome или Edge.</li><li data-t="apP2">Нажмите «Установить» в окошке сверху или значок установки справа в адресной строке.</li><li data-t="apP3">Zihn AI появится в меню «Пуск» и на рабочем столе.</li></ol>
+      </div>
+    </div>
+    <div class="phones reveal" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="phone a"><img src="assets/app-shot-2.webp" alt="" loading="lazy" width="300" height="649"></div>
+      <div class="phone b"><img src="assets/app-shot-1.webp" alt="" loading="lazy" width="300" height="649"></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const dev=ios?'ios':/Android/i.test(ua)?'and':'pc';
+  const tabs=document.querySelectorAll('.dtabs button'), pans=document.querySelectorAll('.dpan');
+  const pick=d=>{tabs.forEach(b=>{const on=b.dataset.dev===d;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});pans.forEach(p=>p.classList.toggle('on',p.dataset.pan===d))};
+  tabs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.dev)));
+  pick(dev);
+  // Android-файл: показываем кнопку, когда сборка опубликована в Releases
+  const show=(meta)=>{['apkBtn','apkSteps'].forEach(id=>document.getElementById(id).hidden=false);document.getElementById('pwaStepsA').hidden=true;
+    const a=document.getElementById('andPwa');a.classList.remove('pri');
+    if(meta){const m=document.getElementById('apkMeta');m.textContent=meta;m.hidden=false}};
+  fetch('https://api.github.com/repos/Manuchehr1001/zihn-app/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+    .then(r=>{if(r.status===404)return null;if(!r.ok)throw 0;return r.json()})
+    .then(j=>{const a=j&&(j.assets||[]).find(x=>x.name==='zihn-ai.apk');if(a)show(`v${String(j.tag_name).replace(/^android-v/,'')} · ${(a.size/1048576).toFixed(0)} MB · APK`)})
+    .catch(()=>{});
+})();
+</script>
 <style>
 .quiz{background:var(--bg)}
 .qbox{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
@@ -858,6 +944,8 @@ let cf={cat:'all',fmt:'off'},shopTab='book',qi=0,qs={},labSel=[0,0,0];
 const sel={};
 const $=s=>document.querySelector(s);
 const t=k=>T[lang][k]??T.ru[k]??k;
+Object.assign(T.ru,{nApp:'Приложение',apTag:'бесплатно',apH:'Приложение Zihn AI',apP:'Расписание, баллы, домашние задания, рейтинг и игры: всё о вашей учёбе в одном приложении. Для студентов, родителей и учителей.',apC1:'📅 Расписание и баллы',apC2:'📝 Домашние задания',apC3:'🏆 Рейтинг и призы',apC4:'🎮 ИИ-игры',apC5:'🎉 День открытия',apPc:'Компьютер',apDl:'Скачать для Android',apInst:'Установить без скачивания',apA1:'Нажмите «Скачать для Android». Файл zihn-ai.apk сохранится в «Загрузках».',apA2:'Откройте файл. Если телефон спросит, разрешите установку из этого источника.',apA3:'Нажмите «Установить», и значок Zihn AI появится на экране.',apW1:'Нажмите «Установить без скачивания»: приложение откроется в Chrome.',apW2:'Нажмите «Установить» в окошке сверху (или в меню Chrome ⋮ → «Добавить на главный экран»).',apW3:'Значок Zihn AI появится на экране, приложение работает как обычное.',apIos:'Установить на iPhone',apI1:'Откройте эту страницу в Safari и нажмите «Установить на iPhone».',apI2:'Внизу нажмите «Поделиться» (квадрат со стрелкой вверх).',apI3:'Выберите «На экран «Домой»» и нажмите «Добавить».',apINote:'Приложение откроется на весь экран со своим значком, как из App Store.',apPcBtn:'Установить на компьютер',apOpen:'Открыть в браузере',apP1:'Откройте приложение в Chrome или Edge.',apP2:'Нажмите «Установить» в окошке сверху или значок установки справа в адресной строке.',apP3:'Zihn AI появится в меню «Пуск» и на рабочем столе.'});
+Object.assign(T.tj,{nApp:'Барнома',apTag:'ройгон',apH:'Барномаи Zihn AI',apP:'Ҷадвал, баҳо, вазифаи хонагӣ, рейтинг ва бозиҳо: ҳама чиз дар бораи таҳсили шумо дар як барнома. Барои донишҷӯён, волидон ва омӯзгорон.',apC1:'📅 Ҷадвал ва баҳо',apC2:'📝 Вазифаи хонагӣ',apC3:'🏆 Рейтинг ва ҷоизаҳо',apC4:'🎮 Бозиҳои ЗС',apC5:'🎉 Рӯзи кушодашавӣ',apPc:'Компютер',apDl:'Боргирӣ барои Android',apInst:'Насб бе боргирӣ',apA1:'«Боргирӣ барои Android»-ро пахш кунед. Файли zihn-ai.apk дар «Боргириҳо» нигоҳ дошта мешавад.',apA2:'Файлро кушоед. Агар телефон пурсад, насб аз ин манбаъро иҷозат диҳед.',apA3:'«Насб кардан»-ро пахш кунед ва нишонаи Zihn AI дар экран пайдо мешавад.',apW1:'«Насб бе боргирӣ»-ро пахш кунед: барнома дар Chrome кушода мешавад.',apW2:'Дар равзанаи боло «Насб кардан»-ро пахш кунед (ё дар менюи Chrome ⋮ → «Ба экрани асосӣ илова кардан»).',apW3:'Нишонаи Zihn AI дар экран пайдо мешавад ва барнома мисли барномаи оддӣ кор мекунад.',apIos:'Насб дар iPhone',apI1:'Ин саҳифаро дар Safari кушоед ва «Насб дар iPhone»-ро пахш кунед.',apI2:'Дар поён «Мубодила»-ро пахш кунед (чоркунҷа бо тирча ба боло).',apI3:'«Ба экрани хонагӣ»-ро интихоб кунед ва «Илова кардан»-ро пахш кунед.',apINote:'Барнома бо нишонаи худ дар тамоми экран кушода мешавад, мисли барнома аз App Store.',apPcBtn:'Насб дар компютер',apOpen:'Дар браузер кушодан',apP1:'Барномаро дар Chrome ё Edge кушоед.',apP2:'Дар равзанаи боло «Насб кардан» ё нишонаи насбро дар тарафи рости сатри суроға пахш кунед.',apP3:'Zihn AI дар менюи «Оғоз» ва мизи корӣ пайдо мешавад.'});
 Object.assign(T.ru,{tgP:'Запись, ответы на вопросы, расписание и баллы',tgOpen:'Продолжить в Telegram'});
 Object.assign(T.tj,{tgP:'Сабти ном, ҷавоб ба саволҳо, ҷадвал ва баҳо',tgOpen:'Дар Telegram идома диҳед'});
 const L=o=>o[lang]??o.ru;
