@@ -1875,7 +1875,7 @@ ACT.moment=btn=>{
 const leadEv=l=>l.event||(/🎓/.test(l.note||'')?'trial':/🎉/.test(l.note||'')?'opening':'');
 function appSetBody(){
   if(!ONLINE||!TOK)return onlineOnly();
-  if(!['director','manager','admin'].includes(ME?.role))return `<div class="panel"><p class="sub">${L2('Настройки меняют руководитель и администратор.','Танзимотро роҳбар ва маъмур иваз мекунанд.')}</p></div>`;
+  if(!['director','manager'].includes(ME?.role))return `<div class="panel"><p class="sub">${L2('Настройки меняет руководство центра.','Танзимотро роҳбарияти марказ иваз мекунад.')}</p></div>`;
   if(P.aset===undefined){P.aset=null;rpc('sys_settings',{p_token:TOK}).then(r=>{P.aset=r||{};render()}).catch(e=>{P.aset={};toast('⚠ '+e.message)})}
   const S=P.aset;if(!S)return `<p class="sub">…</p>`;
   const tr=S.trial||{on:true,courses:[]},op=S.opening||{},ct=S.contacts||{},ft=S.features||{},gf=S.gifts||{step:500},st=S.stats||{};
