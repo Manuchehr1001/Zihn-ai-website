@@ -76,6 +76,21 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .soc{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;color:var(--c);background:var(--bg2);transition:transform .2s,border-color .2s}
 .soc:hover{transform:translateY(-2px);border-color:var(--c)}
 .copy svg{vertical-align:-2px;opacity:.85}.cps{display:flex;flex-wrap:wrap;gap:6px 18px}.cps a{color:inherit;text-decoration:none;white-space:nowrap}.cps a:hover{color:var(--ink)}
+
+.zsl{position:absolute;inset:0;overflow:hidden;background:#06170f}
+.zsl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s ease,transform 3.8s ease-out}
+.zsl img.on{opacity:1;transform:scale(1)}
+.zsl:after{content:'';position:absolute;inset:auto 0 0 0;height:42px;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+.zar{position:absolute;top:50%;z-index:2;width:34px;height:34px;margin-top:-17px;border-radius:50%;display:grid;place-items:center;background:rgba(6,23,15,.6);color:#fff;font-size:22px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s,background .2s;backdrop-filter:blur(4px);user-select:none}
+.zp{left:8px}.zn{right:8px}
+.zsl:hover .zar,.zar:focus-visible{opacity:1}.zar:hover{background:var(--lime);color:#06210f}
+@media(hover:none){.zar{opacity:.85}}
+.zd{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:flex;justify-content:center;gap:6px}
+.zd i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .3s,background .3s}
+.zd i.on{width:22px;background:var(--lime)}
+.zbig{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;margin:18px 0}
+.zbig .zar{width:42px;height:42px;margin-top:-21px;font-size:26px;opacity:.9}
+@media (prefers-reduced-motion:reduce){.zsl img{transition:opacity .2s;transform:none!important}}
 </style>
 </head>
 <body>
@@ -645,7 +660,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .news{background:var(--bg)}
 .ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .nitem{display:flex;flex-direction:column;border-radius:22px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0}
-.nitem .np{height:150px;position:relative;overflow:hidden}
+.nitem .np{aspect-ratio:16/10;height:auto;position:relative;overflow:hidden}
 .nitem .np svg{position:absolute;inset:0;width:100%;height:100%}
 .nitem .nb{padding:18px;display:flex;flex-direction:column;gap:8px}
 .nitem time{font-size:13px;color:var(--mute)}
@@ -1005,7 +1020,7 @@ let NEWS=[
  {d:'2026-12-01',h:{ru:'Zihn AI открывается в Истаравшане',tj:'Zihn AI дар Истаравшан кушода мешавад'},p:{ru:'Первый в городе центр искусственного интеллекта и IT. Следите за датой открытия в Instagram.',tj:'Аввалин маркази зеҳни сунъӣ ва IT дар шаҳр. Санаи кушодашавиро дар Instagram пайгирӣ кунед.'},s:1},
  {d:'2026-12-03',h:{ru:'Новый курс «Программирование с 0»',tj:'Курси нав «Барномасозӣ аз 0»'},p:{ru:'JavaScript с нуля через практику и игры, подходит и школьникам. Продолжение: Front-end Level 1.',tj:'JavaScript аз сифр тавассути амалия ва бозиҳо, барои мактаббачагон ҳам. Идома: Front-end Level 1.'},s:2},
  {d:'2026-12-04',h:{ru:'Запускаем Zihn Club',tj:'Zihn Club оғоз мешавад'},p:{ru:'Клуб для лучших и самых активных студентов: скидки на курсы, бесплатные вебинары и членская карта.',tj:'Клуб барои беҳтарин ва фаъолтарин донишҷӯён: тахфиф, вебинарҳои ройгон ва корти аъзогӣ.'},s:3},
- {d:'2026-12-20',h:{ru:'Первые выпускники Zihn AI!',tj:'Аввалин хатмкунандагони Zihn AI!'},p:{ru:'Наши первые студенты окончили курс и получили сертификаты. Поздравляем! Скоро — их видео-отзыв и слова о курсе.',tj:'Аввалин донишҷӯёни мо курсро хатм карда, шаҳодатнома гирифтанд. Табрик! Ба зудӣ — видео-фикр ва суханони онҳо дар бораи курс.'},s:7,img:'assets/grads/grad-2-wide.jpg'}
+ {d:'2026-12-20',h:{ru:'Первые выпускники Zihn AI!',tj:'Аввалин хатмкунандагони Zihn AI!'},p:{ru:'Наши первые студенты окончили курс и получили сертификаты. Поздравляем! Скоро — их видео-отзыв и слова о курсе.',tj:'Аввалин донишҷӯёни мо курсро хатм карда, шаҳодатнома гирифтанд. Табрик! Ба зудӣ — видео-фикр ва суханони онҳо дар бораи курс.'},s:7,img:'assets/grads/slide-3.jpg',imgs:['assets/grads/slide-3.jpg','assets/grads/grad-2-wide.jpg','assets/grads/grad-1-wide.jpg']}
 ];
 let JOBS=[
  {h:{ru:'Преподаватель программирования',tj:'Омӯзгори барномасозӣ'},p:{ru:'Python или JavaScript, умение объяснять просто. Можно без опыта преподавания, если сильный практик.',tj:'Python ё JavaScript, қобилияти содда фаҳмондан. Бе таҷрибаи омӯзгорӣ ҳам мумкин, агар амалкунандаи хуб бошед.'},t:[{ru:'Оффлайн',tj:'Офлайн'},{ru:'Истаравшан',tj:'Истаравшан'},{ru:'Частичная занятость',tj:'Шуғли қисман'}]},
@@ -1233,8 +1248,16 @@ function checkout(){
     cart=[];save();renderCart();
   });
 }
+/* слайд-шоу: каждые 3 секунды следующий слайд, по кругу; стрелки, точки, свайп; пауза при наведении */
+function zsl(imgs,alt){return `<div class="zsl" data-i="0" data-t="${Date.now()}">${imgs.map((src,i)=>`<img src="${src}" alt="${i?'':String(alt||'').replace(/"/g,'&quot;')}" class="${i?'':'on'}" ${i?'loading="lazy"':''} decoding="async">`).join('')}<span class="zar zp" role="button" tabindex="0" data-zs="-1" aria-label="Назад">‹</span><span class="zar zn" role="button" tabindex="0" data-zs="1" aria-label="Вперёд">›</span><span class="zd">${imgs.map((_,i)=>`<i class="${i?'':'on'}" data-zi="${i}"></i>`).join('')}</span></div>`}
+function zGo(el,i){const im=el.querySelectorAll('img'),d=el.querySelectorAll('.zd i'),n=im.length;if(!n)return;i=((i%n)+n)%n;im.forEach((x,k)=>x.classList.toggle('on',k===i));d.forEach((x,k)=>x.classList.toggle('on',k===i));el.dataset.i=i;el.dataset.t=Date.now()}
+setInterval(()=>{if(document.hidden)return;const now=Date.now();document.querySelectorAll('.zsl').forEach(el=>{if(el.matches(':hover')||now-(+el.dataset.t||0)<3000)return;zGo(el,(+el.dataset.i||0)+1)})},250);
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zs],[data-zi]');if(!z)return;const el=z.closest('.zsl');if(!el)return;e.preventDefault();e.stopPropagation();zGo(el,z.dataset.zi!=null?+z.dataset.zi:(+el.dataset.i||0)+(+z.dataset.zs))},true);
+document.addEventListener('keydown',e=>{const z=e.target.closest&&e.target.closest('[data-zs]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();z.click()}},true);
+let zX=null;document.addEventListener('touchstart',e=>{const el=e.target.closest('.zsl');zX=el?{el,x:e.touches[0].clientX}:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!zX)return;const dx=e.changedTouches[0].clientX-zX.x;if(Math.abs(dx)>40)zGo(zX.el,(+zX.el.dataset.i||0)+(dx<0?1:-1));zX=null},{passive:true});
 function renderNews(){
-  $('#ngrid').innerHTML=NEWS.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||'')).slice(-3).reverse().map((n,i)=>`<button class="nitem" data-news="${NEWS.indexOf(n)}"><div class="np">${n.img?`<img src="${n.img}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb"><time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p></div></button>`).join('');
+  $('#ngrid').innerHTML=NEWS.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||'')).slice(-3).reverse().map((n,i)=>`<button class="nitem" data-news="${NEWS.indexOf(n)}"><div class="np">${n.imgs&&n.imgs.length>1?zsl(n.imgs,L(n.h)):n.img?`<img src="${n.img}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb"><time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p></div></button>`).join('');
 }
 function newsArt(seed){
   let s=seed*99991,r=()=>(s=s*16807%2147483647)/2147483647,pts=[];
@@ -1441,7 +1464,7 @@ document.addEventListener('click',e=>{
   else if(d.add){addToCart(d.add)}
   else if(d.cq){const [i,n]=d.cq.split(':').map(Number);cart[i].q+=n;if(cart[i].q<1)cart.splice(i,1);save();renderCart()}
   else if(d.gimg){openModal(`<img class="gbig" src="assets/grads/card-${d.gimg}${lang==='tj'?'-tj':''}.jpg" alt="Zihn AI"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn pri" href="#courses" onclick="closeModal&&closeModal()">${t('grBtn')}</a><a class="btn" href="assets/grads/card-${d.gimg}${lang==='tj'?'-tj':''}.jpg" download>⬇ JPG</a></div>`)}
-  else if(d.news!=null){const n=NEWS[+d.news];openModal(`<time style="color:var(--mute)">${fmtDate(n.d)}</time><h3 style="margin-top:8px">${L(n.h)}</h3>${n.img?`<img src="${n.img}" alt="" style="display:block;width:100%;border-radius:16px;margin:18px 0">`:`<div style="border-radius:16px;overflow:hidden;margin:18px 0;height:180px;position:relative">${newsArt(n.s)}</div>`}<p class="lead">${L(n.p)}</p>`)}
+  else if(d.news!=null){const n=NEWS[+d.news];openModal(`<time style="color:var(--mute)">${fmtDate(n.d)}</time><h3 style="margin-top:8px">${L(n.h)}</h3>${n.imgs&&n.imgs.length>1?`<div class="zbig">${zsl(n.imgs,L(n.h))}</div>`:n.img?`<img src="${n.img}" alt="" style="display:block;width:100%;border-radius:16px;margin:18px 0">`:`<div style="border-radius:16px;overflow:hidden;margin:18px 0;height:180px;position:relative">${newsArt(n.s)}</div>`}<p class="lead">${L(n.p)}</p>`)}
   else if(d.job!=null){openJob(+d.job)}
   else if(d.role){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
   else if(d.bq!=null){botAnswer(T[lang].bq[+d.bq])}
@@ -1497,7 +1520,7 @@ function applySiteContent(d){
   COURSES=d.courses.filter(c=>c.show).map(c=>({id:c.key||'c'+c.id,sysId:c.id,cat:c.cat,name:{ru:c.name,tj:c.nameTj||c.name},desc:two(c.desc),dur:durT(c.months||1),freq:frT((c.days||[]).length||1),len:lnT(c.len||75),who:two(c.who),final:two(c.final),prog:{ru:c.prog?.ru||[],tj:(c.prog?.tj||[]).length?c.prog.tj:(c.prog?.ru||[])},on:!!c.online,promo:!!c.promo}));
   if(Array.isArray(d.shop))PRODUCTS=d.shop.map(p=>{const base={id:'p'+p.id,kind:p.kind,soon:p.status!=='sale',name:two(p.name),sub:two(p.sub),img:p.img||'',icon:p.icon||'books',courseId:p.courseId};if(base.soon)return base;
     return {...base,vars:p.variants?[{id:'print',ru:'Печатная',tj:'Чопӣ',price:p.price},{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:p.price}]:[{id:'one',ru:'1 шт.',tj:'1 дона',price:p.price}]}});
-  if(Array.isArray(d.news))NEWS=d.news.map((n,i)=>({d:n.date,h:{ru:n.title,tj:n.titleTj||n.title},p:{ru:n.text,tj:n.textTj||n.text},s:i+1,img:n.img||''}));
+  if(Array.isArray(d.news))NEWS=d.news.map((n,i)=>({d:n.date,h:{ru:n.title,tj:n.titleTj||n.title},p:{ru:n.text,tj:n.textTj||n.text},s:i+1,img:n.img||'',imgs:Array.isArray(n.imgs)?n.imgs:null}));
   if(Array.isArray(d.jobs))JOBS=d.jobs.map(j=>({sysId:j.id,h:{ru:j.title,tj:j.titleTj||j.title},p:{ru:j.text,tj:j.textTj||j.text},t:String(j.tags||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>({ru:x,tj:x}))}));
   applyLang();
 }
