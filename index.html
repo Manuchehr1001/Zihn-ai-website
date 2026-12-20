@@ -115,6 +115,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
     <a href="#top"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span data-t="nHome">Главная</span></a>
     <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-t="nAbout">О нас</span></a>
     <a href="#stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="nStats">Цифры</span></a>
+    <a href="#grads"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><span data-t="nGrads">Выпускники</span></a>
     <a href="#courses"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 3 9 3 12 0v-5"/></svg><span data-t="nCourses">Курсы</span></a>
     <a href="#trial"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span data-t="nTrial">Пробный урок</span></a>
     <a href="#online"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5l4.5 2.5-4.5 2.5z"/></svg><span data-t="nOnline">Онлайн-курсы</span></a>
@@ -189,6 +190,43 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
     <div class="sgrid" id="sgrid"></div>
   </div>
 </section>
+
+<section class="band grads" id="grads">
+  <div class="wrap">
+    <div class="head"><div><span class="gtag" data-t="grTag">Первый выпуск · декабрь 2026</span><h2 data-t="grH">Наши первые выпускники</h2><p class="lead" style="margin-top:10px" data-t="grP">Они прошли курс до конца и получили сертификат. Каждый выпускник — наша гордость и доказательство, что ИИ и IT по силам каждому.</p></div></div>
+    <div class="ggrid">
+      <button type="button" class="gcard" data-gimg="2"><img src="assets/grads/grad-2.jpg" alt="Вручение сертификатов выпускникам Zihn AI" width="696" height="870" loading="lazy"><span class="gbadge">✓ <span data-t="grCert">Сертификат получен</span></span><span class="gcap"><b data-t="grC2">Вручение сертификатов в Zihn AI</b><small data-t="grMore">Нажмите, чтобы открыть</small></span></button>
+      <button type="button" class="gcard" data-gimg="1"><img src="assets/grads/grad-1.jpg" alt="Выпускник Zihn AI с сертификатом" width="608" height="760" loading="lazy"><span class="gbadge">✓ <span data-t="grCert">Сертификат получен</span></span><span class="gcap"><b data-t="grC1">Курс окончен — сертификат в руках</b><small data-t="grMore">Нажмите, чтобы открыть</small></span></button>
+      <div class="gsoon">
+        <div class="gplay"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+        <h3 data-t="grSoonH">Отзывы выпускников — скоро</h3>
+        <p data-t="grSoonP">Скоро здесь появятся видео-отзыв и слова наших выпускников о курсе — от первого урока до сертификата.</p>
+        <q data-t="grQ">Хотите так же? Запишитесь — следующий выпуск может быть вашим.</q>
+        <a class="btn pri" href="#courses" data-t="grBtn">Выбрать курс</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.grads{background:var(--bg)}
+.gtag{display:inline-block;margin-bottom:12px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lime) 55%,transparent);color:var(--lime);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.gcard{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--bg2);cursor:zoom-in;color:#fff;font:inherit;text-align:left;aspect-ratio:4/5;transition:transform .25s,border-color .25s}
+.gcard:hover{transform:translateY(-4px);border-color:var(--lime)}
+.gcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gcard:after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(3,16,9,.88))}
+.gbadge{position:absolute;top:14px;left:14px;z-index:2;background:var(--lime);color:#06210f;font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px}
+.gcap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;flex-direction:column;gap:4px}
+.gcap b{font-size:18px;line-height:1.25}.gcap small{color:#cfe8d8;font-size:12.5px}
+.gsoon{align-self:stretch;border-radius:26px;border:1px dashed color-mix(in srgb,var(--lime) 50%,var(--line));background:radial-gradient(120% 80% at 0% 0%,color-mix(in srgb,var(--lime) 12%,transparent),transparent 60%),var(--bg2);padding:26px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.gplay{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#06210f;box-shadow:0 0 0 10px color-mix(in srgb,var(--lime) 15%,transparent)}
+.gsoon h3{font-size:22px}.gsoon p{color:var(--mute);line-height:1.5}
+.gsoon q{font-style:italic;color:var(--ink);border-left:3px solid var(--lime);padding-left:12px;quotes:none}
+.gsoon .btn{align-self:flex-start;margin-top:4px}
+.gbig{display:block;width:100%;height:auto;border-radius:18px}
+@media(max-width:900px){.ggrid{grid-template-columns:1fr 1fr}.gsoon{grid-column:1/-1}}
+@media(max-width:560px){.ggrid{grid-template-columns:1fr}}
+</style>
 
 <style>
 .about{background:var(--bg)}
@@ -966,7 +1004,8 @@ const STATS=[ /* настоящие цифры; как только ученик
 let NEWS=[
  {d:'2026-12-01',h:{ru:'Zihn AI открывается в Истаравшане',tj:'Zihn AI дар Истаравшан кушода мешавад'},p:{ru:'Первый в городе центр искусственного интеллекта и IT. Следите за датой открытия в Instagram.',tj:'Аввалин маркази зеҳни сунъӣ ва IT дар шаҳр. Санаи кушодашавиро дар Instagram пайгирӣ кунед.'},s:1},
  {d:'2026-12-03',h:{ru:'Новый курс «Программирование с 0»',tj:'Курси нав «Барномасозӣ аз 0»'},p:{ru:'JavaScript с нуля через практику и игры, подходит и школьникам. Продолжение: Front-end Level 1.',tj:'JavaScript аз сифр тавассути амалия ва бозиҳо, барои мактаббачагон ҳам. Идома: Front-end Level 1.'},s:2},
- {d:'2026-12-04',h:{ru:'Запускаем Zihn Club',tj:'Zihn Club оғоз мешавад'},p:{ru:'Клуб для лучших и самых активных студентов: скидки на курсы, бесплатные вебинары и членская карта.',tj:'Клуб барои беҳтарин ва фаъолтарин донишҷӯён: тахфиф, вебинарҳои ройгон ва корти аъзогӣ.'},s:3}
+ {d:'2026-12-04',h:{ru:'Запускаем Zihn Club',tj:'Zihn Club оғоз мешавад'},p:{ru:'Клуб для лучших и самых активных студентов: скидки на курсы, бесплатные вебинары и членская карта.',tj:'Клуб барои беҳтарин ва фаъолтарин донишҷӯён: тахфиф, вебинарҳои ройгон ва корти аъзогӣ.'},s:3},
+ {d:'2026-12-20',h:{ru:'Первые выпускники Zihn AI!',tj:'Аввалин хатмкунандагони Zihn AI!'},p:{ru:'Наши первые студенты окончили курс и получили сертификаты. Поздравляем! Скоро — их видео-отзыв и слова о курсе.',tj:'Аввалин донишҷӯёни мо курсро хатм карда, шаҳодатнома гирифтанд. Табрик! Ба зудӣ — видео-фикр ва суханони онҳо дар бораи курс.'},s:7,img:'assets/grads/grad-2-wide.jpg'}
 ];
 let JOBS=[
  {h:{ru:'Преподаватель программирования',tj:'Омӯзгори барномасозӣ'},p:{ru:'Python или JavaScript, умение объяснять просто. Можно без опыта преподавания, если сильный практик.',tj:'Python ё JavaScript, қобилияти содда фаҳмондан. Бе таҷрибаи омӯзгорӣ ҳам мумкин, агар амалкунандаи хуб бошед.'},t:[{ru:'Оффлайн',tj:'Офлайн'},{ru:'Истаравшан',tj:'Истаравшан'},{ru:'Частичная занятость',tj:'Шуғли қисман'}]},
@@ -975,7 +1014,7 @@ let JOBS=[
 
 /* ===================== ТЕКСТЫ ===================== */
 const T={
-ru:{igMain:'главная · новости',igEdu:'обучение',igMerch:'книги и мерч',igClub:'клуб',tyP:'Ищите «Zihn AI» с нашим логотипом',tyF:'TikTok и YouTube: Zihn AI',shIg:'Новинки мерча и книг — первыми в нашем Instagram',nHome:'Главная',nStats:'Цифры',nLab:'Промпт-лаб',sH:'Zihn в цифрах',sP:'Цифры обновляются автоматически из системы центра.',sNote:'Цифры примерные. После открытия здесь будут настоящие данные из системы.',nAbout:'О нас',nCourses:'Оффлайн-курсы',nQuiz:'Тест',nShop:'Магазин',nNews:'Новости',nJobs:'Вакансии',nContact:'Контакты',login:'Войти',
+ru:{nGrads:'Выпускники',grTag:'Первый выпуск · декабрь 2026',grH:'Наши первые выпускники',grP:'Они прошли курс до конца и получили сертификат. Каждый выпускник — наша гордость и доказательство, что ИИ и IT по силам каждому.',grCert:'Сертификат получен',grC2:'Вручение сертификатов в Zihn AI',grC1:'Курс окончен — сертификат в руках',grMore:'Нажмите, чтобы открыть',grSoonH:'Отзывы выпускников — скоро',grSoonP:'Скоро здесь появятся видео-отзыв и слова наших выпускников о курсе — от первого урока до сертификата.',grQ:'Хотите так же? Запишитесь — следующий выпуск может быть вашим.',grBtn:'Выбрать курс',igMain:'главная · новости',igEdu:'обучение',igMerch:'книги и мерч',igClub:'клуб',tyP:'Ищите «Zihn AI» с нашим логотипом',tyF:'TikTok и YouTube: Zihn AI',shIg:'Новинки мерча и книг — первыми в нашем Instagram',nHome:'Главная',nStats:'Цифры',nLab:'Промпт-лаб',sH:'Zihn в цифрах',sP:'Цифры обновляются автоматически из системы центра.',sNote:'Цифры примерные. После открытия здесь будут настоящие данные из системы.',nAbout:'О нас',nCourses:'Оффлайн-курсы',nQuiz:'Тест',nShop:'Магазин',nNews:'Новости',nJobs:'Вакансии',nContact:'Контакты',login:'Войти',
 kick:'Первый ИИ-центр в Истаравшане',heroLead:'Курсы по искусственному интеллекту и программированию для всех: школьников, студентов и взрослых. Оффлайн в Истаравшане, скоро онлайн.',ctaCourse:'Выбрать курс',ctaQuiz:'Какой курс мне подходит?',
 st1:'курса уже набирают',st2:'направления: AI и IT',st3:'практики и свой итоговый проект',st4:'первый ИИ-центр в городе',
 aboutWord:'«Зеҳн» по-таджикски — ум, разум. Мы учим пользоваться искусственным интеллектом и технологиями так, чтобы это стало профессией и доходом.',
@@ -1004,7 +1043,7 @@ botOn:'онлайн · отвечу сразу',botHi:'Салом! Я Zihn бо�
 bq:['Какие курсы есть?','Сколько стоит?','Как записаться?','Где вы находитесь?','Онлайн-курсы','Книги и мерч'],
 ba:{courses:'У нас 4 курса: «Основы ИИ», «Вайб Кодинг», «Программирование с 0» и «Front-end Level 1». Хотите, подберу курс за 4 вопроса? Нажмите «Тест» в меню.',price:'Цены сообщаем лично: напишите в WhatsApp +992 90 748 76 78, в Telegram @zihnai_bot или в Direct @zihn_ai. В честь открытия центра на первый месяц действуют скидки по всем курсам!',apply:'Оставьте заявку в разделе «Контакты» внизу страницы или напишите в WhatsApp. Мы перезвоним и всё расскажем.',where:'Мы в Истаравшане. Точный адрес объявим перед открытием, следите за @zihn_ai.',online:'Онлайн-курсы скоро: видеоуроки, которые можно проходить в любое время, и итоговый проект в конце.',shop:'В магазине есть книги курсов (электронные и печатные) и мерч: футболки, худи, кружки, блокноты. Раздел «Магазин» в меню.',greet:'Рад вас видеть. Я помогу с курсами, ценами и записью. Что вас интересует?',how:'У меня всё отлично, спасибо! Я бот, поэтому настроение всегда хорошее. А у вас как дела? Чем могу помочь?',fine:'Рад слышать! Если есть вопросы о курсах, записи или магазине, спрашивайте.',thanks:'Пожалуйста! Обращайтесь в любое время.',who:'Я Zihn бот, помощник ИИ-центра Zihn AI. Расскажу о курсах, ценах, записи и магазине.',bye:'До встречи! Будем рады видеть вас на уроках Zihn AI.',def:'Хороший вопрос! Лучше всего на него ответит наша команда: WhatsApp +992 90 748 76 78.'}
 },
-tj:{igMain:'асосӣ · хабарҳо',igEdu:'таҳсил',igMerch:'китобҳо ва мерч',igClub:'клуб',tyP:'«Zihn AI»-ро бо логотипи мо ҷустуҷӯ кунед',tyF:'TikTok ва YouTube: Zihn AI',shIg:'Навигариҳои мерч ва китобҳо — аввал дар Instagram-и мо',nHome:'Асосӣ',nStats:'Рақамҳо',nLab:'Промпт-лаб',sH:'Zihn дар рақамҳо',sP:'Рақамҳо аз системаи марказ худкор нав мешаванд.',sNote:'Рақамҳо тахминӣ мебошанд. Пас аз кушодашавӣ дар ин ҷо маълумоти воқеӣ аз система нишон дода мешавад.',nAbout:'Дар бораи мо',nCourses:'Курсҳои офлайн',nQuiz:'Санҷиш',nShop:'Мағоза',nNews:'Хабарҳо',nJobs:'Ҷойҳои корӣ',nContact:'Тамос',login:'Ворид шудан',
+tj:{nGrads:'Хатмкунандагон',grTag:'Хатми аввал · декабри 2026',grH:'Аввалин хатмкунандагони мо',grP:'Онҳо курсро то охир хонданд ва шаҳодатнома гирифтанд. Ҳар хатмкунанда ифтихори мо ва далели он аст, ки ЗС ва IT барои ҳама дастрас аст.',grCert:'Шаҳодатнома гирифт',grC2:'Супоридани шаҳодатномаҳо дар Zihn AI',grC1:'Курс хатм шуд — шаҳодатнома дар даст',grMore:'Барои кушодан пахш кунед',grSoonH:'Фикри хатмкунандагон — ба зудӣ',grSoonP:'Ба зудӣ ин ҷо видео-фикр ва суханони хатмкунандагони мо дар бораи курс пайдо мешаванд — аз дарси аввал то шаҳодатнома.',grQ:'Шумо ҳам мехоҳед? Сабт шавед — хатми навбатӣ шояд аз они шумо бошад.',grBtn:'Интихоби курс',igMain:'асосӣ · хабарҳо',igEdu:'таҳсил',igMerch:'китобҳо ва мерч',igClub:'клуб',tyP:'«Zihn AI»-ро бо логотипи мо ҷустуҷӯ кунед',tyF:'TikTok ва YouTube: Zihn AI',shIg:'Навигариҳои мерч ва китобҳо — аввал дар Instagram-и мо',nHome:'Асосӣ',nStats:'Рақамҳо',nLab:'Промпт-лаб',sH:'Zihn дар рақамҳо',sP:'Рақамҳо аз системаи марказ худкор нав мешаванд.',sNote:'Рақамҳо тахминӣ мебошанд. Пас аз кушодашавӣ дар ин ҷо маълумоти воқеӣ аз система нишон дода мешавад.',nAbout:'Дар бораи мо',nCourses:'Курсҳои офлайн',nQuiz:'Санҷиш',nShop:'Мағоза',nNews:'Хабарҳо',nJobs:'Ҷойҳои корӣ',nContact:'Тамос',login:'Ворид шудан',
 kick:'Аввалин маркази зеҳни сунъӣ дар Истаравшан',heroLead:'Курсҳои зеҳни сунъӣ ва барномасозӣ барои ҳама: мактаббачагон, донишҷӯён ва калонсолон. Офлайн дар Истаравшан, ба наздикӣ онлайн.',ctaCourse:'Курсро интихоб кунед',ctaQuiz:'Кадом курс ба ман мувофиқ аст?',
 st1:'курс аллакай қабул мекунад',st2:'самт: AI ва IT',st3:'амалия ва лоиҳаи ниҳоии худ',st4:'аввалин маркази ЗС дар шаҳр',
 aboutWord:'«Зеҳн» яъне ақл ва фаҳм. Мо истифодаи зеҳни сунъӣ ва технологияҳоро тавре меомӯзонем, ки он ба касб ва даромад табдил ёбад.',
@@ -1195,7 +1234,7 @@ function checkout(){
   });
 }
 function renderNews(){
-  $('#ngrid').innerHTML=NEWS.slice().reverse().map((n,i)=>`<button class="nitem" data-news="${NEWS.indexOf(n)}"><div class="np">${newsArt(n.s)}</div><div class="nb"><time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p></div></button>`).join('');
+  $('#ngrid').innerHTML=NEWS.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||'')).slice(-3).reverse().map((n,i)=>`<button class="nitem" data-news="${NEWS.indexOf(n)}"><div class="np">${n.img?`<img src="${n.img}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb"><time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p></div></button>`).join('');
 }
 function newsArt(seed){
   let s=seed*99991,r=()=>(s=s*16807%2147483647)/2147483647,pts=[];
@@ -1366,7 +1405,7 @@ function startStats(){
   io.observe($('#sgrid'));
 }
 /* меню: подсветка текущего раздела и бегущая «таблетка» */
-const SECS=['top','about','stats','courses','online','quiz','lab','shop','club','news','jobs','contact'];
+const SECS=['top','about','stats','grads','courses','online','quiz','lab','shop','club','news','jobs','contact'];
 let curSec='top';
 function movePill(){
   const a=document.querySelector(`#menu a[href="#${curSec}"]`),p=$('#pill');if(!a)return;
@@ -1401,7 +1440,8 @@ document.addEventListener('click',e=>{
   else if(d.var){const [p,v]=d.var.split(':');sel[p]=v;renderShop()}
   else if(d.add){addToCart(d.add)}
   else if(d.cq){const [i,n]=d.cq.split(':').map(Number);cart[i].q+=n;if(cart[i].q<1)cart.splice(i,1);save();renderCart()}
-  else if(d.news!=null){const n=NEWS[+d.news];openModal(`<time style="color:var(--mute)">${fmtDate(n.d)}</time><h3 style="margin-top:8px">${L(n.h)}</h3><div style="border-radius:16px;overflow:hidden;margin:18px 0;height:180px;position:relative">${newsArt(n.s)}</div><p class="lead">${L(n.p)}</p>`)}
+  else if(d.gimg){openModal(`<img class="gbig" src="assets/grads/card-${d.gimg}${lang==='tj'?'-tj':''}.jpg" alt="Zihn AI"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn pri" href="#courses" onclick="closeModal&&closeModal()">${t('grBtn')}</a><a class="btn" href="assets/grads/card-${d.gimg}${lang==='tj'?'-tj':''}.jpg" download>⬇ JPG</a></div>`)}
+  else if(d.news!=null){const n=NEWS[+d.news];openModal(`<time style="color:var(--mute)">${fmtDate(n.d)}</time><h3 style="margin-top:8px">${L(n.h)}</h3>${n.img?`<img src="${n.img}" alt="" style="display:block;width:100%;border-radius:16px;margin:18px 0">`:`<div style="border-radius:16px;overflow:hidden;margin:18px 0;height:180px;position:relative">${newsArt(n.s)}</div>`}<p class="lead">${L(n.p)}</p>`)}
   else if(d.job!=null){openJob(+d.job)}
   else if(d.role){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
   else if(d.bq!=null){botAnswer(T[lang].bq[+d.bq])}
@@ -1457,7 +1497,7 @@ function applySiteContent(d){
   COURSES=d.courses.filter(c=>c.show).map(c=>({id:c.key||'c'+c.id,sysId:c.id,cat:c.cat,name:{ru:c.name,tj:c.nameTj||c.name},desc:two(c.desc),dur:durT(c.months||1),freq:frT((c.days||[]).length||1),len:lnT(c.len||75),who:two(c.who),final:two(c.final),prog:{ru:c.prog?.ru||[],tj:(c.prog?.tj||[]).length?c.prog.tj:(c.prog?.ru||[])},on:!!c.online,promo:!!c.promo}));
   if(Array.isArray(d.shop))PRODUCTS=d.shop.map(p=>{const base={id:'p'+p.id,kind:p.kind,soon:p.status!=='sale',name:two(p.name),sub:two(p.sub),img:p.img||'',icon:p.icon||'books',courseId:p.courseId};if(base.soon)return base;
     return {...base,vars:p.variants?[{id:'print',ru:'Печатная',tj:'Чопӣ',price:p.price},{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:p.price}]:[{id:'one',ru:'1 шт.',tj:'1 дона',price:p.price}]}});
-  if(Array.isArray(d.news))NEWS=d.news.map((n,i)=>({d:n.date,h:{ru:n.title,tj:n.titleTj||n.title},p:{ru:n.text,tj:n.textTj||n.text},s:i+1}));
+  if(Array.isArray(d.news))NEWS=d.news.map((n,i)=>({d:n.date,h:{ru:n.title,tj:n.titleTj||n.title},p:{ru:n.text,tj:n.textTj||n.text},s:i+1,img:n.img||''}));
   if(Array.isArray(d.jobs))JOBS=d.jobs.map(j=>({sysId:j.id,h:{ru:j.title,tj:j.titleTj||j.title},p:{ru:j.text,tj:j.textTj||j.text},t:String(j.tags||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>({ru:x,tj:x}))}));
   applyLang();
 }
