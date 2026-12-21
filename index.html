@@ -210,8 +210,6 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
   <div class="wrap">
     <div class="head"><div><span class="gtag" data-t="grTag">Первый выпуск · декабрь 2026</span><h2 data-t="grH">Наши первые выпускники</h2><p class="lead" style="margin-top:10px" data-t="grP">Они прошли курс до конца и получили сертификат. Каждый выпускник — наша гордость и доказательство, что ИИ и IT по силам каждому.</p></div></div>
     <div class="ggrid">
-      <button type="button" class="gcard" data-gimg="2"><img src="assets/grads/grad-2.jpg" alt="Вручение сертификатов выпускникам Zihn AI" width="696" height="870" loading="lazy"><span class="gbadge">✓ <span data-t="grCert">Сертификат получен</span></span><span class="gcap"><b data-t="grC2">Вручение сертификатов в Zihn AI</b><small data-t="grMore">Нажмите, чтобы открыть</small></span></button>
-      <button type="button" class="gcard" data-gimg="1"><img src="assets/grads/grad-1.jpg" alt="Выпускник Zihn AI с сертификатом" width="608" height="760" loading="lazy"><span class="gbadge">✓ <span data-t="grCert">Сертификат получен</span></span><span class="gcap"><b data-t="grC1">Курс окончен — сертификат в руках</b><small data-t="grMore">Нажмите, чтобы открыть</small></span></button>
       <div class="tsl" id="tsl" aria-roledescription="carousel" aria-label="Отзывы выпускников"></div>
     </div>
   </div>
@@ -219,7 +217,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 <style>
 .grads{background:var(--bg)}
 .gtag{display:inline-block;margin-bottom:12px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lime) 55%,transparent);color:var(--lime);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.ggrid{display:grid;grid-template-columns:minmax(0,520px);justify-content:center;gap:18px;align-items:start}
 .gcard{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--bg2);cursor:zoom-in;color:#fff;font:inherit;text-align:left;aspect-ratio:4/5;transition:transform .25s,border-color .25s}
 .gcard:hover{transform:translateY(-4px);border-color:var(--lime)}
 .gcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -268,7 +266,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 @media(max-width:560px){.tsl{aspect-ratio:4/5}}
 @media (prefers-reduced-motion:reduce){.ts,.ts>*{transition:opacity .2s!important;animation:none!important;opacity:1;transform:none!important}.ts:not(.on){opacity:0}}
 
-@media(max-width:900px){.ggrid{grid-template-columns:1fr 1fr}.gsoon{grid-column:1/-1}}
+@media(max-width:900px){.ggrid{grid-template-columns:minmax(0,520px)}}
 @media(max-width:560px){.ggrid{grid-template-columns:1fr}}
 </style>
 
@@ -1049,7 +1047,6 @@ let NEWS=[
  {d:'2026-12-01',h:{ru:'Zihn AI открывается в Истаравшане',tj:'Zihn AI дар Истаравшан кушода мешавад'},p:{ru:'Первый в городе центр искусственного интеллекта и IT. Следите за датой открытия в Instagram.',tj:'Аввалин маркази зеҳни сунъӣ ва IT дар шаҳр. Санаи кушодашавиро дар Instagram пайгирӣ кунед.'},s:1},
  {d:'2026-12-03',h:{ru:'Новый курс «Программирование с 0»',tj:'Курси нав «Барномасозӣ аз 0»'},p:{ru:'JavaScript с нуля через практику и игры, подходит и школьникам. Продолжение: Front-end Level 1.',tj:'JavaScript аз сифр тавассути амалия ва бозиҳо, барои мактаббачагон ҳам. Идома: Front-end Level 1.'},s:2},
  {d:'2026-12-04',h:{ru:'Запускаем Zihn Club',tj:'Zihn Club оғоз мешавад'},p:{ru:'Клуб для лучших и самых активных студентов: скидки на курсы, бесплатные вебинары и членская карта.',tj:'Клуб барои беҳтарин ва фаъолтарин донишҷӯён: тахфиф, вебинарҳои ройгон ва корти аъзогӣ.'},s:3},
- {d:'2026-12-20',h:{ru:'Первые выпускники Zihn AI!',tj:'Аввалин хатмкунандагони Zihn AI!'},p:{ru:'Наши первые студенты окончили курс и получили сертификаты. Поздравляем! Их видео-отзыв и слова о курсе — в разделе «Выпускники».',tj:'Аввалин донишҷӯёни мо курсро хатм карда, шаҳодатнома гирифтанд. Табрик! Видео-фикр ва суханони онҳо дар бораи курс — дар бахши «Хатмкунандагон».'},s:7,go:'#grads',img:'assets/grads/slide-3.jpg',imgs:['assets/grads/slide-3.jpg','assets/grads/grad-2-wide.jpg','assets/grads/grad-1-wide.jpg']}
 ];
 let JOBS=[
  {h:{ru:'Преподаватель программирования',tj:'Омӯзгори барномасозӣ'},p:{ru:'Python или JavaScript, умение объяснять просто. Можно без опыта преподавания, если сильный практик.',tj:'Python ё JavaScript, қобилияти содда фаҳмондан. Бе таҷрибаи омӯзгорӣ ҳам мумкин, агар амалкунандаи хуб бошед.'},t:[{ru:'Оффлайн',tj:'Офлайн'},{ru:'Истаравшан',tj:'Истаравшан'},{ru:'Частичная занятость',tj:'Шуғли қисман'}]},
