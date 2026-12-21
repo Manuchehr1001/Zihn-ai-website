@@ -212,13 +212,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
     <div class="ggrid">
       <button type="button" class="gcard" data-gimg="2"><img src="assets/grads/grad-2.jpg" alt="Вручение сертификатов выпускникам Zihn AI" width="696" height="870" loading="lazy"><span class="gbadge">✓ <span data-t="grCert">Сертификат получен</span></span><span class="gcap"><b data-t="grC2">Вручение сертификатов в Zihn AI</b><small data-t="grMore">Нажмите, чтобы открыть</small></span></button>
       <button type="button" class="gcard" data-gimg="1"><img src="assets/grads/grad-1.jpg" alt="Выпускник Zihn AI с сертификатом" width="608" height="760" loading="lazy"><span class="gbadge">✓ <span data-t="grCert">Сертификат получен</span></span><span class="gcap"><b data-t="grC1">Курс окончен — сертификат в руках</b><small data-t="grMore">Нажмите, чтобы открыть</small></span></button>
-      <div class="gsoon">
-        <div class="gplay"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></div>
-        <h3 data-t="grSoonH">Отзывы выпускников — скоро</h3>
-        <p data-t="grSoonP">Скоро здесь появятся видео-отзыв и слова наших выпускников о курсе — от первого урока до сертификата.</p>
-        <q data-t="grQ">Хотите так же? Запишитесь — следующий выпуск может быть вашим.</q>
-        <a class="btn pri" href="#courses" data-t="grBtn">Выбрать курс</a>
-      </div>
+      <div class="tsl" id="tsl" aria-roledescription="carousel" aria-label="Отзывы выпускников"></div>
     </div>
   </div>
 </section>
@@ -239,6 +233,41 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .gsoon q{font-style:italic;color:var(--ink);border-left:3px solid var(--lime);padding-left:12px;quotes:none}
 .gsoon .btn{align-self:flex-start;margin-top:4px}
 .gbig{display:block;width:100%;height:auto;border-radius:18px}
+.tsl{position:relative;align-self:stretch;min-height:100%;aspect-ratio:4/5;border-radius:26px;overflow:hidden;border:1px solid color-mix(in srgb,var(--lime) 45%,var(--line));background:radial-gradient(120% 80% at 0% 0%,color-mix(in srgb,var(--lime) 14%,transparent),transparent 60%),var(--bg2);isolation:isolate}
+.ts{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:24px;opacity:0;visibility:hidden;transform:translateX(40px) scale(.98);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s;color:#fff}
+.ts.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.ts.out{transform:translateX(-40px) scale(.98)}
+.ts>*{opacity:0;transform:translateY(16px)}
+.ts.on>*{animation:tsIn .7s cubic-bezier(.2,.8,.2,1) forwards}
+.ts.on>*:nth-child(2){animation-delay:.08s}.ts.on>*:nth-child(3){animation-delay:.16s}.ts.on>*:nth-child(4){animation-delay:.24s}.ts.on>*:nth-child(5){animation-delay:.32s}.ts.on>*:nth-child(6){animation-delay:.4s}
+@keyframes tsIn{to{opacity:1;transform:none}}
+.ts .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:1!important;transform:scale(1.1)!important;transition:transform 4s ease-out}
+.ts.on .bgi{transform:scale(1)!important;animation:none}
+.ts .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,16,9,.15) 20%,rgba(3,16,9,.92));opacity:1!important;transform:none!important;animation:none!important}
+.tk{align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--lime);color:#06210f;font:800 12px Onest,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.tnum{font:800 clamp(86px,9vw,124px)/.9 'JetBrains Mono',ui-monospace,monospace;color:var(--lime);filter:drop-shadow(0 0 18px color-mix(in srgb,var(--lime) 45%,transparent));letter-spacing:-.05em}
+.ts h3{font-size:clamp(20px,2vw,24px);line-height:1.2}.ts p{margin:0;color:#cfe8d8;font-size:15px;line-height:1.5}
+.tava{display:flex}.tava img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--lime);margin-right:-12px;background:var(--bg)}
+.tplay{position:absolute;left:50%;top:42%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#06210f;border:0;cursor:pointer;box-shadow:0 0 0 0 color-mix(in srgb,var(--lime) 60%,transparent);animation:tsPulse 1.8s ease-out infinite!important;opacity:1!important}
+@keyframes tsPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lime) 55%,transparent);transform:scale(1)}50%{transform:scale(1.06)}100%{box-shadow:0 0 0 22px transparent;transform:scale(1)}}
+.tq{font:italic 700 clamp(20px,2.1vw,25px)/1.3 Gelasio,Georgia,serif}.tq em{color:var(--lime);font-style:inherit}
+.tqm{font:italic 700 90px/.6 Gelasio,serif;color:var(--lime);height:40px}
+.tstars{color:var(--lime);letter-spacing:3px;font-size:18px}
+.tname b{display:block;font:700 18px Unbounded,sans-serif}.tname small{color:#9fc4ad;font-size:13px}
+.tlink{align-self:flex-start;background:none;border:0;padding:0;color:var(--lime);font:700 14px Onest,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.tnav{position:absolute;left:24px;right:24px;top:18px;display:flex;gap:6px;z-index:3}
+.tnav button{flex:1;height:4px;border:0;padding:0;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;cursor:pointer}
+.tnav button i{display:block;height:100%;width:0;background:var(--lime)}
+.tnav button.done i{width:100%}.tnav button.on i{animation:tsBar 3s linear forwards}
+.tsl.paused .tnav button.on i{animation-play-state:paused}
+@keyframes tsBar{to{width:100%}}
+.tarr{position:absolute;top:50%;z-index:3;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(3,16,9,.5);color:#fff;font-size:22px;cursor:pointer;opacity:0;transition:opacity .25s,background .25s}
+.tsl:hover .tarr,.tarr:focus-visible{opacity:1}.tarr:hover{background:var(--lime);color:#06210f}.tarr.p{left:10px}.tarr.n{right:10px}
+.tvid{display:block;width:100%;max-height:78vh;border-radius:18px;background:#000}
+@media(max-width:900px){.tsl{grid-column:1/-1;aspect-ratio:16/11}}
+@media(max-width:560px){.tsl{aspect-ratio:4/5}}
+@media (prefers-reduced-motion:reduce){.ts,.ts>*{transition:opacity .2s!important;animation:none!important;opacity:1;transform:none!important}.ts:not(.on){opacity:0}}
+
 @media(max-width:900px){.ggrid{grid-template-columns:1fr 1fr}.gsoon{grid-column:1/-1}}
 @media(max-width:560px){.ggrid{grid-template-columns:1fr}}
 </style>
@@ -1011,8 +1040,8 @@ let MERCH=[
 ].map(p=>({...p,kind:'merch'}));
 let PRODUCTS=[...BOOKS,...MERCH];
 const STATS=[ /* настоящие цифры; как только ученики заведены в системе — считаются из неё автоматически (site_stats) */
- {id:'active',v:2,k:'students.active',ru:'учатся сейчас',tj:'ҳоло таҳсил мекунанд',f:.2},
- {id:'finished',v:0,k:'students.graduated',ru:'окончили курс',tj:'курсро хатм карданд',f:0},
+ {id:'active',v:0,k:'students.active',ru:'учатся сейчас',tj:'ҳоло таҳсил мекунанд',f:.2},
+ {id:'finished',v:2,k:'students.graduated',ru:'окончили курс',tj:'курсро хатм карданд',f:0},
  {id:'courses',v:4,k:'courses.open',ru:'курса набирают',tj:'курс қабул мекунад',f:.4},
  {v:2,k:'tracks',ru:'направления: AI и IT',tj:'самт: AI ва IT',f:1}
 ];
@@ -1020,7 +1049,7 @@ let NEWS=[
  {d:'2026-12-01',h:{ru:'Zihn AI открывается в Истаравшане',tj:'Zihn AI дар Истаравшан кушода мешавад'},p:{ru:'Первый в городе центр искусственного интеллекта и IT. Следите за датой открытия в Instagram.',tj:'Аввалин маркази зеҳни сунъӣ ва IT дар шаҳр. Санаи кушодашавиро дар Instagram пайгирӣ кунед.'},s:1},
  {d:'2026-12-03',h:{ru:'Новый курс «Программирование с 0»',tj:'Курси нав «Барномасозӣ аз 0»'},p:{ru:'JavaScript с нуля через практику и игры, подходит и школьникам. Продолжение: Front-end Level 1.',tj:'JavaScript аз сифр тавассути амалия ва бозиҳо, барои мактаббачагон ҳам. Идома: Front-end Level 1.'},s:2},
  {d:'2026-12-04',h:{ru:'Запускаем Zihn Club',tj:'Zihn Club оғоз мешавад'},p:{ru:'Клуб для лучших и самых активных студентов: скидки на курсы, бесплатные вебинары и членская карта.',tj:'Клуб барои беҳтарин ва фаъолтарин донишҷӯён: тахфиф, вебинарҳои ройгон ва корти аъзогӣ.'},s:3},
- {d:'2026-12-20',h:{ru:'Первые выпускники Zihn AI!',tj:'Аввалин хатмкунандагони Zihn AI!'},p:{ru:'Наши первые студенты окончили курс и получили сертификаты. Поздравляем! Скоро — их видео-отзыв и слова о курсе.',tj:'Аввалин донишҷӯёни мо курсро хатм карда, шаҳодатнома гирифтанд. Табрик! Ба зудӣ — видео-фикр ва суханони онҳо дар бораи курс.'},s:7,img:'assets/grads/slide-3.jpg',imgs:['assets/grads/slide-3.jpg','assets/grads/grad-2-wide.jpg','assets/grads/grad-1-wide.jpg']}
+ {d:'2026-12-20',h:{ru:'Первые выпускники Zihn AI!',tj:'Аввалин хатмкунандагони Zihn AI!'},p:{ru:'Наши первые студенты окончили курс и получили сертификаты. Поздравляем! Их видео-отзыв и слова о курсе — в разделе «Выпускники».',tj:'Аввалин донишҷӯёни мо курсро хатм карда, шаҳодатнома гирифтанд. Табрик! Видео-фикр ва суханони онҳо дар бораи курс — дар бахши «Хатмкунандагон».'},s:7,img:'assets/grads/slide-3.jpg',imgs:['assets/grads/slide-3.jpg','assets/grads/grad-2-wide.jpg','assets/grads/grad-1-wide.jpg']}
 ];
 let JOBS=[
  {h:{ru:'Преподаватель программирования',tj:'Омӯзгори барномасозӣ'},p:{ru:'Python или JavaScript, умение объяснять просто. Можно без опыта преподавания, если сильный практик.',tj:'Python ё JavaScript, қобилияти содда фаҳмондан. Бе таҷрибаи омӯзгорӣ ҳам мумкин, агар амалкунандаи хуб бошед.'},t:[{ru:'Оффлайн',tj:'Офлайн'},{ru:'Истаравшан',tj:'Истаравшан'},{ru:'Частичная занятость',tj:'Шуғли қисман'}]},
@@ -1256,6 +1285,47 @@ document.addEventListener('click',e=>{const z=e.target.closest('[data-zs],[data-
 document.addEventListener('keydown',e=>{const z=e.target.closest&&e.target.closest('[data-zs]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();z.click()}},true);
 let zX=null;document.addEventListener('touchstart',e=>{const el=e.target.closest('.zsl');zX=el?{el,x:e.touches[0].clientX}:null},{passive:true});
 document.addEventListener('touchend',e=>{if(!zX)return;const dx=e.changedTouches[0].clientX-zX.x;if(Math.abs(dx)>40)zGo(zX.el,(+zX.el.dataset.i||0)+(dx<0?1:-1));zX=null},{passive:true});
+
+/* ===== Выпускники и отзывы: слайдер (каждые 3 с, по кругу, анимация, свайп, пауза при наведении) ===== */
+const TESTI={
+ video:{name:'Ғафурзода Мирмуҳаммад',src:'assets/grads/review-mirmuhammad.mp4',poster:'assets/grads/review-poster.jpg'},
+ text:{name:'Зубайров Саидабдураҳмон',img:'assets/grads/grad-2.jpg',
+  short:{ru:'Ничего не знал — теперь создаю <em>фото, видео и презентации</em>!',tj:'Ҳеҷ чиз намедонистам — акнун <em>акс, видео ва презентатсия</em> месозам!'},
+  full:{ru:'Раньше я почти ничего не знал и даже не умел пользоваться интернетом. Благодаря этому курсу я научился правильно работать с ChatGPT, Gemini и Google Flow и освоил основы Canva для презентаций. Я рад, что окончил курс, — теперь я могу создавать фото, видео и презентации для чего угодно. Спасибо за этот полезный курс!',
+        tj:'Пештар ман қариб ҳеҷ чиз намедонистам ва ҳатто бо интернет кор карда наметавонистам. Ба шарофати ин курс бо ChatGPT, Gemini ва Google Flow дуруст кор карданро омӯхтам ва асосҳои Canva-ро барои сохтани презентатсия аз худ кардам. Шодам, ки курсро хатм кардам — акнун барои ҳама чиз акс, видео ва презентатсия сохта метавонам. Ташаккур барои ин курси фоиданок!'}}
+};
+const TT={ru:{k1:'Первый выпуск',gl:'выпускника',gl1:'выпускник',gl5:'выпускников',gP:'окончили курс и получили сертификат. Гордимся каждым!',k2:'Видео-отзыв',g2:'Выпускник Zihn AI',watch:'Смотреть отзыв',k3:'Отзыв студента',c3:'Выпускник курса «Основы ИИ»',more:'Читать полностью',k4:'Следующий выпуск',h4:'Следующим можете быть вы',p4:'Запишитесь на курс — и уже через месяц ваш сертификат будет в руках.',b4:'Выбрать курс',prev:'Назад',next:'Вперёд'},
+ tj:{k1:'Хатми аввал',gl:'хатмкунанда',gl1:'хатмкунанда',gl5:'хатмкунанда',gP:'курсро хатм карда, шаҳодатнома гирифтанд. Бо ҳар яки онҳо фахр мекунем!',k2:'Видео-фикр',g2:'Хатмкунандаи Zihn AI',watch:'Тамошои фикр',k3:'Фикри шогирд',c3:'Хатмкунандаи курси «Асосҳои ЗС»',more:'Пурра хондан',k4:'Хатми навбатӣ',h4:'Навбатӣ шумо шуда метавонед',p4:'Ба курс сабт шавед — пас аз як моҳ шаҳодатнома дар дасти шумо.',b4:'Интихоби курс',prev:'Қаблӣ',next:'Баъдӣ'}};
+const tt=k=>TT[lang][k]??TT.ru[k];
+function plural(n){if(lang==='tj')return tt('gl');const a=n%10,b=n%100;return a===1&&b!==11?tt('gl1'):a>=2&&a<=4&&(b<10||b>=20)?tt('gl'):tt('gl5')}
+function renderTsl(){
+  const el=$('#tsl');if(!el)return;
+  const n=(STATS.find(x=>x.id==='finished')||{}).v||0,V=TESTI.video,X=TESTI.text;
+  const slides=[
+   `<div class="ts"><img class="bgi" src="assets/grads/grad-1.jpg" alt="" loading="lazy"><span class="shade"></span><span class="tk">${tt('k1')}</span><div class="tnum">${n}</div><h3>${plural(n)}</h3><p>${tt('gP')}</p><div class="tava"><img src="assets/grads/grad-1.jpg" alt=""><img src="assets/grads/grad-2.jpg" alt=""></div></div>`,
+   `<div class="ts"><img class="bgi" src="${V.poster}" alt="" loading="lazy"><span class="shade"></span><span class="tk">${tt('k2')}</span><button type="button" class="tplay" data-tvid aria-label="${tt('watch')}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><div class="tname"><b>${esc(V.name)}</b><small>${tt('g2')}</small></div><button type="button" class="tlink" data-tvid>${tt('watch')} →</button></div>`,
+   `<div class="ts"><span class="tk">${tt('k3')}</span><div class="tqm" aria-hidden="true">“</div><div class="tq">${L(X.short)}</div><div class="tstars" aria-label="5/5">★★★★★</div><div class="tname" style="display:flex;gap:12px;align-items:center"><img src="${X.img}" alt="" style="width:50px;height:50px;border-radius:14px;object-fit:cover;border:2px solid var(--lime)"><span><b>${esc(X.name)}</b><small>${tt('c3')}</small></span></div><button type="button" class="tlink" data-tfull>${tt('more')} →</button></div>`,
+   `<div class="ts"><span class="tk">${tt('k4')}</span><div aria-hidden="true" style="width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(150deg,#0B4C3E,#12AF7D);border:1px solid color-mix(in srgb,var(--lime) 40%,transparent)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C8F53B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h3 style="font-size:clamp(24px,2.4vw,30px)">${tt('h4')}</h3><p>${tt('p4')}</p><a class="btn pri" href="#courses" style="align-self:flex-start">${tt('b4')}</a></div>`];
+  el.innerHTML=slides.join('')+`<div class="tnav">${slides.map((_,i)=>`<button type="button" data-ti="${i}" aria-label="${i+1}/${slides.length}"><i></i></button>`).join('')}</div><button type="button" class="tarr p" data-tstep="-1" aria-label="${tt('prev')}">‹</button><button type="button" class="tarr n" data-tstep="1" aria-label="${tt('next')}">›</button>`;
+  tGo(0);
+}
+function tGo(i){const el=$('#tsl');if(!el)return;const sl=el.querySelectorAll('.ts'),b=el.querySelectorAll('.tnav button'),n=sl.length;if(!n)return;
+  const prev=+el.dataset.i||0;i=((i%n)+n)%n;
+  sl.forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('out',k===prev&&k!==i);x.setAttribute('aria-hidden',k===i?'false':'true')});
+  b.forEach((x,k)=>{x.classList.remove('on');void x.offsetWidth;x.classList.toggle('on',k===i);x.classList.toggle('done',k<i)});
+  el.dataset.i=i;el.dataset.t=Date.now()}
+function tPaused(el){return el.matches(':hover')||$('#ov').classList.contains('on')}
+setInterval(()=>{const el=$('#tsl');if(!el||document.hidden)return;const p=tPaused(el);el.classList.toggle('paused',p);if(p){el.dataset.t=Date.now()-(+el.dataset.el||0);return}
+  const e=Date.now()-(+el.dataset.t||0);el.dataset.el=e;if(e>=3000)tGo((+el.dataset.i||0)+1)},100);
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-tstep]'),d=e.target.closest('[data-ti]'),v=e.target.closest('[data-tvid]'),f=e.target.closest('[data-tfull]');
+  if(s)tGo((+$('#tsl').dataset.i||0)+(+s.dataset.tstep));
+  else if(d)tGo(+d.dataset.ti);
+  else if(v)openModal(`<h3>${esc(TESTI.video.name)}</h3><p class="lead" style="margin:6px 0 14px">${tt('g2')}</p><video class="tvid" src="${TESTI.video.src}" poster="${TESTI.video.poster}" controls autoplay playsinline preload="metadata"></video>`);
+  else if(f)openModal(`<span class="tag">${tt('k3')}</span><h3 style="margin-top:12px">${esc(TESTI.text.name)}</h3><p class="lead" style="margin:4px 0 16px">${tt('c3')}</p><div class="tstars">★★★★★</div><p style="font:italic 400 19px/1.6 Gelasio,Georgia,serif;margin-top:10px">«${esc(L(TESTI.text.full))}»</p>`);
+});
+let tX=null;document.addEventListener('touchstart',e=>{const el=e.target.closest('#tsl');tX=el?e.touches[0].clientX:null},{passive:true});
+document.addEventListener('touchend',e=>{if(tX==null)return;const dx=e.changedTouches[0].clientX-tX;if(Math.abs(dx)>40)tGo((+$('#tsl').dataset.i||0)+(dx<0?1:-1));tX=null},{passive:true});
 function renderNews(){
   $('#ngrid').innerHTML=NEWS.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||'')).slice(-3).reverse().map((n,i)=>`<button class="nitem" data-news="${NEWS.indexOf(n)}"><div class="np">${n.imgs&&n.imgs.length>1?zsl(n.imgs,L(n.h)):n.img?`<img src="${n.img}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb"><time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p></div></button>`).join('');
 }
@@ -1324,7 +1394,7 @@ function sentModal(msg){openModal(`<h3>${t('sentH')}</h3><div class="ok">${t('se
 /* ===================== МОДАЛКИ ===================== */
 let lastFocus;
 function openModal(html){lastFocus=document.activeElement;$('#ovBody').innerHTML=html;$('#ov').classList.add('on');setTimeout(()=>$('#ovX').focus(),30)}
-function closeModal(){$('#ov').classList.remove('on');lastFocus?.focus?.()}
+function closeModal(){$('#ov').classList.remove('on');$('#ovBody').querySelectorAll('video').forEach(v=>v.pause());lastFocus?.focus?.()}
 function openLogin(){
   const roles=['r1','r2','r3','r4','r5'];
   openModal(`<h3>${t('loginH')}</h3><p class="lead">${t('loginP')}</p><div class="roles">${roles.map((r,i)=>`<button class="${i===3?'on':''}" data-role="${r}">${t(r)}</button>`).join('')}</div><form id="lForm"><label for="lg">${t('lLogin')}</label><input id="lg" autocomplete="username"><label for="lp">${t('lPass')}</label><input id="lp" type="password" autocomplete="current-password"><div class="acts"><button class="btn pri">${t('lBtn')}</button></div></form><div id="lMsg"></div>`);
@@ -1413,6 +1483,7 @@ function startNet(){
 }
 let statsShown=false;
 function renderStats(){
+  setTimeout(renderTsl,0);
   $('#sgrid').innerHTML=STATS.map(x=>`<div class="stat"><div class="k"><span>${x.k}</span><i></i></div><div class="odo" aria-label="${x.v}">${String(x.v).split('').map(d=>`<span class="d"><span data-d="${d}">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<b>${n}</b>`).join('')}</span></span>`).join('')}</div><div class="lbl">${L(x)}</div><div class="leds" data-f="${x.f}">${'<i></i>'.repeat(20)}</div></div>`).join('');
   if(statsShown)rollStats(true);
 }
