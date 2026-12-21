@@ -85,9 +85,13 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .zp{left:8px}.zn{right:8px}
 .zsl:hover .zar,.zar:focus-visible{opacity:1}.zar:hover{background:var(--lime);color:#06210f}
 @media(hover:none){.zar{opacity:.85}}
-.zd{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:flex;justify-content:center;gap:6px}
-.zd i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .3s,background .3s}
-.zd i.on{width:22px;background:var(--lime)}
+.zsl:before{content:'';position:absolute;inset:0 0 auto 0;height:70px;z-index:1;background:linear-gradient(rgba(3,16,9,.55),transparent);pointer-events:none}
+.zd{position:absolute;left:16px;right:16px;top:14px;z-index:2;display:flex;gap:6px}
+.zd i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.28);cursor:pointer;overflow:hidden;position:relative}
+.zd i:after{content:'';position:absolute;inset:0;width:0;background:var(--lime)}
+.zd i.done:after{width:100%}.zd i.on:after{animation:zBar 3s linear forwards}
+.zsl:hover .zd i.on:after{animation-play-state:paused}
+@keyframes zBar{to{width:100%}}
 .zbig{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;margin:18px 0}
 .zbig .zar{width:42px;height:42px;margin-top:-21px;font-size:26px;opacity:.9}
 @media (prefers-reduced-motion:reduce){.zsl img{transition:opacity .2s;transform:none!important}}
@@ -249,7 +253,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .tplay{position:absolute;left:50%;top:42%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#06210f;border:0;cursor:pointer;box-shadow:0 0 0 0 color-mix(in srgb,var(--lime) 60%,transparent);animation:tsPulse 1.8s ease-out infinite!important;opacity:1!important}
 @keyframes tsPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lime) 55%,transparent);transform:scale(1)}50%{transform:scale(1.06)}100%{box-shadow:0 0 0 22px transparent;transform:scale(1)}}
 .tq{font:italic 700 clamp(20px,2.1vw,25px)/1.3 Gelasio,Georgia,serif}.tq em{color:var(--lime);font-style:inherit}
-.tqm{font:italic 700 90px/.6 Gelasio,serif;color:var(--lime);height:40px}
+.tqm{font:italic 700 90px/.6 Gelasio,serif;color:var(--lime);height:40px;margin-top:22px}
 .tstars{color:var(--lime);letter-spacing:3px;font-size:18px}
 .tname b{display:block;font:700 18px Unbounded,sans-serif}.tname small{color:#9fc4ad;font-size:13px}
 .tlink{align-self:flex-start;background:none;border:0;padding:0;color:var(--lime);font:700 14px Onest,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
@@ -262,6 +266,25 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .tarr{position:absolute;top:50%;z-index:3;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(3,16,9,.5);color:#fff;font-size:22px;cursor:pointer;opacity:0;transition:opacity .25s,background .25s}
 .tsl:hover .tarr,.tarr:focus-visible{opacity:1}.tarr:hover{background:var(--lime);color:#06210f}.tarr.p{left:10px}.tarr.n{right:10px}
 .tvid{display:block;width:100%;max-height:78vh;border-radius:18px;background:#000}
+.ts .dsk{display:none}
+@media(min-width:901px){
+ .ggrid{grid-template-columns:minmax(0,1160px)}
+ .tsl{aspect-ratio:auto;height:clamp(480px,44vw,600px);border-radius:32px}
+ .ts{padding:60px 64px;justify-content:center;gap:14px}
+ .tname b{font-size:24px}.tname small{font-size:15px}.tlink{font-size:16px}
+ .ts>*:not(.bgi):not(.shade):not(.tplay){max-width:540px}
+ .ts .bgi{left:auto;right:0;width:62%;object-position:50% 30%}
+ .ts .shade{background:linear-gradient(90deg,#071a10 0%,#071a10 38%,rgba(7,26,16,.75) 50%,rgba(7,26,16,.05) 72%),linear-gradient(0deg,rgba(3,16,9,.55),transparent 40%)}
+ .tplay{left:69%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px}
+ .tnum{font-size:clamp(120px,12vw,170px)}
+ .ts h3{font-size:clamp(24px,2.4vw,32px)}.ts p{font-size:17px}
+ .tq{font-size:clamp(26px,2.6vw,36px);line-height:1.25}
+ .tqm{font-size:130px;height:56px;margin-top:34px}
+ .ts .tdeco{position:absolute;right:9%;top:50%;width:min(34%,340px);height:auto;transform:translateY(-50%)!important;opacity:.16!important;animation:none!important;z-index:-1}
+ .tava img{width:62px;height:62px}
+ .tarr{width:48px;height:48px;margin-top:-24px;opacity:.85}
+ .ts .dsk{display:block}
+}
 @media(max-width:900px){.tsl{grid-column:1/-1;aspect-ratio:16/11}}
 @media(max-width:560px){.tsl{aspect-ratio:4/5}}
 @media (prefers-reduced-motion:reduce){.ts,.ts>*{transition:opacity .2s!important;animation:none!important;opacity:1;transform:none!important}.ts:not(.on){opacity:0}}
@@ -692,7 +715,17 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .nitem .nb{padding:18px;display:flex;flex-direction:column;gap:8px}
 .nitem time{font-size:13px;color:var(--mute)}
 .nitem p{color:var(--mute);font-size:15px}
-@media(max-width:900px){.ngrid{grid-template-columns:minmax(0,1fr)}}
+.nfeat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-radius:28px;border-color:color-mix(in srgb,var(--lime) 45%,var(--line));background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--lime) 10%,transparent),transparent 60%),var(--bg2);transition:border-color .25s,box-shadow .25s}
+.nfeat:hover{border-color:var(--lime);box-shadow:0 20px 60px -30px color-mix(in srgb,var(--lime) 55%,transparent)}
+.nfeat .np{aspect-ratio:16/10;min-height:100%}
+.nfeat .nb{padding:clamp(24px,3.2vw,48px);justify-content:center;gap:14px}
+.nfeat .nk{align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--lime);color:#06210f;font:800 12px Onest,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.nfeat h3{font-size:clamp(24px,2.7vw,36px);line-height:1.15}
+.nfeat p{font-size:clamp(15px,1.3vw,17.5px);line-height:1.6}
+.nfeat .nmore{margin-top:6px;align-self:flex-start;color:var(--lime);font-weight:700;border-bottom:2px solid currentColor;padding-bottom:2px}
+.nfeat .zar{width:44px;height:44px;margin-top:-22px;font-size:26px}.nfeat .zp{left:14px}.nfeat .zn{right:14px}
+@media(max-width:900px){.ngrid{grid-template-columns:minmax(0,1fr)}.nfeat{grid-template-columns:minmax(0,1fr)}.nfeat .np{min-height:0}}
+@media(max-width:560px){.nfeat .np{aspect-ratio:4/3}}
 </style>
 <section class="band news" id="news">
   <div class="wrap">
@@ -1277,8 +1310,9 @@ function checkout(){
 }
 /* слайд-шоу: каждые 3 секунды следующий слайд, по кругу; стрелки, точки, свайп; пауза при наведении */
 function zsl(imgs,alt){return `<div class="zsl" data-i="0" data-t="${Date.now()}">${imgs.map((src,i)=>`<img src="${src}" alt="${i?'':String(alt||'').replace(/"/g,'&quot;')}" class="${i?'':'on'}" ${i?'loading="lazy"':''} decoding="async">`).join('')}<span class="zar zp" role="button" tabindex="0" data-zs="-1" aria-label="Назад">‹</span><span class="zar zn" role="button" tabindex="0" data-zs="1" aria-label="Вперёд">›</span><span class="zd">${imgs.map((_,i)=>`<i class="${i?'':'on'}" data-zi="${i}"></i>`).join('')}</span></div>`}
-function zGo(el,i){const im=el.querySelectorAll('img'),d=el.querySelectorAll('.zd i'),n=im.length;if(!n)return;i=((i%n)+n)%n;im.forEach((x,k)=>x.classList.toggle('on',k===i));d.forEach((x,k)=>x.classList.toggle('on',k===i));el.dataset.i=i;el.dataset.t=Date.now()}
-setInterval(()=>{if(document.hidden)return;const now=Date.now();document.querySelectorAll('.zsl').forEach(el=>{if(el.matches(':hover')||now-(+el.dataset.t||0)<3000)return;zGo(el,(+el.dataset.i||0)+1)})},250);
+function zGo(el,i){const im=el.querySelectorAll('img'),d=el.querySelectorAll('.zd i'),n=im.length;if(!n)return;i=((i%n)+n)%n;im.forEach((x,k)=>x.classList.toggle('on',k===i));d.forEach((x,k)=>{x.classList.remove('on');void x.offsetWidth;x.classList.toggle('on',k===i);x.classList.toggle('done',k<i)});el.dataset.i=i;el.dataset.t=Date.now();el.dataset.el=0}
+// пауза при наведении: время слайда «замораживается», полоска тоже
+setInterval(()=>{if(document.hidden)return;const now=Date.now();document.querySelectorAll('.zsl').forEach(el=>{if(!el.dataset.on){el.dataset.on=1;zGo(el,+el.dataset.i||0)}if(el.matches(':hover')){el.dataset.t=now-(+el.dataset.el||0);return}const e=now-(+el.dataset.t||0);el.dataset.el=e;if(e>=3000)zGo(el,(+el.dataset.i||0)+1)})},100);
 document.addEventListener('click',e=>{if(e.target.closest('[data-ngo]'))closeModal()});
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zs],[data-zi]');if(!z)return;const el=z.closest('.zsl');if(!el)return;e.preventDefault();e.stopPropagation();zGo(el,z.dataset.zi!=null?+z.dataset.zi:(+el.dataset.i||0)+(+z.dataset.zs))},true);
 document.addEventListener('keydown',e=>{const z=e.target.closest&&e.target.closest('[data-zs]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();z.click()}},true);
@@ -1303,8 +1337,8 @@ function renderTsl(){
   const slides=[
    `<div class="ts"><img class="bgi" src="assets/grads/grad-1.jpg" alt="" loading="lazy"><span class="shade"></span><span class="tk">${tt('k1')}</span><div class="tnum">${n}</div><h3>${plural(n)}</h3><p>${tt('gP')}</p><div class="tava"><img src="assets/grads/grad-1.jpg" alt=""><img src="assets/grads/grad-2.jpg" alt=""></div></div>`,
    `<div class="ts"><img class="bgi" src="${V.poster}" alt="" loading="lazy"><span class="shade"></span><span class="tk">${tt('k2')}</span><button type="button" class="tplay" data-tvid aria-label="${tt('watch')}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><div class="tname"><b>${esc(V.name)}</b><small>${tt('g2')}</small></div><button type="button" class="tlink" data-tvid>${tt('watch')} →</button></div>`,
-   `<div class="ts"><span class="tk">${tt('k3')}</span><div class="tqm" aria-hidden="true">“</div><div class="tq">${L(X.short)}</div><div class="tstars" aria-label="5/5">★★★★★</div><div class="tname" style="display:flex;gap:12px;align-items:center"><img src="${X.img}" alt="" style="width:50px;height:50px;border-radius:14px;object-fit:cover;border:2px solid var(--lime)"><span><b>${esc(X.name)}</b><small>${tt('c3')}</small></span></div><button type="button" class="tlink" data-tfull>${tt('more')} →</button></div>`,
-   `<div class="ts"><span class="tk">${tt('k4')}</span><div aria-hidden="true" style="width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(150deg,#0B4C3E,#12AF7D);border:1px solid color-mix(in srgb,var(--lime) 40%,transparent)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C8F53B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h3 style="font-size:clamp(24px,2.4vw,30px)">${tt('h4')}</h3><p>${tt('p4')}</p><a class="btn pri" href="#courses" style="align-self:flex-start">${tt('b4')}</a></div>`];
+   `<div class="ts"><img class="bgi dsk" src="${X.img}" alt="" loading="lazy"><span class="shade dsk"></span><span class="tk">${tt('k3')}</span><div class="tqm" aria-hidden="true">“</div><div class="tq">${L(X.short)}</div><div class="tstars" aria-label="5/5">★★★★★</div><div class="tname" style="display:flex;gap:12px;align-items:center"><img src="${X.img}" alt="" style="width:50px;height:50px;border-radius:14px;object-fit:cover;border:2px solid var(--lime)"><span><b>${esc(X.name)}</b><small>${tt('c3')}</small></span></div><button type="button" class="tlink" data-tfull>${tt('more')} →</button></div>`,
+   `<div class="ts"><svg class="dsk tdeco" viewBox="0 0 24 24" fill="none" stroke="#C8F53B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span class="tk">${tt('k4')}</span><div aria-hidden="true" style="width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(150deg,#0B4C3E,#12AF7D);border:1px solid color-mix(in srgb,var(--lime) 40%,transparent)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C8F53B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h3 style="font-size:clamp(24px,2.4vw,30px)">${tt('h4')}</h3><p>${tt('p4')}</p><a class="btn pri" href="#courses" style="align-self:flex-start">${tt('b4')}</a></div>`];
   el.innerHTML=slides.join('')+`<div class="tnav">${slides.map((_,i)=>`<button type="button" data-ti="${i}" aria-label="${i+1}/${slides.length}"><i></i></button>`).join('')}</div><button type="button" class="tarr p" data-tstep="-1" aria-label="${tt('prev')}">‹</button><button type="button" class="tarr n" data-tstep="1" aria-label="${tt('next')}">›</button>`;
   tGo(0);
 }
@@ -1326,7 +1360,10 @@ document.addEventListener('click',e=>{
 let tX=null;document.addEventListener('touchstart',e=>{const el=e.target.closest('#tsl');tX=el?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(tX==null)return;const dx=e.changedTouches[0].clientX-tX;if(Math.abs(dx)>40)tGo((+$('#tsl').dataset.i||0)+(dx<0?1:-1));tX=null},{passive:true});
 function renderNews(){
-  $('#ngrid').innerHTML=NEWS.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||'')).slice(-3).reverse().map((n,i)=>`<button class="nitem" data-news="${NEWS.indexOf(n)}"><div class="np">${n.imgs&&n.imgs.length>1?zsl(n.imgs,L(n.h)):n.img?`<img src="${n.img}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb"><time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p></div></button>`).join('');
+  // Новость со слайдами (выпуск) — большим блоком на всю ширину сверху, под ней три последние новости.
+  const all=NEWS.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),F=all.find(n=>n.imgs&&n.imgs.length>1),rest=all.filter(n=>n!==F).slice(0,3);
+  const card=(n,f)=>`<button class="nitem${f?' nfeat':''}" data-news="${NEWS.indexOf(n)}"><div class="np">${n.imgs&&n.imgs.length>1?zsl(n.imgs,L(n.h)):n.img?`<img src="${n.img}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb">${f?`<span class="nk">${lang==='tj'?'Хабари асосӣ':'Главная новость'}</span>`:''}<time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p>${f?`<span class="nmore">${lang==='tj'?'Муфассал →':'Подробнее →'}</span>`:''}</div></button>`;
+  $('#ngrid').innerHTML=(F?card(F,1):'')+rest.map(n=>card(n)).join('');
 }
 function newsArt(seed){
   let s=seed*99991,r=()=>(s=s*16807%2147483647)/2147483647,pts=[];
