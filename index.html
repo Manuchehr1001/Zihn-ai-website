@@ -1602,7 +1602,7 @@ bindMagnet();
 startNet();
 if(ONLINE)fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/site_stats',{method:'POST',headers:{apikey:CFG.supabaseKey,'Content-Type':'application/json',...(/^eyJ/.test(CFG.supabaseKey)?{Authorization:'Bearer '+CFG.supabaseKey}:{})},body:'{}'}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!(d.students>0))return; /* пока учеников в системе нет — показываем цифры, указанные выше */
-  for(const x of STATS)if(x.id&&d[x.id]!=null){x.v=x.id==='finished'?Math.max(+d[x.id]||0,2):d[x.id]; /* первый выпуск (2) не теряем, пока в системе не отмечены окончившие */x.f=x.id==='courses'?Math.min(1,x.v/10):Math.min(1,x.v/Math.max(10,d.students))}
+  for(const x of STATS)if(x.id&&d[x.id]!=null){x.v=d[x.id]; /* выпускники: база считает 2 (первый выпуск) + окончившие в системе */x.f=x.id==='courses'?Math.min(1,x.v/10):Math.min(1,x.v/Math.max(10,d.students))}
   renderStats()}).catch(()=>{});
 startStats();
 $('#flipc').addEventListener('click',()=>$('#flipc').classList.toggle('on'));
