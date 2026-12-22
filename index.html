@@ -132,7 +132,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
   <div class="menu" id="menu">
     <span class="pill" id="pill"></span>
     <a href="#top"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span data-t="nHome">Главная</span></a>
-    <a href="#opening"><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 4v5h18v-5a2 2 0 0 0 0-4V5H3z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg><span data-t="nOpen">Открытие</span></a>
+    <a href="#opening" data-op><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 4v5h18v-5a2 2 0 0 0 0-4V5H3z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg><span data-t="nOpen">Открытие</span></a>
     <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-t="nAbout">О нас</span></a>
     <a href="#stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="nStats">Цифры</span></a>
     <a href="#grads"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><span data-t="nGrads">Выпускники</span></a>
@@ -170,7 +170,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 <header class="hero" id="top">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="in">
-    <a class="kick opk" href="#opening"><span class="opk-b">🎉</span><span data-t="opKick">Скоро день открытия · розыгрыш призов →</span></a>
+    <a class="kick opk" href="#opening" data-op><span class="opk-b">🎉</span><span data-t="opKick">Скоро день открытия · розыгрыш призов →</span></a>
     <span class="kick"><i></i><span data-t="kick">Первый ИИ-центр в Истаравшане</span></span>
     <h1 id="typed" aria-live="polite">ИИ и IT: профессия, которая приносит доход</h1>
     <p class="lead" data-t="heroLead">Курсы по искусственному интеллекту и программированию для всех: школьников, студентов и взрослых. Оффлайн в Истаравшане, скоро онлайн.</p>
@@ -285,6 +285,64 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 @media(max-width:900px){.mpg{grid-template-columns:minmax(0,1fr)}.mx{aspect-ratio:1/1;--sc:.9}}
 @media(max-width:520px){.mx{--sc:.68}.mx .chip{font-size:11.5px;padding:6px 9px}.mx .chip i{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.mx .pl,.mx .pin,.mx svg.rt path,.mx .pin .dot{animation:none}}
+
+/* ===== витрина «День открытия»: постер + отсчёт-барабан + салют и прожекторы ===== */
+.op-over [data-op],.op-over #opening{display:none!important}
+.opn{isolation:isolate}
+.opfx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.oxc{position:relative;z-index:1}
+.opbeam{position:absolute;bottom:-30%;width:50%;height:170%;z-index:0;pointer-events:none;background:linear-gradient(to top,color-mix(in srgb,var(--lime) 26%,transparent),transparent 75%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);filter:blur(6px);opacity:.55;mix-blend-mode:screen;transform-origin:50% 100%}
+.opbeam.l{left:-6%;animation:opBeamL 9s ease-in-out infinite}.opbeam.r{right:-6%;animation:opBeamR 11s ease-in-out infinite}
+@keyframes opBeamL{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-8deg)}}
+@keyframes opBeamR{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(8deg)}}
+.opx{position:relative;overflow:hidden;border-radius:36px;padding:clamp(22px,3.4vw,48px);background:radial-gradient(70% 90% at 88% 0%,rgba(200,245,59,.24),transparent 55%),radial-gradient(80% 100% at 0% 100%,#127a52 0%,transparent 60%),#06170f;border:1px solid color-mix(in srgb,var(--lime) 40%,transparent);box-shadow:0 50px 120px -50px rgba(200,245,59,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.opx::before,.opx::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(200,245,59,.14);pointer-events:none}
+.opx::before{width:620px;height:620px;right:-170px;top:-280px;animation:oxRing 18s linear infinite}
+.opx::after{width:940px;height:940px;right:-320px;top:-440px;border-style:dashed;border-color:rgba(94,240,180,.12);animation:oxRing 40s linear infinite reverse}
+@keyframes oxRing{to{transform:rotate(360deg)}}
+.ox-top{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.ox-brand{display:flex;align-items:center;gap:12px}
+.ox-brand img{width:56px;height:56px}
+.ox-brand b{display:block;font:800 16px Onest,sans-serif;letter-spacing:.2em;color:var(--lime)}
+.ox-brand small{display:block;font:600 12px Onest,sans-serif;letter-spacing:.14em;color:#b9d8c6;margin-top:3px}
+.ox-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--lime);color:#06210f;font:800 13px Onest,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ox-main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,40px);align-items:center;margin-top:clamp(18px,2.6vw,30px)}
+.opx h2{font:900 clamp(40px,6.6vw,92px)/.95 Unbounded,Onest,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.opx h2 em{display:block;font:italic 700 1.02em/1 Gelasio,Georgia,serif;text-transform:none;letter-spacing:0;color:var(--lime);text-shadow:0 0 40px rgba(200,245,59,.35)}
+.opx .ox-sub{margin-top:14px;font-size:clamp(15px,1.4vw,18px);color:#cfe8d8;max-width:52ch}
+.ox-tk{position:relative;width:clamp(220px,22vw,290px);padding:20px 24px;border-radius:22px;background:var(--lime);color:#06210f;transform:rotate(7deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:oxTk 6s ease-in-out infinite;text-decoration:none;display:block}
+@keyframes oxTk{50%{transform:rotate(3deg) translateY(-8px)}}
+.ox-tk::before,.ox-tk::after{content:"";position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#06170f}
+.ox-tk::before{left:-15px}.ox-tk::after{right:-15px}
+.ox-tk small{font:800 11px Onest,sans-serif;letter-spacing:.16em;opacity:.7}
+.ox-tk b{display:block;font:800 clamp(44px,4.6vw,60px)/1 'JetBrains Mono',monospace;letter-spacing:-.04em;margin-top:8px}
+.ox-tk span{display:block;font:700 13px/1.3 Onest,sans-serif;margin-top:8px}
+.ox-tk i{display:block;margin-top:12px;padding:8px 12px;border-radius:12px;background:#06210f;color:var(--lime);font:800 13px Onest,sans-serif;font-style:normal;text-align:center}
+/* отсчёт-барабан */
+.ox-cd{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);margin-top:clamp(22px,3vw,36px)}
+.ox-u{position:relative;border-radius:24px;padding:clamp(12px,1.6vw,20px) 8px clamp(12px,1.4vw,16px);text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border:1px solid rgba(200,245,59,.28);backdrop-filter:blur(8px);overflow:hidden}
+.ox-u::before{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,rgba(200,245,59,.06));pointer-events:none}
+.ox-n{display:flex;justify-content:center;font:800 clamp(44px,7.4vw,108px)/1 'JetBrains Mono',monospace;color:var(--lime);filter:drop-shadow(0 0 14px rgba(200,245,59,.5));letter-spacing:-.04em;height:1em}
+.ox-d{display:block;height:1em;overflow:hidden;width:.62em}
+.ox-d>span{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
+.ox-d>span>span{height:1em;line-height:1em}
+.ox-l{display:block;margin-top:clamp(6px,1vw,12px);font:800 clamp(10.5px,1vw,13px) Onest,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b9d8c6}
+.ox-p{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--lime),#5ef0b4);box-shadow:0 0 12px var(--lime);transition:width .9s linear}
+.ox-feat{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(18px,2.4vw,28px)}
+.ox-feat div{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(200,245,59,.3);transition:transform .25s,border-color .25s}
+.ox-feat div:hover{transform:translateY(-4px);border-color:var(--lime)}
+.ox-feat i{font-style:normal;font-size:26px}.ox-feat b{display:block;margin-top:6px;font-weight:800;font-size:15px}.ox-feat span{display:block;margin-top:3px;font-size:13px;color:#b9d8c6}
+.ox-where{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ox-where a,.ox-where span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;background:rgba(6,23,15,.7);border:1px solid var(--line);font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none}
+.ox-where a:hover{border-color:var(--lime)}
+.opn .opg{margin-top:clamp(24px,3.4vw,40px)}
+.opinfo h3{font-size:clamp(22px,2.4vw,30px)}
+.osteps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;counter-reset:os}
+.osteps li{counter-increment:os;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);font-weight:600}
+.osteps li::before{content:counter(os);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#06210f;font:800 15px 'JetBrains Mono',monospace}
+@media(max-width:900px){.oxc{display:flex;flex-direction:column}.ox-main{display:contents}.ox-main>div{order:1;margin-top:18px}.ox-cd{order:2}.ox-tk{order:3;align-self:flex-start;margin:26px 0 0 14px;transform:rotate(-3deg)}.ox-feat{order:4;grid-template-columns:repeat(2,minmax(0,1fr))}.ox-where{order:5}}
+@media(max-width:560px){.ox-cd{gap:6px}.ox-u{border-radius:16px;padding:10px 4px}.ox-l{letter-spacing:.08em}.opx{border-radius:26px}}
+@media (prefers-reduced-motion:reduce){.opbeam,.opx::before,.opx::after,.ox-tk{animation:none}.opfx{display:none}.ox-d>span{transition:none}}
 .ocnt{margin-top:18px;display:flex;align-items:center;gap:12px;color:var(--mute)}.ocnt b{font:800 28px 'JetBrains Mono',monospace;color:var(--lime)}
 .otk{position:relative;border-radius:28px;padding:clamp(22px,2.6vw,32px);background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(140deg,var(--lime),#5ef0b4 50%,color-mix(in srgb,var(--lime) 30%,transparent)) border-box;border:2px solid transparent;box-shadow:0 30px 80px -40px color-mix(in srgb,var(--lime) 60%,transparent)}
 .otk h3{font-size:clamp(22px,2.2vw,28px)}.otk>p{color:var(--mute);margin-top:6px;font-size:15px}
@@ -306,7 +364,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .oticket .no{font:800 clamp(56px,7vw,76px)/1 'JetBrains Mono',monospace;margin-top:10px;letter-spacing:-.04em}
 .oticket .nm{font:700 18px Unbounded,sans-serif;margin-top:6px}
 .otk .done p{color:var(--mute);font-size:15px;margin-top:14px;line-height:1.55}
-@media(max-width:900px){.opg{grid-template-columns:minmax(0,1fr);gap:0}.opg>div:first-child{display:contents}.opg .otag{justify-self:start}.opg .ofeat,.opg .oprz,.opg .ocnt{order:3}.opg .otk{order:2;margin-top:22px}}
+@media(max-width:900px){.opg{grid-template-columns:minmax(0,1fr)}.opg .otk{order:-1}}
 @media(max-width:520px){.ofeat{grid-template-columns:minmax(0,1fr)}.oways{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.opn .cf{display:none}.opk-b{animation:none}}
 /* образец сертификата */
@@ -323,20 +381,18 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .cslink{background:none;border:0;padding:0;color:var(--lime);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.csg{grid-template-columns:minmax(0,1fr)}.cspic img{transform:none}}
 </style>
-<section class="band opn" id="opening">
-  <div class="cf" id="opCf" aria-hidden="true"></div>
-  <div class="wrap ocdw"><div class="ocd" id="opCd" role="timer" aria-live="off"></div></div>
-  <div class="wrap opg">
-    <div>
-      <span class="otag" id="opTag">🎉 Скоро · Истаравшан</span>
-      <h2 id="opH">Большой день <em>открытия</em> Zihn AI</h2>
-      <p class="lead" id="opP"></p>
-      <div class="owhen" id="opWhen"></div>
-      <div class="ofeat" id="opFeat"></div>
-      <div class="oprz" id="opPrz"></div>
-      <div class="ocnt" id="opCnt" hidden></div>
+<section class="band opn" id="opening" data-op>
+  <div class="wrap">
+    <div class="opx"><canvas class="opfx" id="opFx" aria-hidden="true"></canvas><span class="opbeam l" aria-hidden="true"></span><span class="opbeam r" aria-hidden="true"></span><div class="oxc" id="opX"></div></div>
+    <div class="opg">
+      <div class="opinfo">
+        <h3 id="opHow"></h3>
+        <ol class="osteps" id="opSteps"></ol>
+        <div class="oprz" id="opPrz"></div>
+        <div class="ocnt" id="opCnt" hidden></div>
+      </div>
+      <div class="otk" id="opBox"></div>
     </div>
-    <div class="otk" id="opBox"></div>
   </div>
 </section>
 
@@ -526,7 +582,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
       <div><h2 data-t="cH">Оффлайн-курсы</h2><p class="lead" style="margin-top:10px" data-t="cP">Живые занятия в Истаравшане: практика с первого урока, свой проект и сертификат Zihn AI в конце. Выберите направление — и начните профессию будущего уже в этом месяце.</p></div>
       <div class="filters" id="filters"></div>
     </div>
-    <div class="promo"><span class="pct">🎉</span><div><b data-t="promoH">Скоро большой день открытия Zihn AI!</b><p data-t="promoP">Презентация центра, большой розыгрыш, гости и блогеры. Получите номер участника заранее — это бесплатно.</p></div><div class="pacts"><a class="btn pri" href="#opening"><span data-t="opGet">Получить номер</span></a><a class="btn" href="https://instagram.com/zihn_ai" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-t="igBtn">Подписаться</span></a><a class="btn wa" href="https://wa.me/992907487678" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9c0 3 2 5 5 6l1.2-1.2 2 .8"/></svg><span data-t="promoBtn">Написать нам</span></a><a class="btn tg tgl" href="https://t.me/zihnai_bot" data-start="" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.7 3.5c.8.6 1.9.1 2.1-.9L23 4.8c.2-1-.7-1.7-1.5-1.3z"/><path d="m7.5 14 11-8"/></svg><span>Telegram</span></a></div></div>
+    <div class="promo" data-op><span class="pct">🎉</span><div><b data-t="promoH">Скоро большой день открытия Zihn AI!</b><p data-t="promoP">Презентация центра, большой розыгрыш, гости и блогеры. Получите номер участника заранее — это бесплатно.</p></div><div class="pacts"><a class="btn pri" href="#opening"><span data-t="opGet">Получить номер</span></a><a class="btn" href="https://instagram.com/zihn_ai" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-t="igBtn">Подписаться</span></a><a class="btn wa" href="https://wa.me/992907487678" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9c0 3 2 5 5 6l1.2-1.2 2 .8"/></svg><span data-t="promoBtn">Написать нам</span></a><a class="btn tg tgl" href="https://t.me/zihnai_bot" data-start="" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.7 3.5c.8.6 1.9.1 2.1-.9L23 4.8c.2-1-.7-1.7-1.5-1.3z"/><path d="m7.5 14 11-8"/></svg><span>Telegram</span></a></div></div>
     <div class="cgrid" id="cgrid"></div>
     <div class="csoon">
       <div class="cs1"><span class="csb">✨</span><div><b data-t="cxH">Скоро — новые курсы!</b><p data-t="cxP">Мы готовим новые направления. Следите за анонсами, чтобы успеть записаться первыми.</p></div></div>
@@ -1044,7 +1100,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
       <span class="chip c1"><i>🏢</i><span data-t="mpC1">Здание «Раби»</span></span>
       <span class="chip c2"><i>⬆️</i><span data-t="mpC2">3-й этаж</span></span>
       <span class="chip c3"><i>🎓</i>Dodoev Academy</span>
-      <span class="chip c4"><i>🎉</i><span data-t="mpC4">10 января · 10:00</span></span>
+      <span class="chip c4" data-op><i>🎉</i><span data-t="mpC4">10 января · 10:00</span></span>
     </div></div>
     <div class="mpi">
       <span class="gtag" data-t="mpTag">Адрес</span>
@@ -1295,7 +1351,6 @@ const STATS=[ /* настоящие цифры; как только ученик
  {v:2,k:'tracks',ru:'направления: AI и IT',tj:'самт: AI ва IT',f:1}
 ];
 let NEWS=[
- {d:'2026-12-22',feat:1,img:'assets/opening/poster.jpg',go:'#opening',goT:{ru:'Получить номер участника →',tj:'Гирифтани рақами иштирокчӣ →'},h:{ru:'Большой день открытия Zihn AI!',tj:'Рӯзи калони кушодашавии Zihn AI!'},p:{ru:'Скоро — праздник для всех: презентация центра и курсов, большой розыгрыш призов, гости и блогеры. Зарегистрируйтесь заранее на сайте, в Telegram-боте, в приложении или напишите нам в Instagram и WhatsApp — каждый получает свой номер участника розыгрыша.',tj:'Ба зудӣ — ҷашн барои ҳама: муаррифии марказ ва курсҳо, қуръакашии калони ҷоизаҳо, меҳмонон ва блогерҳо. Пешакӣ дар сайт, Telegram-бот, барнома сабт шавед ё ба Instagram ва WhatsApp нависед — ҳар кас рақами иштирокчии худро мегирад.'}},
  {d:'2026-12-01',h:{ru:'Zihn AI открывается в Истаравшане',tj:'Zihn AI дар Истаравшан кушода мешавад'},p:{ru:'Первый в городе центр искусственного интеллекта и IT. Следите за датой открытия в Instagram.',tj:'Аввалин маркази зеҳни сунъӣ ва IT дар шаҳр. Санаи кушодашавиро дар Instagram пайгирӣ кунед.'},s:1},
  {d:'2026-12-03',h:{ru:'Новый курс «Программирование с 0»',tj:'Курси нав «Барномасозӣ аз 0»'},p:{ru:'JavaScript с нуля через практику и игры, подходит и школьникам. Продолжение: Front-end Level 1.',tj:'JavaScript аз сифр тавассути амалия ва бозиҳо, барои мактаббачагон ҳам. Идома: Front-end Level 1.'},s:2},
  {d:'2026-12-04',h:{ru:'Запускаем Zihn Club',tj:'Zihn Club оғоз мешавад'},p:{ru:'Клуб для лучших и самых активных студентов: скидки на курсы, бесплатные вебинары и членская карта.',tj:'Клуб барои беҳтарин ва фаъолтарин донишҷӯён: тахфиф, вебинарҳои ройгон ва корти аъзогӣ.'},s:3},
@@ -1597,10 +1652,19 @@ const OPT={ru:{tag:'🎉 Скоро · Истаравшан',h:'Большой �
   your:'РАҚАМИ ИШТИРОКЧИИ ШУМО',again:'Ин рақами телефон аллакай сабт шуда буд — рақами шумо ҳамон аст.',saved:'Рақамро нигоҳ доред — скриншот гиред. Онро дар кушодашавӣ нишон диҳед: ғолибонро дар ҷашн эълон мекунем. Сана ва ҷойро дар Instagram ва Telegram-бот хабар медиҳем.',more:'Боз як нафарро сабт кардан',
   badN:'Номро нависед',badP:'Рақами телефонро пурра нависед',closed:'Сабти ном ба кушодашавӣ баста шуд.',fail:'Фиристодан нашуд. Ба WhatsApp нависед — дар он ҷо сабт мекунем.',sending:'Фиристода мешавад…'}};
 let opDone=null;
+const opTarget=()=>OPS.date?new Date(OPS.date+'T'+(OPS.time||'10:00')+':00+05:00').getTime():NaN;
+const opOver=()=>{const t=opTarget();return t>0&&Date.now()>=t};
 function renderOpening(){const o=OPT[lang]||OPT.ru,box=$('#opBox');if(!box)return;
-  $('#opTag').textContent=OPS.date?'🎉 '+fmtDate(OPS.date)+(OPS.time?' · '+OPS.time:''):o.tag;$('#opH').innerHTML=o.h;$('#opP').textContent=o.p;
-  $('#opWhen').innerHTML=`<span>📅 ${OPS.date?esc(fmtDate(OPS.date)+(OPS.time?', '+OPS.time:'')):esc(o.soon)}</span><a href="#map" style="color:inherit;text-decoration:none"><span>📍 ${esc(OPS.place?(OPS.place[lang]||OPS.place.ru):o.city)} →</span></a>`;cdTick(true);
-  $('#opFeat').innerHTML=o.f.map(x=>`<div><i>${x[0]}</i><span><b>${x[1]}</b><span>${x[2]}</span></span></div>`).join('');
+  document.body.classList.toggle('op-over',opOver());
+  const X=SHOW[lang]||SHOW.ru,when=OPS.date?fmtDate(OPS.date)+(OPS.time?' · '+OPS.time:''):o.soon,place=OPS.place?(OPS.place[lang]||OPS.place.ru):o.city;
+  $('#opX').innerHTML=`<div class="ox-top"><span class="ox-brand"><img src="assets/cert/zihn-logo.webp" alt=""><span><b>ZIHN AI</b><small>${X.city}</small></span></span><span class="ox-chip">🎉 ${X.soon} · ${esc(when)}</span></div>
+   <div class="ox-main"><div><h2>${X.h1}<em>${X.h2}</em></h2><p class="ox-sub">${X.sub}</p></div>
+   <a class="ox-tk" href="#opBox"><small>ZIHN AI · ${X.tk}</small><b>№ ${opDone?String(opDone.n).padStart(3,'0'):'···'}</b><span>${opDone?esc(opDone.name):X.tkS}</span>${opDone?'':`<i>${X.tkB} ↓</i>`}</a></div>
+   <div class="ox-cd" id="opCd" role="timer" aria-label="${X.k}"></div>
+   <div class="ox-feat">${X.f.map(x=>`<div><i>${x[0]}</i><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>
+   <div class="ox-where"><span>📅 ${esc(OPS.date?fmtDate(OPS.date)+(OPS.time?', '+OPS.time:''):o.soon)}</span><a href="#map">📍 ${esc(place)} →</a></div>`;
+  cdTick(true);
+  $('#opHow').textContent=X.how;$('#opSteps').innerHTML=X.st.map(x=>`<li>${x}</li>`).join('');
   const pr=(OPS.prizes||[]).map(x=>typeof x==='string'?x:(x[lang]||x.ru)).filter(Boolean);$('#opPrz').innerHTML=pr.length?`<b>${o.prz}</b>`+pr.map(x=>`<span>🎁 ${esc(x)}</span>`).join(''):'';
   const c=$('#opCnt');c.hidden=OPCNT<10;c.innerHTML=`<b>${OPCNT}</b><span>${o.cnt}</span>`;
   const wa='https://wa.me/992907487678?text='+encodeURIComponent(o.waT);
@@ -1616,34 +1680,48 @@ function renderOpening(){const o=OPT[lang]||OPT.ru,box=$('#opBox');if(!box)retur
     b.disabled=true;b.textContent=o.sending;er.textContent='';
     try{const r=await fetch(SBU+'/rest/v1/rpc/app_register',{method:'POST',headers:{...SBH(),'Content-Type':'application/json'},body:JSON.stringify({p_kind:'opening',p_name:name,p_phone:phone,p_guests:+$('#op-g').value,p_lang:lang,p_source:'site'})});
       if(!r.ok)throw new Error();const j=await r.json();if(j&&j.ok===false){er.textContent=j.closed?o.closed:o.fail;b.disabled=false;b.textContent='🎟 '+o.go;return}
-      opDone={n:j.ticket,name,again:!!j.again};if(!j.again)OPCNT++;renderOpening();$('#opBox').scrollIntoView({behavior:'smooth',block:'center'})
+      opDone={n:j.ticket,name,again:!!j.again};if(!j.again)OPCNT++;renderOpening();$('#opX .ox-tk')?.animate([{transform:'rotate(7deg) scale(1)'},{transform:'rotate(-4deg) scale(1.12)'},{transform:'rotate(7deg) scale(1)'}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'});$('#opBox').scrollIntoView({behavior:'smooth',block:'center'})
     }catch(x){er.textContent=o.fail;b.disabled=false;b.textContent='🎟 '+o.go}});
 }
 
-/* обратный отсчёт до дня открытия (время Таджикистана, UTC+5) */
-const CDT={ru:{k:'До дня открытия',h:'Большой день открытия Zihn AI',u:['дней','часов','минут','секунд'],d:'Праздник начался — ждём вас!',kick:'До открытия {n} · розыгрыш призов →',now:'Сегодня день открытия! →'},
- tj:{k:'То рӯзи кушодашавӣ',h:'Рӯзи калони кушодашавии Zihn AI',u:['рӯз','соат','дақиқа','сония'],d:'Ҷашн оғоз шуд — интизори шумоем!',kick:'То кушодашавӣ {n} · қуръакашӣ →',now:'Имрӯз рӯзи кушодашавӣ! →'}};
-let cdLast=[];
-function cdTick(full){const el=$('#opCd');if(!el||!OPS.date)return;const o=CDT[lang]||CDT.ru,tg=new Date(OPS.date+'T'+(OPS.time||'10:00')+':00+05:00').getTime(),ms=Math.max(0,tg-Date.now());
-  const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];
-  if(full||!el.firstChild){el.innerHTML=`<div class="ol"><b>${o.k}</b><span>${o.h}</span><small>📅 ${esc(fmtDate(OPS.date))}${OPS.time?', '+OPS.time:''} · <a href="#map">📍 ${esc(OPS.place?(OPS.place[lang]||OPS.place.ru):'Истаравшан')}</a></small></div><div class="cn">${v.map((x,i)=>`<div class="u"><i>${String(x).padStart(2,'0')}</i><em>${o.u[i]}</em></div>`).join('')}</div>`;cdLast=v.slice()}
-  else el.querySelectorAll('.u i').forEach((x,i)=>{if(v[i]!==cdLast[i]){x.textContent=String(v[i]).padStart(2,'0');x.classList.remove('tk');void x.offsetWidth;x.classList.add('tk')}});
-  cdLast=v;el.classList.toggle('done',ms<=0);if(ms<=0)el.querySelector('.ol span').textContent=o.d;
-  const k=document.querySelector('.opk [data-t="opKick"]');if(k){const dl=lang==='tj'?v[0]+' рӯз':v[0]+' '+(v[0]%10===1&&v[0]%100!==11?'день':v[0]%10>=2&&v[0]%10<=4&&(v[0]%100<10||v[0]%100>=20)?'дня':'дней');k.textContent=ms<=0?o.now:o.kick.replace('{n}',dl)}}
+/* обратный отсчёт до дня открытия (время Таджикистана, UTC+5): цифры крутятся, как барабан */
+const SHOW={ru:{city:'ИСТАРАВШАН · ISTARAVSHAN',soon:'Скоро',h1:'Большой день',h2:'открытия',sub:'Презентация центра, большой розыгрыш призов, гости и блогеры — приходите всей семьёй! Получите номер участника заранее.',k:'До дня открытия',u:['дней','часов','минут','секунд'],tk:'БИЛЕТ',tkS:'Номер участника розыгрыша',tkB:'Получить номер',
+  f:[['🎤','Презентация','центра и курсов'],['🎁','Розыгрыш','призов среди участников'],['⭐','Гости','и известные блогеры'],['🤖','ИИ-шоу','мини-уроки своими руками']],
+  how:'Как стать участником розыгрыша',st:['Оставьте имя и телефон — справа, в боте, в приложении, в Direct или WhatsApp','Сразу получите свой номер участника','Приходите на открытие — победителей объявим на празднике'],kick:'До открытия {n} · розыгрыш призов →'},
+ tj:{city:'ИСТАРАВШАН · ISTARAVSHAN',soon:'Ба зудӣ',h1:'Рӯзи калони',h2:'кушодашавӣ',sub:'Муаррифии марказ, қуръакашии калони ҷоизаҳо, меҳмонон ва блогерҳо — бо тамоми оила биёед! Рақами иштирокчиро пешакӣ гиред.',k:'То рӯзи кушодашавӣ',u:['рӯз','соат','дақиқа','сония'],tk:'ЧИПТА',tkS:'Рақами иштирокчии қуръакашӣ',tkB:'Рақам гирифтан',
+  f:[['🎤','Муаррифӣ','марказ ва курсҳо'],['🎁','Қуръакашӣ','ҷоизаҳо байни иштирокчиён'],['⭐','Меҳмонон','ва блогерҳои машҳур'],['🤖','Шоуи ЗС','дарсҳои хурд бо дасти худ']],
+  how:'Чӣ тавр иштирокчии қуръакашӣ шавед',st:['Ном ва телефонро гузоред — дар тарафи рост, бот, барнома, Direct ё WhatsApp','Фавран рақами иштирокчии худро мегиред','Ба кушодашавӣ биёед — ғолибонро дар ҷашн эълон мекунем'],kick:'То кушодашавӣ {n} · қуръакашӣ →'}};
+const drum=(n,w)=>String(n).padStart(w,'0').split('').map(d=>`<span class="ox-d"><span style="transform:translateY(-${d}em)">${'0123456789'.split('').map(x=>`<span>${x}</span>`).join('')}</span></span>`).join('');
+let cdW=0;
+function cdTick(full){const el=$('#opCd');if(!el||!OPS.date)return;const X=SHOW[lang]||SHOW.ru,tg=opTarget(),ms=Math.max(0,tg-Date.now());
+  if(ms<=0){if(!document.body.classList.contains('op-over')){document.body.classList.add('op-over');try{renderNews()}catch(e){}}return}
+  const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60],w=[Math.max(2,String(v[0]).length),2,2,2],max=[Math.max(30,v[0]),24,60,60];
+  if(full||!el.firstChild||cdW!==w[0]){cdW=w[0];el.innerHTML=v.map((x,i)=>`<div class="ox-u"><div class="ox-n">${drum(x,w[i])}</div><span class="ox-l">${X.u[i]}</span><span class="ox-p" style="width:${(x/max[i]*100).toFixed(1)}%"></span></div>`).join('')}
+  else el.querySelectorAll('.ox-u').forEach((u,i)=>{String(v[i]).padStart(w[i],'0').split('').forEach((d,k)=>{const c=u.querySelectorAll('.ox-d>span')[k];if(c)c.style.transform=`translateY(-${d}em)`});u.querySelector('.ox-p').style.width=(v[i]/max[i]*100).toFixed(1)+'%'});
+  const k=document.querySelector('.opk [data-t="opKick"]');if(k){const dl=lang==='tj'?v[0]+' рӯз':v[0]+' '+(v[0]%10===1&&v[0]%100!==11?'день':v[0]%10>=2&&v[0]%10<=4&&(v[0]%100<10||v[0]%100>=20)?'дня':'дней');k.textContent=X.kick.replace('{n}',dl)}}
 setInterval(()=>{if(!document.hidden)cdTick(false)},1000);
+/* салют в цветах Zihn: вспышки поднимаются и рассыпаются искрами; работает, только пока блок на экране */
+{const cv=$('#opFx');if(cv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const cx=cv.getContext('2d'),C=['#c8f53b','#5ef0b4','#ffffff','#ffd166','#9ff5d0'];let P=[],R=[],on=false,raf=0,last=0,W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
+  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+  const launch=()=>R.push({x:W*(.15+Math.random()*.7),y:H,vy:-(H*.011+Math.random()*H*.004),ty:H*(.12+Math.random()*.3),c:C[Math.random()*C.length|0]});
+  const burst=(x,y,c)=>{const n=46;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,sp=1.6+Math.random()*2.6;P.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c:Math.random()<.25?'#ffffff':c})}};
+  const step=t=>{raf=requestAnimationFrame(step);if(t-last>1400){last=t;launch()}cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.18)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+    R=R.filter(r=>{r.y+=r.vy;cx.fillStyle=r.c;cx.beginPath();cx.arc(r.x,r.y,2.2,0,7);cx.fill();if(r.y<=r.ty){burst(r.x,r.y,r.c);return false}return true});
+    P=P.filter(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.035;q.vx*=.985;q.l-=.012;if(q.l<=0)return false;cx.globalAlpha=q.l;cx.fillStyle=q.c;cx.fillRect(q.x,q.y,2.2,2.2);return true});cx.globalAlpha=1};
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;size();raf=requestAnimationFrame(step)}else if(!v&&on){on=false;cancelAnimationFrame(raf)}}).observe(cv);addEventListener('resize',()=>on&&size())}}
 /* карта: 3D-схема или живая карта Google (грузится только по нажатию) */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;const real=b.dataset.mt==='real';document.querySelectorAll('[data-mt]').forEach(x=>x.classList.toggle('on',x===b));$('#mx').hidden=real;const m=$('#mreal');m.hidden=!real;
   if(real&&!m.firstChild)m.innerHTML=`<iframe src="https://maps.google.com/maps?q=39.9080625,69.0038125&z=17&hl=${lang==='tj'?'tg':'ru'}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Zihn AI на карте"></iframe><div class="mk"><b><img src="assets/cert/zihn-logo.webp" alt="">Zihn AI · 3</b><i></i></div>`});
 /* карта: наклон следует за мышкой/пальцем */
 {const mx=$('#mx'),pl=$('#mxPl');if(mx&&pl){const mv=x=>{const r=mx.getBoundingClientRect();pl.style.setProperty('--rz',(-32+((x-r.left)/r.width-.5)*40)+'deg')};mx.addEventListener('pointermove',e=>mv(e.clientX));mx.addEventListener('pointerleave',()=>pl.style.removeProperty('--rz'))}}
 window.zihnOpening=op=>{if(op&&typeof op==='object'){OPS={...OPS,...op};renderOpening()}};
-{const cf=$('#opCf');if(cf){const C=['#c8f53b','#5ef0b4','#ffd166','#ff7aa8','#7cc7ff'];for(let i=0;i<26;i++){const x=document.createElement('i');x.style.cssText=`left:${(i*37)%100}%;background:${C[i%5]};animation-duration:${7+(i*13)%9}s;animation-delay:-${(i*7)%11}s`;cf.appendChild(x)}}}
+
 setTimeout(()=>{if(ONLINE)fetch(SBU+'/rest/v1/rpc/opening_count',{method:'POST',headers:{...SBH(),'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():0).then(n=>{OPCNT=+n||0;renderOpening()}).catch(()=>{})},0); /* после объявления ONLINE ниже */
 /* образец сертификата — открыть крупно */
 document.addEventListener('click',e=>{if(e.target.closest('[data-csample]')){e.preventDefault();e.stopPropagation();openModal(`<img src="assets/cert/sample.webp" alt="" style="display:block;width:100%;height:auto;border-radius:10px"><p class="lead" style="margin-top:12px;font-size:15px">${t('cxP')}</p>`)}},true);
 function renderNews(){
   // Новость со слайдами (выпуск) — большим блоком на всю ширину сверху, под ней три последние новости.
-  const all=NEWS.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),F=all.find(n=>n.feat)||all.find(n=>(n.imgs&&n.imgs.length>1)||n.img),rest=all.filter(n=>n!==F).slice(0,3);
+  const all=NEWS.filter(n=>n.go!=='#opening').slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),F=all.find(n=>n.feat)||all.find(n=>(n.imgs&&n.imgs.length>1)||n.img),rest=all.filter(n=>n!==F).slice(0,3);
   const card=(n,f)=>`<button class="nitem${f?' nfeat':''}" data-news="${NEWS.indexOf(n)}"><div class="np">${n.imgs&&n.imgs.length>1?zsl(n.imgs,L(n.h)):n.img?`<img src="${n.img}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb">${f?`<span class="nk">${lang==='tj'?'Хабари асосӣ':'Главная новость'}</span>`:''}<time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p>${f?`<span class="nmore">${n.goT?L(n.goT):lang==='tj'?'Муфассал →':'Подробнее →'}</span>`:''}</div></button>`;
   $('#ngrid').innerHTML=(F?card(F,1):'')+rest.map(n=>card(n)).join('');
 }
