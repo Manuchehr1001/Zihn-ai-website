@@ -20,7 +20,7 @@ export const wday = (s: string) => pd(s).getUTCDay();
 
 // ---------- типы данных системы ----------
 export type Course = { id: number; name: string; cat?: string; price: number; firstPrice?: number; months: number; site?: any };
-export type Group = { id: number; name: string; courseId: number; teacherId?: number; days: number[]; time: string; start: string; room?: string };
+export type Group = { id: number; name: string; courseId: number; teacherId?: number; days: number[]; time: string; start: string; end?: string | null; room?: string };
 export type Student = { id: number; first: string; last: string; phone?: string; parentPhone?: string; userId?: number; parentUserId?: number };
 export type Enr = { id: number; studentId: number; groupId: number; date: string; status: string; p0?: number; p?: number; endDate?: string };
 export type Pay = { id: number; studentId: number; groupId: number; amount: number; date: string };
@@ -105,7 +105,7 @@ export function payInfo(db: DB, e: Enr, today: string): PayInfo | null {
 
 /** Даты уроков группы в пределах курса, начиная с from. */
 export function lessonDates(db: DB, g: Group, from: string, count: number) {
-  const c = courseOf(db, g), end = addD(g.start, (c?.months || 1) * 30);
+  const c = courseOf(db, g), end = g.end || addD(g.start, (c?.months || 1) * 30); // окончание группы — своё (из расписания) или по длительности курса
   const out: string[] = [];
   for (let d = from < g.start ? g.start : from; d < end && out.length < count; d = addD(d, 1)) {
     if ((g.days || []).includes(wday(d))) out.push(d);
@@ -114,3 +114,4 @@ export function lessonDates(db: DB, g: Group, from: string, count: number) {
 }
 
 export const activeEnr = (db: DB, sid: number) => db.enr.filter((e) => e.studentId === sid && e.status === "active");
+

@@ -140,3 +140,7 @@ language sql stable security definer set search_path=public as $$
 $$;
 revoke all on function public.site_stats() from public;
 grant execute on function public.site_stats() to anon, authenticated;
+
+-- 22.12.2026 (применено): день открытия — участников из Instagram/WhatsApp/звонка записывают сотрудники в системе
+-- (источники instagram, whatsapp, staff), номер — следующий по порядку; счётчик участников для сайта.
+-- См. функции public.app_register (источники) и public.opening_count() в базе.

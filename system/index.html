@@ -413,6 +413,48 @@ tr.off td b{color:var(--mute)}
 .cert .cseal{width:11cqw;height:11cqw;border-radius:50%;display:grid;place-content:center;background:#0f4a33;color:#c8f53b;box-shadow:0 0 0 .5cqw #fff,0 0 0 .7cqw #c9a44c}
 .cert .cseal b{font:italic 700 2.2cqw Gelasio,serif;color:#fff}
 .cert .cseal span{font:600 .55cqw Onest;letter-spacing:.05em}
+
+/* сертификат Zihn AI × Dodoev Academy — по макету, A4 горизонтально */
+@font-face{font-family:ZLora;src:url(../assets/fonts/Lora.woff) format('woff');font-weight:400 700;font-style:normal;font-display:block}
+@font-face{font-family:ZLora;src:url(../assets/fonts/Lora-Italic.woff) format('woff');font-weight:400 700;font-style:italic;font-display:block}
+@font-face{font-family:ZMont;src:url(../assets/fonts/Montserrat.woff) format('woff');font-weight:100 900;font-display:block}
+.cert,.cert *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cert.zda{background:#0f3a27;font-family:ZMont,Montserrat,Arial,sans-serif;color:#1d2a23}
+.zda .zp{position:absolute;inset:1.6cqw;background:#fbfaf3;border:.1cqw solid #c9a44c}
+.zda .zp::before{content:"";position:absolute;inset:.95cqw;border:.08cqw solid #d8c48f;pointer-events:none}
+.zda .zc{position:absolute;width:5.6cqw;height:5.6cqw;border:.13cqw solid #c9a44c}
+.zda .zc b{position:absolute;inset:.75cqw auto auto .75cqw;width:4.8cqw;height:4.8cqw;border-top:.36cqw solid #0f3a27;border-left:.36cqw solid #0f3a27}
+.zda .zc b::before{content:"";position:absolute;left:-.62cqw;top:-.62cqw;width:.6cqw;height:.6cqw;border-radius:50%;background:#c8f53b;border:.18cqw solid #0f3a27}
+.zda .zc.tl{left:1.95cqw;top:1.95cqw;border-right:0;border-bottom:0}
+.zda .zc.tr{right:1.95cqw;top:1.95cqw;border-left:0;border-bottom:0;transform:scaleX(-1)}
+.zda .zc.bl{left:1.95cqw;bottom:1.95cqw;border-right:0;border-top:0;transform:scaleY(-1)}
+.zda .zc.br{right:1.95cqw;bottom:1.95cqw;border-left:0;border-top:0;transform:scale(-1,-1)}
+.zda .zc.tr,.zda .zc.bl,.zda .zc.br{border-right:0;border-bottom:0;border-top:.13cqw solid #c9a44c;border-left:.13cqw solid #c9a44c}
+.zda .zlogos{position:absolute;left:0;right:0;top:6.1cqw;display:flex;justify-content:center;align-items:center;gap:2.6cqw}
+.zda .zlogos img{width:11.8cqw;height:11.8cqw;object-fit:contain}
+.zda .zx{display:flex;align-items:center;gap:1.2cqw;color:#b8963f;font-size:1.3cqw;font-weight:600}
+.zda .zx i{display:block;width:3cqw;height:.08cqw;background:#c9a44c}
+.zda .zt{position:absolute;left:0;right:0;top:24.4cqw;text-align:center;font:700 6.55cqw/1 ZLora,Lora,Georgia,serif;letter-spacing:.11em;padding-left:.11em;color:#0f3a27}
+.zda .zst{position:absolute;left:0;right:0;top:31.1cqw;text-align:center;font-weight:700;font-size:1.3cqw;letter-spacing:.34em;padding-left:.34em;color:#1d5a3f}
+.zda .zi{position:absolute;left:0;right:0;top:39cqw;text-align:center;font-size:1.48cqw;color:#666;font-weight:500}
+.zda .zn{position:absolute;left:6cqw;right:6cqw;top:41.8cqw;text-align:center;font:italic 700 4.4cqw/1.2 ZLora,Lora,Georgia,serif;color:#1b2a22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zda .zl{position:absolute;left:24cqw;right:24cqw;top:47.6cqw;height:.13cqw;background:linear-gradient(90deg,transparent,#c9a44c 25%,#b8963f 50%,#c9a44c 75%,transparent)}
+.zda .zx2{position:absolute;left:13cqw;right:13cqw;top:48.9cqw;text-align:center;font-size:1.56cqw;line-height:1.6;color:#222}
+.zda .zx2 b{font-weight:700;color:#14201a}
+.zda .zm{position:absolute;left:0;right:0;top:54.4cqw;display:flex;justify-content:center;gap:2.6cqw;font-size:1.15cqw;color:#555}
+.zda .zm span+span::before{content:"◆";color:#c9a44c;margin-right:2.6cqw;font-size:.8em;vertical-align:.1em}
+.zda .zm b{color:#0f3a27;font-weight:700}
+.zda .zf{position:absolute;left:8.3cqw;right:9.4cqw;top:57.2cqw;display:grid;grid-template-columns:.9fr 1.15fr 1.15fr 1.25fr;gap:3cqw;align-items:start}
+.zda .zmeta{font-size:1.03cqw;color:#666;line-height:1.9;padding-top:1.6cqw;white-space:nowrap}
+.zda .zmeta b{color:#1b2a22;font-weight:600}
+.zda .zs{text-align:center}
+.zda .zs i{display:block;border-top:.1cqw solid #1b2a22;margin-bottom:.9cqw;height:2.6cqw;border-top:0;border-bottom:.1cqw solid #1b2a22}
+.zda .zs b{display:block;min-height:1.9cqw;font:700 1.38cqw/1.35 ZLora,Lora,Georgia,serif;color:#1b2a22}
+.zda .zs span{display:block;margin-top:.5cqw;font-size:.98cqw;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:#666}
+.gterm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1.4fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.gterm:last-child{border-bottom:0}.gt1,.gt2,.gt3{display:flex;flex-direction:column;gap:3px;min-width:0}.gt1{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.gdot{width:10px;height:10px;border-radius:50%;flex:none}.gt3 .bd{align-self:flex-start}
+@media(max-width:760px){.gterm{grid-template-columns:minmax(0,1fr) auto}.gt2,.gt3{grid-column:1}}
 #printArea{display:none}
 @media print{
  @page certp{size:A4 landscape;margin:0}
