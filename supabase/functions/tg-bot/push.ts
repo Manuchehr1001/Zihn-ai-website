@@ -235,3 +235,23 @@ export async function hello(endpoint: string) {
   const st = await sendPush(s, { ...t.hello(t.helloR[helloKey(s.role) as keyof typeof t.helloR]), tag: "hello", url: "/app/" }, await getVapid(), { ttl: 600 });
   return { ok: st < 300, status: st };
 }
+
+// сообщение учителя группе (например, «урок отменяется») — сразу пуш студентам и родителям
+export async function pushGroupMsg(m: { id: number; group_name: string; text: string; author_name: string }, sids: string[]) {
+  if (!sids.length) return 0;
+  const { data: st } = await SB.from("sys_rows").select("id,data").eq("coll", "students").eq("deleted", false).in("id", sids);
+  const uids = new Set<string>();
+  for (const r of (st || []) as any[]) { if (r.data?.userId) uids.add(String(r.data.userId)); if (r.data?.parentUserId) uids.add(String(r.data.parentUserId)); }
+  const { data } = await SB.from("push_subs").select("*").lt("fails", 5).in("role", ["student", "parent"]);
+  const subs = ((data || []) as PSub[]).filter((s) => (s.student_id && sids.includes(String(s.student_id))) || (s.user_id && uids.has(s.user_id)));
+  if (!subs.length) return 0;
+  const v = await getVapid(); let n = 0;
+  for (const s of subs) {
+    const tj = s.lang === "tj";
+    try {
+      const code = await sendPush(s, { title: `📢 ${tj ? "Паём ба гурӯҳи" : "Группе"} «${m.group_name}»`, body: `${m.text.slice(0, 180)}${m.author_name ? " — " + m.author_name : ""}`, tag: `gm${m.id}`, url: "/app/?msgs=1" }, v, { ttl: 86400, urgency: "high" });
+      if (code === 404 || code === 410) await SB.from("push_subs").delete().eq("endpoint", s.endpoint); else if (code < 300) n++;
+    } catch (e) { console.error("gm push", e); }
+  }
+  return n;
+}

@@ -2,7 +2,7 @@
 // Работает как функция Supabase: принимает обновления Telegram (webhook),
 // раз в 10 минут вызывается планировщиком (?cron=1) для уведомлений.
 // Токен бота хранится в таблице app_secrets (ключ tg_token), чат менеджеров — tg_chat.
-import { runPush, hello as pushHello, getVapid } from "./push.ts";
+import { runPush, hello as pushHello, getVapid, pushGroupMsg } from "./push.ts";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { faqMatch, Lang, PHONE, QUIZ, smallTalk, T, WA } from "./i18n.ts";
 import {
@@ -712,6 +712,26 @@ async function mark(key: string) {
   const { data, error } = await SB.from("tg_sent").upsert({ key }, { onConflict: "key", ignoreDuplicates: true }).select("key");
   return !error && (data || []).length > 0;
 }
+async function deliverGroupMsg(id: number) {
+  if (!id) return { ok: false };
+  const { data: m } = await SB.from("group_msgs").select("*").eq("id", id).maybeSingle();
+  if (!m || m.deleted || Date.now() - Date.parse(m.created_at) > 15 * 60_000) return { ok: false };
+  if (!(await mark(`gm|${id}`))) return { ok: true, dup: true };
+  const { data: to } = await SB.rpc("msg_recipients", { p_group: m.group_id });
+  const sids = ((to || []) as any[]).map((x) => String(x.sid));
+  const { data: us } = await SB.from("tg_users").select("*").eq("blocked", false);
+  let tg = 0;
+  for (const u of (us || []) as U[]) {
+    const ids = [...(u.links?.kids || []), ...(u.links?.students || [])].map(String);
+    if (!ids.some((x) => sids.includes(x))) continue;
+    const tj = u.lang === "tj";
+    const ok = await send(u.chat_id, `📢 <b>${tj ? "Паём ба гурӯҳи" : "Сообщение группе"} «${esc(m.group_name || "")}»</b>\n\n${esc(m.text)}${m.author_name ? `\n\n— <i>${esc(m.author_name)}</i>` : ""}`);
+    if (ok) tg++;
+    await sleep(40);
+  }
+  const push = await pushGroupMsg(m, sids).catch(() => 0);
+  return { ok: true, tg, push, to: sids.length };
+}
 async function runCron() {
   const { data: us } = await SB.from("tg_users").select("*").eq("blocked", false).eq("notify", true);
   const users = (us || []) as U[];
@@ -847,6 +867,13 @@ Deno.serve(async (req) => {
       if (req.headers.get("x-cron") !== (await secrets()).tg_cron) return new Response("forbidden", { status: 403 });
       const push = await runPush().catch((e) => ({ error: String(e) }));
       return Response.json({ ok: true, sent: await runCron(), push });
+    }
+    // сообщение группе из системы или приложения: сразу в Telegram и пуш студентам и родителям
+    if (url.searchParams.has("gmsg")) {
+      const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+      if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+      const b = await req.json().catch(() => ({}));
+      return Response.json(await deliverGroupMsg(+b.id || 0), { headers: cors });
     }
     // приложение: приветственное push-уведомление сразу после подписки
     if (url.searchParams.has("push")) {
