@@ -22,3 +22,25 @@ self.addEventListener('fetch', (e) => {
     return r;
   })));
 });
+
+/* Push-уведомления: уроки, ДЗ, баллы, оплата, заявки, новости */
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: 'Zihn AI', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Zihn AI', {
+    body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag,
+    icon: '/app/icon-192.png', badge: '/app/icon-192.png', lang: 'ru',
+    data: { url: d.url || '/app/' }, vibrate: [80, 40, 80],
+  }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || '/app/', location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ws) => {
+    for (const w of ws) if (w.url.startsWith(location.origin + '/app')) { w.focus(); return w.navigate ? w.navigate(url).catch(() => {}) : undefined; }
+    return self.clients.openWindow(url);
+  }));
+});
+self.addEventListener('pushsubscriptionchange', (e) => {
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ws) => ws.forEach((w) => w.postMessage({ zihnPush: 'resync' }))));
+});

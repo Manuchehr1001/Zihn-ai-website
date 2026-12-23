@@ -2,6 +2,7 @@
 // Работает как функция Supabase: принимает обновления Telegram (webhook),
 // раз в 10 минут вызывается планировщиком (?cron=1) для уведомлений.
 // Токен бота хранится в таблице app_secrets (ключ tg_token), чат менеджеров — tg_chat.
+import { runPush, hello as pushHello, getVapid } from "./push.ts";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { faqMatch, Lang, PHONE, QUIZ, smallTalk, T, WA } from "./i18n.ts";
 import {
@@ -833,7 +834,16 @@ Deno.serve(async (req) => {
     if (url.searchParams.has("setup")) return Response.json(await setup());
     if (url.searchParams.has("cron")) {
       if (req.headers.get("x-cron") !== (await secrets()).tg_cron) return new Response("forbidden", { status: 403 });
-      return Response.json({ ok: true, sent: await runCron() });
+      const push = await runPush().catch((e) => ({ error: String(e) }));
+      return Response.json({ ok: true, sent: await runCron(), push });
+    }
+    // приложение: приветственное push-уведомление сразу после подписки
+    if (url.searchParams.has("push")) {
+      const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+      if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+      const b = await req.json().catch(() => ({}));
+      const r = typeof b.endpoint === "string" && b.endpoint.startsWith("https://") ? await pushHello(b.endpoint) : { ok: false };
+      return Response.json(r, { headers: cors });
     }
     if (req.method !== "POST") return new Response("Zihn bot ✓");
     const s = await secrets();
@@ -845,6 +855,7 @@ Deno.serve(async (req) => {
     const ctx: Ctx = { test, out: [], db: test && upd.db ? upd.db : undefined };
     await als.run(ctx, async () => {
       if (test && upd.cron) { ctx.out.push({ cron: await runCron() }); return; }
+      if (test && upd.push) { ctx.out.push(upd.push.vapid ? { pub: (await getVapid()).pub } : await runPush({ ...upd.push, dry: true })); return; }
       if (upd.message) await onMessage(upd.message);
       else if (upd.callback_query) await onCallback(upd.callback_query);
     });
