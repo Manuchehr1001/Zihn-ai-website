@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .hero{position:relative;overflow:hidden;border-radius:28px;padding:20px;border:1px solid var(--line);background:linear-gradient(135deg,#0e3324,#07170f 70%);margin-bottom:16px}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--lime) 35%,transparent),transparent 70%);filter:blur(6px);animation:pulse 5s ease-in-out infinite}
 .hero h1{margin:0;font:900 clamp(26px,6vw,36px)/1.05 ZMont;letter-spacing:-1px}.hero h1 i{font:700 italic 1em ZLora;color:var(--lime)}
-.hero p{margin:6px 0 0;color:var(--mute);font-size:14.5px;max-width:520px}
+.hero p{margin:6px 0 0;color:var(--mute);font-size:14.5px;max-width:min(520px,calc(100% - 64px))}.hero h1{max-width:calc(100% - 60px)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative;z-index:1}
 .st{background:rgba(4,19,13,.55);border:1px solid var(--line);border-radius:18px;padding:10px 12px}.st b{display:block;font:900 22px ZMont;color:var(--lime)}.st span{font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px}
 .lvl{height:6px;border-radius:9px;background:#163a2a;margin-top:6px;overflow:hidden}.lvl i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--lime));border-radius:9px;transition:width 1s}
@@ -110,7 +110,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script src="/assets/ny.js" data-hat=".logo sup" data-card="0" defer></script>
+<script src="/assets/ny.js" data-hat=".logo" data-card="0" data-oin=".hero" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"><div class="load"><div><div class="spin"></div>Zihn AI</div></div></div>
