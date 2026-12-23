@@ -787,6 +787,17 @@ async function runCron() {
       }
     }
   }
+  // 5б) оплата принята — студенту и родителю
+  for (const r of await rowsWithId("pays", (q) => q.gte("updated_at", recent))) {
+    const x = r.data; if (!x || !x.date || x.date < addD(today, -1)) continue;
+    const s = byId(db.students, x.studentId), c = courseOf(db, byId(db.groups, x.groupId));
+    for (const { u, kid } of forStudent(x.studentId)) {
+      const tj = u.lang === "tj", who = kid ? `${esc(stuName(s))} · ` : "";
+      await out("paid", `paid|${r.id}|${u.chat_id}`, u.chat_id, tj
+        ? `✅ <b>Пардохт қабул шуд</b>\n${who}«${esc(cname(u, c))}»: <b>${+x.amount || 0} сомонӣ</b> · ${fdate(u, x.date)}\nТашаккур!`
+        : `✅ <b>Оплата получена</b>\n${who}«${esc(cname(u, c))}»: <b>${+x.amount || 0} сомони</b> · ${fdate(u, x.date)}\nСпасибо!`);
+    }
+  }
   // 6) новости из системы — всем подписчикам
   for (const r of await rowsWithId("news", (q) => q.gte("updated_at", recent))) {
     for (const u of users) await out("news", `news|${r.id}|${u.chat_id}`, u.chat_id, `${L(u).nNews}\n\n${newsText(u, r.data)}`);

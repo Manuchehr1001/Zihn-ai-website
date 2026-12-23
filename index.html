@@ -81,8 +81,17 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .band{position:relative}
 .za-line{position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--lime),#5ef0b4,transparent);transform:scaleX(0);transform-origin:left;opacity:.0;transition:transform 1.4s cubic-bezier(.7,0,.2,1),opacity .4s}
 .za-line.on{transform:scaleX(1);opacity:.7;animation:zaFade 2.4s 1.4s forwards}
+.reveal.pre.za-above{transform:translateY(-46px)}
 @keyframes zaFade{to{opacity:.12}}
-@media(max-width:700px){.za-pre.za-card{transform:translateY(46px) scale(.96)}.za-pre.za-l,.za-pre.za-r{transform:translateY(40px)}}
+.za-pre,.reveal.pre{transition-delay:0ms!important;transition-duration:.6s,.7s,.6s,.7s}
+.za-pre.za-above.za-h{transform:translateY(-34px) skewY(-2deg);clip-path:inset(100% 0 0 0)}
+.za-pre.za-above.za-up,.reveal.pre.za-above{transform:translateY(-34px)}
+.za-pre.za-above.za-pop{transform:scale(.6) translateY(-10px)}
+.za-pre.za-above.za-card{transform:perspective(900px) translateY(-60px) rotateX(-16deg) scale(.94)}
+.za-pre.za-above.za-l{transform:translateX(-60px) translateY(-20px) rotate(2deg)}
+.za-pre.za-above.za-r{transform:translateX(60px) translateY(-20px) rotate(-2deg)}
+.za-pre.za-above.za-img{transform:scale(.9)}
+@media(max-width:700px){.za-pre.za-card{transform:translateY(46px) scale(.96)}.za-pre.za-l,.za-pre.za-r{transform:translateY(40px)}.za-pre.za-above.za-card,.za-pre.za-above.za-l,.za-pre.za-above.za-r{transform:translateY(-40px) scale(.96)}.za-pre,.reveal.pre{filter:none!important}}
 @media (prefers-reduced-motion:reduce){.za-pre{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -995,6 +1004,16 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .nfeat h3{font-size:clamp(24px,2.7vw,36px);line-height:1.15}
 .nfeat p{font-size:clamp(15px,1.3vw,17.5px);line-height:1.6}
 .nfeat .nmore{margin-top:6px;align-self:flex-start;color:var(--lime);font-weight:700;border-bottom:2px solid currentColor;padding-bottom:2px}
+.nfeat.nrev{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.nfeat.nrev .np{order:2}
+.nfeat .np>img{object-fit:cover!important}
+.nsoon{grid-column:1/-1;position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;padding:clamp(22px,3vw,38px);border-radius:28px;border:1.5px dashed color-mix(in srgb,var(--lime) 55%,transparent);background:radial-gradient(60% 140% at 0% 50%,color-mix(in srgb,var(--lime) 14%,transparent),transparent 70%),var(--bg2)}
+.nsoon::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,color-mix(in srgb,var(--lime) 18%,transparent) 80%,transparent 90%);animation:nsSpin 9s linear infinite;pointer-events:none;opacity:.5}
+.nsoon>*{position:relative;z-index:1}
+.nsoon .nsi{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--lime) 16%,var(--bg));box-shadow:0 0 30px color-mix(in srgb,var(--lime) 30%,transparent);animation:nsPulse 2.6s ease-in-out infinite}
+.nsoon div{flex:1}.nsoon h3{font-size:clamp(20px,2.2vw,28px)}.nsoon p{color:var(--mute);margin-top:6px;font-size:15.5px;line-height:1.55}
+.nsoon .nsig{flex:none}
+@keyframes nsSpin{to{transform:rotate(360deg)}}@keyframes nsPulse{50%{transform:scale(1.08) rotate(-6deg)}}
+@media(max-width:700px){.nsoon{flex-direction:column;text-align:center}.nfeat.nrev .np{order:0}.nfeat.nrev{grid-template-columns:minmax(0,1fr)}}
 .nfeat .zar{width:44px;height:44px;margin-top:-22px;font-size:26px}.nfeat .zp{left:14px}.nfeat .zn{right:14px}
 @media(max-width:900px){.ngrid{grid-template-columns:minmax(0,1fr)}.nfeat{grid-template-columns:minmax(0,1fr)}.nfeat .np{min-height:0;aspect-ratio:16/10}}
 @media(max-width:560px){.nfeat .np{aspect-ratio:4/3}}
@@ -1003,7 +1022,6 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
   <div class="wrap">
     <div class="head"><div><h2 data-t="nwH">Новости и события</h2><p class="lead" style="margin-top:10px" data-t="nwP">Открытия, новые курсы, воркшопы и вебинары.</p></div></div>
     <div class="ngrid" id="ngrid"></div>
-    <p class="sample" data-t="nwNote">Пример новостей. Публиковать их будет руководство из системы управления.</p>
   </div>
 </section>
 
@@ -1422,9 +1440,8 @@ const STATS=[ /* настоящие цифры; как только ученик
  {v:2,k:'tracks',ru:'направления: AI и IT',tj:'самт: AI ва IT',f:1}
 ];
 let NEWS=[
- {d:'2026-12-01',h:{ru:'Zihn AI открывается в Истаравшане',tj:'Zihn AI дар Истаравшан кушода мешавад'},p:{ru:'Первый в городе центр искусственного интеллекта и IT. Следите за датой открытия в Instagram.',tj:'Аввалин маркази зеҳни сунъӣ ва IT дар шаҳр. Санаи кушодашавиро дар Instagram пайгирӣ кунед.'},s:1},
- {d:'2026-12-03',h:{ru:'Новый курс «Программирование с 0»',tj:'Курси нав «Барномасозӣ аз 0»'},p:{ru:'JavaScript с нуля через практику и игры, подходит и школьникам. Продолжение: Front-end Level 1.',tj:'JavaScript аз сифр тавассути амалия ва бозиҳо, барои мактаббачагон ҳам. Идома: Front-end Level 1.'},s:2},
- {d:'2026-12-04',h:{ru:'Запускаем Zihn Club',tj:'Zihn Club оғоз мешавад'},p:{ru:'Клуб для лучших и самых активных студентов: скидки на курсы, бесплатные вебинары и членская карта.',tj:'Клуб барои беҳтарин ва фаъолтарин донишҷӯён: тахфиф, вебинарҳои ройгон ва корти аъзогӣ.'},s:3},
+ {d:'2026-12-22',feat:2,go:'#opening',img:'assets/opening/news-logo.webp',goT:{ru:'Получить номер участника →',tj:'Рақами иштирокчиро гиред →'},h:{ru:'Большой день открытия Zihn AI — 10 января!',tj:'Рӯзи калони кушодашавии Zihn AI — 10 январ!'},p:{ru:'10 января 2027 в 10:00 — Истаравшан, здание «Раби», 3-й этаж (рядом с почтой). Презентация центра и курсов, большой розыгрыш призов, гости и блогеры.',tj:'10 январи 2027 соати 10:00 — Истаравшан, бинои «Раби», ошёнаи 3 (назди почта). Муаррифии марказ ва курсҳо, қуръакашии калони ҷоизаҳо, меҳмонон ва блогерҳо.'},s:1},
+ {d:'2026-12-20',feat:1,go:'#certificate',imgs:['assets/grads/slide-3.jpg','assets/grads/grad-1-wide.jpg','assets/grads/grad-2-wide.jpg','assets/cert/sample.webp'],goT:{ru:'Какой сертификат получают →',tj:'Кадом сертификат дода мешавад →'},h:{ru:'Первые выпускники — с сертификатами! 🎓',tj:'Аввалин хатмкунандагон — бо сертификат! 🎓'},p:{ru:'Мирмуҳаммад и Саидабдураҳмон окончили курс и получили сертификаты. Поздравляем! Следующий выпуск — ваш.',tj:'Мирмуҳаммад ва Саидабдураҳмон курсро хатм карда, сертификат гирифтанд. Табрик! Хатмкунандаи навбатӣ — шумо.'},s:2},
 ];
 let JOBS=[
  {h:{ru:'Преподаватель программирования',tj:'Омӯзгори барномасозӣ'},p:{ru:'Python или JavaScript, умение объяснять просто. Можно без опыта преподавания, если сильный практик.',tj:'Python ё JavaScript, қобилияти содда фаҳмондан. Бе таҷрибаи омӯзгорӣ ҳам мумкин, агар амалкунандаи хуб бошед.'},t:[{ru:'Оффлайн',tj:'Офлайн'},{ru:'Истаравшан',tj:'Истаравшан'},{ru:'Частичная занятость',tj:'Шуғли қисман'}]},
@@ -1798,10 +1815,11 @@ setTimeout(()=>{if(ONLINE)fetch(SBU+'/rest/v1/rpc/opening_count',{method:'POST',
 /* образец сертификата — открыть крупно */
 document.addEventListener('click',e=>{if(e.target.closest('[data-csample]')){e.preventDefault();e.stopPropagation();openModal(`<img src="assets/cert/sample.webp" alt="" style="display:block;width:100%;height:auto;border-radius:10px"><p class="lead" style="margin-top:12px;font-size:15px">${t('cxP')}</p>`)}},true);
 function renderNews(){
-  // Новость со слайдами (выпуск) — большим блоком на всю ширину сверху, под ней три последние новости.
-  const all=NEWS.filter(n=>n.go!=='#opening').slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),F=all.find(n=>n.feat)||all.find(n=>(n.imgs&&n.imgs.length>1)||n.img),rest=all.filter(n=>n!==F).slice(0,3);
-  const card=(n,f)=>`<button class="nitem${f?' nfeat':''}" data-news="${NEWS.indexOf(n)}"><div class="np">${n.imgs&&n.imgs.length>1?zsl(n.imgs,L(n.h)):n.img?`<img src="${n.img}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb">${f?`<span class="nk">${lang==='tj'?'Хабари асосӣ':'Главная новость'}</span>`:''}<time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p>${f?`<span class="nmore">${n.goT?L(n.goT):lang==='tj'?'Муфассал →':'Подробнее →'}</span>`:''}</div></button>`;
-  $('#ngrid').innerHTML=(F?card(F,1):'')+rest.map(n=>card(n)).join('');
+  // Новости с фото — большими блоками (через один картинка справа), остальные — сеткой; в конце — «впереди новые новости».
+  const all=NEWS.filter(n=>n.go!=='#opening'||!opOver()).sort((a,b)=>(b.feat||0)-(a.feat||0)||(b.d||'').localeCompare(a.d||'')),big=all.filter(n=>n.img||(n.imgs&&n.imgs.length)).slice(0,2),rest=all.filter(n=>!big.includes(n)).slice(0,3);
+  const card=(n,f,k)=>`<button class="nitem${f?' nfeat':''}${f&&k%2?' nrev':''}" data-news="${NEWS.indexOf(n)}"><div class="np">${n.imgs&&n.imgs.length>1?zsl(n.imgs,L(n.h)):n.img||(n.imgs&&n.imgs[0])?`<img src="${n.img||n.imgs[0]}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb">${f?`<span class="nk">${n.go==='#opening'?(lang==='tj'?'🎉 Ба зудӣ':'🎉 Скоро'):(lang==='tj'?'Хабари асосӣ':'Главная новость')}</span>`:''}<time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p>${f?`<span class="nmore">${n.goT?L(n.goT):lang==='tj'?'Муфассал →':'Подробнее →'}</span>`:''}</div></button>`;
+  const soon=`<div class="nsoon" aria-live="polite"><span class="nsi">✨</span><div><h3>${lang==='tj'?'Хабарҳои нав — дар пеш!':'Впереди — новые новости!'}</h3><p>${lang==='tj'?'Курсҳои нав, мастер-классҳо, озмунҳо ва хатмҳои нав. Ҳама чизи ҷолиб тоза оғоз мешавад — пайгирӣ кунед!':'Новые курсы, мастер-классы, конкурсы и новые выпуски. Всё самое интересное только начинается — следите за нами!'}</p></div><a class="btn nsig" href="https://instagram.com/zihn_ai" target="_blank" rel="noopener">Instagram @zihn_ai</a></div>`;
+  $('#ngrid').innerHTML=big.map((n,k)=>card(n,1,k)).join('')+rest.map(n=>card(n)).join('')+soon;
 }
 function newsArt(seed){
   let s=seed*99991,r=()=>(s=s*16807%2147483647)/2147483647,pts=[];
@@ -1990,18 +2008,23 @@ function spy(){
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c='contact';
   if(c!==curSec){curSec=c;movePill()}
 }
-/* «вау»-появление: заголовки, тексты, карточки сеток (по очереди), картинки; ловит и новые блоки после загрузки */
-let zaIO=null;
+/* «вау»-анимации: появляются при прокрутке вниз и вверх и красиво уходят у краёв экрана (вверх — вверх, вниз — вниз) */
+let zaIO=null,zaLineIO=null;
+const zaM=()=>{const n=document.getElementById('nav');return `-${Math.round((n?n.getBoundingClientRect().height:70)+Math.min(60,innerHeight*.05))}px 0px -7% 0px`};
+function zaToggle(el,inView,rect){
+  const rev=el.classList.contains('reveal')&&!el.classList.contains('za');
+  if(inView){el.classList.remove(rev?'pre':'za-pre','za-above');if(!rev)clearTimeout(el._zd),el._zd=setTimeout(()=>el.classList.add('za-done'),1100);return}
+  const above=rect.top<innerHeight*.45;
+  el.classList.toggle('za-above',above);el.classList.remove('za-done');el.classList.add(rev?'pre':'za-pre');
+}
 function zaScan(){
   if(RM||!('IntersectionObserver' in window))return;
-  if(!zaIO)zaIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;zaIO.unobserve(el);
-    if(el.classList.contains('za-line')){el.classList.add('on');return}
-    requestAnimationFrame(()=>{el.classList.remove('za-pre');setTimeout(()=>el.classList.add('za-done'),1200)})}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
-  const H=innerHeight;
-  const add=(el,kind,d=0)=>{if(el.dataset.za||el.classList.contains('za-line')||el.closest('.mdl,.ov,#opX'))return;if(!el.getClientRects().length)return;{const rr=el.getBoundingClientRect();if(rr.width<24||rr.height<16)return}const ps=getComputedStyle(el).position;if(ps==='absolute'||ps==='fixed')return;el.dataset.za=kind;const r=el.getBoundingClientRect();if(r.top<H*0.92&&r.bottom>0)return;
+  if(!zaIO)zaIO=new IntersectionObserver(es=>es.forEach(e=>zaToggle(e.target,e.isIntersecting,e.boundingClientRect)),{threshold:0,rootMargin:zaM()});
+  if(!zaLineIO)zaLineIO=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting)}),{threshold:0});
+  const add=(el,kind,d=0)=>{if(el.dataset.za||el.classList.contains('za-line')||el.closest('.mdl,.ov,#opX,.hero'))return;if(!el.getClientRects().length)return;{const rr=el.getBoundingClientRect();if(rr.width<24||rr.height<16)return}const ps=getComputedStyle(el).position;if(ps==='absolute'||ps==='fixed'||ps==='sticky')return;el.dataset.za=kind;
     el.classList.add('za','za-'+kind,'za-pre');if(d)el.style.setProperty('--zd',d+'ms');zaIO.observe(el)};
-  document.querySelectorAll('main section.band, body>section.band').forEach((sec,si)=>{
-    if(!sec.querySelector(':scope>.za-line')){const l=document.createElement('i');l.className='za-line';l.setAttribute('aria-hidden','true');sec.prepend(l);const r=l.getBoundingClientRect();if(r.top>H)zaIO.observe(l);else l.classList.add('on')}
+  document.querySelectorAll('main section.band, body>section.band').forEach(sec=>{
+    if(!sec.querySelector(':scope>.za-line')){const l=document.createElement('i');l.className='za-line';l.setAttribute('aria-hidden','true');sec.prepend(l);zaLineIO.observe(l)}
     sec.querySelectorAll('h2').forEach(h=>add(h,'h'));
     sec.querySelectorAll('.tag,.gtag,.kick,.otag').forEach(x=>{if(!x.closest('.job,.cc,.course,.nitem'))add(x,'pop')});
     sec.querySelectorAll('p.lead,.ox-sub').forEach(x=>add(x,'up',120));
@@ -2014,13 +2037,12 @@ function zaScan(){
   });
 }
 let zaT=0;const zaLater=()=>{clearTimeout(zaT);zaT=setTimeout(zaScan,140)};
-/* страховка: при быстрой прокрутке всё, что уже над/в экране, проявляется сразу */
-let zaR=0;addEventListener('scroll',()=>{if(zaR)return;zaR=requestAnimationFrame(()=>{zaR=0;const H=innerHeight;document.querySelectorAll('.za-pre').forEach(el=>{if(el.getBoundingClientRect().top<H*0.95){el.classList.remove('za-pre');zaIO&&zaIO.unobserve(el)}});document.querySelectorAll('.za-line:not(.on)').forEach(l=>{if(l.getBoundingClientRect().top<H)l.classList.add('on')})})},{passive:true});
 function startReveal(){
   if(RM)return;
   zaScan();try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&!(n.closest&&n.closest('#opening,.mx,.mdl,.ov')))))zaLater()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
-  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io2.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('pre');io2.observe(el)}});
+  if(!('IntersectionObserver' in window))return;
+  const io2=new IntersectionObserver(es=>es.forEach(e=>zaToggle(e.target,e.isIntersecting,e.boundingClientRect)),{threshold:0,rootMargin:zaM()});
+  document.querySelectorAll('.reveal').forEach(el=>{if(el.closest('.hero'))return;el.classList.add('pre');io2.observe(el)});
 }
 
 /* ===================== СОБЫТИЯ ===================== */

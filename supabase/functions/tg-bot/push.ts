@@ -23,6 +23,7 @@ const T = {
     sub: (s: string, t: string) => ({ title: "📥 Сдано домашнее задание", body: `${s}: ${t}` }),
     paySoon: (who: string, c: string, a: number, d: string) => ({ title: "💳 Скоро оплата", body: `${who}«${c}»: ${a} сомони до ${d}` }),
     payOver: (who: string, c: string, a: number) => ({ title: "⚠️ Есть долг по оплате", body: `${who}«${c}»: ${a} сомони` }),
+    paid: (who: string, c: string, a: number, d: string) => ({ title: "✅ Оплата получена", body: `${who}«${c}»: ${a} сомони · ${d}. Спасибо!` }),
     news: "📰 Новость Zihn AI",
     lead: (n: string, c: string, ph: string) => ({ title: "📝 Новая заявка", body: `${n}${c ? " · " + c : ""}${ph ? " · " + ph : ""}` }),
     open: (n: string, no: string) => ({ title: "🎟 Регистрация на открытие", body: `${n}${no ? " · билет №" + no : ""}` }),
@@ -41,6 +42,7 @@ const T = {
     sub: (s: string, t: string) => ({ title: "📥 Вазифаи хонагӣ супорида шуд", body: `${s}: ${t}` }),
     paySoon: (who: string, c: string, a: number, d: string) => ({ title: "💳 Пардохт наздик аст", body: `${who}«${c}»: ${a} сомонӣ то ${d}` }),
     payOver: (who: string, c: string, a: number) => ({ title: "⚠️ Қарзи пардохт", body: `${who}«${c}»: ${a} сомонӣ` }),
+    paid: (who: string, c: string, a: number, d: string) => ({ title: "✅ Пардохт қабул шуд", body: `${who}«${c}»: ${a} сомонӣ · ${d}. Ташаккур!` }),
     news: "📰 Хабари Zihn AI",
     lead: (n: string, c: string, ph: string) => ({ title: "📝 Дархости нав", body: `${n}${c ? " · " + c : ""}${ph ? " · " + ph : ""}` }),
     open: (n: string, no: string) => ({ title: "🎟 Бақайдгирӣ ба ифтитоҳ", body: `${n}${no ? " · билети №" + no : ""}` }),
@@ -54,7 +56,7 @@ const T = {
 type Lg = typeof T.ru;
 const L = (s: PSub): Lg => (s.lang === "tj" ? T.tj : T.ru) as Lg;
 const fd = (d: string) => (d ? d.slice(8, 10) + "." + d.slice(5, 7) : "");
-const cn = (s: PSub, c?: any) => (c ? (s.lang === "tj" && c.site?.tj?.name) || c.name || "" : "");
+const cn = (s: PSub, c?: any) => (c ? (s.lang === "tj" && c.site?.nameTj) || c.name || "" : "");
 const helloKey = (r: string) => (BOSS.includes(r) ? "boss" : r === "teacher" ? "teacher" : r === "parent" ? "parent" : r === "student" ? "student" : "guest");
 
 // ---------- ключи VAPID: создаются один раз и хранятся в app_secrets ----------
@@ -172,6 +174,15 @@ export async function runPush(o: Opt = {}) {
         if (pi.state === "over" && wday(today) === 1)
           await out("debt", `debt|${e.id}|${today}`, s, { ...t.payOver(who, cn(s, c), pi.amount), url: "/app/" });
       }
+    }
+  }
+  // 5б) оплата принята — студенту и родителю
+  for (const x of db.pays) {
+    if (!x || !x.date || x.date < addD(today, -1)) continue;
+    const st = byId(db.students, x.studentId), c = courseOf(db, byId(db.groups, x.groupId));
+    for (const { s } of forStudent(x.studentId)) {
+      const t = L(s);
+      await out("paid", `paid|${x.id}`, s, t.paid(s.role === "parent" ? t.whoKid(stuName(st)) : "", cn(s, c), +x.amount || 0, fd(x.date)));
     }
   }
   // 6) новости — всем, кроме уже прошедшего открытия
