@@ -701,9 +701,23 @@ VIEWS.homework=()=>{
   const rows=hs.map(h=>{const sb=DB.subs.filter(s=>s.hwId===h.id);return `<tr class="click" data-hw="${h.id}">${td(t('title'),`<b>${esc(h.title)}</b>`)}${td(t('date'),fd(h.created))}${td(t('due'),`<span style="color:${h.due<TODAY?'var(--mute)':COL.lime}">${fd(h.due)}</span>`)}${td(t('submitted'),sb.length+' / '+act,1)}</tr>`});
   return head('homework',t('hwSub'),`<button class="btn pri" data-act="newHw">+ ${t('newHw')}</button>`)+
   `<div class="tools">${grpSel('hg',gs,g.id)}</div>`+
-  tbl([t('title'),t('date'),t('due'),{l:t('submitted'),r:1}],rows);
+  tbl([t('title'),t('date'),t('due'),{l:t('submitted'),r:1}],rows)+questPanel(g);
 };
-after.homework=()=>{$('#hg')?.addEventListener('change',e=>{P.hg=+e.target.value;render()})};
+after.homework=()=>{$('#hg')?.addEventListener('change',e=>{P.hg=+e.target.value;render()});if(ONLINE&&TOK&&P.qr===undefined)questLoad()};
+/* квесты с автопроверкой: лучший балл из 2 попыток по каждому уроку */
+const QKEYS={ai:1005,vibe:1006,js:1007,fe:1008};
+async function questLoad(){P.qr=null;try{P.qr=await rpc('quest_results',{p_token:TOK})||[]}catch(e){P.qr=[]}if(['homework','students'].includes(location.hash.slice(1)))render()}
+function questPanel(g){
+  const open=`<a class="btn" href="/hw/" target="_blank" rel="noopener">🎮 ${L2('Открыть квесты','Квестҳоро кушодан')}</a>`;
+  if(!ONLINE||!TOK)return `<div class="panel" style="margin-top:16px"><h2>🎮 ${L2('Квесты по урокам','Квестҳои дарсӣ')}</h2><p class="sub">${L2('Интерактивные задания с автопроверкой: 2 попытки, засчитывается лучший балл.','Супоришҳои интерактивӣ бо санҷиши худкор: 2 кӯшиш, беҳтарин хол ҳисоб мешавад.')}</p>${open}</div>`;
+  const c=byId('courses',g.courseId),key=Object.keys(QKEYS).find(k=>QKEYS[k]===g.courseId)||(c?.site?.key)||'';
+  const st=groupEnr(g.id).filter(e=>e.status!=='dropped').map(e=>byId('students',e.studentId)).filter(Boolean);
+  const R=(P.qr||[]).filter(r=>r.course===key),cell=(sid,n)=>R.find(r=>String(r.sid)===String(sid)&&r.n===n);
+  const col=b=>b==null?'var(--mute)':b>=90?COL.mint:b>=75?COL.lime:b>=50?COL.amber:COL.coral;
+  const rows=st.map(s=>{const rs=R.filter(r=>String(r.sid)===String(s.id)),avg=rs.length?Math.round(rs.reduce((a,r)=>a+r.best,0)/rs.length):null;
+    return `<tr>${td(t('student'),`<b>${esc(stuName(s))}</b>`)}${[1,2,3,4,5,6,7].map(n=>{const x=cell(s.id,n);return td('№'+n,x?`<span title="${L2('Попыток','Кӯшиш')}: ${x.att}/2" style="font-weight:800;color:${col(x.best)}">${x.best}%</span><span style="color:var(--mute);font-size:11px"> ${x.att}/2</span>`:'<span style="color:var(--mute)">—</span>',1)}).join('')}${td(L2('Средний','Миёна'),avg==null?'—':`<b style="color:${col(avg)}">${avg}%</b>`,1)}</tr>`});
+  return `<div class="panel" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h2 style="margin:0">🎮 ${L2('Квесты по урокам — автопроверка','Квестҳои дарсӣ — санҷиши худкор')}</h2><p class="sub" style="margin:4px 0 0">${esc(c?.name||'')} · ${L2('2 попытки, засчитывается лучший балл','2 кӯшиш, беҳтарин хол ҳисоб мешавад')}</p></div>${open}</div>
+   ${P.qr===null||P.qr===undefined?`<p class="sub">${t('netSync')}</p>`:!key?`<p class="sub">${L2('Для этого курса квестов пока нет.','Барои ин курс ҳоло квест нест.')}</p>`:st.length?tbl([t('student'),...[1,2,3,4,5,6,7].map(n=>({l:'№'+n,r:1})),{l:L2('Средний','Миёна'),r:1}],rows):`<p class="sub">${t('none')}</p>`}</div>`}
 
 VIEWS.schedule=()=>{
   const off=P.wo||0,base=pd(TODAY);base.setDate(base.getDate()-((base.getDay()+6)%7)+off*7);
@@ -1126,7 +1140,7 @@ VIEWS.myhw=()=>{
   const sid=ME.studentId;
   const rows=hwFor(sid).map(({h,sub})=>{const st=sub?`<span class="bd ok">${t('hwDone')}</span>`:h.due<TODAY?`<span class="bd out">${t('hwLate')}</span>`:`<span class="bd warn">${t('hwOpen')}</span>`;
     return `<tr>${td(t('title'),`<b>${esc(h.title)}</b><br><span style="color:var(--mute);font-size:13px">${esc(h.desc)}</span>`)}${td(t('group'),esc(byId('groups',h.groupId)?.name))}${td(t('due'),fd(h.due))}${td(t('status'),st)}${td('',sub?`<button class="btn sm" data-mysub="${sub.id}">${t('open')}</button>`:`<button class="btn sm pri" data-submit="${h.id}">${t('submit')}</button>`,1)}</tr>`});
-  return head('myhw')+tbl([t('title'),t('group'),t('due'),t('status'),''],rows);
+  return head('myhw','',`<a class="btn pri" href="/hw/">🎮 ${L2('Квесты по урокам','Квестҳои дарсӣ')}</a>`)+tbl([t('title'),t('group'),t('due'),t('status'),''],rows);
 };
 
 /* ================= МОДАЛКИ И ФОРМЫ ================= */
