@@ -895,6 +895,9 @@ function cloudBoot(){
   if(TOK)cloudSync().then(()=>{if(!ME&&TOK){const mid=+localStorage.getItem('zihn-sys-me');ME=DB.users.find(u=>u.id===mid)||null;render()}syncLeads(false)});
 }
 
+/* удалённая заявка/заказ/отклик скрывается и на сервере — при синхронизации она больше не вернётся */
+function leadHide(ids){DB.leadGone=[...new Set([...(DB.leadGone||[]),...ids])];DB.leadHidePend=[...new Set([...(DB.leadHidePend||[]),...ids])];leadHideFlush()}
+async function leadHideFlush(){const ids=DB.leadHidePend||[];if(!ids.length||!TOK||!ONLINE)return;try{await rpc('sys_lead_hide',{p_token:TOK,p_ids:ids});DB.leadHidePend=(DB.leadHidePend||[]).filter(x=>!ids.includes(x));saveDB()}catch(e){}}
 const staffKey=()=>{try{return localStorage.getItem('zihn-staff-key')||''}catch(e){return ''}};
 let syncing=false,lastSync=null,syncErr='';
 async function syncLeads(manual){
@@ -903,7 +906,9 @@ async function syncLeads(manual){
   try{
     const rows=TOK?await rpc('sys_leads',{p_token:TOK,p_after:DB.leadSync||0}):await rpc('get_leads',{p_key:staffKey(),p_after:DB.leadSync||0});let n=0;
     let no=0,na=0;if(!DB.orders)DB.orders=[];
+    leadHideFlush();const gone=new Set(DB.leadGone||[]);
     for(const x of rows){const kind=x.kind||'course',dd=x.data||{};
+      if(gone.has(x.id)){DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
       if(DB.leads.some(l=>l.remoteId===x.id)||DB.orders.some(l=>l.remoteId===x.id)||DB.apps.some(l=>l.remoteId===x.id)){DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
       if(kind==='order'){DB.orders.push({id:5e15+x.id,remoteId:x.id,no:dd.no||'',name:x.name,phone:x.phone,items:dd.items||[],sum:+dd.sum||0,delivery:dd.delivery||'',pay:dd.pay||'',status:'new',date:ds(new Date(x.created_at)),branchId:DB.branches[0]?.id});no++;DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
       if(kind==='job'){DB.apps.push({id:5e15+x.id,remoteId:x.id,jobId:dd.jobId||null,jobTitle:dd.job||'',name:x.name,phone:x.phone,email:dd.email||'',about:dd.about||'',link:dd.link||'',file:dd.file||'',fileUrl:x.file_url||'',status:'new',date:ds(new Date(x.created_at))});na++;DB.leadSync=Math.max(DB.leadSync||0,x.id);continue}
@@ -1308,6 +1313,7 @@ function doDelete(kind,id){
     if(kind==='students'){const s=byId('students',id);if(s)DB.users=DB.users.filter(u=>u.id!==s.userId&&u.id!==s.parentUserId);DB.enr=DB.enr.filter(e=>e.studentId!==id);DB.pays=DB.pays.filter(p=>p.studentId!==id);DB.grades=DB.grades.filter(g=>g.studentId!==id);DB.subs=DB.subs.filter(x=>x.studentId!==id);for(const k in DB.att)if(+k.split('|')[2]===id)delete DB.att[k]}
     if(kind==='groups'){DB.enr=DB.enr.filter(e=>e.groupId!==id);DB.hw=DB.hw.filter(h=>h.groupId!==id);for(const k in DB.att)if(+k.split('|')[0]===id)delete DB.att[k]}
     if(kind==='hw')DB.subs=DB.subs.filter(x=>x.hwId!==id);
+    if(['leads','orders','apps'].includes(kind)){const it=byId(kind,id);if(it?.remoteId)leadHide([it.remoteId])}
     DB[kind]=DB[kind].filter(x=>x.id!==id);
   });
 }
