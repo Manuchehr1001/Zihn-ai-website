@@ -236,20 +236,27 @@ export async function hello(endpoint: string) {
   return { ok: st < 300, status: st };
 }
 
-// сообщение учителя группе (например, «урок отменяется») — сразу пуш студентам и родителям
-export async function pushGroupMsg(m: { id: number; group_name: string; text: string; author_name: string }, sids: string[]) {
-  if (!sids.length) return 0;
-  const { data: st } = await SB.from("sys_rows").select("id,data").eq("coll", "students").eq("deleted", false).in("id", sids);
-  const uids = new Set<string>();
-  for (const r of (st || []) as any[]) { if (r.data?.userId) uids.add(String(r.data.userId)); if (r.data?.parentUserId) uids.add(String(r.data.parentUserId)); }
-  const { data } = await SB.from("push_subs").select("*").lt("fails", 5).in("role", ["student", "parent"]);
-  const subs = ((data || []) as PSub[]).filter((s) => (s.student_id && sids.includes(String(s.student_id))) || (s.user_id && uids.has(s.user_id)));
+// сообщение группе / студентам / родителям / сотрудникам — сразу пуш выбранным получателям
+export async function pushGroupMsg(m: { id: number; group_name: string; text: string; author_name: string; audience?: string }, st: string[], par: string[] = st, staff: string[] = [], aud: [string, string] = ["Группе", "Ба гурӯҳи"]) {
+  if (!st.length && !par.length && !staff.length) return 0;
+  const all = [...new Set([...st, ...par])];
+  const stU = new Set<string>(), parU = new Set<string>();
+  if (all.length) {
+    const { data: rows } = await SB.from("sys_rows").select("id,data").eq("coll", "students").eq("deleted", false).in("id", all);
+    for (const r of (rows || []) as any[]) { if (st.includes(String(r.id)) && r.data?.userId) stU.add(String(r.data.userId)); if (par.includes(String(r.id)) && r.data?.parentUserId) parU.add(String(r.data.parentUserId)); }
+  }
+  const { data } = await SB.from("push_subs").select("*").lt("fails", 5);
+  const subs = ((data || []) as PSub[]).filter((s) =>
+    (s.role === "student" && ((s.student_id && st.includes(String(s.student_id))) || (s.user_id && stU.has(s.user_id))))
+    || (s.role === "parent" && ((s.student_id && par.includes(String(s.student_id))) || (s.user_id && parU.has(s.user_id))))
+    || (!["student", "parent"].includes(s.role) && !!s.user_id && staff.includes(s.user_id)));
   if (!subs.length) return 0;
   const v = await getVapid(); let n = 0;
+  const grp = !m.audience || m.audience.startsWith("g_") || m.audience === "person";
   for (const s of subs) {
     const tj = s.lang === "tj";
     try {
-      const code = await sendPush(s, { title: `📢 ${tj ? "Паём ба гурӯҳи" : "Группе"} «${m.group_name}»`, body: `${m.text.slice(0, 180)}${m.author_name ? " — " + m.author_name : ""}`, tag: `gm${m.id}`, url: "/app/?msgs=1" }, v, { ttl: 86400, urgency: "high" });
+      const code = await sendPush(s, { title: `📢 ${aud[tj ? 1 : 0]}${grp && m.group_name ? ` «${m.group_name}»` : ""}`, body: `${m.text.slice(0, 180)}${m.author_name ? " — " + m.author_name : ""}`, tag: `gm${m.id}`, url: "/app/?msgs=1" }, v, { ttl: 86400, urgency: "high" });
       if (code === 404 || code === 410) await SB.from("push_subs").delete().eq("endpoint", s.endpoint); else if (code < 300) n++;
     } catch (e) { console.error("gm push", e); }
   }

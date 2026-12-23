@@ -745,25 +745,69 @@ async function mark(key: string) {
   const { data, error } = await SB.from("tg_sent").upsert({ key }, { onConflict: "key", ignoreDuplicates: true }).select("key");
   return !error && (data || []).length > 0;
 }
+const AUD_T: Record<string, [string, string]> = {
+  g_all: ["Сообщение группе", "Паём ба гурӯҳи"], g_st: ["Студентам группы", "Ба донишҷӯёни гурӯҳи"], g_par: ["Родителям группы", "Ба волидайни гурӯҳи"],
+  st_all: ["Сообщение студентам", "Паём ба донишҷӯён"], par_all: ["Сообщение родителям", "Паём ба волидайн"], all: ["Сообщение от Zihn AI", "Паём аз Zihn AI"],
+  staff_all: ["Сообщение сотрудникам", "Паём ба кормандон"], teachers: ["Сообщение учителям", "Паём ба омӯзгорон"], person: ["Личное сообщение", "Паёми шахсӣ"],
+};
 async function deliverGroupMsg(id: number) {
   if (!id) return { ok: false };
   const { data: m } = await SB.from("group_msgs").select("*").eq("id", id).maybeSingle();
   if (!m || m.deleted || Date.now() - Date.parse(m.created_at) > 15 * 60_000) return { ok: false };
   if (!(await mark(`gm|${id}`))) return { ok: true, dup: true };
-  const { data: to } = await SB.rpc("msg_recipients", { p_group: m.group_id });
-  const sids = ((to || []) as any[]).map((x) => String(x.sid));
+  let rc = m.rcpt as any[] | null;
+  if (!rc) { const { data: to } = await SB.rpc("msg_recipients", { p_group: m.group_id }); rc = ((to || []) as any[]).flatMap((x) => [{ kind: "student", sid: String(x.sid) }, { kind: "parent", sid: String(x.sid) }]); }
+  const stS = new Set(rc.filter((x) => x.kind === "student").map((x) => String(x.sid)));
+  const parS = new Set(rc.filter((x) => x.kind === "parent").map((x) => String(x.sid)));
+  const staffU = new Set(rc.filter((x) => x.kind === "staff").map((x) => String(x.uid)));
+  const aud = AUD_T[m.audience || "g_all"] || AUD_T.g_all, grp = m.audience?.startsWith("g_") || m.audience === "person";
   const { data: us } = await SB.from("tg_users").select("*").eq("blocked", false);
   let tg = 0;
   for (const u of (us || []) as U[]) {
-    const ids = [...(u.links?.kids || []), ...(u.links?.students || [])].map(String);
-    if (!ids.some((x) => sids.includes(x))) continue;
-    const tj = u.lang === "tj";
-    const ok = await send(u.chat_id, `📢 <b>${tj ? "Паём ба гурӯҳи" : "Сообщение группе"} «${esc(m.group_name || "")}»</b>\n\n${esc(m.text)}${m.author_name ? `\n\n— <i>${esc(m.author_name)}</i>` : ""}`);
+    const hit = (u.links?.students || []).some((x) => stS.has(String(x))) || (u.links?.kids || []).some((x) => parS.has(String(x)))
+      || (!!u.links?.staff && staffU.has(String(u.links.staff.id)));
+    if (!hit) continue;
+    const tj = u.lang === "tj", h = aud[tj ? 1 : 0];
+    const ok = await send(u.chat_id, `📢 <b>${h}${grp && m.group_name ? ` «${esc(m.group_name)}»` : ""}</b>\n\n${esc(m.text)}${m.author_name ? `\n\n— <i>${esc(m.author_name)}</i>` : ""}`);
     if (ok) tg++;
     await sleep(40);
   }
-  const push = await pushGroupMsg(m, sids).catch(() => 0);
-  return { ok: true, tg, push, to: sids.length };
+  const push = await pushGroupMsg(m, [...stS], [...parS], [...staffU], aud).catch(() => 0);
+  return { ok: true, tg, push, to: rc.length };
+}
+
+// ИИ-помощник для сообщений: короткий, уважительный и понятный текст по темам и нескольким словам
+async function aiDraft(b: any) {
+  const { data: ss } = await SB.rpc("sys_sess", { p_token: String(b.token || "") });
+  const s = Array.isArray(ss) ? ss[0] : ss;
+  if (!s?.token || !["director", "manager", "admin", "teacher"].includes(s.role)) return { ok: false, error: "auth" };
+  const { data: sec } = await SB.from("app_secrets").select("key,value").in("key", ["ai_key", "ai_provider"]);
+  const kv = Object.fromEntries(((sec || []) as any[]).map((x) => [x.key, x.value]));
+  if (!kv.ai_key) return { ok: false, nokey: true };
+  const lang = b.lang === "ru" ? "только на русском" : b.lang === "tj" ? "только на таджикском (кириллица)" : "сначала на таджикском (кириллица), затем пустая строка и тот же текст на русском";
+  const sys = `Ты пишешь сообщения от имени учебного IT/ИИ-центра «Zihn AI» (г. Истаравшан, Таджикистан). Пиши ${lang}. Требования: чётко, уважительно, понятно и коротко (2–5 предложений на каждом языке), начни с приветствия («Салом!» / «Здравствуйте!»), без лишних эмодзи (максимум один в начале), без markdown, без выдуманных фактов, дат, сумм и имён — если чего-то не хватает, оставь «…». Подпись не добавляй. Верни только текст сообщения.`;
+  const user = `Кому: ${String(b.audience || "").slice(0, 120)}\nТема: ${String(b.topic || "").slice(0, 200)}\nКлючевые слова / детали: ${String(b.words || "").slice(0, 600)}\nТон: ${String(b.tone || "уважительный").slice(0, 40)}`;
+  let text = "";
+  try {
+    if (kv.ai_provider === "gemini") {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(kv.ai_key)}`, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts: [{ text: user }] }], generationConfig: { temperature: 0.5, maxOutputTokens: 700 } }) });
+      const j = await r.json(); text = (j?.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || "").join("");
+      if (!r.ok) return { ok: false, error: j?.error?.message || "ai" };
+    } else if (kv.ai_provider === "openai") {
+      const r = await fetch("https://api.openai.com/v1/chat/completions", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${kv.ai_key}` },
+        body: JSON.stringify({ model: "gpt-4o-mini", temperature: 0.5, max_tokens: 700, messages: [{ role: "system", content: sys }, { role: "user", content: user }] }) });
+      const j = await r.json(); text = j?.choices?.[0]?.message?.content || "";
+      if (!r.ok) return { ok: false, error: j?.error?.message || "ai" };
+    } else {
+      const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": kv.ai_key, "anthropic-version": "2023-06-01" },
+        body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 700, system: sys, messages: [{ role: "user", content: user }] }) });
+      const j = await r.json(); text = (j?.content || []).map((p: any) => p.text || "").join("");
+      if (!r.ok) return { ok: false, error: j?.error?.message || "ai" };
+    }
+  } catch (e) { return { ok: false, error: String(e) }; }
+  text = text.trim().slice(0, 2000);
+  return text ? { ok: true, text } : { ok: false, error: "empty" };
 }
 async function runCron() {
   const { data: us } = await SB.from("tg_users").select("*").eq("blocked", false).eq("notify", true);
@@ -907,6 +951,12 @@ Deno.serve(async (req) => {
       if (req.method === "OPTIONS") return new Response(null, { headers: cors });
       const b = await req.json().catch(() => ({}));
       return Response.json(await deliverGroupMsg(+b.id || 0), { headers: cors });
+    }
+    if (url.searchParams.has("ai")) {
+      const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+      if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+      const b = await req.json().catch(() => ({}));
+      return Response.json(await aiDraft(b), { headers: cors });
     }
     // приложение: приветственное push-уведомление сразу после подписки
     if (url.searchParams.has("push")) {
