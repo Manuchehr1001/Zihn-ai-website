@@ -1,5 +1,5 @@
 // Zihn AI — 3D-макет квартала вокруг здания «Раби» (Истаравшан, W253+6G), построенный по снимку места:
-// главная улица с деревьями, «Раби» (ступенчатое здание с пристройкой, 3-й этаж — Zihn AI и Dodoev Academy),
+// главная улица с деревьями, «Раби» (3 этажа, облицовка, синее стекло, буквы на крыше; 3-й этаж — Zihn AI и Dodoev Academy),
 // площадь с плиткой и газоном, «Ресторан Истаравшан», стройка напротив, дома к югу.
 // Размеры сняты со снимка: 5,4 пикселя = 1 метр. День и ночь — сами, по солнцу над Истаравшаном.
 import * as THREE from './vendor/three/three.module.min.js';
@@ -26,7 +26,7 @@ export function sunPos(date = new Date(), lat = LAT, lng = LNG) {
 const RABI = [[545, 580], [645, 580], [645, 640], [660, 640], [660, 700], [650, 700], [650, 770], [560, 770], [560, 700], [540, 700], [540, 640], [545, 640]];
 const BUILDINGS = [
   // [x1, y1, x2, y2, этажей, крыша, стены]
-  [650, 590, 708, 800, 2, '#8b9298', '#d8d4cb'],   // пристройка «Раби» с востока
+  [662, 600, 720, 700, 14, '#9aa0a6', '#efe6d2', 1],  // высокий жилой дом позади «Раби» (бежевый с жёлтыми полосами)
   [680, 400, 856, 560, 2, '#c9ced3', '#e6e2d8'],   // дом к северо-востоку
   [545, 140, 700, 386, 2, '#a9b6c4', '#ece6d8'],   // «Ресторан Истаравшан»
   [702, 100, 885, 390, 2, '#cfd3d6', '#e4dccb'],
@@ -86,9 +86,9 @@ function groundTex() {
   });
 }
 // стена: окна 4×4 на плитке 12 м × 13,2 м; второй холст — горящие ночью окна
-function wallTex(base, glass = '#5d6e78') {
+function wallTex(base, glass = '#5d6e78', stripes = 0) {
   const lit = [];
-  const map = canvasTex(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h);
+  const map = canvasTex(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); if (stripes) { g.fillStyle = '#e8b93c'; g.fillRect(0, 0, 10, h); g.fillRect(128, 0, 10, h); }
     for (let f = 0; f < 4; f++) for (let c = 0; c < 4; c++) { const x = c * 64 + 14, y = f * 64 + 16; g.fillStyle = glass; g.fillRect(x, y, 36, 32); g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(x, y, 36, 3); lit.push([x, y, rnd() < 0.5]); }
     g.fillStyle = 'rgba(0,0,0,.1)'; for (let f = 0; f < 4; f++) g.fillRect(0, f * 64 + 62, w, 2); });
   const em = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); for (const [x, y, on] of lit) if (on) { g.fillStyle = rnd() < 0.6 ? '#ffd98a' : '#cfeee0'; g.fillRect(x, y, 36, 32); } });
@@ -148,31 +148,89 @@ export async function mountMap3D(el, opts = {}) {
 
   // здания
   const walls = [];
-  for (const [x1, y1, x2, y2, fl, roof, wall] of BUILDINGS) {
-    const w = wallTex(wall), wm = new THREE.MeshStandardMaterial({ map: w.map, emissiveMap: w.em, emissive: 0xffffff, emissiveIntensity: 0, roughness: 0.85 });
+  for (const [x1, y1, x2, y2, fl, roof, wall, stripes] of BUILDINGS) {
+    const w = wallTex(wall, '#5d6e78', stripes), wm = new THREE.MeshStandardMaterial({ map: w.map, emissiveMap: w.em, emissive: 0xffffff, emissiveIntensity: 0, roughness: 0.85 });
     walls.push(wm);
     const { m } = extrude(rect(x1, y1, x2, y2), fl * 3.3, new THREE.MeshStandardMaterial({ color: roof, roughness: 0.95 }), wm); scene.add(m);
   }
-  // «Раби»: 5 этажей, светлые стены и стекло
-  const rw = wallTex('#e9ecee', '#4e6878'), rwm = new THREE.MeshStandardMaterial({ map: rw.map, emissiveMap: rw.em, emissive: 0xffffff, emissiveIntensity: 0, roughness: 0.6, metalness: 0.1 }); walls.push(rwm);
-  const RH = 5 * 3.3, rabi = extrude(RABI, RH, new THREE.MeshStandardMaterial({ color: 0xc7ccd1, roughness: 0.9 }), rwm); scene.add(rabi.m);
-  // парапет и техника на крыше
+  // ===== «Раби» по фото: 3 этажа, светлая каменная облицовка, бронзовые рамы, синее зеркальное стекло,
+  // центральный блок над входом с тёмным стеклянным «треугольником», синие буквы «РАБИ» на крыше,
+  // вывески Dodoev Academy, «Толори мебел», «Эрмитаж», вход со ступенями, флагами и ёлками =====
+  const FLH = 3.8, RH = 3 * FLH + 0.9;
+  const facade = (() => {
+    const W = 512, Hh = 512, mx = W / 8, my = Hh / RH, lit = [];
+    const map = canvasTex(W, Hh, (g) => {
+      g.fillStyle = '#c4c1ba'; g.fillRect(0, 0, W, Hh);
+      g.strokeStyle = 'rgba(60,55,50,.16)'; g.lineWidth = 1;                                  // швы облицовки
+      for (let x = 0; x < W; x += 1.15 * mx) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, Hh); g.stroke(); }
+      for (let y = 0; y < Hh; y += 0.8 * my) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+      const Y = (m) => Hh - m * my;                                                             // метры от земли → пиксели
+      for (let f = 0; f < 3; f++) {
+        const b0 = f * FLH + (f ? 0.9 : 0.25), b1 = f * FLH + 3.35, x0 = 0.75 * mx, x1 = 7.25 * mx;
+        g.fillStyle = '#6a5447'; g.fillRect(x0 - 0.16 * mx, Y(b1 + 0.18), x1 - x0 + 0.32 * mx, (b1 - b0 + 0.36) * my);   // бронзовая рама
+        const gr = g.createLinearGradient(0, Y(b1), 0, Y(b0)); gr.addColorStop(0, '#a9d2f7'); gr.addColorStop(.4, '#4f8fd0'); gr.addColorStop(1, '#22528c');
+        g.fillStyle = gr; g.fillRect(x0, Y(b1), x1 - x0, (b1 - b0) * my);
+        g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(x0, Y(b1)); g.lineTo(x0 + 1.6 * mx, Y(b1)); g.lineTo(x0 + 0.4 * mx, Y(b0)); g.lineTo(x0, Y(b0)); g.fill();  // отражение неба
+        g.fillStyle = '#2b2a28'; for (let x = x0; x <= x1 + 1; x += 1.625 * mx) g.fillRect(x - 2, Y(b1), 4, (b1 - b0) * my);   // импосты
+        g.fillRect(x0, Y(b0 + (b1 - b0) * 0.62), x1 - x0, 3);
+        lit.push([x0, Y(b1), x1 - x0, (b1 - b0) * my]);
+      }
+      g.fillStyle = '#6b5546'; g.fillRect(0, 0, W, 0.9 * my);                                 // бронзовый парапет
+      g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(0, 0.9 * my - 3, W, 3);
+    });
+    const em = canvasTex(W, Hh, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh); for (const [x, y, w, h] of lit) { const r = g.createLinearGradient(0, y, 0, y + h); r.addColorStop(0, '#ffe2a8'); r.addColorStop(1, '#b98a45'); g.fillStyle = r; g.fillRect(x, y, w, h); } });
+    for (const t of [map, em]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 8, -1 / RH); t.offset.set(0, 1 / RH); }
+    return { map, em };
+  })();
+  const rwm = new THREE.MeshStandardMaterial({ map: facade.map, emissiveMap: facade.em, emissive: 0xffffff, emissiveIntensity: 0, roughness: 0.38, metalness: 0.04 }); walls.push(rwm);
+  const rabi = extrude(RABI, RH, new THREE.MeshStandardMaterial({ color: 0x8d9196, roughness: 0.9 }), rwm); scene.add(rabi.m);
+  const rc = [X(600), Zc(675)];
+  const ring2 = (sc, y, h, mat) => { if (!Array.isArray(mat)) mat = [mat, mat]; const gg = new THREE.ExtrudeGeometry(rabi.shape, { depth: h, bevelEnabled: false }); gg.rotateX(-Math.PI / 2); const m = new THREE.Mesh(gg, mat); m.scale.set(sc, 1, sc); m.position.set(-rc[0] * (sc - 1), y, -rc[1] * (sc - 1)); m.castShadow = true; scene.add(m); return m; };
+  const stoneM = new THREE.MeshStandardMaterial({ color: 0xb9b6af, roughness: 0.8 }), bronzeM = new THREE.MeshStandardMaterial({ color: 0x5e4a3e, roughness: 0.55, metalness: 0.3 });
+  ring2(1.018, FLH - 0.2, 0.45, stoneM); ring2(1.018, 2 * FLH - 0.2, 0.45, stoneM);        // карнизы между этажами
+  ring2(1.022, RH - 0.9, 0.98, [new THREE.MeshStandardMaterial({ color: 0x9da2a6, roughness: 0.9 }), bronzeM]);                                                     // бронзовый парапет
+  const band = ring2(1.024, 2 * FLH + 0.05, 0.12, new THREE.MeshBasicMaterial({ color: LIME, toneMapped: false }));   // тонкая лаймовая линия — наш 3-й этаж
+  // центральный блок над входом (запад, к улице)
+  const bx0 = X(540), bz = Zc(670), bw = Zc(700) - Zc(640);
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(4.2, RH + 2.6, bw + 1.2), [stoneM, stoneM, bronzeM, stoneM, stoneM, stoneM]);
+  tower.position.set(bx0 + 1.2, (RH + 2.6) / 2, bz); tower.castShadow = true; scene.add(tower);
+  const glassDark = new THREE.MeshStandardMaterial({ color: 0x1d2e3d, roughness: 0.12, metalness: 0.55, emissive: 0x0a1420, emissiveIntensity: 0.3 });
+  const tri = new THREE.Shape([new THREE.Vector2(-bw / 2 - 0.4, 0), new THREE.Vector2(bw / 2 + 0.4, 0), new THREE.Vector2(0, -5.2)]);
+  const triG = new THREE.ExtrudeGeometry(tri, { depth: 1.4, bevelEnabled: false }); const triM = new THREE.Mesh(triG, glassDark);
+  triM.rotation.y = -Math.PI / 2; triM.position.set(bx0 - 0.95, RH + 1.4, bz); scene.add(triM);        // тёмный стеклянный «треугольник»
+  const glassBlue = new THREE.MeshStandardMaterial({ color: 0x3d7cc0, roughness: 0.15, metalness: 0.1, emissive: 0xffd9a0, emissiveIntensity: 0 }); walls.push({ set emissiveIntensity(v) { glassBlue.emissiveIntensity = v * 0.45; } });
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(0.3, RH - 4.5, bw * 0.62), glassBlue); strip.position.set(bx0 - 0.97, (RH - 4.5) / 2 + 0.3, bz); scene.add(strip);   // стеклянный витраж входа
+  // вход: стеклянный козырёк и ступени
+  const canopy = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.22, bw * 0.75), new THREE.MeshStandardMaterial({ color: 0xcfe3ee, roughness: 0.1, metalness: 0.6, transparent: true, opacity: 0.75 }));
+  canopy.position.set(bx0 - 2.4, 3.3, bz); canopy.castShadow = true; scene.add(canopy);
+  for (let i = 0; i < 4; i++) { const st = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.18 * (4 - i), bw * 0.8), stoneM); st.position.set(bx0 - 3.6 + i * 1.05 - 0.6, 0.09 * (4 - i), bz); st.receiveShadow = true; scene.add(st); }
+  // буквы «РАБИ» на крыше (синие, к улице)
+  const letters = (text, w, h, color, font, bg) => canvasTex(w, h, (g) => { g.clearRect(0, 0, w, h); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(0, h - 6, w, 6); } g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 10; g.strokeStyle = 'rgba(10,20,50,.55)'; g.strokeText(text, w / 2, h / 2 + 4); g.fillStyle = color; g.fillText(text, w / 2, h / 2); });
+  const signM = (tex, w, h, x, y, z, glow) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, side: THREE.DoubleSide })); m.rotation.y = -Math.PI / 2; m.position.set(x, y, z); scene.add(m); return m; };
+  signM(letters((T.rabi || 'РАБИ').replace(/[«»"]/g, ''), 1024, 256, '#2848b8', '900 200px Onest, Arial, sans-serif'), 11, 2.75, bx0 + 0.6, RH + 4.1, bz);
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.4, 8), bronzeM); leg.position.set(bx0 + 0.8, RH + 3.2, bz); scene.add(leg);
+  // вывески на фасаде к улице
+  const fx = X(560) - 0.12, fx2 = X(545) - 0.12;
+  signM(sign('DODOEV ACADEMY', { w: 640, h: 150, bg: '#ffffff', fg: '#1f3466', border: '#1f3466', font: '800 64px Onest, Arial, sans-serif' }), 6.4, 1.5, fx, 2 * FLH + 2.3, Zc(718));
+  signM(sign('Zihn AI', { logo, w: 512, h: 140 }), 4.6, 1.25, fx, 2 * FLH + 2.3, Zc(752));
+  signM(letters('ТОЛОРИ МЕБЕЛ', 1024, 140, '#2347b8', '800 100px Georgia, serif', '#c9c6bf'), 11, 1.3, fx - 0.05, 2 * FLH - 0.6, Zc(735));
+  signM(letters('ЭРМИТАЖ', 1024, 140, '#2347b8', '800 110px Georgia, serif', '#c9c6bf'), 11, 1.3, fx - 0.05, FLH - 0.6, Zc(735));
+  
+  // флаги и ёлки у входа
+  const flagT = canvasTex(96, 64, (g) => { g.fillStyle = '#cc1f2e'; g.fillRect(0, 0, 96, 18); g.fillStyle = '#ffffff'; g.fillRect(0, 18, 96, 28); g.fillStyle = '#1e8a3c'; g.fillRect(0, 46, 96, 18); g.fillStyle = '#e8b72a'; g.beginPath(); g.arc(48, 30, 6, Math.PI, 0); g.fill(); });
+  const flagM = new THREE.MeshStandardMaterial({ map: flagT, side: THREE.DoubleSide, roughness: 0.8 }), poleM2 = new THREE.MeshStandardMaterial({ color: 0xdedede, metalness: 0.6, roughness: 0.3 });
+  const flags = [];
+  for (const dz of [-9, -6.5, -4, 4, 6.5, 9]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.6, 6), poleM2); p.position.set(bx0 - 3.2, 1.8, bz + dz); p.rotation.z = -0.25; scene.add(p);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.8, 6, 1), flagM); fl.position.set(bx0 - 3.85, 3.1, bz + dz); fl.rotation.y = Math.PI / 2; scene.add(fl); flags.push(fl); }
+  const firM = new THREE.MeshStandardMaterial({ color: 0x2f5a3f, roughness: 0.9, flatShading: true });
+  for (const [ddx, dz, k] of [[-5.2, -13, 1.15], [-5.6, 12.5, 1.25], [-4.6, 19, 0.9], [-4.8, -19, 0.95]]) { const t = new THREE.Group();
+    for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry((1.9 - i * 0.5) * k, 2.6 * k, 8), firM); c.position.y = (1.6 + i * 1.3) * k; c.castShadow = true; t.add(c); }
+    t.position.set(bx0 + ddx + 2, 0, bz + dz); scene.add(t); }
   const roofBox = (x, z, w, d, h, c = 0x9aa1a6) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: c })); b.position.set(x, RH + h / 2, z); b.castShadow = true; scene.add(b); };
-  roofBox(X(595), Zc(610), 6, 4, 2.2); roofBox(X(620), Zc(720), 3, 3, 1.4);
-  // 3-й этаж светится лаймом (6,6–9,9 м)
-  const bandG = new THREE.ExtrudeGeometry(rabi.shape, { depth: 3.3, bevelEnabled: false }); bandG.rotateX(-Math.PI / 2);
-  const band = new THREE.Mesh(bandG, new THREE.MeshBasicMaterial({ color: LIME, transparent: true, opacity: 0.55, toneMapped: false }));
-  const rc = [X(600), Zc(675)]; band.scale.set(1.02, 1, 1.02); band.position.set(-rc[0] * 0.02, 6.6, -rc[1] * 0.02); scene.add(band);
-  // вывески на фасаде к улице (запад): Zihn AI и Dodoev Academy на 3-м этаже, «РАБИ» наверху
-  const signM = (tex, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })); m.rotation.y = -Math.PI / 2; m.position.set(x, y, z); scene.add(m); return m; };
-  const fx = X(540) - 0.08;
-  signM(sign('Zihn AI', { logo }), 8.5, 2.1, fx, 8.3, Zc(650));
-  signM(sign('Dodoev Academy', { bg: '#0f2a5c', fg: '#ffd166', border: '#ffd166', font: 'bold 50px Onest, Arial, sans-serif' }), 8.5, 2.1, fx, 8.3, Zc(690));
-  signM(sign(T.rabi || '«РАБИ»', { w: 640, h: 120, bg: '#06210f', fg: '#ffffff', border: null, font: '900 78px Onest, Arial, sans-serif' }), 9, 1.7, X(545) - 0.08, RH - 1.3, Zc(610));
-  // вход с юга: ступени и лаймовый козырёк
-  const canopy = new THREE.Mesh(new THREE.BoxGeometry(10, 0.35, 3), new THREE.MeshStandardMaterial({ color: LIME, emissive: LIME, emissiveIntensity: 0.4 })); canopy.position.set(X(605), 3.5, Zc(772) + 1.4); canopy.castShadow = true; scene.add(canopy);
+  roofBox(X(610), Zc(610), 5, 3.5, 1.6); roofBox(X(625), Zc(740), 2.6, 2.6, 1.2);
   const ring = new THREE.Mesh(new THREE.RingGeometry(3.6, 4.2, 64), new THREE.MeshBasicMaterial({ color: LIME, transparent: true, toneMapped: false, depthWrite: false }));
-  ring.rotation.x = -Math.PI / 2; ring.position.set(X(605), 0.25, Zc(790)); scene.add(ring);
+  ring.rotation.x = -Math.PI / 2; ring.position.set(bx0 - 5, 0.25, bz); scene.add(ring);
+  void band;
 
   // деревья
   const trunkM = new THREE.MeshStandardMaterial({ color: 0x5a4632 }), leafM = [0x3f7a3a, 0x4d8c43, 0x356b33].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, flatShading: true }));
@@ -242,6 +300,7 @@ export async function mountMap3D(el, opts = {}) {
     if (idle && now - idle > 7000) { ctl.autoRotate = true; idle = 0; }
     for (const c of moving) { c.g.position.z += c.dir * c.v * dt; if (c.g.position.z > zMax) c.g.position.z = zMin; if (c.g.position.z < zMin) c.g.position.z = zMax; }
     const k = (now % 2400) / 2400; ring.scale.setScalar(1 + k * 1.8); ring.material.opacity = 1 - k;
+    for (let i = 0; i < flags.length; i++) { const pa = flags[i].geometry.attributes.position; for (let j = 0; j < pa.count; j++) { const x = pa.getX(j) + 0.6; pa.setZ(j, Math.sin(now / 260 + x * 4 + i) * 0.09 * x); } pa.needsUpdate = true; }
     pin.position.set(rc[0], RH + 11 + Math.sin(now / 600) * 0.7, rc[1]);
     ctl.update(); renderer.render(scene, camera);
   };
