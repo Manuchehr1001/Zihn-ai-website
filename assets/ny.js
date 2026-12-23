@@ -215,7 +215,7 @@
     if (host !== document.body && getComputedStyle(host).position === 'static') host.style.position = 'relative';
     var box = document.createElement('div'); box.id = 'ny-orn'; box.setAttribute('aria-hidden', 'true'); host.appendChild(box);
     var hd = cfg.under && document.querySelector(cfg.under);
-    if (hd) { var hz = +getComputedStyle(hd).zIndex || 10; box.style.zIndex = Math.max(1, hz - 1); var put = function () { box.style.top = Math.round(hd.getBoundingClientRect().bottom + scrollY - 4) + 'px'; }; put(); addEventListener('resize', put); setTimeout(put, 800); }
+    if (hd) { var hz = +getComputedStyle(hd).zIndex || 10; box.style.zIndex = Math.max(1, hz - 1); var put = function () { var fx = getComputedStyle(hd).position === 'fixed'; box.style.top = Math.round((fx ? hd.getBoundingClientRect().top + hd.offsetHeight : hd.offsetTop + hd.offsetHeight) - 4) + 'px'; }; put(); addEventListener('resize', put); setTimeout(put, 800); }
     var m = MOB(), L, R;
     if (!m) {
       L = [{ x: 14, h: 64, s: 76, skin: 'emerald', glint: 1 }, { x: 96, h: 148, s: 54, skin: 'gold', shape: 'drop' }, { x: 152, h: 34, s: 42, skin: 'pearl' }];

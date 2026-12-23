@@ -38,6 +38,39 @@ async function staffChat(): Promise<number | null> {
   return /^-?\d{5,}$/.test(c) ? Number(c) : null;
 }
 
+// аватар бота: резервная копия текущего, установка нового (например, новогоднего) и возврат исходного
+async function botPhoto(o: { url?: string; restore?: boolean }) {
+  const tok = (await secrets()).tg_token;
+  if (!tokenOk(tok)) return { ok: false, error: "no token" };
+  const api = (m: string, init?: RequestInit) => fetch(`https://api.telegram.org/bot${tok}/${m}`, init).then((r) => r.json());
+  const b64 = (u: Uint8Array) => { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
+  const { data: had } = await SB.from("app_secrets").select("key").eq("key", "bot_photo_orig").maybeSingle();
+  if (!had) {
+    const me = await api("getMe"); const ph = await api(`getUserProfilePhotos?user_id=${me.result.id}&limit=1`);
+    const sizes = ph.result?.photos?.[0];
+    if (sizes?.length) {
+      const f = await api(`getFile?file_id=${sizes[sizes.length - 1].file_id}`);
+      const bin = new Uint8Array(await (await fetch(`https://api.telegram.org/file/bot${tok}/${f.result.file_path}`)).arrayBuffer());
+      await SB.from("app_secrets").upsert({ key: "bot_photo_orig", value: b64(bin) });
+    } else await SB.from("app_secrets").upsert({ key: "bot_photo_orig", value: "" });
+  }
+  let bytes: Uint8Array;
+  if (o.restore) {
+    const { data } = await SB.from("app_secrets").select("value").eq("key", "bot_photo_orig").maybeSingle();
+    if (!data?.value) return { ok: false, error: "no backup" };
+    bytes = Uint8Array.from(atob(data.value), (c) => c.charCodeAt(0));
+  } else {
+    if (!o.url || !/^https:\/\//.test(o.url)) return { ok: false, error: "url" };
+    const r = await fetch(o.url); if (!r.ok) return { ok: false, error: "fetch " + r.status };
+    bytes = new Uint8Array(await r.arrayBuffer());
+  }
+  const fd = new FormData();
+  fd.append("photo", JSON.stringify({ type: "static", photo: "attach://pic" }));
+  fd.append("pic", new Blob([bytes as unknown as ArrayBuffer], { type: "image/jpeg" }), "avatar.jpg");
+  const j = await api("setMyProfilePhoto", { method: "POST", body: fd });
+  return { ok: !!j.ok, description: j.description, size: bytes.length };
+}
+
 async function tg(method: string, params: Record<string, unknown>): Promise<any> {
   const ctx = als.getStore();
   if (ctx?.test) { ctx.out.push({ method, ...params }); return { message_id: 9000 + ctx.out.length }; }
@@ -893,6 +926,7 @@ Deno.serve(async (req) => {
     const ctx: Ctx = { test, out: [], db: test && upd.db ? upd.db : undefined };
     await als.run(ctx, async () => {
       if (test && upd.cron) { ctx.out.push({ cron: await runCron() }); return; }
+      if (test && upd.botphoto) { ctx.out.push(await botPhoto(upd.botphoto)); return; }
       if (test && upd.push) { ctx.out.push(upd.push.vapid ? { pub: (await getVapid()).pub } : await runPush({ ...upd.push, dry: true })); return; }
       if (upd.message) await onMessage(upd.message);
       else if (upd.callback_query) await onCallback(upd.callback_query);
