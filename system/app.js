@@ -217,9 +217,9 @@ const SITE_DEF={
 const blankSite=()=>({key:'',nameTj:'',len:75,days:[1,3,5],desc:{ru:'',tj:''},who:{ru:'',tj:''},final:{ru:'',tj:''},prog:{ru:[],tj:[]},online:false,show:true,promo:true});
 function defaultShop(db){
   const out=[];let i=0;const P=x=>out.push({id:db.seq+=1,...x});
-  db.courses.forEach(c=>{const k=SITE_DEF[c.name]?.key;if(k)P({kind:'book',courseId:c.id,name:{ru:'Книга «'+c.name+'»',tj:'Китоби «'+(SITE_DEF[c.name].nameTj)+'»'},sub:{ru:'Китоби роҳнамо: справочник курса с QR-кодами',tj:'Китоби роҳнамо бо QR-кодҳо'},price:40,status:'sale',variants:true,img:'assets/book-'+k+'.webp'})});
+  db.courses.forEach(c=>{const k=SITE_DEF[c.name]?.key;if(k)P({kind:'book',courseId:c.id,name:{ru:'Книга «'+c.name+'»',tj:'Китоби «'+(SITE_DEF[c.name].nameTj)+'»'},sub:{ru:'Китоби роҳнамо: справочник курса с QR-кодами',tj:'Китоби роҳнамо бо QR-кодҳо'},price:35,ePrice:20,status:'sale',variants:true,img:'assets/book-'+k+'.webp'})});
   P({kind:'book',name:{ru:'Новые книги',tj:'Китобҳои нав'},sub:{ru:'Готовим книги к следующим курсам',tj:'Барои курсҳои навбатӣ омода мекунем'},price:0,status:'soon',icon:'books'});
-  P({kind:'merch',name:{ru:'Тетрадь Zihn',tj:'Дафтари Zihn'},sub:{ru:'На кольцах, Student Edition',tj:'Ҳалқадор, Student Edition'},price:10,status:'sale',img:'assets/notebook.webp'});
+  P({kind:'merch',name:{ru:'Тетрадь Zihn',tj:'Дафтари Zihn'},sub:{ru:'На кольцах, Student Edition',tj:'Ҳалқадор, Student Edition'},price:15,status:'sale',img:'assets/notebook2.webp'});
   [['tee','Футболка Zihn','Футболкаи Zihn','Хлопок, логотип на груди','Пахта, логотип дар сина'],['hood','Худи Zihn','Худии Zihn','Тёплое, тёмно-зелёное','Гарм, сабзи торик'],['cap','Кепка Zihn','Кепкаи Zihn','Вышитый логотип','Логотипи гулдӯзӣ'],['cup','Кружка Zihn','Пиёлаи Zihn','Керамика, 350 мл','Сафолӣ, 350 мл'],['bottle','Бутылка Zihn','Шишаи Zihn','Металл, 500 мл','Металлӣ, 500 мл'],['pen','Ручка Zihn','Қалами Zihn','С логотипом','Бо логотип'],['stick','Стикеры Zihn','Стикерҳои Zihn','Для ноутбука и телефона','Барои ноутбук ва телефон']]
    .forEach(([ic,r,tj,sr,st])=>P({kind:'merch',name:{ru:r,tj},sub:{ru:sr,tj:st},price:0,status:'soon',icon:ic}));
   return out;
@@ -1753,8 +1753,9 @@ ACT.product=btn=>{
   const ed=btn?.dataset?.id?DB.shop.find(x=>x.id===+btn.dataset.id):null;let img=ed?.img||'';
   form((ed?t('edit'):'+ '+t('product')),`<div class="f2">${sel('p_k',t('kind'),opts(['book','merch'],ed?.kind||'merch',x=>t('k_'+x)))}${sel('p_s',t('status'),opts(['sale','soon'],ed?.status||'sale',x=>t('st_'+x)))}${inp('p_n',t('nameRu'),'text',ed?.name?.ru||'')}${inp('p_nt',t('nameTj'),'text',ed?.name?.tj||'',false)}${inp('p_sr',t('subRu'),'text',ed?.sub?.ru||'',false)}${inp('p_st',t('subTj'),'text',ed?.sub?.tj||'',false)}${inp('p_p',t('price')+' (сом.)','number',ed?.price??'',false,'min="0" step="1"')}${sel('p_c',t('course'),`<option value="">—</option>`+DB.courses.map(c=>`<option value="${c.id}" ${c.id===ed?.courseId?'selected':''}>${esc(c.name)}</option>`).join(''))}${sel('p_i','3D',`<option value="">—</option>`+opts(ICON_LIST,ed?.icon||''))}</div>
    <label class="chk"><input type="checkbox" id="p_v" ${ed?.variants?'checked':''}> ${t('variants')}</label>
+   ${inp('p_e',L2('Цена электронной версии (если отличается)','Нархи версияи электронӣ'),'number',ed?.ePrice||'',false,'min="0"')}
    <label for="p_f">${t('img')}</label><div class="pimg big" id="p_prev">${img?`<img src="${esc(imgSrc(img))}" alt="">`:''}</div><input type="file" id="p_f" accept="image/*"><p class="hint">${t('imgHint')}</p>`,()=>{
-    const x={kind:fv('p_k'),status:fv('p_s'),name:{ru:fv('p_n'),tj:fv('p_nt')||fv('p_n')},sub:{ru:fv('p_sr'),tj:fv('p_st')||fv('p_sr')},price:+fv('p_p')||0,courseId:fv('p_c')?+fv('p_c'):null,icon:fv('p_i')||null,variants:$('#p_v').checked,img};
+    const x={kind:fv('p_k'),status:fv('p_s'),name:{ru:fv('p_n'),tj:fv('p_nt')||fv('p_n')},sub:{ru:fv('p_sr'),tj:fv('p_st')||fv('p_sr')},price:+fv('p_p')||0,courseId:fv('p_c')?+fv('p_c'):null,icon:fv('p_i')||null,variants:$('#p_v').checked,ePrice:$('#p_v').checked&&+fv('p_e')?+fv('p_e'):null,img};
     if(x.status==='sale'&&!x.price){$('#mfErr').textContent=t('price');return false}
     if(ed)Object.assign(ed,x);else DB.shop.push({id:nid(),...x});
   });

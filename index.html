@@ -62,8 +62,28 @@ p{margin:0}
 input,select,textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Onest,sans-serif}
 textarea{min-height:96px;resize:vertical}
 label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
-.reveal{transition:opacity .8s,transform .8s}
-.reveal.pre{opacity:.15;transform:translateY(28px)}
+.reveal{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter .9s}
+.reveal.pre{opacity:0;transform:translateY(46px);filter:blur(8px)}
+/* ===== «вау»-появление разделов при прокрутке ===== */
+.za{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1.05s cubic-bezier(.16,1,.3,1),filter .9s ease,clip-path 1.15s cubic-bezier(.7,0,.2,1);transition-delay:var(--zd,0ms);will-change:transform,opacity}
+.za-pre.za-h{opacity:0;transform:translateY(38px) skewY(2deg);clip-path:inset(0 0 100% 0);filter:blur(6px)}
+.za-h{clip-path:inset(-20% -5% -20% -5%)}
+.za-pre.za-up{opacity:0;transform:translateY(34px);filter:blur(6px)}
+.za-pre.za-pop{opacity:0;transform:scale(.6) translateY(10px)}
+.za-pre.za-card{opacity:0;transform:perspective(900px) translateY(70px) rotateX(18deg) scale(.94);filter:blur(6px)}
+.za-pre.za-l{opacity:0;transform:translateX(-70px) rotate(-2deg);filter:blur(6px)}
+.za-pre.za-r{opacity:0;transform:translateX(70px) rotate(2deg);filter:blur(6px)}
+.za-pre.za-img{opacity:0;clip-path:inset(14% 14% 14% 14% round 28px);transform:scale(1.14)}
+.za-img{clip-path:inset(0 0 0 0 round 0)}
+.za-h em,.za-h .em{display:inline-block;transition:text-shadow 1.2s .5s,transform 1s .35s cubic-bezier(.16,1,.3,1)}
+.za-pre.za-h em{transform:translateY(20px)}
+.za-done.za-h em{text-shadow:0 0 28px rgba(200,245,59,.45)}
+.band{position:relative}
+.za-line{position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--lime),#5ef0b4,transparent);transform:scaleX(0);transform-origin:left;opacity:.0;transition:transform 1.4s cubic-bezier(.7,0,.2,1),opacity .4s}
+.za-line.on{transform:scaleX(1);opacity:.7;animation:zaFade 2.4s 1.4s forwards}
+@keyframes zaFade{to{opacity:.12}}
+@media(max-width:700px){.za-pre.za-card{transform:translateY(46px) scale(.96)}.za-pre.za-l,.za-pre.za-r{transform:translateY(40px)}}
+@media (prefers-reduced-motion:reduce){.za-pre{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .btn.tg{gap:8px}.btn.tg svg{color:#229ED9;flex:none}.btn.pri.tg svg{color:inherit}.btn.tg.ico{padding:0;width:38px;justify-content:center}
@@ -1071,16 +1091,45 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 </script>
 <style>
 .jobs{background:var(--bg2)}
-.jlist{display:grid;gap:12px}
-.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:22px clamp(18px,2.6vw,28px);border-radius:20px;background:var(--bg);border:1px solid var(--line)}
-.job p{color:var(--mute);font-size:15px;margin-top:6px}
-.job .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr)}}
+.jobs{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 100% 0%,color-mix(in srgb,var(--lime) 10%,transparent),transparent 60%),radial-gradient(70% 80% at 0% 100%,#0f4a33 0%,var(--bg) 60%)}
+.jhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.jhead h2{font-size:clamp(34px,5vw,64px);line-height:1}
+.jhead h2 em{font:italic 700 1em Gelasio,Georgia,serif;color:var(--lime)}
+.jcnt{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-weight:700;font-size:14px}
+.jcnt b{min-width:30px;height:30px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:var(--lime);color:#06210f;font:800 15px 'JetBrains Mono',monospace}
+.jcnt i{width:8px;height:8px;border-radius:50%;background:#5ef0b4;box-shadow:0 0 0 0 rgba(94,240,180,.6);animation:jPulse 1.8s infinite}
+@keyframes jPulse{to{box-shadow:0 0 0 10px rgba(94,240,180,0)}}
+.jperks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jperks div{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--bg2) 85%,transparent);border:1px solid var(--line);font-weight:600;font-size:14.5px;line-height:1.3}
+.jperks i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:20px;background:color-mix(in srgb,var(--lime) 14%,transparent)}
+.jlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3.4vw,40px)}
+.job{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2.4vw,28px);border-radius:26px;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--lime) 55%,transparent),var(--line) 40%,var(--line) 70%,color-mix(in srgb,#5ef0b4 45%,transparent)) border-box;border:1px solid transparent;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.job::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--lime) 22%,transparent),transparent 70%);opacity:.5;transition:opacity .35s,transform .5s;pointer-events:none}
+.job:hover{transform:translateY(-6px);box-shadow:0 30px 70px -40px color-mix(in srgb,var(--lime) 70%,transparent)}
+.job:hover::after{opacity:1;transform:scale(1.3)}
+.jtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:color-mix(in srgb,var(--lime) 14%,transparent);border:1px solid color-mix(in srgb,var(--lime) 35%,transparent)}
+.jno{font:800 13px 'JetBrains Mono',monospace;color:var(--mute);letter-spacing:.1em}
+.jnew{padding:5px 10px;border-radius:999px;background:var(--lime);color:#06210f;font:800 11px Onest,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.job h3{font-size:clamp(20px,2vw,24px);line-height:1.2}
+.job p{color:var(--mute);font-size:15px;line-height:1.55}
+.job .tags{display:flex;flex-wrap:wrap;gap:6px}
+.job .tags span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:600}
+.job .jgo{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px}
+.job .jgo svg{transition:transform .3s}.job:hover .jgo svg{transform:translateX(4px)}
+.jany{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:clamp(18px,2.4vw,26px);border-radius:26px;border:1px dashed color-mix(in srgb,var(--lime) 50%,var(--line));background:color-mix(in srgb,var(--lime) 5%,transparent)}
+.jany b{display:block;font-size:18px}.jany span{color:var(--mute);font-size:14.5px}
+@media(max-width:900px){.jhead{grid-template-columns:minmax(0,1fr)}.jlist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.jperks{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band jobs" id="jobs">
   <div class="wrap">
-    <div class="head"><div><h2 data-t="jH">Вакансии</h2><p class="lead" style="margin-top:10px" data-t="jP">Ищем людей, которые любят технологии и умеют объяснять.</p></div></div>
+    <div class="jhead">
+      <div><span class="tag" data-t="jTag">Карьера в Zihn AI</span><h2 style="margin-top:14px"><span data-t="jH1">Работа, которая</span> <em data-t="jH2">меняет город</em></h2><p class="lead" style="margin-top:12px" data-t="jP">Ищем людей, которые любят технологии и умеют объяснять.</p><span class="jcnt"><b id="jCount">0</b><span data-t="jOpen">открытых вакансий</span><i></i></span></div>
+      <div class="jperks"><div><i>🚀</i><span data-t="jK1">Первый ИИ-центр города — команда пионеров</span></div><div><i>🤖</i><span data-t="jK2">Работа с самыми новыми ИИ-инструментами</span></div><div><i>📈</i><span data-t="jK3">Обучение, рост и карьера внутри центра</span></div><div><i>🕒</i><span data-t="jK4">Удобный график и дружная команда</span></div></div>
+    </div>
     <div class="jlist" id="jlist"></div>
+    <div class="jany"><div><b data-t="jAnyH">Не нашли свою вакансию?</b><span data-t="jAnyP">Расскажите о себе и прикрепите резюме — свяжемся, когда появится подходящее место.</span></div><button class="btn" type="button" data-job="any" data-t="jAnyB">Отправить резюме</button></div>
     <p class="sample" data-t="jNote">Пример вакансий. Добавлять и удалять их сможет только руководство через систему.</p>
   </div>
 </section>
@@ -1354,9 +1403,9 @@ let COURSES=[
         tj:['Сохтори саҳифа бо HTML','CSS: ранг, шрифт, фосила','Flexbox ва Grid','Мутобиқат ба телефон','Bootstrap','Сайт-визитка','Лоиҳаи ниҳоӣ: сайти худ']},
   on:false}
 ];
-let BOOKS=COURSES.map(c=>({id:'b-'+c.id,kind:'book',img:'assets/book-'+c.id+'.webp',name:{ru:'Книга «'+c.name.ru+'»',tj:'Китоби «'+c.name.tj+'»'},sub:{ru:'Китоби роҳнамо: справочник курса с QR-кодами',tj:'Китоби роҳнамо бо QR-кодҳо'},vars:[{id:'print',ru:'Печатная',tj:'Чопӣ',price:40},{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:40}]})).concat([{id:'b-new',kind:'book',soon:true,icon:'books',name:{ru:'Новые книги',tj:'Китобҳои нав'},sub:{ru:'Готовим книги к следующим курсам',tj:'Барои курсҳои навбатӣ омода мекунем'},vars:[{id:'one',ru:'',tj:'',price:0}]}]);
+let BOOKS=COURSES.map(c=>({id:'b-'+c.id,kind:'book',img:'assets/book-'+c.id+'.webp',name:{ru:'Книга «'+c.name.ru+'»',tj:'Китоби «'+c.name.tj+'»'},sub:{ru:'Китоби роҳнамо: справочник курса с QR-кодами',tj:'Китоби роҳнамо бо QR-кодҳо'},vars:[{id:'print',ru:'Печатная',tj:'Чопӣ',price:35},{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:20}]})).concat([{id:'b-new',kind:'book',soon:true,icon:'books',name:{ru:'Новые книги',tj:'Китобҳои нав'},sub:{ru:'Готовим книги к следующим курсам',tj:'Барои курсҳои навбатӣ омода мекунем'},vars:[{id:'one',ru:'',tj:'',price:0}]}]);
 let MERCH=[
- {id:'note',img:'assets/notebook.webp',name:{ru:'Тетрадь Zihn',tj:'Дафтари Zihn'},sub:{ru:'На кольцах, Student Edition',tj:'Ҳалқадор, Student Edition'},vars:[{id:'one',ru:'1 шт.',tj:'1 дона',price:10}]},
+ {id:'note',img:'assets/notebook2.webp',name:{ru:'Тетрадь Zihn',tj:'Дафтари Zihn'},sub:{ru:'На кольцах, Student Edition',tj:'Ҳалқадор, Student Edition'},vars:[{id:'one',ru:'1 шт.',tj:'1 дона',price:15}]},
  {id:'tee',soon:true,icon:'tee',name:{ru:'Футболка Zihn',tj:'Футболкаи Zihn'},sub:{ru:'Хлопок, логотип на груди',tj:'Пахта, логотип дар сина'}},
  {id:'hood',soon:true,icon:'hood',name:{ru:'Худи Zihn',tj:'Худии Zihn'},sub:{ru:'Тёплое, тёмно-зелёное',tj:'Гарм, сабзи торик'}},
  {id:'cap',soon:true,icon:'cap',name:{ru:'Кепка Zihn',tj:'Кепкаи Zihn'},sub:{ru:'Вышитый логотип',tj:'Логотипи гулдӯзӣ'}},
@@ -1397,7 +1446,7 @@ labH:'Промпт-конструктор',labP:'Попробуйте главн
 shH:'Книги и мерч',shP:'Книги наших курсов в электронной и печатной версии, тетради и скоро фирменная одежда.',books:'Книги',merch:'Мерч',priceNote:'Остальной мерч Zihn скоро появится в продаже.',soon:'Скоро',soonSub:'Скоро в продаже',notify:'Узнать первым',newBooks:'Новые книги',newBooksSub:'Готовим книги к следующим курсам. Скоро здесь.',bookOfCourse:'Книга курса',toCart:'В корзину',cur:'сом.',added:'Добавлено в корзину',
 clH:'Zihn Club для лучших студентов',clP:'Клуб самых активных и сильных учеников центра. В него не покупают место, в него попадают за результат.',pk1:'Скидка 50% на один курс на выбор',pk2:'Доступ к вебинарам, воркшопам, форумам и фестивалям',pk3:'Обучение и стажировка, потом работа и заработок',pk4:'Именная карта с регистрационным номером',flip:'Нажмите на карту, чтобы перевернуть',clBtn:'Начать с курса',member:'Член клуба · 2026',
 nwH:'Новости и события',nwP:'Открытия, новые курсы, воркшопы и вебинары.',nwNote:'Пример новостей. Публиковать их будет руководство из системы управления.',read:'Читать',
-jH:'Вакансии',jP:'Ищем людей, которые любят технологии и умеют объяснять.',jNote:'Пример вакансий. Добавлять и удалять их сможет только руководство через систему.',jApply:'Откликнуться',jAbout:'О себе',jLink:'Ссылка на портфолио (если есть)',jFirst:'Имя',jLast:'Фамилия',jEmail:'Email (необязательно)',jCv:'Резюме',jDrop:'Прикрепите файл резюме',jDropHint:'PDF, DOC или DOCX, до 5 МБ',jBadFile:'Нужен файл PDF, DOC или DOCX до 5 МБ',jNeedCv:'Прикрепите файл резюме',
+jH:'Вакансии',jP:'Ищем людей, которые любят технологии и умеют объяснять.',jTag:'Карьера в Zihn AI',jH1:'Работа, которая',jH2:'меняет город',jOpen:'открытых вакансий',jK1:'Первый ИИ-центр города — команда пионеров',jK2:'Работа с самыми новыми ИИ-инструментами',jK3:'Обучение, рост и карьера внутри центра',jK4:'Удобный график и дружная команда',jAnyH:'Не нашли свою вакансию?',jAnyP:'Расскажите о себе и прикрепите резюме — свяжемся, когда появится подходящее место.',jAnyB:'Отправить резюме',jAnyT:'Свободная заявка',jNew:'Новая',jNote:'Пример вакансий. Добавлять и удалять их сможет только руководство через систему.',jApply:'Откликнуться',jAbout:'О себе',jLink:'Ссылка на портфолио (если есть)',jFirst:'Имя',jLast:'Фамилия',jEmail:'Email (необязательно)',jCv:'Резюме',jDrop:'Прикрепите файл резюме',jDropHint:'PDF, DOC или DOCX, до 5 МБ',jBadFile:'Нужен файл PDF, DOC или DOCX до 5 МБ',jNeedCv:'Прикрепите файл резюме',
 jPh:'Коротко о себе:\n• опыт работы: где и кем работали\n• навыки и инструменты (Python, JavaScript, Canva, ИИ-сервисы…)\n• образование и пройденные курсы\n• опыт преподавания или работы с людьми\n• почему хотите работать в Zihn AI и когда можете начать',
 jSentH:'Отклик готов',jStep1:'Нажмите кнопку ниже: отклик откроется в WhatsApp, отправьте его.',jStep2:'В этот же чат прикрепите файл резюме:',jSend:'Отправить отклик в WhatsApp',botHint:'Салом! Есть вопрос?',
 ctH:'Запишитесь или просто напишите нам',ctP:'Расскажем о курсах, ценах и расписании. Цены сообщаем лично в WhatsApp, Telegram или Direct.',city:'Истаравшан, Таджикистан',addr:'Точный адрес объявим перед открытием',
@@ -1426,7 +1475,7 @@ labH:'Конструктори промпт',labP:'Маҳорати асосии
 shH:'Китобҳо ва мерч',shP:'Китобҳои курсҳо дар шакли электронӣ ва чопӣ, дафтарҳо ва ба наздикӣ либоси брендӣ.',books:'Китобҳо',merch:'Мерч',priceNote:'Дигар мерчи Zihn ба наздикӣ ба фурӯш мебарояд.',soon:'Ба наздикӣ',soonSub:'Ба наздикӣ дар фурӯш',notify:'Аввалин шуда фаҳмед',newBooks:'Китобҳои нав',newBooksSub:'Барои курсҳои навбатӣ китоб омода мекунем. Ба наздикӣ дар ин ҷо.',bookOfCourse:'Китоби курс',toCart:'Ба сабад',cur:'сом.',added:'Ба сабад илова шуд',
 clH:'Zihn Club барои беҳтарин донишҷӯён',clP:'Клуби фаъолтарин ва қавитарин донишҷӯёни марказ. Ҷойро намехаранд, онро бо натиҷа ба даст меоранд.',pk1:'50% тахфиф барои як курси интихобӣ',pk2:'Вебинар, воркшоп, форум ва фестивал',pk3:'Таълим, таҷрибаомӯзӣ, сипас кор ва даромад',pk4:'Корти шахсӣ бо рақами сабт',flip:'Барои гардондан ба корт пахш кунед',clBtn:'Аз курс оғоз кунед',member:'Аъзои клуб · 2026',
 nwH:'Хабарҳо ва чорабиниҳо',nwP:'Кушодашавӣ, курсҳои нав, воркшопҳо ва вебинарҳо.',nwNote:'Намунаи хабарҳо. Онҳоро роҳбарият аз системаи идоракунӣ нашр мекунад.',read:'Хондан',
-jH:'Ҷойҳои корӣ',jP:'Одамонеро меҷӯем, ки технологияро дӯст медоранд ва фаҳмонда метавонанд.',jNote:'Намунаи ҷойҳои корӣ. Онҳоро танҳо роҳбарият аз система илова ва нест мекунад.',jApply:'Ариза додан',jAbout:'Дар бораи худ',jLink:'Пайванд ба портфолио (агар бошад)',jFirst:'Ном',jLast:'Насаб',jEmail:'Email (ҳатмӣ нест)',jCv:'Резюме',jDrop:'Файли резюмеро замима кунед',jDropHint:'PDF, DOC ё DOCX, то 5 МБ',jBadFile:'Файли PDF, DOC ё DOCX то 5 МБ лозим аст',jNeedCv:'Файли резюмеро замима кунед',
+jH:'Ҷойҳои корӣ',jP:'Одамонеро меҷӯем, ки технологияро дӯст медоранд ва фаҳмонда метавонанд.',jTag:'Корьера дар Zihn AI',jH1:'Коре, ки',jH2:'шаҳрро тағйир медиҳад',jOpen:'ҷойи кори холӣ',jK1:'Аввалин маркази ЗС дар шаҳр — дастаи пешравон',jK2:'Кор бо навтарин асбобҳои ЗС',jK3:'Омӯзиш, рушд ва мансаб дар марказ',jK4:'Ҷадвали қулай ва дастаи дӯстона',jAnyH:'Ҷойи кори худро наёфтед?',jAnyP:'Дар бораи худ нависед ва резюме замима кунед — вақте ҷой пайдо шавад, тамос мегирем.',jAnyB:'Резюме фиристодан',jAnyT:'Аризаи озод',jNew:'Нав',jNote:'Намунаи ҷойҳои корӣ. Онҳоро танҳо роҳбарият аз система илова ва нест мекунад.',jApply:'Ариза додан',jAbout:'Дар бораи худ',jLink:'Пайванд ба портфолио (агар бошад)',jFirst:'Ном',jLast:'Насаб',jEmail:'Email (ҳатмӣ нест)',jCv:'Резюме',jDrop:'Файли резюмеро замима кунед',jDropHint:'PDF, DOC ё DOCX, то 5 МБ',jBadFile:'Файли PDF, DOC ё DOCX то 5 МБ лозим аст',jNeedCv:'Файли резюмеро замима кунед',
 jPh:'Мухтасар дар бораи худ:\n• таҷрибаи корӣ: дар куҷо ва бо кадом вазифа\n• малакаҳо ва асбобҳо (Python, JavaScript, Canva, хизматҳои ЗС…)\n• таҳсилот ва курсҳои хатмкарда\n• таҷрибаи омӯзгорӣ ё кор бо одамон\n• чаро мехоҳед дар Zihn AI кор кунед ва кай оғоз карда метавонед',
 jSentH:'Ариза тайёр аст',jStep1:'Тугмаи поёнро пахш кунед: ариза дар WhatsApp кушода мешавад, онро фиристед.',jStep2:'Ба ҳамин чат файли резюмеро замима кунед:',jSend:'Фиристодани ариза ба WhatsApp',botHint:'Салом! Савол доред?',
 ctH:'Сабти ном кунед ё танҳо ба мо нависед',ctP:'Дар бораи курсҳо, нарх ва ҷадвал нақл мекунем. Нархро шахсан дар WhatsApp, Telegram ё Direct мегӯем.',city:'Истаравшан, Тоҷикистон',addr:'Суроғаи дақиқро пеш аз кушодашавӣ эълон мекунем',
@@ -1761,10 +1810,13 @@ function newsArt(seed){
   return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="${['#0f4a33','#0d3324','#123d2b'][seed%3]}"/><g stroke="#5ef0b4" stroke-opacity=".35">${l}</g>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i%4?2.5:5}" fill="${i%4?'#5ef0b4':'#c8f53b'}"/>`).join('')}</svg>`;
 }
 function renderJobs(){
-  $('#jlist').innerHTML=JOBS.map((j,i)=>`<div class="job"><div><h3>${L(j.h)}</h3><p>${L(j.p)}</p><div class="tags">${j.t.map(x=>`<span class="tag">${L(x)}</span>`).join('')}</div></div><button class="btn pri" data-job="${i}">${t('jApply')}</button></div>`).join('');
+  const ic=j=>{const s=(j.h.ru||'').toLowerCase();return /программ|разработ|javascript|python|it/.test(s)?'💻':/smm|контент|маркет|реклам/.test(s)?'📱':/дизайн/.test(s)?'🎨':/ии|ai|нейро/.test(s)?'🤖':/админ|менедж|ресепш/.test(s)?'🗂️':/учит|преподав|ментор/.test(s)?'🎓':'✨'};
+  const tic=x=>{const s=(x.ru||'').toLowerCase();return /истарав|офлайн|оффлайн/.test(s)?'📍 ':/гибрид|удал|онлайн/.test(s)?'🌐 ':/полн|част|график|день/.test(s)?'⏱ ':'• '};
+  $('#jCount').textContent=JOBS.length;
+  $('#jlist').innerHTML=JOBS.map((j,i)=>`<article class="job"><div class="jtop"><span class="jic">${ic(j)}</span>${i===0?`<span class="jnew">${t('jNew')}</span>`:`<span class="jno">${String(i+1).padStart(2,'0')}</span>`}</div><h3>${L(j.h)}</h3><p>${L(j.p)}</p><div class="tags">${j.t.map(x=>`<span>${tic(x)}${L(x)}</span>`).join('')}</div><button class="btn pri jgo" data-job="${i}">${t('jApply')}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>`).join('');
 }
 function openJob(i){
-  const j=JOBS[i];
+  const j=i==='any'?{h:{ru:T.ru.jAnyT,tj:T.tj.jAnyT},p:{ru:T.ru.jAnyP,tj:T.tj.jAnyP},t:[]}:JOBS[i];
   openModal(`<span class="tag">${t('jApply')}</span><h3 style="margin-top:12px">${L(j.h)}</h3><p class="lead">${L(j.p)}</p>
   <form id="jForm" novalidate>
     <div class="two"><div><label for="j-first">${t('jFirst')}</label><input id="j-first" required autocomplete="given-name"></div><div><label for="j-last">${t('jLast')}</label><input id="j-last" required autocomplete="family-name"></div></div>
@@ -1938,8 +1990,35 @@ function spy(){
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c='contact';
   if(c!==curSec){curSec=c;movePill()}
 }
+/* «вау»-появление: заголовки, тексты, карточки сеток (по очереди), картинки; ловит и новые блоки после загрузки */
+let zaIO=null;
+function zaScan(){
+  if(RM||!('IntersectionObserver' in window))return;
+  if(!zaIO)zaIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;zaIO.unobserve(el);
+    if(el.classList.contains('za-line')){el.classList.add('on');return}
+    requestAnimationFrame(()=>{el.classList.remove('za-pre');setTimeout(()=>el.classList.add('za-done'),1200)})}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  const H=innerHeight;
+  const add=(el,kind,d=0)=>{if(el.dataset.za||el.classList.contains('za-line')||el.closest('.mdl,.ov,#opX'))return;if(!el.getClientRects().length)return;{const rr=el.getBoundingClientRect();if(rr.width<24||rr.height<16)return}const ps=getComputedStyle(el).position;if(ps==='absolute'||ps==='fixed')return;el.dataset.za=kind;const r=el.getBoundingClientRect();if(r.top<H*0.92&&r.bottom>0)return;
+    el.classList.add('za','za-'+kind,'za-pre');if(d)el.style.setProperty('--zd',d+'ms');zaIO.observe(el)};
+  document.querySelectorAll('main section.band, body>section.band').forEach((sec,si)=>{
+    if(!sec.querySelector(':scope>.za-line')){const l=document.createElement('i');l.className='za-line';l.setAttribute('aria-hidden','true');sec.prepend(l);const r=l.getBoundingClientRect();if(r.top>H)zaIO.observe(l);else l.classList.add('on')}
+    sec.querySelectorAll('h2').forEach(h=>add(h,'h'));
+    sec.querySelectorAll('.tag,.gtag,.kick,.otag').forEach(x=>{if(!x.closest('.job,.cc,.course,.nitem'))add(x,'pop')});
+    sec.querySelectorAll('p.lead,.ox-sub').forEach(x=>add(x,'up',120));
+    // сетки: каждый элемент — по очереди
+    sec.querySelectorAll('*').forEach(g=>{if(g.children.length<2||g.dataset.zg)return;const cs=getComputedStyle(g);if(cs.display!=='grid'&&!(cs.display==='flex'&&cs.flexWrap==='wrap'&&g.children.length>2)){g.dataset.zg='0';return}
+      if(g.closest('form,.otk,.mx,.mxw,.tsl,.zsl,.ox-cd,nav,.mtab,.m3d-ui'))return;g.dataset.zg=1;
+      const two=g.children.length===2&&cs.display==='grid'&&getComputedStyle(g).gridTemplateColumns.split(' ').length===2;
+      [...g.children].forEach((c,i)=>{if(c.tagName==='STYLE'||c.tagName==='SCRIPT')return;add(c,two?(i?'r':'l'):'card',two?i*140:Math.min(i,8)*90)})});
+    sec.querySelectorAll('img').forEach(im=>{if(im.closest('[data-za],.mx,.tsl,.zsl,.ox-tk,.ox-brand,.pin'))return;if(im.width<120)return;add(im,'img')});
+  });
+}
+let zaT=0;const zaLater=()=>{clearTimeout(zaT);zaT=setTimeout(zaScan,140)};
+/* страховка: при быстрой прокрутке всё, что уже над/в экране, проявляется сразу */
+let zaR=0;addEventListener('scroll',()=>{if(zaR)return;zaR=requestAnimationFrame(()=>{zaR=0;const H=innerHeight;document.querySelectorAll('.za-pre').forEach(el=>{if(el.getBoundingClientRect().top<H*0.95){el.classList.remove('za-pre');zaIO&&zaIO.unobserve(el)}});document.querySelectorAll('.za-line:not(.on)').forEach(l=>{if(l.getBoundingClientRect().top<H)l.classList.add('on')})})},{passive:true});
 function startReveal(){
   if(RM)return;
+  zaScan();try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&!(n.closest&&n.closest('#opening,.mx,.mdl,.ov')))))zaLater()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
   const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io2.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('pre');io2.observe(el)}});
 }
@@ -1961,7 +2040,7 @@ document.addEventListener('click',e=>{
   else if(d.cq){const [i,n]=d.cq.split(':').map(Number);cart[i].q+=n;if(cart[i].q<1)cart.splice(i,1);save();renderCart()}
   else if(d.gimg){openModal(`<img class="gbig" src="assets/grads/card-${d.gimg}${lang==='tj'?'-tj':''}.jpg" alt="Zihn AI"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn pri" href="#courses" onclick="closeModal&&closeModal()">${t('grBtn')}</a><a class="btn" href="assets/grads/card-${d.gimg}${lang==='tj'?'-tj':''}.jpg" download>⬇ JPG</a></div>`)}
   else if(d.news!=null){const n=NEWS[+d.news];openModal(`<time style="color:var(--mute)">${fmtDate(n.d)}</time><h3 style="margin-top:8px">${L(n.h)}</h3>${n.imgs&&n.imgs.length>1?`<div class="zbig">${zsl(n.imgs,L(n.h))}</div>`:n.img?`<img src="${n.img}" alt="" style="display:block;width:100%;border-radius:16px;margin:18px 0">`:`<div style="border-radius:16px;overflow:hidden;margin:18px 0;height:180px;position:relative">${newsArt(n.s)}</div>`}<p class="lead">${L(n.p)}</p>${n.go?`<a class="btn pri" href="${n.go}" data-ngo style="margin-top:16px">${n.goT?L(n.goT):lang==='tj'?'Ба бахши хатмкунандагон →':'Смотреть выпускников →'}</a>`:''}`)}
-  else if(d.job!=null){openJob(+d.job)}
+  else if(d.job!=null){openJob(d.job==='any'?'any':+d.job)}
   else if(d.role){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
   else if(d.bq!=null){botAnswer(T[lang].bq[+d.bq])}
 });
@@ -2015,7 +2094,7 @@ function applySiteContent(d){
   const two=(o,f)=>({ru:o?.ru||'',tj:o?.tj||o?.ru||f||''});
   COURSES=d.courses.filter(c=>c.show).map(c=>({id:c.key||'c'+c.id,sysId:c.id,cat:c.cat,name:{ru:c.name,tj:c.nameTj||c.name},desc:two(c.desc),dur:durT(c.months||1),freq:frT((c.days||[]).length||1),len:lnT(c.len||75),who:two(c.who),final:two(c.final),prog:{ru:c.prog?.ru||[],tj:(c.prog?.tj||[]).length?c.prog.tj:(c.prog?.ru||[])},on:!!c.online,promo:!!c.promo}));
   if(Array.isArray(d.shop))PRODUCTS=d.shop.map(p=>{const base={id:'p'+p.id,kind:p.kind,soon:p.status!=='sale',name:two(p.name),sub:two(p.sub),img:p.img||'',icon:p.icon||'books',courseId:p.courseId};if(base.soon)return base;
-    return {...base,vars:p.variants?[{id:'print',ru:'Печатная',tj:'Чопӣ',price:p.price},{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:p.price}]:[{id:'one',ru:'1 шт.',tj:'1 дона',price:p.price}]}});
+    return {...base,vars:p.variants?[{id:'print',ru:'Печатная',tj:'Чопӣ',price:p.price},{id:'pdf',ru:'Электронная',tj:'Электронӣ',price:p.ePrice||p.price}]:[{id:'one',ru:'1 шт.',tj:'1 дона',price:p.price}]}});
   if(Array.isArray(d.news))NEWS=d.news.map((n,i)=>({d:n.date,h:{ru:n.title,tj:n.titleTj||n.title},p:{ru:n.text,tj:n.textTj||n.text},s:i+1,img:n.img||'',imgs:Array.isArray(n.imgs)?n.imgs:null,go:n.go||'',goT:n.goT||null,feat:n.feat||0}));
   if(Array.isArray(d.jobs))JOBS=d.jobs.map(j=>({sysId:j.id,h:{ru:j.title,tj:j.titleTj||j.title},p:{ru:j.text,tj:j.textTj||j.text},t:String(j.tags||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>({ru:x,tj:x}))}));
   applyLang();
