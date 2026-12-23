@@ -84,7 +84,7 @@
       h += '<div id="zm-res">' + resHTML + '</div></div>';
     }
     h += list.length ? list.map(function (m) {
-      return '<div class="zm' + (!m.mine && m.id > seen ? ' new' : '') + '"><div class="zmh"><span class="zg">' + esc(m.group || '') + '</span><b style="color:#eaf7ef">' + esc(m.author || '') + '</b><span>' + when(m.at) + '</span></div><p>' + esc(m.text) + '</p></div>';
+      return '<div class="zm' + (!m.mine && m.id > seen ? ' new' : '') + '"><div class="zmh"><span class="zg">' + esc(m.group || ({st_all:'Студентам',par_all:'Родителям',all:'Zihn AI',staff_all:'Сотрудникам',teachers:'Учителям',person:'Лично'})[m.aud] || 'Zihn AI') + '</span><b style="color:#eaf7ef">' + esc(m.author || '') + '</b><span>' + when(m.at) + '</span></div><p>' + esc(m.text) + '</p></div>';
     }).join('') : '<div class="zempty">💬<br>' + L('Пока сообщений нет. Здесь появятся объявления учителя и центра для вашей группы.', 'Ҳоло паём нест. Дар ин ҷо эълонҳои омӯзгор ва марказ барои гурӯҳи шумо пайдо мешаванд.') + '</div>';
     sheet.querySelector('.zb').innerHTML = h;
     var tSel = sheet.querySelector('#zm-g'), tTx = sheet.querySelector('#zm-t');
