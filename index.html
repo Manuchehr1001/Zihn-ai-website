@@ -127,7 +127,10 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 
 /* ===== День открытия — строгий премиальный стиль ===== */
 #opening .opx{border-radius:36px;padding:clamp(24px,4vw,56px);background:radial-gradient(60% 80% at 100% 0%,rgba(200,245,59,.10),transparent 60%),radial-gradient(50% 70% at 0% 100%,rgba(94,240,180,.08),transparent 60%),linear-gradient(160deg,#0b1f16,#050f0a);border:1px solid rgba(200,245,59,.22);box-shadow:0 40px 100px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
-#opening .opx::before,#opening .opx::after,#opening .opbeam,#opening .opfx{display:none}
+#opening .opfx{display:block;opacity:.95}
+#opening .opbeam{opacity:.32;filter:blur(10px)}
+#opening .opx::before{border-color:rgba(200,245,59,.10)}#opening .opx::after{border-color:rgba(94,240,180,.08)}
+#opening .oxc{z-index:2}
 #opening .ox2{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:clamp(24px,4vw,56px);align-items:center}
 #opening .ox-kick{display:inline-flex;align-items:center;gap:10px;font:700 12px Onest,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#cfe8d8}
 #opening .ox-kick span{width:28px;height:1px;background:var(--lime);box-shadow:0 0 10px var(--lime)}
@@ -1875,15 +1878,24 @@ function cdTick(full){const el=$('#opCd');if(!el||!OPS.date)return;const X=SHOW[
   else el.querySelectorAll('.ox-u').forEach((u,i)=>{String(v[i]).padStart(w[i],'0').split('').forEach((d,k)=>{const c=u.querySelectorAll('.ox-d>span')[k];if(c)c.style.transform=`translateY(-${d}em)`});u.querySelector('.ox-p').style.width=(v[i]/max[i]*100).toFixed(1)+'%'});
   const k=document.querySelector('.opk [data-t="opKick"]');if(k){const dl=lang==='tj'?v[0]+' рӯз':v[0]+' '+(v[0]%10===1&&v[0]%100!==11?'день':v[0]%10>=2&&v[0]%10<=4&&(v[0]%100<10||v[0]%100>=20)?'дня':'дней');k.textContent=X.kick.replace('{n}',dl)}}
 setInterval(()=>{if(!document.hidden)cdTick(false)},1000);
-/* салют в цветах Zihn: вспышки поднимаются и рассыпаются искрами; работает, только пока блок на экране */
-{const cv=$('#opFx');if(cv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const cx=cv.getContext('2d'),C=['#c8f53b','#5ef0b4','#ffffff','#ffd166','#9ff5d0'];let P=[],R=[],on=false,raf=0,last=0,W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
+/* салют в цветах Zihn: ракеты со шлейфом, разные фигуры (шар, кольцо, ива, мерцание); работает, только пока блок на экране */
+{const cv=$('#opFx');if(cv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const cx=cv.getContext('2d'),C=[['#c8f53b','#f4ffd0'],['#5ef0b4','#d8fff0'],['#ffd166','#fff1c4'],['#ffffff','#c8f53b'],['#9ff5d0','#ffd166']];let P=[],R=[],on=false,raf=0,next=0,W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
   const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
-  const launch=()=>R.push({x:W*(.15+Math.random()*.7),y:H,vy:-(H*.011+Math.random()*H*.004),ty:H*(.12+Math.random()*.3),c:C[Math.random()*C.length|0]});
-  const burst=(x,y,c)=>{const n=46;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,sp=1.6+Math.random()*2.6;P.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c:Math.random()<.25?'#ffffff':c})}};
-  const step=t=>{raf=requestAnimationFrame(step);if(t-last>1400){last=t;launch()}cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.18)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
-    R=R.filter(r=>{r.y+=r.vy;cx.fillStyle=r.c;cx.beginPath();cx.arc(r.x,r.y,2.2,0,7);cx.fill();if(r.y<=r.ty){burst(r.x,r.y,r.c);return false}return true});
-    P=P.filter(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.035;q.vx*=.985;q.l-=.012;if(q.l<=0)return false;cx.globalAlpha=q.l;cx.fillStyle=q.c;cx.fillRect(q.x,q.y,2.2,2.2);return true});cx.globalAlpha=1};
-  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;size();raf=requestAnimationFrame(step)}else if(!v&&on){on=false;cancelAnimationFrame(raf)}}).observe(cv);addEventListener('resize',()=>on&&size())}}
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const launch=()=>{const x=W*rnd(.1,.9),ty=H*rnd(.1,.42);R.push({x,y:H+6,vx:rnd(-.4,.4),vy:-Math.sqrt(2*.14*(H-ty))*1.02,c:C[Math.random()*C.length|0],k:['peony','ring','willow','glitter','peony'][Math.random()*5|0],ty})};
+  const burst=(x,y,c,k)=>{const n=k==='ring'?60:k==='willow'?70:56,sc=Math.min(1.25,Math.max(.7,W/900));
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rnd(-.04,.04),sp=(k==='ring'?3.2:rnd(1.2,3.6))*sc;
+      P.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,d:k==='willow'?.0065:rnd(.011,.016),g:k==='willow'?.03:.045,f:k==='willow'?.975:.965,c:Math.random()<.3?c[1]:c[0],tw:k==='glitter'})}
+    P.push({x,y,flash:1,c:c[1]})};
+  const step=t=>{raf=requestAnimationFrame(step);if(t>next){next=t+rnd(650,1300);launch();if(Math.random()<.25)setTimeout(launch,180)}
+    cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.2)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';cx.lineCap='round';
+    R=R.filter(r=>{const ox=r.x,oy=r.y;r.x+=r.vx;r.y+=r.vy;r.vy+=.14;cx.strokeStyle=r.c[1];cx.lineWidth=2;cx.globalAlpha=.9;cx.beginPath();cx.moveTo(ox,oy+6);cx.lineTo(r.x,r.y);cx.stroke();
+      if(Math.random()<.5){cx.fillStyle='#ffd166';cx.globalAlpha=.5;cx.fillRect(r.x+rnd(-1,1),r.y+rnd(4,10),1.5,1.5)}
+      if(r.vy>=-1||r.y<=r.ty){burst(r.x,r.y,r.c,r.k);return false}return true});
+    P=P.filter(q=>{if(q.flash){q.flash-=.12;if(q.flash<=0)return false;const g=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,70);g.addColorStop(0,q.c);g.addColorStop(1,'transparent');cx.globalAlpha=q.flash*.45;cx.fillStyle=g;cx.fillRect(q.x-70,q.y-70,140,140);return true}
+      q.px=q.x;q.py=q.y;q.x+=q.vx;q.y+=q.vy;q.vy+=q.g;q.vx*=q.f;q.vy*=q.f;q.l-=q.d;if(q.l<=0)return false;
+      cx.globalAlpha=q.tw?(Math.random()<.5?q.l:q.l*.15):q.l;cx.strokeStyle=q.c;cx.lineWidth=q.l*2.4+.4;cx.beginPath();cx.moveTo(q.px,q.py);cx.lineTo(q.x,q.y);cx.stroke();return true});cx.globalAlpha=1};
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;size();next=0;raf=requestAnimationFrame(step)}else if(!v&&on){on=false;cancelAnimationFrame(raf)}}).observe(cv);addEventListener('resize',()=>on&&size())}}
 /* карта: 3D-схема или живая карта Google (грузится только по нажатию) */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;const real=b.dataset.mt==='real';document.querySelectorAll('[data-mt]').forEach(x=>x.classList.toggle('on',x===b));$('#mx').hidden=real;const m=$('#mreal');m.hidden=!real;
   if(real&&!m.firstChild)m.innerHTML=`<iframe src="https://maps.google.com/maps?q=39.9080625,69.0038125&z=17&hl=${lang==='tj'?'tg':'ru'}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Zihn AI на карте"></iframe><div class="mk"><b><img src="assets/cert/zihn-logo.webp" alt="">Zihn AI · 3</b><i></i></div>`});
