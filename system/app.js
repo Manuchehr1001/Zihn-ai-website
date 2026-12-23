@@ -670,7 +670,21 @@ VIEWS.journal=()=>{
   const es=groupEnr(g.id).filter(e=>e.date<=d&&!(e.status==='dropped'&&e.endDate<d));
   const isMarked=x=>groupEnr(g.id).some(e=>DB.att[g.id+'|'+x+'|'+e.studentId]);
   const strip=`<div class="days" id="days">${all.map((x,i)=>`<button class="dchip ${x===d?'on':''} ${x===TODAY?'today':''} ${x>TODAY?'fut':''}" data-jday="${x}"><span>${t('lessonNo')} ${i+1}</span><b>${WD[lang][pd(x).getDay()]} ${fd(x)}</b><i class="${isMarked(x)?'ok':''}"></i></button>`).join('')}</div>`;
-  const ctrl=`<div class="tools">${grpSel('jg',gs,g.id)}<div class="chips">${['mark','overview'].map(k=>`<button class="chip ${tab===k?'on':''}" data-jt="${k}">${t(k)}</button>`).join('')}</div></div>`;
+  const ctrl=`<div class="tools">${grpSel('jg',gs,g.id)}<div class="chips">${['mark','overview','final'].map(k=>`<button class="chip ${tab===k?'on':''}" data-jt="${k}">${k==='final'?'🎓 '+L2('Итоговая оценка','Баҳои ниҳоӣ'):t(k)}</button>`).join('')}</div></div>`;
+  if(tab==='final'){
+    const W=weights(),es2=groupEnr(g.id).filter(e=>e.status!=='dropped'),col=v=>v==null?'var(--mute)':gcol(v);
+    const rows=es2.map(e=>{const s=byId('students',e.studentId),f=finalParts(e.studentId,g.id),cert=DB.certs.find(c=>c.enrId===e.id);
+      const cell=(v,extra='')=>v==null?'<span style="color:var(--mute)">—</span>':`<b style="color:${col(v)}">${v}%</b>${extra}`;
+      return `<tr>${td(t('student'),`<b>${esc(stuName(s))}</b>`)}${td(wLabel('act'),cell(f.act),1)}${td(wLabel('hw'),cell(f.hw,f.quest!=null?`<br><span style="font-size:11px;color:var(--mute)">🎮 ${f.quest}%</span>`:''),1)}${td(wLabel('att'),cell(f.att),1)}
+       ${td(wLabel('proj'),`<input type="number" min="0" max="100" inputmode="numeric" class="gin" data-proj="${e.id}" value="${e.proj??''}" placeholder="0–100" style="width:84px;text-align:center" ${canGrade()?'':'disabled'}>`,1)}
+       ${td(L2('Итог','Ҷамъ'),f.final==null?`<span class="bd warn">${L2('ждёт проект','интизори лоиҳа')}</span>`:`<b style="font-size:18px;color:${col(f.final)}">${f.final}</b><span style="color:var(--mute)">/100</span>`,1)}
+       ${td(t('n_certs'),cert?`<span class="bd ok">${esc(cert.no)}</span>`:f.final!=null&&f.final>=minScore()?`<span class="bd ok">✓ ${L2('можно выдать','додан мумкин')}</span>`:f.final!=null?`<span class="bd out">&lt; ${minScore()}</span>`:'—')}</tr>`});
+    return head('journal',L2('Итоговая оценка курса из 100 — считается сама. Учитель ставит только оценку за итоговый проект.','Баҳои ниҳоии курс аз 100 — худкор ҳисоб мешавад. Омӯзгор танҳо барои лоиҳаи ниҳоӣ баҳо мегузорад.'))+ctrl+
+    `<div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">⚖️ ${L2('Как считается','Чӣ тавр ҳисоб мешавад')}</h2>${isDir()?`<button class="btn sm" data-act="weightsSet">✎ ${L2('Изменить проценты','Тағйири фоизҳо')}</button>`:''}</div>
+      <div class="wbar">${WK.map(k=>`<div style="flex:${W[k]||0.0001}" class="wseg w_${k}"><b>${W[k]}%</b><span>${wLabel(k)}</span></div>`).join('')}</div>
+      <p class="hint">${L2('Активность и ДЗ — из баллов в журнале (0–50 → %), ДЗ также включает оценки за сданные задания и квесты (среднее по 7 урокам). Посещаемость — % посещённых уроков. Сертификат — от ','Фаъолнокӣ ва вазифа — аз холҳои журнал (0–50 → %), вазифа инчунин баҳо барои супоришҳо ва квестҳоро дар бар мегирад (миёна аз 7 дарс). Ҳозиршавӣ — % дарсҳои ҳозиршуда. Сертификат — аз ')}${minScore()}/100.</p></div>
+    <div class="panel">${es2.length?tbl([t('student'),{l:`${wLabel('act')} · ${W.act}%`,r:1},{l:`${wLabel('hw')} · ${W.hw}%`,r:1},{l:`${wLabel('att')} · ${W.att}%`,r:1},{l:`${wLabel('proj')} · ${W.proj}%`,r:1},{l:L2('Итог','Ҷамъ'),r:1},t('n_certs')],rows):`<p class="sub">${t('none')}</p>`}</div>`;
+  }
   if(tab==='overview'){
     const last=past.slice(-12),rows=groupEnr(g.id).map(e=>{const s=byId('students',e.studentId),av=avgGrade(e.studentId,g.id);return `<tr><td class="nm">${esc(stuName(s))}</td>${last.map(x=>{const v=DB.att[g.id+'|'+x+'|'+e.studentId],gr=DB.grades.find(q=>q.studentId===e.studentId&&q.groupId===g.id&&q.date===x),here=v==='p'||v==='l';return `<td><span class="cell ${here?'p':v?'a':''}" title="${fdy(x)}" style="${here&&gr?'background:'+gcol(gr.value)+';color:#06210f':''}">${here?(gr?gr.value:'✓'):v?'Н':''}</span></td>`}).join('')}<td class="num" style="padding-left:8px">${pc(attStats(e.studentId,g.id).pct)}</td><td class="num" style="padding-left:8px;color:${av==null?'inherit':gcol(av)}">${avgTxt(av)}</td></tr>`});
     return head('journal',t('journalSub'))+ctrl+`<div class="panel"><h2>${t('lastLessons')}</h2><p class="sub">${t('present')}: ${lang==='tj'?'хол ё':'балл или'} ✓ · Н ${t('absent')}</p><div style="overflow-x:auto"><table class="mx"><thead><tr><th></th>${last.map(x=>`<th>${pd(x).getDate()}.${pad(pd(x).getMonth()+1)}</th>`).join('')}<th>%</th><th>${t('avgGrade')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`;
@@ -692,7 +706,8 @@ VIEWS.journal=()=>{
   <div class="cards">${kpi(t('present'),vals.filter(v=>v==='p'||v==='l').length+' / '+es.length,'',COL.mint)}${kpi(t('absent'),vals.filter(v=>v==='a'||v==='e').length,'',COL.coral)}${kpi(t('avgLesson'),gv.length?Math.round(gv.reduce((a,b)=>a+b,0)/gv.length)+'/100':'—','',gv.length?gcol(gv.reduce((a,b)=>a+b,0)/gv.length):'')}${kpi(hw?t('hwForLesson'):t('hwPart'),hw?DB.subs.filter(x=>x.hwId===hw.id).length+' / '+es.length:'—',hw?t('hwGot'):'')}</div>`+
   tbl([t('student'),t('mark'),t('hwPart')+' / 50',t('actPart')+' / 50',{l:t('total')+' / 100',r:1}],rows);
 };
-after.journal=()=>{$('#jg')?.addEventListener('change',e=>{P.jg=+e.target.value;P.jd=null;render()});$('#days .dchip.on')?.scrollIntoView({inline:'center',block:'nearest'})};
+after.journal=()=>{$('#jg')?.addEventListener('change',e=>{P.jg=+e.target.value;P.jd=null;render()});if(P.jt==='final'&&ONLINE&&TOK&&P.qr===undefined)questLoad();
+  document.querySelectorAll('[data-proj]').forEach(i=>i.addEventListener('change',()=>{const en=byId('enr',+i.dataset.proj);if(!en)return;const v=i.value===''?null:Math.max(0,Math.min(100,Math.round(+i.value)));if(v==null)delete en.proj;else en.proj=v;saveDB();toast(t('saved'));render()}));$('#days .dchip.on')?.scrollIntoView({inline:'center',block:'nearest'})};
 
 VIEWS.homework=()=>{
   const gs=myGroups();if(!gs.length)return head('homework')+`<div class="empty">${t('none')}</div>`;
@@ -706,7 +721,7 @@ VIEWS.homework=()=>{
 after.homework=()=>{$('#hg')?.addEventListener('change',e=>{P.hg=+e.target.value;render()});if(ONLINE&&TOK&&P.qr===undefined)questLoad()};
 /* квесты с автопроверкой: лучший балл из 2 попыток по каждому уроку */
 const QKEYS={ai:1005,vibe:1006,js:1007,fe:1008};
-async function questLoad(){P.qr=null;try{P.qr=await rpc('quest_results',{p_token:TOK})||[]}catch(e){P.qr=[]}if(['homework','students'].includes(location.hash.slice(1)))render()}
+async function questLoad(){P.qr=null;try{if(['student','parent'].includes(ME?.role)){const h=await rpc('quest_home',{p_token:TOK});P.qr=(h?.kids||[]).flatMap(k=>Object.entries(k.stats||{}).map(([ck,v])=>{const [course,n]=ck.split(':');return {sid:k.id,course,n:+n,best:v.best,att:v.att}}))}else P.qr=await rpc('quest_results',{p_token:TOK})||[]}catch(e){P.qr=[]}if(['homework','students','journal','certs','mygrades'].includes(location.hash.slice(1)))render()}
 function questPanel(g){
   const open=`<a class="btn" href="/hw/" target="_blank" rel="noopener">🎮 ${L2('Открыть квесты','Квестҳоро кушодан')}</a>`;
   if(!ONLINE||!TOK)return `<div class="panel" style="margin-top:16px"><h2>🎮 ${L2('Квесты по урокам','Квестҳои дарсӣ')}</h2><p class="sub">${L2('Интерактивные задания с автопроверкой: 2 попытки, засчитывается лучший балл.','Супоришҳои интерактивӣ бо санҷиши худкор: 2 кӯшиш, беҳтарин хол ҳисоб мешавад.')}</p>${open}</div>`;
@@ -1133,6 +1148,7 @@ VIEWS.mygrades=()=>{
     const rows=sessions(g).filter(d=>d>=e.date&&(!e.endDate||d<=e.endDate)).reverse().map(d=>{const v=DB.att[g.id+'|'+d+'|'+sid],here=v==='p'||v==='l',gr=DB.grades.find(x=>x.studentId===sid&&x.groupId===g.id&&x.date===d),hw=hwForLesson(g,d);
       return `<tr>${td(t('date'),WD[lang][pd(d).getDay()]+', '+fd(d))}${td(t('mark'),v?(here?`<span class="bd ok">✓ ${t('present')}</span>`:`<span class="bd out">✕ ${t('absent')}</span>`):'—')}${td(t('hwPart')+' / 50',gr?.hw??'—',1)}${td(t('actPart')+' / 50',gr?.act??'—',1)}${td(t('total')+' / 100',gr?`<b style="color:${gcol(gr.value)}">${gr.value}</b>`:'—',1)}</tr>`});
     return `<div class="panel" style="margin-bottom:14px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center"><h2>${esc(courseOf(g).name)} · ${esc(g.name)}</h2>${badge(e.status)}</div>
+    ${(()=>{const f=finalParts(sid,g.id),W=weights();return `<div class="wbar" style="margin-top:12px">${WK.map(k=>`<div style="flex:1" class="wseg w_${k}"><b>${f[k]==null?'—':f[k]+'%'}</b><span>${wLabel(k)} · ${W[k]}%</span></div>`).join('')}</div><p class="hint">🎓 ${L2('Итоговая оценка курса','Баҳои ниҳоии курс')}: <b style="font-size:16px;color:${f.final==null?'var(--mute)':gcol(f.final)}">${f.final==null?L2('появится после оценки за итоговый проект','баъди баҳо барои лоиҳаи ниҳоӣ пайдо мешавад'):f.final+' / 100'}</b></p>`})()}
     <div class="cards" style="margin:14px 0">${kpi(t('avgGrade'),avgTxt(av),'',av==null?'':gcol(av))}${kpi(t('attendance'),pc(at.pct))}${kpi(t('absences'),at.a+at.e,'',at.a>3?COL.coral:'')}</div>
     ${tbl([t('date'),t('mark'),{l:t('hwPart')+' / 50',r:1},{l:t('actPart')+' / 50',r:1},{l:t('total')+' / 100',r:1}],rows)}</div>`}).join('')||`<div class="empty">${t('none')}</div>`);
 };
@@ -1701,17 +1717,36 @@ const msgBtn=(kind,sid,extra,label)=>{const m=msgFor(kind,sid,extra),h=waTo(m.ph
 
 /* ================= СЕРТИФИКАТЫ ================= */
 const minScore=()=>DB.tpl?.minScore??50;
+/* ===== Итоговая оценка курса (из 100): проект + активность + ДЗ и квесты + посещаемость; проценты настраиваются ===== */
+const WDEF={proj:60,act:15,hw:20,att:5};
+const weights=()=>({...WDEF,...(DB.tpl?.weights||{})});
+const WK=['proj','act','hw','att'];
+const wLabel=k=>({proj:L2('Итоговый проект','Лоиҳаи ниҳоӣ'),act:L2('Активность на уроках','Фаъолнокӣ дар дарс'),hw:L2('Домашние задания и квизы','Вазифаҳо ва квизҳо'),att:L2('Посещаемость','Ҳозиршавӣ')})[k];
+const avgOf=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function questAvg(sid,gid){if(!Array.isArray(P.qr))return null;const g=byId('groups',gid),c=g&&byId('courses',g.courseId),key=c&&(c.site?.key||Object.keys(QKEYS).find(k=>QKEYS[k]===c.id));if(!key)return null;
+  const rs=P.qr.filter(r=>r.course===key&&String(r.sid)===String(sid));const total=7;return Math.round(rs.reduce((a,r)=>a+(+r.best||0),0)/total)}
+function finalParts(sid,gid){
+  const gr=DB.grades.filter(x=>x.studentId===sid&&x.groupId===gid),en=DB.enr.find(e=>e.studentId===sid&&e.groupId===gid);
+  const act=avgOf(gr.filter(x=>x.act!=null).map(x=>x.act*2)),hwDay=avgOf(gr.filter(x=>x.hw!=null).map(x=>x.hw*2));
+  const subs=avgOf(DB.subs.filter(x=>x.studentId===sid&&x.grade!=null&&byId('hw',x.hwId)?.groupId===gid).map(x=>+x.grade)),qa=questAvg(sid,gid);
+  const hwParts=[hwDay,subs,qa].filter(x=>x!=null),hw=avgOf(hwParts),att=attStats(sid,gid).pct,proj=en?.proj??null;
+  const P0={proj,act:act==null?null:Math.round(act),hw:hw==null?null:Math.round(hw),att};
+  const W=weights();let sw=0,sum=0;for(const k of WK){if(P0[k]==null)continue;sw+=+W[k]||0;sum+=P0[k]*(+W[k]||0)}
+  return {...P0,quest:qa,final:proj==null||!sw?null:Math.round(sum/sw)}}
+const finalScore=(sid,gid)=>finalParts(sid,gid).final;
+const canGrade=()=>['director','manager','admin','teacher'].includes(ME?.role);
 function autoCert(e,silent){
   if(DB.certs.some(c=>c.enrId===e.id))return 'had';
-  const sc=avgGrade(e.studentId,e.groupId);
-  if(sc==null||sc<minScore()){if(!silent)toast(t('certDenied').replace('{s}',sc??'—').replace('{n}',minScore()));return null}
+  const sc=finalScore(e.studentId,e.groupId);
+  if(sc==null){if(!silent)toast(L2('Нет оценки за итоговый проект — поставьте её в «Журнал» → «Итоговая оценка»','Барои лоиҳаи ниҳоӣ баҳо нест — дар «Журнал» → «Баҳои ниҳоӣ» гузоред'));return null}
+  if(sc<minScore()){if(!silent)toast(t('certDenied').replace('{s}',sc).replace('{n}',minScore()));return null}
   issueCert(e,sc);if(!silent)toast(t('certGiven'));return true;
 }
 /* Номер сертификата: ZA-0001, ZA-0002… — по порядку с самого первого, считается сам */
 const nextCertNo=()=>'ZA-'+String(DB.certs.reduce((m,c)=>{const x=/^ZA-(\d+)$/.exec(c.no||'');return x?Math.max(m,+x[1]):m},0)+1).padStart(4,'0');
 function issueCert(e,sc){
   const g=byId('groups',e.groupId),st=g?.start&&g.start>e.date?g.start:e.date;
-  const c={id:nid(),no:nextCertNo(),studentId:e.studentId,enrId:e.id,groupId:e.groupId,courseId:g?.courseId,date:e.endDate||TODAY,score:sc??avgGrade(e.studentId,e.groupId),start:st};DB.certs.push(c);return c;
+  const c={id:nid(),no:nextCertNo(),studentId:e.studentId,enrId:e.id,groupId:e.groupId,courseId:g?.courseId,date:e.endDate||TODAY,score:sc??finalScore(e.studentId,e.groupId),start:st};DB.certs.push(c);return c;
 }
 /* Шаблон «Zihn AI × Dodoev Academy» (по макету) — основной; подписи настраиваются в «Сертификаты» */
 function ensureZda(){const T2=DB.tpl;if(!T2)return;if(!T2.cert.find(x=>x.kind==='zda')){const z={id:nid(),name:'Zihn AI × Dodoev Academy',kind:'zda',score:true};T2.cert.unshift(z);T2.certDefault=z.id}
@@ -1764,9 +1799,10 @@ VIEWS.certs=()=>{ensureZda();
   return head('certs',t('certsSub').replace('{n}',minScore()),isDir()||ME.role==='manager'?`<button class="btn sm" data-act="certSigns">✍ ${L2('Подписи на сертификате','Имзоҳо дар сертификат')}</button>`:'')+
   `<div class="tools"><div class="chips">${[['given',t('issued')+' · '+DB.certs.length],['no',t('notIssued')+' · '+denied.length]].map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-certtab="${k}">${l}</button>`).join('')}</div>${tab==='given'?`<input id="cq" placeholder="${t('gSearch')}" value="${esc(P.cq||'')}">`:''}</div>`+
   (tab==='given'?tbl([t('certNo'),t('fullName'),t('course'),t('group'),{l:t('grade'),r:1},t('date'),''],given.map(c=>`<tr>${td(t('certNo'),`<span class="num">${esc(c.no)}</span>`)}${td(t('fullName'),`<b>${esc(stuName(byId('students',c.studentId)))}</b>`)}${td(t('course'),esc(byId('courses',c.courseId)?.name||'—'))}${td(t('group'),esc(byId('groups',c.groupId)?.name||'—'))}${td(t('grade'),`<b style="color:${gcol(c.score)}">${c.score}</b>`,1)}${td(t('date'),fdy(c.date))}${td('',`<button class="btn sm pri" data-act="certView" data-id="${c.id}">${t('print')}</button>`,1)}</tr>`))
-   :tbl([t('fullName'),t('course'),{l:t('grade'),r:1},t('date'),''],denied.map(e=>{const sc=avgGrade(e.studentId,e.groupId);return `<tr>${td(t('fullName'),`<b>${esc(stuName(byId('students',e.studentId)))}</b>`)}${td(t('course'),esc(courseOf(byId('groups',e.groupId)).name))}${td(t('grade'),`<b style="color:${sc==null?'inherit':gcol(sc)}">${sc??'—'}</b>`,1)}${td(t('date'),fdy(e.endDate))}${td('',isDir()?`<button class="btn sm" data-certforce="${e.id}">${t('giveAnyway')}</button>`:'',1)}</tr>`})));
+   :tbl([t('fullName'),t('course'),{l:t('grade'),r:1},t('date'),''],denied.map(e=>{const sc=finalScore(e.studentId,e.groupId);return `<tr>${td(t('fullName'),`<b>${esc(stuName(byId('students',e.studentId)))}</b>`)}${td(t('course'),esc(courseOf(byId('groups',e.groupId)).name))}${td(t('grade'),`<b style="color:${sc==null?'inherit':gcol(sc)}">${sc??'—'}</b>`,1)}${td(t('date'),fdy(e.endDate))}${td('',isDir()?`<button class="btn sm" data-certforce="${e.id}">${t('giveAnyway')}</button>`:'',1)}</tr>`})));
 };
-after.certs=()=>{const q=$('#cq');if(q)q.addEventListener('input',()=>{P.cq=q.value;const p=q.selectionStart;render();const n=$('#cq');n.focus();n.setSelectionRange(p,p)})};
+after.mygrades=()=>{if(ONLINE&&TOK&&P.qr===undefined)questLoad()};
+after.certs=()=>{if(ONLINE&&TOK&&P.qr===undefined)questLoad();const q=$('#cq');if(q)q.addEventListener('input',()=>{P.cq=q.value;const p=q.selectionStart;render();const n=$('#cq');n.focus();n.setSelectionRange(p,p)})};
 /* Розыгрыш на дне открытия: записать того, кто написал в Instagram, WhatsApp или позвонил. Номер — из общей нумерации (сайт, бот, приложение). */
 ACT.opTicket=()=>{form('🎟 '+L2('Участник розыгрыша · день открытия','Иштирокчии қуръакашӣ · рӯзи кушодашавӣ'),`<div class="f2">${inp('ot1',t('fullName'),'text','',true,'maxlength="80"')}${inp('ot2',t('phone'),'tel','',true,'placeholder="+992"')}${sel('ot3',L2('Откуда написал','Аз куҷо навишт'),[['instagram','Instagram Direct'],['whatsapp','WhatsApp'],['staff',L2('Звонок / пришёл сам','Занг / худаш омад')]].map(([v,l])=>`<option value="${v}">${l}</option>`).join(''))}${sel('ot4',L2('Сколько придёт','Чанд нафар меояд'),[1,2,3,4,5].map(n=>`<option value="${n}">${n}</option>`).join(''))}</div><p class="hint">${L2('Номер выдаётся по общему порядку вместе с сайтом, ботом и приложением. Если телефон уже записан — покажет его прежний номер.','Рақам бо тартиби умумӣ бо сайт, бот ва барнома дода мешавад.')}</p>`,()=>{
   const name=fv('ot1'),phone=fv('ot2');if(phone.replace(/\D/g,'').length<9){$('#mfErr').textContent=L2('Напишите номер полностью','Рақамро пурра нависед');return false}
@@ -1778,6 +1814,9 @@ ACT.opTicket=()=>{form('🎟 '+L2('Участник розыгрыша · ден
   }).catch(e=>toast('⚠ '+e.message));
 })};
 ACT.exportPeople=exportPeople;
+ACT.weightsSet=()=>{const W=weights();form('⚖️ '+L2('Проценты итоговой оценки','Фоизҳои баҳои ниҳоӣ'),`<div class="f2">${WK.map(k=>inp('w_'+k,wLabel(k)+', %','number',W[k],true,'min="0" max="100" inputmode="numeric"')).join('')}</div><p class="hint" id="wsum">${L2('Сумма должна быть 100%','Ҷамъ бояд 100% бошад')}</p>`,()=>{
+  const n={};for(const k of WK)n[k]=Math.max(0,Math.min(100,Math.round(+fv('w_'+k)||0)));const sum=WK.reduce((a,k)=>a+n[k],0);
+  if(sum!==100){toast(L2('Сумма сейчас ','Ҷамъ ҳоло ')+sum+'% — '+L2('нужно 100%','100% лозим'));return false}DB.tpl.weights=n})};
 ACT.msgSend=msgSend;
 ACT.certSigns=()=>{ensureZda();const S=DB.tpl.signs;form('✍ '+L2('Подписи на сертификате','Имзоҳо дар сертификат'),`<div class="f2">${inp('sg1',L2('Руководитель Zihn AI — имя','Роҳбари Zihn AI — ном'),'text',S.head||'',false)}${inp('sg2',L2('Подпись под ним','Вазифа'),'text',S.headT||'',false)}${inp('sg3',L2('Директор Dodoev Academy — имя','Директори Dodoev Academy — ном'),'text',S.partner||'',false)}${inp('sg4',L2('Подпись под ним','Вазифа'),'text',S.partnerT||'',false)}</div><p class="hint">${L2('Имя учителя ставится само — из группы студента. Пустое имя — останется линия для подписи от руки.','Номи омӯзгор худкор аз гурӯҳ гузошта мешавад.')}</p>`,()=>{Object.assign(S,{head:fv('sg1'),headT:fv('sg2'),partner:fv('sg3'),partnerT:fv('sg4')})})};
 ACT.finishGroup=btn=>{const gid=+btn.dataset.id;modal(`<h2>${t('finishGroup')}</h2><p class="sub">${t('finishGroupQ').replace('{n}',minScore())}</p><div class="fa"><button class="btn pri" id="fgy">✓ ${t('finishGroup')}</button><button class="btn" data-close>${t('cancel')}</button></div>`);
