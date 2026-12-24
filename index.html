@@ -507,6 +507,61 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 .cslink{background:none;border:0;padding:0;color:var(--lime);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.csg{grid-template-columns:minmax(0,1fr)}.cspic img{transform:none}}
 </style>
+<!-- Главная новость года: 2027 — Год искусственного интеллекта (до 31.12.2027) -->
+<style>
+.ai27{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 80% 10%,rgba(200,245,59,.10),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(94,240,180,.10),transparent 60%),#03100a;isolation:isolate}
+.ai27[hidden]{display:none!important}
+.ai27 .a7net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.75}
+.ai27 .a7g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.a7card{position:relative;display:block;width:100%;max-width:470px;justify-self:center;padding:0;border:0;background:none;cursor:zoom-in;perspective:1100px}
+.a7card .a7in{position:relative;border-radius:22px;overflow:hidden;transform:rotateY(-10deg) rotateX(4deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 50px 90px -40px #000,0 0 0 1px rgba(200,245,59,.28),0 0 80px -10px rgba(200,245,59,.28)}
+.a7card:hover .a7in{transform:none}
+.a7card img{display:block;width:100%;height:auto}
+.a7card .a7sh{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);transform:translateX(-120%);animation:a7sh 5.5s ease-in-out infinite 1.2s;pointer-events:none}
+@keyframes a7sh{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+.a7card::before{content:"";position:absolute;inset:-14px;border-radius:30px;background:conic-gradient(from var(--a7a,0deg),rgba(200,245,59,.0),rgba(200,245,59,.75),rgba(94,240,180,.0) 35%,rgba(255,209,102,.55) 60%,rgba(200,245,59,0) 80%);filter:blur(18px);opacity:.55;z-index:-1;animation:a7rot 8s linear infinite}
+@property --a7a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes a7rot{to{--a7a:360deg}}
+.a7card .a7zoom{position:absolute;right:14px;bottom:14px;padding:8px 14px;border-radius:999px;background:rgba(4,19,13,.82);border:1px solid rgba(200,245,59,.35);color:var(--lime);font:700 13px Onest,sans-serif;backdrop-filter:blur(6px)}
+.a7k{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,209,102,.45);background:rgba(255,209,102,.07);color:#ffd98a;font:700 12.5px/1 Onest,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.a7k .fl{width:20px;height:13px;border-radius:2px;background:linear-gradient(#cc0000 0 30%,#fff 30% 70%,#006600 70%);box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.a7k .lv{width:8px;height:8px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 0 rgba(255,77,77,.6);animation:a7lv 1.6s infinite}
+@keyframes a7lv{70%{box-shadow:0 0 0 9px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+.a7y{display:flex;align-items:flex-end;gap:clamp(10px,1.6vw,20px);margin:22px 0 4px}
+.a7y .yr{font:900 clamp(64px,11vw,148px)/.82 Unbounded,sans-serif;letter-spacing:-.06em;background:linear-gradient(180deg,#fff 10%,#c8f53b 55%,#4fbf7a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(200,245,59,.35))}
+.a7y .yd{display:grid;gap:6px;padding-bottom:6px}
+.a7y .yd b{font:800 clamp(13px,1.5vw,16px) Onest,sans-serif;color:#ffd98a;letter-spacing:.14em;text-transform:uppercase}
+.a7y .yd span{width:clamp(60px,9vw,120px);height:3px;border-radius:3px;background:linear-gradient(90deg,#ffd166,transparent)}
+.ai27 h2.a7h{font:800 clamp(30px,4.6vw,60px)/1.04 Unbounded,sans-serif;letter-spacing:-.03em;margin:8px 0 0}
+.ai27 h2.a7h em{font-style:normal;background:linear-gradient(90deg,#c8f53b,#5ef0b4 60%,#c8f53b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:a7gr 6s linear infinite;text-shadow:none}
+@keyframes a7gr{to{background-position:200% 0}}
+.a7q{margin:22px 0 0;padding:16px 18px;border-left:3px solid var(--lime);border-radius:0 16px 16px 0;background:linear-gradient(90deg,rgba(200,245,59,.08),transparent);font-size:clamp(15px,1.5vw,17px);line-height:1.6;color:#d8efe2}
+.a7q small{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+.a7p{margin:16px 0 0;color:var(--mute);font-size:15.5px;line-height:1.6;max-width:60ch}
+.a7bar{margin-top:24px;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(4,19,13,.6);backdrop-filter:blur(6px)}
+.a7bar .t{display:flex;justify-content:space-between;gap:12px;font:700 14px Onest,sans-serif;color:#eaf7ef}.a7bar .t span{color:var(--lime);font-family:'JetBrains Mono',monospace}
+.a7bar .tr{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:12px;overflow:hidden}
+.a7bar .tr i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:linear-gradient(90deg,#5ef0b4,#c8f53b);box-shadow:0 0 18px rgba(200,245,59,.6);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.a7bar .tr i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:a7sh2 2.4s linear infinite}
+@keyframes a7sh2{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.a7bar .ms{display:flex;justify-content:space-between;margin-top:8px;color:var(--mute);font-size:12px;font-family:'JetBrains Mono',monospace}
+.a7c{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.a7c .btn.pri{box-shadow:0 0 0 0 rgba(200,245,59,.5);animation:a7pu 2.6s infinite}
+@keyframes a7pu{70%{box-shadow:0 0 0 14px rgba(200,245,59,0)}100%{box-shadow:0 0 0 0 rgba(200,245,59,0)}}
+.a7f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.a7f div{padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.a7f b{display:block;font:800 20px Unbounded,sans-serif;color:var(--lime)}.a7f span{color:var(--mute);font-size:12.5px;line-height:1.35}
+@media(max-width:900px){.ai27 .a7g{grid-template-columns:minmax(0,1fr)}.a7card{max-width:400px}.a7card .a7in{transform:none}.a7y{justify-content:flex-start}}
+@media(max-width:520px){.a7k{letter-spacing:.06em;font-size:11px;gap:8px}.a7f{grid-template-columns:minmax(0,1fr)}.a7f div{display:flex;align-items:baseline;gap:10px}}
+@media (prefers-reduced-motion:reduce){.a7card .a7sh,.a7card::before,.ai27 h2.a7h em,.a7c .btn.pri,.a7k .lv{animation:none}}
+</style>
+<section class="band ai27" id="ai2027" aria-labelledby="a7h">
+  <canvas class="a7net" id="a7net" aria-hidden="true"></canvas>
+  <div class="wrap"><div class="a7g">
+    <button type="button" class="a7card" id="a7open" aria-label="Открыть постер"><div class="a7in"><img src="assets/ai2027/poster-720.webp" srcset="assets/ai2027/poster-720.webp 720w, assets/ai2027/poster.webp 1080w" sizes="(max-width:900px) 90vw, 470px" width="720" height="892" alt="2027 — Соли зеҳни сунъӣ" loading="lazy"><span class="a7sh"></span></div><span class="a7zoom" id="a7zoom">🔍</span></button>
+    <div class="a7t" id="a7box"></div>
+  </div></div>
+</section>
 <section class="band opn" id="opening" data-op>
   <div class="wrap">
     <div class="opx"><canvas class="opfx" id="opFx" aria-hidden="true"></canvas><span class="opbeam l" aria-hidden="true"></span><span class="opbeam r" aria-hidden="true"></span><div class="oxc" id="opX"></div></div>
@@ -1516,6 +1571,7 @@ const STATS=[ /* настоящие цифры; как только ученик
  {v:2,k:'tracks',ru:'направления: AI и IT',tj:'самт: AI ва IT',f:1}
 ];
 let NEWS=[
+ {d:'2026-12-24',feat:3,go:'#ai2027',img:'assets/ai2027/cover.webp',goT:{ru:'Подробнее о Годе ИИ →',tj:'Муфассал дар бораи Соли ИИ →'},h:{ru:'2027 — Год искусственного интеллекта в Таджикистане 🇹🇯',tj:'2027 — Соли зеҳни сунъӣ дар Тоҷикистон 🇹🇯'},p:{ru:'В Послании Маджлиси Оли 24 декабря 2026 года Президент Эмомали Рахмон предложил объявить 2027 год Годом искусственного интеллекта. Для Zihn AI — первого ИИ-центра в Истаравшане — это главная новость года: весь 2027 год учим ИИ всех, кто хочет идти в ногу со временем.',tj:'Дар Паём ба Маҷлиси Олӣ 24 декабри 2026 Президент Эмомалӣ Раҳмон пешниҳод карданд, ки соли 2027 Соли зеҳни сунъӣ эълон карда шавад. Барои Zihn AI — аввалин маркази ИИ дар Истаравшан — ин хабари асосии сол аст: тамоми соли 2027 ИИ-ро ба ҳамаи онҳое меомӯзем, ки мехоҳанд бо замон қадам зананд.'}},
  {d:'2026-12-22',feat:2,go:'#opening',img:'assets/opening/news-logo.webp',goT:{ru:'Получить номер участника →',tj:'Рақами иштирокчиро гиред →'},h:{ru:'Большой день открытия Zihn AI — 10 января!',tj:'Рӯзи калони кушодашавии Zihn AI — 10 январ!'},p:{ru:'10 января 2027 в 10:00 — Истаравшан, здание «Раби», 3-й этаж (рядом с почтой). Презентация центра и курсов, большой розыгрыш призов, гости и блогеры.',tj:'10 январи 2027 соати 10:00 — Истаравшан, бинои «Раби», ошёнаи 3 (назди почта). Муаррифии марказ ва курсҳо, қуръакашии калони ҷоизаҳо, меҳмонон ва блогерҳо.'},s:1},
  {d:'2026-12-20',feat:1,go:'#certificate',imgs:['assets/grads/slide-3.jpg','assets/grads/grad-1-wide.jpg','assets/grads/grad-2-wide.jpg','assets/cert/sample.webp'],goT:{ru:'Какой сертификат получают →',tj:'Кадом сертификат дода мешавад →'},h:{ru:'Первые выпускники — с сертификатами! 🎓',tj:'Аввалин хатмкунандагон — бо сертификат! 🎓'},p:{ru:'Мирмуҳаммад и Саидабдураҳмон окончили курс и получили сертификаты. Поздравляем! Следующий выпуск — ваш.',tj:'Мирмуҳаммад ва Саидабдураҳмон курсро хатм карда, сертификат гирифтанд. Табрик! Хатмкунандаи навбатӣ — шумо.'},s:2},
 ];
@@ -1634,7 +1690,7 @@ function applyLang(){
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   $('#feats').innerHTML=FEATS[lang].map((f,i)=>`<div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${FICONS[i]}"/></svg><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
   $('#f-course').innerHTML=COURSES.map(c=>`<option value="${c.id}">${L(c.name)}</option>`).join('');
-  renderStats();renderCourses();renderQuiz();renderLab();renderShop();renderNews();renderOpening();renderJobs();window.zihnMap3dLang&&window.zihnMap3dLang();renderCart();renderBot(true);
+  renderStats();renderCourses();renderQuiz();renderLab();renderShop();renderNews();renderOpening();renderAI27();renderJobs();window.zihnMap3dLang&&window.zihnMap3dLang();renderCart();renderBot(true);
   setTimeout(movePill,60);
   if(typer)typer(L({ru:'ИИ и IT: профессия, которая приносит доход',tj:'ЗС ва IT: касбе, ки даромад меорад'}));
 }
@@ -1913,10 +1969,35 @@ window.zihnOpening=op=>{if(op&&typeof op==='object'){OPS={...OPS,...op};renderOp
 setTimeout(()=>{if(ONLINE)fetch(SBU+'/rest/v1/rpc/opening_count',{method:'POST',headers:{...SBH(),'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():0).then(n=>{OPCNT=+n||0;renderOpening()}).catch(()=>{})},0); /* после объявления ONLINE ниже */
 /* образец сертификата — открыть крупно */
 document.addEventListener('click',e=>{if(e.target.closest('[data-csample]')){e.preventDefault();e.stopPropagation();openModal(`<img src="assets/cert/sample.webp" alt="" style="display:block;width:100%;height:auto;border-radius:10px"><p class="lead" style="margin-top:12px;font-size:15px">${t('cxP')}</p>`)}},true);
+/* ===== 2027 — Год искусственного интеллекта: главная новость года (показывается до 31.12.2027) ===== */
+const AI27_END=Date.parse('2028-01-01T00:00:00+05:00'),AI27_S=Date.parse('2027-01-01T00:00:00+05:00');
+function renderAI27(){const sec=$('#ai2027');if(!sec)return;if(Date.now()>=AI27_END){sec.hidden=true;return}
+  const tj=lang==='tj',now=Date.now(),day=864e5,before=now<AI27_S,dn=before?Math.ceil((AI27_S-now)/day):Math.floor((now-AI27_S)/day)+1,pct=before?0:Math.min(100,(now-AI27_S)/(AI27_END-AI27_S)*100);
+  $('#a7zoom').textContent=tj?'🔍 Пурра дидан':'🔍 Открыть постер';
+  $('#a7box').innerHTML=`<span class="a7k"><i class="lv"></i><i class="fl"></i>${tj?'Хабари асосии сол · 24.12.2026':'Главная новость года · 24.12.2026'}</span>
+  <div class="a7y"><span class="yr">2027</span><span class="yd"><b>${tj?'Тоҷикистон':'Таджикистан'}</b><span></span></span></div>
+  <h2 class="a7h" id="a7h">${tj?'Соли <em>зеҳни сунъӣ</em>':'Год <em>искусственного интеллекта</em>'}</h2>
+  <p class="a7q">${tj?'Президенти Ҷумҳурии Тоҷикистон муҳтарам Эмомалӣ Раҳмон дар Паём ба Маҷлиси Олӣ пешниҳод намуданд, ки соли 2027 дар Тоҷикистон «Соли зеҳни сунъӣ» эълон карда шавад.':'Президент Республики Таджикистан Эмомали Рахмон в Послании Маджлиси Оли предложил объявить 2027 год в Таджикистане «Годом искусственного интеллекта».'}<small>${tj?'Паём ба Маҷлиси Олӣ · 24 декабри 2026':'Послание Маджлиси Оли · 24 декабря 2026'}</small></p>
+  <p class="a7p">${tj?'Барои Zihn AI — аввалин маркази зеҳни сунъӣ дар Истаравшан — ин рӯйдоди таърихист. Тамоми соли 2027 мо ба ҷавонон, мактаббачагон ва калонсолон кӯмак мекунем, ки ИИ-ро омӯзанд ва дар кору таҳсил истифода баранд.':'Для Zihn AI — первого центра искусственного интеллекта в Истаравшане — это историческое событие. Весь 2027 год мы помогаем молодёжи, школьникам и взрослым осваивать ИИ и применять его в учёбе и работе.'}</p>
+  <div class="a7bar"><div class="t">${before?(tj?'То оғози Соли зеҳни сунъӣ':'До начала Года ИИ')+`<span>${dn} ${tj?'рӯз':(dn%10===1&&dn%100!==11?'день':dn%10>=2&&dn%10<=4&&(dn%100<10||dn%100>=20)?'дня':'дней')}</span>`:(tj?'Соли зеҳни сунъӣ идома дорад':'Идёт Год искусственного интеллекта')+`<span>${tj?'рӯзи ':'день '}${dn} / 365</span>`}</div><div class="tr"><i id="a7pr" data-w="${before?2:pct.toFixed(1)}"></i></div><div class="ms"><span>01.01.2027</span><span>31.12.2027</span></div></div>
+  <div class="a7f"><div><b>4</b><span>${tj?'курси ИИ ва IT':'курса по ИИ и IT'}</span></div><div><b>28</b><span>${tj?'квести интерактивӣ':'интерактивных квестов'}</span></div><div><b>🎓</b><span>${tj?'сертификат пас аз хатм':'сертификат по окончании'}</span></div></div>
+  <div class="a7c"><a class="btn pri" href="#courses">${tj?'ИИ-ро бо Zihn AI омӯзед':'Изучать ИИ с Zihn AI'}</a><a class="btn" href="#trial">${tj?'Дарси озмоишӣ':'Пробный урок'}</a></div>`;
+  const pr=$('#a7pr');if(pr)requestAnimationFrame(()=>requestAnimationFrame(()=>{pr.style.width=pr.dataset.w+'%'}));
+}
+(function(){const o=$('#a7open');o&&o.addEventListener('click',()=>openModal(`<img src="assets/ai2027/poster.webp" alt="2027 — Соли зеҳни сунъӣ" style="display:block;width:100%;height:auto;border-radius:14px">`));
+  /* живая нейросеть на фоне: точки-нейроны, связи и бегущие импульсы; работает только на экране */
+  const cv=$('#a7net');if(!cv||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cx=cv.getContext('2d');let W=0,H=0,N=[],Pz=[],on=false,raf=0,dpr=Math.min(2,devicePixelRatio||1);
+  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(90,W*H/16000));N=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()<.15?2.6:1.4}))};
+  const st=()=>{raf=requestAnimationFrame(st);cx.clearRect(0,0,W,H);const D=Math.min(170,W/6);
+    for(const p of N){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+    cx.lineWidth=1;for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<D){cx.strokeStyle=`rgba(94,240,180,${(1-d/D)*.22})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();if(Math.random()<.0009&&Pz.length<26)Pz.push({a,b,t:0})}}
+    Pz=Pz.filter(z=>{z.t+=.018;if(z.t>=1)return false;const x=z.a.x+(z.b.x-z.a.x)*z.t,y=z.a.y+(z.b.y-z.a.y)*z.t,g=cx.createRadialGradient(x,y,0,x,y,9);g.addColorStop(0,'rgba(200,245,59,.95)');g.addColorStop(1,'rgba(200,245,59,0)');cx.fillStyle=g;cx.fillRect(x-9,y-9,18,18);return true});
+    for(const p of N){cx.fillStyle=p.r>2?'rgba(200,245,59,.85)':'rgba(94,240,180,.6)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}};
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;size();raf=requestAnimationFrame(st)}else if(!v&&on){on=false;cancelAnimationFrame(raf)}}).observe(cv);addEventListener('resize',()=>on&&size())})();
 function renderNews(){
   // Новости с фото — большими блоками (через один картинка справа), остальные — сеткой; в конце — «впереди новые новости».
   const all=NEWS.filter(n=>n.go!=='#opening'||!opOver()).sort((a,b)=>(b.feat||0)-(a.feat||0)||(b.d||'').localeCompare(a.d||'')),big=all.filter(n=>n.img||(n.imgs&&n.imgs.length)).slice(0,2),rest=all.filter(n=>!big.includes(n)).slice(0,3);
-  const card=(n,f,k)=>`<button class="nitem${f?' nfeat':''}${f&&k%2?' nrev':''}" data-news="${NEWS.indexOf(n)}"><div class="np">${n.imgs&&n.imgs.length>1?zsl(n.imgs,L(n.h)):n.img||(n.imgs&&n.imgs[0])?`<img src="${n.img||n.imgs[0]}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb">${f?`<span class="nk">${n.go==='#opening'?(lang==='tj'?'🎉 Ба зудӣ':'🎉 Скоро'):(lang==='tj'?'Хабари асосӣ':'Главная новость')}</span>`:''}<time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p>${f?`<span class="nmore">${n.goT?L(n.goT):lang==='tj'?'Муфассал →':'Подробнее →'}</span>`:''}</div></button>`;
+  const card=(n,f,k)=>`<button class="nitem${f?' nfeat':''}${f&&k%2?' nrev':''}" data-news="${NEWS.indexOf(n)}"><div class="np">${n.imgs&&n.imgs.length>1?zsl(n.imgs,L(n.h)):n.img||(n.imgs&&n.imgs[0])?`<img src="${n.img||n.imgs[0]}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:newsArt(n.s)}</div><div class="nb">${f?`<span class="nk">${n.go==='#ai2027'?(lang==='tj'?'🇹🇯 Хабари асосии сол':'🇹🇯 Главная новость года'):n.go==='#opening'?(lang==='tj'?'🎉 Ба зудӣ':'🎉 Скоро'):(lang==='tj'?'Хабари асосӣ':'Главная новость')}</span>`:''}<time>${fmtDate(n.d)}</time><h3>${L(n.h)}</h3><p>${L(n.p)}</p>${f?`<span class="nmore">${n.goT?L(n.goT):lang==='tj'?'Муфассал →':'Подробнее →'}</span>`:''}</div></button>`;
   const soon=`<div class="nsoon" aria-live="polite"><span class="nsi">✨</span><div><h3>${lang==='tj'?'Хабарҳои нав — дар пеш!':'Впереди — новые новости!'}</h3><p>${lang==='tj'?'Курсҳои нав, мастер-классҳо, озмунҳо ва хатмҳои нав. Ҳама чизи ҷолиб тоза оғоз мешавад — пайгирӣ кунед!':'Новые курсы, мастер-классы, конкурсы и новые выпуски. Всё самое интересное только начинается — следите за нами!'}</p></div><a class="btn nsig" href="https://instagram.com/zihn_ai" target="_blank" rel="noopener">Instagram @zihn_ai</a></div>`;
   $('#ngrid').innerHTML=big.map((n,k)=>card(n,1,k)).join('')+rest.map(n=>card(n)).join('')+soon;
 }
