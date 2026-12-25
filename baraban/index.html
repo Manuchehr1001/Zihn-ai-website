@@ -105,15 +105,52 @@ main{padding:calc(env(safe-area-inset-top,0px) + 9vh) 4vw calc(var(--barh,12vh) 
   .rrow{grid-template-columns:1fr 92px 52px 32px}
 }
 @media (max-height:520px) and (orientation:landscape){main{padding-top:56px}#win{height:38vh}#title{margin:4px 0 8px}}
+
+/* ===== сцена барабана: огни, прожекторы, 3D-барабан, «варп»-частицы ===== */
+#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.beam{position:fixed;top:-20vh;width:70vh;height:150vh;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(200,241,53,.16),rgba(200,241,53,0) 70%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);filter:blur(6px);mix-blend-mode:screen;transform-origin:50% 0;opacity:.55;transition:opacity .6s}
+.beam.l{left:2vw;animation:bl 9s ease-in-out infinite alternate}.beam.r{right:2vw;animation:br 11s ease-in-out infinite alternate;background:linear-gradient(180deg,rgba(110,231,183,.16),rgba(110,231,183,0) 70%)}
+@keyframes bl{from{transform:rotate(-28deg)}to{transform:rotate(8deg)}}@keyframes br{from{transform:rotate(26deg)}to{transform:rotate(-10deg)}}
+.spinning .beam{opacity:.95}.spinning .beam.l{animation-duration:1.6s}.spinning .beam.r{animation-duration:1.9s}
+.hit .beam{opacity:1;background:linear-gradient(180deg,rgba(255,214,102,.28),rgba(255,214,102,0) 70%)}
+header,main,#bar{z-index:2}main{z-index:1}
+.stage{position:relative;padding:3.2vh;border-radius:7vh;background:linear-gradient(145deg,#1d4a33,#0b2016 55%,#163d2a);box-shadow:0 4vh 10vh -4vh #000,inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(200,241,53,.15)}
+.bulbs{position:absolute;inset:0;pointer-events:none}
+.bulbs i{position:absolute;width:1.35vh;height:1.35vh;margin:-.675vh 0 0 -.675vh;border-radius:50%;background:#3a4d2a;box-shadow:inset 0 -2px 3px rgba(0,0,0,.4);transition:background .08s,box-shadow .08s}
+.bulbs i.on{background:#f4ffb8;box-shadow:0 0 1.2vh 0.3vh rgba(200,241,53,.9),0 0 3vh rgba(200,241,53,.5)}
+.hit .bulbs i.on{background:#fff3c4;box-shadow:0 0 1.4vh .4vh rgba(255,209,102,.95),0 0 4vh rgba(255,209,102,.6)}
+#win{perspective:900px;background:radial-gradient(120% 90% at 50% 50%,#173a28,#081a11 70%)!important}
+#win .mark{position:absolute;top:50%;z-index:3;width:0;height:0;border:2.2vh solid transparent;margin-top:-2.2vh;filter:drop-shadow(0 0 1vh rgba(200,241,53,.9))}
+#win .mark.l{left:-.4vh;border-left-color:var(--lime)}#win .mark.r{right:-.4vh;border-right-color:var(--lime)}
+#win .glass{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 30%,transparent 70%,rgba(255,255,255,.04));border-radius:inherit}
+#win .line{position:absolute;left:6%;right:6%;top:50%;height:2px;margin-top:-1px;z-index:2;background:linear-gradient(90deg,transparent,rgba(200,241,53,.35),transparent);opacity:0;transition:opacity .3s}
+.spinning #win .line{opacity:1}.spinning #reel .it{color:#d9f7a0;text-shadow:0 0 4vh rgba(200,241,53,.45)}
+.it{backface-visibility:hidden;transform-origin:50% 50%;will-change:transform}
+.it.last{color:var(--paper)}
+#reel .it{color:#9bc7ab;text-shadow:0 0 3vh rgba(200,241,53,.15)}
+.hit #reel .it.last{background:linear-gradient(180deg,#fffbe0,#c8f135 50%,#7fb51c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:punch .7s cubic-bezier(.2,1.6,.3,1) both;filter:drop-shadow(0 0 3vh rgba(200,241,53,.7))}
+@keyframes punch{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.tense .stage{animation:hb .55s ease-in-out infinite}
+@keyframes hb{50%{transform:scale(1.025)}}
+.shock{position:absolute;left:50%;top:50%;width:10vh;height:10vh;margin:-5vh 0 0 -5vh;border-radius:50%;border:.6vh solid var(--lime);opacity:0;pointer-events:none;z-index:4}
+.hit .shock{animation:shock 1s ease-out both}.hit .shock.b{animation-delay:.18s;border-color:#ffd166}
+@keyframes shock{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(9)}}
+#flash{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.55),rgba(200,241,53,.15) 40%,transparent 70%);opacity:0;pointer-events:none;z-index:4}
+.hit #flash{animation:fl .9s ease-out both}@keyframes fl{0%{opacity:1}100%{opacity:0}}
+#who.roll{color:rgba(181,205,190,.55);filter:blur(.4px);font-weight:700}
+#status.roll{letter-spacing:.2em;color:var(--soft);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.45}}
+.idle #win .it.last{animation:qm 2.4s ease-in-out infinite;color:#5d8a71}@keyframes qm{50%{transform:scale(1.06);color:#8cc29f}}
+@media (max-width:760px){#status.roll{letter-spacing:.06em;font-size:17px}.stage{padding:14px;border-radius:34px;width:100%}.bulbs i{width:8px;height:8px;margin:-4px 0 0 -4px}#win .mark{border-width:12px;margin-top:-12px}.beam{width:40vh}}
+@media (prefers-reduced-motion:reduce){.beam,.tense .stage,.idle #win .it.last{animation:none}}
 </style>
 </head>
-<body>
-<div class="glow"></div>
+<body class="idle">
+<div class="glow"></div><canvas id="bg" aria-hidden="true"></canvas><div class="beam l"></div><div class="beam r"></div><div id="flash"></div>
 <header><div class="wm">Zihn<span>ai</span></div><div class="pool" id="poolInfo"></div></header>
 <main>
   <div id="eyebrow">Барабан</div>
   <div id="title">Интихоби давр</div>
-  <div id="win"><div id="reel"><div class="it last">?</div></div></div>
+  <div class="stage"><div class="bulbs" id="bulbs"></div><div id="win"><div id="reel"><div class="it last">?</div></div><i class="glass"></i><i class="line"></i><i class="mark l"></i><i class="mark r"></i></div><i class="shock"></i><i class="shock b"></i></div>
   <div id="status"></div>
   <div id="who"></div>
   <div id="hint"></div>
@@ -254,7 +291,7 @@ function render() {
   const ae = document.activeElement;
   if (!(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && $('#panel').contains(ae))) renderPanel();
 }
-function resetScreen() { document.body.classList.remove('hit'); $('#reel').style.transform = 'none'; $('#reel').innerHTML = '<div class="it last">?</div>'; $('#status').textContent = ''; $('#who').textContent = ''; $('#hint').textContent = ''; }
+function resetScreen() { document.body.classList.remove('hit', 'spinning', 'tense'); if (!spinning) document.body.classList.add('idle'); $('#reel').style.filter = 'none'; $('#reel').style.transform = 'none'; $('#reel').innerHTML = '<div class="it last">?</div>'; $('#status').textContent = ''; $('#who').textContent = ''; $('#hint').textContent = ''; }
 function setResultButtons(on) { $('#here').disabled = !on; $('#away').disabled = !on; }
 
 async function spin() {
@@ -263,22 +300,38 @@ async function spin() {
   if (!pool.length) { toast('Дар барабан рақам намонд'); return; }
   if (people.filter(x => x.prize === R.title).length >= (+R.count || 1)) { toast('Ин давр тамом шуд'); return; }
   spinning = true; ac(); wake(); setResultButtons(false); render(); resetScreen();
-  $('#status').textContent = 'БАРАБАН ЧАРХ МЕЗАНАД…';
+  document.body.classList.remove('idle'); $('#status').textContent = 'БАРАБАН ЧАРХ МЕЗАНАД…';
   let res;
   try { res = await rpc('raffle_draw', { p_token: token, p_event: EVENT, p_pool: R.pool, p_prize: R.title }); }
   catch (e) { spinning = false; toast('Хато: ' + e.message); render(); return; }
   if (!res || !res.ok) { spinning = false; toast('Дар барабан рақам намонд'); await refresh(); return; }
   current = res;
-  const N = 34, H = $('#win').clientHeight, nums = pool.map(x => x.t);
+  const N = 70, H = $('#win').clientHeight, nums = pool.map(x => x.t), names = pool.map(x => short(x.n)).filter(Boolean);
   let html = '';
   for (let i = 0; i < N - 1; i++) html += `<div class="it">${nums[Math.floor(Math.random() * nums.length)]}</div>`;
   html += `<div class="it last">${res.ticket}</div>`;
-  const reel = $('#reel'); reel.innerHTML = html;
-  reel.querySelectorAll('.it').forEach(e => { e.style.height = H + 'px'; e.style.lineHeight = H + 'px'; });
+  const reel = $('#reel'); reel.innerHTML = html; reel.style.transform = 'none';
+  const its = [...reel.querySelectorAll('.it')];
+  its.forEach(e => { e.style.height = H + 'px'; e.style.lineHeight = H + 'px'; });
   const last = roundIdx === rounds().length - 1;
-  const DUR = last ? 9000 : 6500, t0 = performance.now(), dist = (N - 1) * H;
+  const DUR = last ? 10000 : 7500, t0 = performance.now(), dist = (N - 1) * H;
   const ease = p => 1 - Math.pow(1 - p, 4);
-  await new Promise(done => { (function f(t) { const p = Math.min((t - t0) / DUR, 1); const y = ease(p) * dist, k = Math.floor(y / H); if (k !== f.k) { f.k = k; tick(1 - p * .5); } reel.style.transform = `translateY(${-y}px)`; p < 1 ? requestAnimationFrame(f) : done(); })(t0); });
+  document.body.classList.remove('idle'); document.body.classList.add('spinning');
+  $('#status').classList.add('roll'); $('#who').classList.add('roll');
+  let prevY = 0, nameT = 0;
+  await new Promise(done => { (function f(t) {
+    const p = Math.min((t - t0) / DUR, 1), y = ease(p) * dist, k = Math.floor(y / H), v = y - prevY; prevY = y;
+    if (k !== f.k) { f.k = k; tick(1 - p * .5); chase(k); }
+    reel.style.transform = `translateY(${-y}px)`;
+    reel.style.filter = v > 2 ? `blur(${Math.min(3.5, v / H * 6).toFixed(1)}px)` : 'none';
+    SPD = Math.min(1, v / H * 2.2);
+    /* 3D-барабан: числа поворачиваются, как на цилиндре */
+    for (let i = Math.max(0, k - 1); i <= Math.min(N - 1, k + 2); i++) { const d = (i * H - y) / H; its[i].style.transform = `rotateX(${(-d * 48).toFixed(1)}deg) scale(${(1 - Math.min(1, Math.abs(d)) * .22).toFixed(3)})`; its[i].style.opacity = (1 - Math.min(1, Math.abs(d)) * .7).toFixed(2); }
+    if (names.length && t - nameT > 60 + p * 260 && p < .93) { nameT = t; $('#who').textContent = names[Math.floor(Math.random() * names.length)]; }
+    document.body.classList.toggle('tense', p > .72 && p < 1);
+    p < 1 ? requestAnimationFrame(f) : done(); })(t0); });
+  reel.style.filter = 'none'; SPD = 0;
+  document.body.classList.remove('spinning', 'tense'); $('#status').classList.remove('roll'); $('#who').classList.remove('roll');
   document.body.classList.add('hit');
   $('#status').textContent = `ҒОЛИБ — РАҚАМИ ${res.ticket}!`;
   $('#who').textContent = res.name || '';
@@ -415,6 +468,27 @@ function boom() {
 }
 
 $('#login').style.display = 'none';
+/* огни/фон */
+/* огни по краю барабана: бегут вместе с числами, в покое — медленно, у победителя — мигают все */
+let SPD = 0; const BULBS = [];
+function layoutBulbs() { const st = $('.stage'), w = st.clientWidth, h = st.clientHeight, box = $('#bulbs'); box.innerHTML = ''; BULBS.length = 0;
+  const pad = Math.max(8, h * .055), r = Math.min(h / 2 - pad, 46), per = 2 * (w + h), n = Math.max(24, Math.round(per / (innerWidth < 760 ? 26 : 34)));
+  for (let i = 0; i < n; i++) { let d = i / n * per, x, y; if (d < w) { x = d; y = 0; } else if ((d -= w) < h) { x = w; y = d; } else if ((d -= h) < w) { x = w - d; y = h; } else { d -= w; x = 0; y = h - d; }
+    x = Math.min(w - pad, Math.max(pad, x)); y = Math.min(h - pad, Math.max(pad, y)); if (x === pad || x === w - pad) {} const b = document.createElement('i'); b.style.left = x + 'px'; b.style.top = y + 'px'; box.appendChild(b); BULBS.push(b); } }
+function chase(k) { BULBS.forEach((b, i) => b.classList.toggle('on', (i + k) % 3 === 0)); }
+let idleK = 0; setInterval(() => { if (document.body.classList.contains('hit')) BULBS.forEach(b => b.classList.toggle('on')); else if (!spinning) chase(++idleK); }, 260);
+addEventListener('resize', layoutBulbs); setTimeout(layoutBulbs, 50);
+/* фон: светящиеся частицы; во время прокрутки превращаются в «варп»-полосы */
+(function () { const c = $('#bg'), x = c.getContext('2d'); let W, H, P = [], sp = 0; const dpr = Math.min(2, devicePixelRatio || 1);
+  function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); P = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random() * .9 + .1 })); }
+  size(); addEventListener('resize', size);
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  (function d() { requestAnimationFrame(d); sp += (SPD - sp) * .08; x.clearRect(0, 0, W, H); const cx = W / 2, cy = H * .45;
+    for (const p of P) { const vy = -(.15 + sp * 14) * p.z; const dx = (p.x - cx) * sp * .012 * p.z, dy = (p.y - cy) * sp * .012 * p.z;
+      const ox = p.x, oy = p.y; p.x += dx; p.y += vy + dy; if (p.y < -10 || p.x < -10 || p.x > W + 10 || p.y > H + 10) { p.x = cx + (Math.random() - .5) * W * (sp > .2 ? .3 : 1); p.y = sp > .2 ? cy + (Math.random() - .5) * H * .3 : H + 5; }
+      x.strokeStyle = p.z > .7 ? `rgba(200,241,53,${.25 + p.z * .5})` : `rgba(110,231,183,${.15 + p.z * .35})`; x.lineWidth = 1 + p.z * 1.6; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(ox, oy); x.lineTo(p.x + (sp < .05 ? .1 : 0), p.y); x.stroke(); } })(); })();
+
 /* звук барабана (без файлов): щелчки при прокрутке и фанфары у победителя */
 let AC = null;
 function ac() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} return AC; }
