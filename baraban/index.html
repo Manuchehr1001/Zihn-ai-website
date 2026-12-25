@@ -69,6 +69,42 @@ textarea{width:100%;background:var(--card);border:2px solid var(--line);color:va
 #evSel{background:var(--card);border:2px solid var(--line);color:var(--paper);border-radius:14px;padding:12px 14px;max-width:220px}
 .danger{border-color:var(--orange)!important;color:var(--orange)!important}
 #login input{background:var(--deep);border:2px solid var(--line);color:var(--paper);border-radius:12px;padding:12px}
+
+/* адаптив: проектор, ноутбук и телефон */
+main{padding:calc(env(safe-area-inset-top,0px) + 9vh) 4vw calc(var(--barh,12vh) + 2vh)}
+#title{font-size:clamp(26px,6.4vh,64px)}
+#status{font-size:clamp(20px,4.2vh,44px)}#who{font-size:clamp(22px,5.4vh,56px)}
+.it{font-size:min(26vh,30vw)}
+#bar{gap:10px}
+#rounds{flex-wrap:nowrap!important;overflow-x:auto;max-width:min(34vw,640px);scrollbar-width:none}#rounds::-webkit-scrollbar{display:none}
+#rounds .btn{white-space:nowrap;flex:0 0 auto}
+#showBar{position:fixed;right:12px;bottom:12px;z-index:8;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(10,26,19,.6);color:var(--soft);font-size:20px;cursor:pointer;opacity:.35;display:none}
+#showBar:hover{opacity:1}.hidebar #showBar{display:block}
+.hidebar main{padding-bottom:4vh}
+#fs{min-width:48px}
+@media (max-width:760px){
+  header{padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;align-items:flex-start}
+  .wm{font-size:26px}.wm span{font-size:15px}
+  .pool{font-size:11px;letter-spacing:.08em;text-align:right;max-width:46vw;margin-top:6px}
+  main{justify-content:flex-start;padding:76px 16px calc(var(--barh,260px) + 12px)}
+  #eyebrow{font-size:12px;letter-spacing:.2em}
+  #title{font-size:clamp(22px,7vw,30px);margin:6px 0 14px}
+  #win{width:100%;height:min(30vh,200px);border-radius:28px}
+  .it{font-size:min(22vh,150px)}
+  #status{font-size:20px;margin-top:14px}#who{font-size:24px}#hint{font-size:14px}
+  .chip{font-size:14px;padding:6px 14px}#chips{gap:8px;margin-top:10px}
+  #bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px)}
+  #bar .sep{display:none}
+  #evSel{grid-column:1/-1;max-width:none;width:100%;padding:10px 12px}
+  #rounds{grid-column:1/-1;max-width:none}
+  #rounds .btn{padding:9px 14px;font-size:14px}
+  #spin{grid-column:1/-1;padding:16px;font-size:20px}
+  #bar .btn{padding:11px 10px;font-size:14px}
+  #fs{display:none}
+  #panel{width:100vw}
+  .rrow{grid-template-columns:1fr 92px 52px 32px}
+}
+@media (max-height:520px) and (orientation:landscape){main{padding-top:56px}#win{height:38vh}#title{margin:4px 0 8px}}
 </style>
 </head>
 <body>
@@ -96,7 +132,9 @@ textarea{width:100%;background:var(--card);border:2px solid var(--line);color:va
   <div class="sep"></div>
   <button class="btn" id="openPanel">Идоракунӣ</button>
   <button class="btn" id="hide" title="Пинҳон кардан (H)">Пинҳон</button>
+  <button class="btn" id="fs" title="Экрани пурра (F)">⛶</button>
 </div>
+<button id="showBar" title="Панел (H)" aria-label="Нишон додани панел">⋯</button>
 
 <aside id="panel">
   <div class="ptabs">
@@ -162,7 +200,8 @@ async function tryToken(t) { if (!t) return false; try { return !!(await rpc('ra
 async function boot() {
   if (!SB) { toast('config.js ёфт нашуд'); return; }
   // агар дар система аллакай ворид шуда бошед — ҳамон сессия
-  for (const t of [store.get('zihn-tok'), store.get('zihn-drum-tok')]) {
+  let appTok = null; try { const a = JSON.parse(store.get('zihn-app-v1') || '{}') || {}; appTok = ((a.sessions || [])[a.active || 0] || {}).token || null; } catch (e) {}
+  for (const t of [store.get('zihn-tok'), store.get('zihn-drum-tok'), appTok]) {
     if (await tryToken(t)) { token = t; break; }
   }
   if (!token) { $('#login').style.display = 'flex'; return; }
@@ -223,7 +262,7 @@ async function spin() {
   const R = round(), pool = eligible(R.pool);
   if (!pool.length) { toast('Дар барабан рақам намонд'); return; }
   if (people.filter(x => x.prize === R.title).length >= (+R.count || 1)) { toast('Ин давр тамом шуд'); return; }
-  spinning = true; setResultButtons(false); render(); resetScreen();
+  spinning = true; ac(); wake(); setResultButtons(false); render(); resetScreen();
   $('#status').textContent = 'БАРАБАН ЧАРХ МЕЗАНАД…';
   let res;
   try { res = await rpc('raffle_draw', { p_token: token, p_event: EVENT, p_pool: R.pool, p_prize: R.title }); }
@@ -239,12 +278,12 @@ async function spin() {
   const last = roundIdx === rounds().length - 1;
   const DUR = last ? 9000 : 6500, t0 = performance.now(), dist = (N - 1) * H;
   const ease = p => 1 - Math.pow(1 - p, 4);
-  await new Promise(done => { (function f(t) { const p = Math.min((t - t0) / DUR, 1); reel.style.transform = `translateY(${-ease(p) * dist}px)`; p < 1 ? requestAnimationFrame(f) : done(); })(t0); });
+  await new Promise(done => { (function f(t) { const p = Math.min((t - t0) / DUR, 1); const y = ease(p) * dist, k = Math.floor(y / H); if (k !== f.k) { f.k = k; tick(1 - p * .5); } reel.style.transform = `translateY(${-y}px)`; p < 1 ? requestAnimationFrame(f) : done(); })(t0); });
   document.body.classList.add('hit');
   $('#status').textContent = `ҒОЛИБ — РАҚАМИ ${res.ticket}!`;
   $('#who').textContent = res.name || '';
   $('#hint').textContent = 'Табрик! Ба саҳна биёед!';
-  boom(); spinning = false; setResultButtons(true); await refresh();
+  boom(); fanfare(); spinning = false; setResultButtons(true); await refresh();
 }
 function present() { if (!current) return; toast(`№ ${current.ticket}: ${round().title} — сабт шуд`); current = null; setResultButtons(false); render(); }
 async function away() {
@@ -256,12 +295,13 @@ async function away() {
 $('#spin').onclick = spin; $('#here').onclick = present; $('#away').onclick = away;
 $('#openPanel').onclick = () => { $('#panel').classList.add('open'); renderPanel(); };
 $('#closePanel').onclick = () => $('#panel').classList.remove('open');
-$('#hide').onclick = () => document.body.classList.toggle('hidebar');
+$('#hide').onclick = () => { document.body.classList.toggle('hidebar'); barH(); };
 document.querySelectorAll('.ptabs [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; document.querySelectorAll('.ptabs [data-tab]').forEach(x => x.classList.toggle('on', x === b)); renderPanel(); });
 document.addEventListener('keydown', e => {
   if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.code === 'Space') { e.preventDefault(); spin(); }
-  else if (/^[hHрР]$/.test(e.key)) document.body.classList.toggle('hidebar');
+  else if (/^[hHрР]$/.test(e.key)) { document.body.classList.toggle('hidebar'); barH(); }
+  else if (/^[fFаА]$/.test(e.key)) fullscreen();
 });
 
 async function mark(args, okText) {
@@ -375,6 +415,18 @@ function boom() {
 }
 
 $('#login').style.display = 'none';
+/* звук барабана (без файлов): щелчки при прокрутке и фанфары у победителя */
+let AC = null;
+function ac() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} return AC; }
+function tick(v) { const a = ac(); if (!a) return; const o = a.createOscillator(), g = a.createGain(); o.type = 'square'; o.frequency.value = 900 + Math.random() * 200; g.gain.setValueAtTime(.05 * (v || 1), a.currentTime); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + .05); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .06); }
+function fanfare() { const a = ac(); if (!a) return; [523, 659, 784, 1047].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + i * .13; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + (i === 3 ? 1.2 : .3)); o.connect(g).connect(a.destination); o.start(t); o.stop(t + 1.3); }); }
+/* экран не гаснет во время розыгрыша */
+let WL = null; async function wake() { try { if ('wakeLock' in navigator && !WL) { WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => WL = null); } } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
+function fullscreen() { const d = document; if (!d.fullscreenElement) (d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen || (() => {})).call(d.documentElement); else (d.exitFullscreen || d.webkitExitFullscreen).call(d); }
+$('#fs').onclick = fullscreen; $('#showBar').onclick = () => { document.body.classList.remove('hidebar'); barH(); };
+function barH() { const b = $('#bar'); document.documentElement.style.setProperty('--barh', (document.body.classList.contains('hidebar') ? 0 : b.offsetHeight) + 'px'); }
+addEventListener('resize', barH); new ResizeObserver(barH).observe($('#bar'));
 boot();
 setInterval(() => { if (!spinning && token) refresh(); }, 10000);
 </script>
