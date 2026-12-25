@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Барабани Zihn AI</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600..900&family=Gelasio:ital,wght@1,700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--ink:#0A1A13;--deep:#0F2A1E;--card:#12301F;--line:#2A4A3A;--paper:#F1F5EA;--lime:#C8F135;--orange:#FF9A4D;--soft:#B5CDBE;--mint:#6EE7B7}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:linear-gradient(135deg,#0A1A13 0%,#143B29 100%);color:var(--paper);font-family:Inter,Arial,sans-serif;overflow:hidden}
+button,input,select{font:inherit}
+.glow{position:fixed;width:60vw;height:60vw;border-radius:50%;background:var(--lime);opacity:.08;filter:blur(80px);right:-15vw;top:-25vw;pointer-events:none}
+header{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:2.2vh 3vw}
+.wm{font-family:Gelasio,Georgia,serif;font-style:italic;font-weight:700;font-size:4.2vh}.wm span{color:var(--lime);font-size:2.6vh;vertical-align:top;margin-left:.2em}
+.pool{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:2.2vh;letter-spacing:.15em;color:var(--soft)}
+main{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12vh}
+#eyebrow{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:2.6vh;letter-spacing:.3em;color:var(--lime);text-transform:uppercase}
+#title{font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:6.4vh;margin:1vh 0 3vh;text-align:center;max-width:90vw}
+#win{position:relative;width:min(62vw,900px);height:34vh;border-radius:5vh;background:var(--deep);border:.5vh solid var(--line);overflow:hidden;transition:border-color .6s,box-shadow .6s}
+#win:before,#win:after{content:"";position:absolute;left:0;right:0;height:8vh;z-index:2;pointer-events:none}
+#win:before{top:0;background:linear-gradient(var(--deep),transparent)}#win:after{bottom:0;background:linear-gradient(transparent,var(--deep))}
+#reel{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.it{height:34vh;line-height:34vh;text-align:center;font-family:Montserrat,Arial,sans-serif;font-size:26vh;font-weight:900;color:#4F6F5E}
+.hit #win{border-color:var(--lime);box-shadow:0 0 12vh rgba(200,241,53,.45)}
+.hit .it.last{color:var(--lime)}
+#status{font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:4.2vh;margin-top:2.4vh;min-height:6vh;text-align:center}
+#who{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:5.4vh;color:var(--lime);min-height:6vh;text-align:center;max-width:90vw}
+#hint{font-size:2.6vh;color:var(--soft);min-height:3vh}
+#chips{display:flex;flex-wrap:wrap;gap:1.4vh;justify-content:center;margin-top:2vh;min-height:7vh;max-width:90vw}
+.chip{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:2.8vh;padding:.8vh 2.6vh;border-radius:99px;background:var(--lime);color:var(--ink);animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+/* control bar */
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:1vw;align-items:center;justify-content:center;padding:1.6vh 2vw;background:rgba(10,26,19,.85);border-top:1px solid var(--line);z-index:6;flex-wrap:wrap}
+.hidebar #bar,.hidebar #panel{display:none}
+.btn{border:2px solid var(--line);background:var(--card);color:var(--paper);border-radius:14px;padding:12px 18px;font-weight:600;cursor:pointer}
+.btn.on{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.big{font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:20px;padding:14px 34px;background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.ok{background:#1F5136;border-color:var(--mint)}.btn.no{background:#4A2A15;border-color:var(--orange)}
+.btn:disabled{opacity:.4;cursor:default}
+.sep{width:1px;height:36px;background:var(--line)}
+.small{font-size:14px;color:var(--soft)}
+/* panel */
+#panel{position:fixed;right:0;top:0;bottom:0;width:min(440px,92vw);background:#0C2017;border-left:1px solid var(--line);z-index:7;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+#panel.open{transform:none}
+#panel h3{font-family:Montserrat,Arial,sans-serif;margin:0 0 10px;font-size:18px}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;padding:14px}
+.pbody{flex:1;overflow:auto;padding:0 14px 20px}
+.row{display:flex;gap:8px;margin:10px 0}
+.row input,.row select{flex:1;min-width:0;background:var(--card);border:2px solid var(--line);color:var(--paper);border-radius:12px;padding:10px 12px}
+.list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.li b{font-family:Montserrat,Arial,sans-serif;min-width:52px}.li span{flex:1;color:var(--soft);font-size:14px}
+.li button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 8px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin-top:10px}
+.cell{text-align:center;padding:8px 0;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.cell.sub{border-color:var(--mint)}.cell.won{background:var(--lime);color:var(--ink)}.cell.abs{opacity:.35;text-decoration:line-through}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:8px}
+#msg{position:fixed;left:50%;top:12vh;transform:translateX(-50%);background:var(--orange);color:var(--ink);padding:10px 18px;border-radius:12px;font-weight:600;z-index:9;display:none}
+/* login */
+#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;background:rgba(10,26,19,.96)}
+#login form{width:min(380px,90vw);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
+textarea{width:100%;background:var(--card);border:2px solid var(--line);color:var(--paper);border-radius:12px;padding:10px 12px;font:inherit;min-height:90px}
+.rrow{display:grid;grid-template-columns:1fr 104px 58px 34px;gap:6px;margin:6px 0}.rrow input,.rrow select{min-width:0;background:var(--card);border:2px solid var(--line);color:var(--paper);border-radius:10px;padding:8px}
+.rrow button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;cursor:pointer}
+#evSel{background:var(--card);border:2px solid var(--line);color:var(--paper);border-radius:14px;padding:12px 14px;max-width:220px}
+.danger{border-color:var(--orange)!important;color:var(--orange)!important}
+#login input{background:var(--deep);border:2px solid var(--line);color:var(--paper);border-radius:12px;padding:12px}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header><div class="wm">Zihn<span>ai</span></div><div class="pool" id="poolInfo"></div></header>
+<main>
+  <div id="eyebrow">Барабан</div>
+  <div id="title">Интихоби давр</div>
+  <div id="win"><div id="reel"><div class="it last">?</div></div></div>
+  <div id="status"></div>
+  <div id="who"></div>
+  <div id="hint"></div>
+  <div id="chips"></div>
+</main>
+<canvas id="confetti"></canvas>
+<div id="msg"></div>
+
+<div id="bar">
+  <select id="evSel" title="Чорабинӣ"></select>
+  <div id="rounds" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  <div class="sep"></div>
+  <button class="btn big" id="spin">ЧАРХ ЗАН</button>
+  <button class="btn ok" id="here" disabled>✓ Ҳозир аст</button>
+  <button class="btn no" id="away" disabled>✗ Дар толор нест</button>
+  <div class="sep"></div>
+  <button class="btn" id="openPanel">Идоракунӣ</button>
+  <button class="btn" id="hide" title="Пинҳон кардан (H)">Пинҳон</button>
+</div>
+
+<aside id="panel">
+  <div class="ptabs">
+    <button class="btn on" data-tab="subs">Обуначиён</button>
+    <button class="btn" data-tab="games">Ғолибон</button>
+    <button class="btn" data-tab="all">Ҳама</button>
+    <button class="btn" data-tab="cfg">Танзимот</button>
+    <button class="btn" id="closePanel" style="margin-left:auto">✕</button>
+  </div>
+  <div class="pbody" id="pbody"></div>
+</aside>
+
+<div id="login">
+  <form id="lf">
+    <div class="wm">Zihn<span>ai</span></div>
+    <div class="small">Барабан · даромад бо логин ва пароли система (роҳбар, менеҷер ё маъмур)</div>
+    <input id="lu" placeholder="Логин" autocomplete="username" required>
+    <input id="lp" placeholder="Парол" type="password" autocomplete="current-password" required>
+    <button class="btn big" type="submit">Даромадан</button>
+    <div class="small" id="lerr"></div>
+  </form>
+</div>
+
+<script src="../config.js"></script>
+<script>
+/* Барабани Zihn AI — розыгрыш на мероприятиях.
+   Участники берутся из системы (заявки с номером на мероприятие), отметки и победители хранятся в Supabase
+   (supabase/raffle.sql). Ссылка: /baraban/?event=opening */
+const CFG = window.ZIHN_CFG || {};
+const SB = (CFG.supabaseUrl || '').replace(/\/$/, '');
+const sbH = () => ({ apikey: CFG.supabaseKey, 'Content-Type': 'application/json',
+  ...(/^eyJ/.test(CFG.supabaseKey || '') ? { Authorization: 'Bearer ' + CFG.supabaseKey } : {}) });
+const DEFAULT_ROUNDS = [{ title: 'Ҷоиза', eyebrow: 'Барабан', pool: 'main', count: 1 }];
+
+const $ = s => document.querySelector(s);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+let token = null;
+let EVENT = (new URLSearchParams(location.search).get('event') || store.get('zihn-drum-event') || 'opening').toLowerCase();
+let events = [];
+let cfg = {};
+let people = [];           // [{t, n, sub, prize, absent, at}]
+let roundIdx = 0;
+let current = null;
+let spinning = false;
+let tab = 'subs';
+const panelQ = { subs: '', games: '', prize: '' };
+
+const rounds = () => (cfg.rounds && cfg.rounds.length ? cfg.rounds : DEFAULT_ROUNDS);
+const games = () => (cfg.games || []);
+const round = () => rounds()[Math.min(roundIdx, rounds().length - 1)];
+
+async function rpc(fn, args) {
+  const r = await fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: sbH(), body: JSON.stringify(args || {}) });
+  const txt = await r.text();
+  if (!r.ok) { if (/auth/.test(txt)) logout(); throw new Error(txt || String(r.status)); }
+  return txt ? JSON.parse(txt) : null;
+}
+function toast(t) { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => m.style.display = 'none', 3500); }
+function logout() { token = null; store.set('zihn-drum-tok', null); $('#login').style.display = 'flex'; }
+
+async function tryToken(t) { if (!t) return false; try { return !!(await rpc('raffle_ok', { p_token: t })); } catch (e) { return false; } }
+async function boot() {
+  if (!SB) { toast('config.js ёфт нашуд'); return; }
+  // агар дар система аллакай ворид шуда бошед — ҳамон сессия
+  for (const t of [store.get('zihn-tok'), store.get('zihn-drum-tok')]) {
+    if (await tryToken(t)) { token = t; break; }
+  }
+  if (!token) { $('#login').style.display = 'flex'; return; }
+  $('#login').style.display = 'none';
+  await loadEvents(); await refresh();
+}
+$('#lf').onsubmit = async e => {
+  e.preventDefault(); $('#lerr').textContent = '…';
+  try {
+    const r = await rpc('sys_login', { p_login: $('#lu').value.trim(), p_pass: $('#lp').value });
+    if (!r || !r.token) { $('#lerr').textContent = 'Логин ё парол нодуруст'; return; }
+    if (!(await tryToken(r.token))) { $('#lerr').textContent = 'Ин нақш дастрасӣ надорад (лозим: роҳбар, менеҷер ё маъмур)'; return; }
+    token = r.token; store.set('zihn-drum-tok', token); $('#login').style.display = 'none';
+    await loadEvents(); await refresh();
+  } catch (err) { $('#lerr').textContent = 'Хато: ' + err.message; }
+};
+
+async function loadEvents() {
+  try { events = await rpc('raffle_events', { p_token: token }) || []; } catch (e) { events = []; }
+  if (!events.some(x => x.event === EVENT)) events.push({ event: EVENT, title: EVENT, count: 0 });
+  $('#evSel').innerHTML = events.map(x => `<option value="${esc(x.event)}" ${x.event === EVENT ? 'selected' : ''}>${esc(x.title)} · ${x.count}</option>`).join('');
+}
+$('#evSel').onchange = () => setEvent($('#evSel').value);
+function setEvent(ev) {
+  if (spinning) return;
+  EVENT = ev; store.set('zihn-drum-event', ev); roundIdx = 0; current = null;
+  history.replaceState(null, '', '?event=' + encodeURIComponent(ev));
+  setResultButtons(false); resetScreen(); refresh();
+}
+
+async function refresh() {
+  if (!token) return;
+  try { const st = await rpc('raffle_state', { p_token: token, p_event: EVENT }) || {}; cfg = st.cfg || {}; people = st.people || []; render(); }
+  catch (e) { toast('Пайваст нашуд. Интернетро санҷед.'); }
+}
+const eligible = pool => people.filter(x => !x.prize && !x.absent && (pool !== 'subs' || x.sub));
+
+function render() {
+  const R = round();
+  $('#rounds').innerHTML = rounds().map((r, i) => `<button class="btn ${i === roundIdx ? 'on' : ''}" data-r="${i}">${esc(r.title)}</button>`).join('');
+  $('#rounds').querySelectorAll('button').forEach(b => b.onclick = () => { if (spinning) return; roundIdx = +b.dataset.r; current = null; setResultButtons(false); resetScreen(); render(); });
+  const pool = eligible(R.pool).length;
+  const got = people.filter(x => x.prize === R.title);
+  const cnt = +R.count || 1;
+  $('#eyebrow').textContent = R.eyebrow || (R.pool === 'subs' ? 'Барои обуначиён' : 'Барабан');
+  $('#title').textContent = R.title + (cnt > 1 ? ` · ${got.length} / ${cnt}` : '');
+  $('#poolInfo').textContent = `ДАР БАРАБАН: ${pool} РАҚАМ`;
+  $('#chips').innerHTML = got.map(x => `<div class="chip">№ ${x.t} · ${esc(short(x.n))}</div>`).join('');
+  $('#spin').disabled = spinning || !pool || got.length >= cnt;
+  const ae = document.activeElement;
+  if (!(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && $('#panel').contains(ae))) renderPanel();
+}
+function resetScreen() { document.body.classList.remove('hit'); $('#reel').style.transform = 'none'; $('#reel').innerHTML = '<div class="it last">?</div>'; $('#status').textContent = ''; $('#who').textContent = ''; $('#hint').textContent = ''; }
+function setResultButtons(on) { $('#here').disabled = !on; $('#away').disabled = !on; }
+
+async function spin() {
+  if (spinning || !token) return;
+  const R = round(), pool = eligible(R.pool);
+  if (!pool.length) { toast('Дар барабан рақам намонд'); return; }
+  if (people.filter(x => x.prize === R.title).length >= (+R.count || 1)) { toast('Ин давр тамом шуд'); return; }
+  spinning = true; setResultButtons(false); render(); resetScreen();
+  $('#status').textContent = 'БАРАБАН ЧАРХ МЕЗАНАД…';
+  let res;
+  try { res = await rpc('raffle_draw', { p_token: token, p_event: EVENT, p_pool: R.pool, p_prize: R.title }); }
+  catch (e) { spinning = false; toast('Хато: ' + e.message); render(); return; }
+  if (!res || !res.ok) { spinning = false; toast('Дар барабан рақам намонд'); await refresh(); return; }
+  current = res;
+  const N = 34, H = $('#win').clientHeight, nums = pool.map(x => x.t);
+  let html = '';
+  for (let i = 0; i < N - 1; i++) html += `<div class="it">${nums[Math.floor(Math.random() * nums.length)]}</div>`;
+  html += `<div class="it last">${res.ticket}</div>`;
+  const reel = $('#reel'); reel.innerHTML = html;
+  reel.querySelectorAll('.it').forEach(e => { e.style.height = H + 'px'; e.style.lineHeight = H + 'px'; });
+  const last = roundIdx === rounds().length - 1;
+  const DUR = last ? 9000 : 6500, t0 = performance.now(), dist = (N - 1) * H;
+  const ease = p => 1 - Math.pow(1 - p, 4);
+  await new Promise(done => { (function f(t) { const p = Math.min((t - t0) / DUR, 1); reel.style.transform = `translateY(${-ease(p) * dist}px)`; p < 1 ? requestAnimationFrame(f) : done(); })(t0); });
+  document.body.classList.add('hit');
+  $('#status').textContent = `ҒОЛИБ — РАҚАМИ ${res.ticket}!`;
+  $('#who').textContent = res.name || '';
+  $('#hint').textContent = 'Табрик! Ба саҳна биёед!';
+  boom(); spinning = false; setResultButtons(true); await refresh();
+}
+function present() { if (!current) return; toast(`№ ${current.ticket}: ${round().title} — сабт шуд`); current = null; setResultButtons(false); render(); }
+async function away() {
+  if (!current) return;
+  try { await rpc('raffle_mark', { p_token: token, p_event: EVENT, p_ticket: current.ticket, p_absent: true }); } catch (e) { toast('Хато: ' + e.message); return; }
+  toast(`№ ${current.ticket} дар толор нест — аз барабан хориҷ шуд`);
+  current = null; setResultButtons(false); await refresh(); spin();
+}
+$('#spin').onclick = spin; $('#here').onclick = present; $('#away').onclick = away;
+$('#openPanel').onclick = () => { $('#panel').classList.add('open'); renderPanel(); };
+$('#closePanel').onclick = () => $('#panel').classList.remove('open');
+$('#hide').onclick = () => document.body.classList.toggle('hidebar');
+document.querySelectorAll('.ptabs [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; document.querySelectorAll('.ptabs [data-tab]').forEach(x => x.classList.toggle('on', x === b)); renderPanel(); });
+document.addEventListener('keydown', e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); spin(); }
+  else if (/^[hHрР]$/.test(e.key)) document.body.classList.toggle('hidebar');
+});
+
+async function mark(args, okText) {
+  try { const r = await rpc('raffle_mark', Object.assign({ p_token: token, p_event: EVENT }, args));
+    if (r && r.missing) { toast('Чунин рақам дар рӯйхат нест'); return; }
+    if (okText) toast(okText); await refresh(); }
+  catch (e) { toast('Хато: ' + e.message); }
+}
+function short(n) { const p = String(n || '').split(' '); return p.length > 1 ? p[0] + ' ' + p[1][0] + '.' : (p[0] || ''); }
+function findPeople(q) { q = String(q || '').trim().toLowerCase(); if (!q) return [];
+  if (/^\d+$/.test(q)) return people.filter(x => String(x.t) === q);
+  return people.filter(x => (x.n || '').toLowerCase().includes(q)).slice(0, 8); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+let askKey = null;
+function confirmTwice(k, text) { if (askKey === k) { askKey = null; return true; } askKey = k; toast(text || 'Боз як бор пахш кунед'); setTimeout(() => { if (askKey === k) askKey = null; }, 4000); return false; }
+
+function renderPanel() {
+  if (!$('#panel').classList.contains('open')) return;
+  const b = $('#pbody');
+  if (tab === 'subs') {
+    const subs = people.filter(x => x.sub);
+    b.innerHTML = `<h3>Обуначиёни Instagram</h3><div class="small">Рақам ё номи касеро, ки обуна шудааст, нависед ва «Обуна шуд»-ро пахш кунед.</div>
+      <div class="row"><input id="subNum" placeholder="Рақам ё ном / насаб" autocomplete="off"></div><div class="list" id="subFound"></div>
+      <div class="small" style="margin-top:10px">Ҳамагӣ обуначиён: ${subs.length}</div>
+      <div class="list">${subs.map(x => `<div class="li"><b>№ ${x.t}</b><span>${esc(x.n)}${x.prize ? ' · ' + esc(x.prize) : ''}</span><button data-unsub="${x.t}">хориҷ</button></div>`).join('')}</div>`;
+    const show = () => { const f = findPeople($('#subNum').value);
+      $('#subFound').innerHTML = f.map(x => `<div class="li"><b>№ ${x.t}</b><span>${esc(x.n)}</span>${x.sub ? '<span style="color:var(--mint);flex:0">✓</span>' : `<button data-sub="${x.t}">Обуна шуд</button>`}</div>`).join('') || ($('#subNum').value.trim() ? '<div class="small">Ёфт нашуд</div>' : '');
+      $('#subFound').querySelectorAll('[data-sub]').forEach(x => x.onclick = () => { panelQ.subs = ''; mark({ p_ticket: +x.dataset.sub, p_sub: true }, `№ ${x.dataset.sub} — обуначӣ`); }); };
+    $('#subNum').value = panelQ.subs; $('#subNum').oninput = () => { panelQ.subs = $('#subNum').value; show(); }; show();
+    b.querySelectorAll('[data-unsub]').forEach(x => x.onclick = () => mark({ p_ticket: +x.dataset.unsub, p_sub: false }));
+  } else if (tab === 'games') {
+    const won = people.filter(x => x.prize).sort((a, c) => (a.at || '').localeCompare(c.at || ''));
+    const gp = games(); if (!gp.includes(panelQ.prize)) panelQ.prize = gp[0] || '';
+    b.innerHTML = `<h3>Ғолибони бозиҳо</h3><div class="small">Ғолибони бозиҳоро ин ҷо сабт кунед — онҳо худкор аз барабан хориҷ мешаванд.</div>
+      ${gp.length ? `<div class="row"><select id="gPrize">${gp.map(p => `<option ${p === panelQ.prize ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></div>
+      <div class="row"><input id="gNum" placeholder="Рақам ё ном / насаб" autocomplete="off"></div><div class="list" id="gFound"></div>` : '<div class="small">Ҷоизаҳои бозиро дар «Танзимот» илова кунед.</div>'}
+      <h3 style="margin-top:18px">Ҳамаи ғолибон (${won.length})</h3>
+      <div class="list">${won.map(x => `<div class="li"><b>№ ${x.t}</b><span>${esc(x.prize)} · ${esc(x.n)}</span><button data-undo="${x.t}">бекор</button></div>`).join('')}</div>`;
+    if (gp.length) {
+      $('#gPrize').onchange = () => panelQ.prize = $('#gPrize').value;
+      const show = () => { const f = findPeople($('#gNum').value);
+        $('#gFound').innerHTML = f.map(x => `<div class="li"><b>№ ${x.t}</b><span>${esc(x.n)}${x.prize ? ' · ' + esc(x.prize) : ''}</span>${x.prize ? '' : `<button data-win="${x.t}">Додан</button>`}</div>`).join('') || ($('#gNum').value.trim() ? '<div class="small">Ёфт нашуд</div>' : '');
+        $('#gFound').querySelectorAll('[data-win]').forEach(x => x.onclick = () => { const p = $('#gPrize').value; panelQ.games = ''; mark({ p_ticket: +x.dataset.win, p_prize: p }, `№ ${x.dataset.win} — ${p}`); }); };
+      $('#gNum').value = panelQ.games; $('#gNum').oninput = () => { panelQ.games = $('#gNum').value; show(); }; show();
+    }
+    b.querySelectorAll('[data-undo]').forEach(x => x.onclick = () => { if (confirmTwice('u' + x.dataset.undo, 'Барои бекор кардан боз як бор пахш кунед')) mark({ p_ticket: +x.dataset.undo, p_clear: true }, 'Бекор шуд'); });
+  } else if (tab === 'all') {
+    const abs = people.filter(x => x.absent);
+    b.innerHTML = `<h3>Ҳамаи иштирокчиён: ${people.length}</h3>
+      <div class="legend"><span>▢ дар барабан</span><span style="color:var(--mint)">▢ обуначӣ</span><span style="color:var(--lime)">■ ҷоиза гирифт</span><span>— нест</span></div>
+      <div class="grid">${people.map(x => `<div class="cell ${x.sub ? 'sub' : ''} ${x.prize ? 'won' : ''} ${x.absent ? 'abs' : ''}" title="${esc(x.n)}">${x.t}</div>`).join('')}</div>
+      ${abs.length ? `<h3 style="margin-top:18px">Дар толор набуданд</h3><div class="list">${abs.map(x => `<div class="li"><b>№ ${x.t}</b><span>${esc(x.n)}</span><button data-back="${x.t}">баргардондан</button></div>`).join('')}</div>` : ''}`;
+    b.querySelectorAll('[data-back]').forEach(x => x.onclick = () => mark({ p_ticket: +x.dataset.back, p_absent: false }, 'Ба барабан баргашт'));
+  } else {
+    renderCfg(b);
+  }
+}
+
+/* Танзимоти чорабинӣ: даврҳо, ҷоизаҳои бозиҳо, чорабинии нав, тоза кардани натиҷаҳо */
+let draft = null;
+function renderCfg(b) {
+  if (!draft || draft.event !== EVENT) draft = { event: EVENT, title: cfg.title || EVENT, rounds: JSON.parse(JSON.stringify(rounds())), games: games().slice() };
+  b.innerHTML = `<h3>Чорабинӣ: ${esc(EVENT)}</h3>
+    <div class="row"><input id="cTitle" placeholder="Номи чорабинӣ" value="${esc(draft.title)}"></div>
+    <h3 style="margin-top:14px">Даврҳои барабан</h3>
+    <div class="small">Ном · барои кӣ (ҳама / обуначиён) · чанд ғолиб</div>
+    <div id="cRounds">${draft.rounds.map((r, i) => `<div class="rrow"><input data-k="title" data-i="${i}" value="${esc(r.title)}" placeholder="Ҷоиза"><select data-k="pool" data-i="${i}"><option value="main" ${r.pool !== 'subs' ? 'selected' : ''}>ҳама</option><option value="subs" ${r.pool === 'subs' ? 'selected' : ''}>обуна</option></select><input data-k="count" data-i="${i}" type="number" min="1" max="50" value="${+r.count || 1}"><button data-del="${i}" title="Нест кардан">✕</button></div>`).join('')}</div>
+    <button class="btn" id="cAddR" style="margin-top:6px">+ Даври нав</button>
+    <h3 style="margin-top:16px">Ҷоизаҳои бозиҳо (бе барабан)</h3>
+    <div class="small">Ҳар сатр — як ҷоиза</div>
+    <textarea id="cGames">${esc(draft.games.join('\n'))}</textarea>
+    <div class="row"><button class="btn on" id="cSave" style="flex:1">Нигоҳ доштан</button></div>
+    <h3 style="margin-top:22px">Чорабинии нав</h3>
+    <div class="small">Код бо ҳарфҳои лотинӣ (масалан forum-2027). Он бояд бо коди сабти ном дар система якхела бошад.</div>
+    <div class="row"><input id="nCode" placeholder="код"><input id="nTitle" placeholder="ном"></div>
+    <div class="row"><button class="btn" id="nAdd" style="flex:1">Сохтан</button></div>
+    <h3 style="margin-top:22px">Тоза кардани натиҷаҳо</h3>
+    <div class="small">Баъди санҷиш: ҳамаи ғолибон ва «нест»-ҳо тоза мешаванд, обуначиён мемонанд. Танҳо роҳбар ва менеҷер.</div>
+    <div class="row"><button class="btn danger" id="cReset" style="flex:1">Натиҷаҳоро тоза кардан</button></div>`;
+  b.querySelectorAll('#cRounds [data-k]').forEach(el => el.oninput = el.onchange = () => { const r = draft.rounds[+el.dataset.i]; r[el.dataset.k] = el.dataset.k === 'count' ? Math.max(1, +el.value || 1) : el.value; });
+  b.querySelectorAll('#cRounds [data-del]').forEach(el => el.onclick = () => { draft.rounds.splice(+el.dataset.del, 1); renderCfg(b); });
+  $('#cTitle').oninput = () => draft.title = $('#cTitle').value;
+  $('#cGames').oninput = () => draft.games = $('#cGames').value.split('\n').map(x => x.trim()).filter(Boolean);
+  $('#cAddR').onclick = () => { draft.rounds.push({ title: '', eyebrow: '', pool: 'main', count: 1 }); renderCfg(b); };
+  $('#cSave').onclick = async () => {
+    const rs = draft.rounds.map(r => ({ title: String(r.title || '').trim(), eyebrow: r.pool === 'subs' ? 'Барои обуначиён' : (r.eyebrow || 'Барабан'), pool: r.pool === 'subs' ? 'subs' : 'main', count: Math.max(1, +r.count || 1) })).filter(r => r.title);
+    try { await rpc('raffle_config_set', { p_token: token, p_event: EVENT, p_cfg: { title: draft.title.trim() || EVENT, rounds: rs, games: draft.games } });
+      draft = null; toast('Нигоҳ дошта шуд'); await loadEvents(); await refresh(); } catch (e) { toast('Хато: ' + e.message); }
+  };
+  $('#nAdd').onclick = async () => {
+    const code = $('#nCode').value.trim().toLowerCase(), title = $('#nTitle').value.trim();
+    if (!/^[a-z0-9_-]{2,40}$/.test(code)) { toast('Код: 2–40 ҳарфи лотинӣ, рақам, - ё _'); return; }
+    try { await rpc('raffle_config_set', { p_token: token, p_event: code, p_cfg: { title: title || code, rounds: DEFAULT_ROUNDS, games: [] } });
+      await loadEvents(); setEvent(code); $('#evSel').value = code; } catch (e) { toast('Хато: ' + e.message); }
+  };
+  $('#cReset').onclick = async () => {
+    if (!confirmTwice('reset', 'Барои тоза кардан боз як бор пахш кунед')) return;
+    try { await rpc('raffle_reset', { p_token: token, p_event: EVENT, p_keep_subs: true }); toast('Натиҷаҳо тоза шуданд'); resetScreen(); await refresh(); }
+    catch (e) { toast(/auth/.test(e.message) ? 'Танҳо роҳбар ё менеҷер' : 'Хато: ' + e.message); }
+  };
+}
+
+function boom() {
+  const c = $('#confetti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#C8F135', '#F1F5EA', '#FF9A4D', '#6EE7B7'], P = [];
+  for (let i = 0; i < 220; i++) P.push({ x: c.width * (.3 + Math.random() * .4), y: c.height * .45, vx: (Math.random() - .5) * 30, vy: -8 - Math.random() * 24, s: 10 + Math.random() * 12, r: Math.random() * 6, c: cols[i % 4] });
+  let f = 0;
+  (function d() { x.clearRect(0, 0, c.width, c.height);
+    for (const p of P) { p.vy += .5; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .12; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }
+    if (++f < 280) requestAnimationFrame(d); else x.clearRect(0, 0, c.width, c.height); })();
+}
+
+$('#login').style.display = 'none';
+boot();
+setInterval(() => { if (!spinning && token) refresh(); }, 10000);
+</script>
+</body>
+</html>
