@@ -273,8 +273,8 @@ async function leadNext(u: U) {
   if (d.opening) {
     const tj = u.lang === "tj";
     if (d.insta === undefined) return send(u.chat_id, tj
-      ? "📸 <b>Шумо ба Instagram-и мо обуна шудаед?</b>\n\n@zihn_ai ва @zihn_education — обуначиён дар қуръаи алоҳидаи <b>2 дафтари Zihn</b> иштирок мекунанд ва инчунин дар ҳамаи қуръаҳои дигар."
-      : "📸 <b>Вы подписаны на наш Instagram?</b>\n\n@zihn_ai и @zihn_education — подписчики участвуют в отдельном розыгрыше <b>2 тетрадей Zihn</b> и во всех остальных розыгрышах тоже.",
+      ? "📸 <b>Шумо ба Instagram-и мо обуна шудаед?</b>\n\n@zihn_ai ва @zihn_education — обуначиён 🎁 <b>бонус</b> мегиранд: қуръаи иловагии <b>2 дафтари Zihn</b> танҳо барои онҳо, ва дар ҳамаи қуръаҳои дигар низ иштирок мекунанд."
+      : "📸 <b>Вы подписаны на наш Instagram?</b>\n\n@zihn_ai и @zihn_education — подписчиков ждёт 🎁 <b>бонус</b>: дополнительный розыгрыш <b>2 тетрадей Zihn</b> только для них, и они участвуют во всех остальных розыгрышах тоже.",
       inline([[{ text: "📸 @zihn_ai", url: "https://instagram.com/zihn_ai" }, { text: "📸 @zihn_education", url: "https://instagram.com/zihn_education" }],
         [ib(tj ? "✅ Ҳа, обуна шудаам" : "✅ Да, подписан(а)", "ig:1")], [ib(tj ? "Ҳоло не" : "Пока нет", "ig:0")]]));
     if (d.insta && d.igu === undefined) return send(u.chat_id, tj

@@ -174,6 +174,20 @@ main{padding-bottom:calc(var(--barh,0px) + 6vh)}
   #fs{display:none}
 }
 @media (prefers-reduced-motion:reduce){.dk-pop,.dk-res{animation:none}}
+
+/* бонус для подписчиков: мотивирующая карточка в левом нижнем углу во время раунда подписчиков */
+#bar.dock{z-index:6}#subsCta{pointer-events:none;position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:5;display:none;align-items:center;gap:14px;max-width:min(430px,40vw);padding:12px 18px 12px 12px;border-radius:22px;background:rgba(8,22,15,.78);border:1px solid rgba(225,48,108,.45);box-shadow:0 18px 50px -20px #000,0 0 40px -14px rgba(225,48,108,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:scin .6s cubic-bezier(.2,.9,.2,1.1) both}
+.subs-round #subsCta{display:flex}
+@keyframes scin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#subsCta .sc-ig{flex:0 0 54px;height:54px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 30% 110%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);box-shadow:0 8px 22px -6px rgba(214,36,159,.7);animation:scp 2.4s ease-in-out infinite}
+@keyframes scp{50%{transform:scale(1.07) rotate(-4deg)}}
+#subsCta .sc-t{display:grid;gap:3px;font-family:Inter,sans-serif}
+#subsCta .sc-t>b{font:800 clamp(14px,1.9vh,19px) Montserrat,sans-serif;color:#fff}
+#subsCta .sc-t span{font-size:clamp(13px,1.7vh,17px);color:#eaf7ef}#subsCta em{font-style:normal;font-weight:700;color:#ff8fb8}
+#subsCta .sc-t small{font-size:clamp(11.5px,1.4vh,14px);color:var(--soft)}#subsCta small b{color:var(--lime)}
+.spinning #subsCta{opacity:.4;transition:opacity .4s}
+@media (max-width:760px){body:has(.dock.open) #subsCta{display:none}}
+@media (max-width:760px){#subsCta{left:12px;right:12px;max-width:none;bottom:calc(var(--barh,64px) + 22px);padding:10px 12px}#subsCta .sc-ig{flex-basis:42px;height:42px;border-radius:12px}}
 </style>
 </head>
 <body class="idle">
@@ -191,6 +205,8 @@ main{padding-bottom:calc(var(--barh,0px) + 6vh)}
 <canvas id="confetti"></canvas>
 <div id="msg"></div>
 
+<aside id="subsCta" aria-live="polite"><div class="sc-ig"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg></div>
+  <div class="sc-t"><b>🎁 Бонус барои обуначиён</b><span>Обуна шавед: <em>@zihn_ai</em> · <em>@zihn_education</em></span><small>Ба корманд нишон диҳед — шумо ҳам дар ин қуръа! <b id="scN"></b></small></div></aside>
 <div id="bar" class="dock" aria-label="Идоракунии барабан">
   <div class="dk-res" id="dkRes" aria-live="polite">
     <button class="dk-b ok" id="here" disabled>✓ Ҳозир аст</button>
@@ -332,6 +348,7 @@ function render() {
   $('#poolInfo').textContent = `ДАР БАРАБАН: ${pool} РАҚАМ`;
   $('#chips').innerHTML = got.map(x => `<div class="chip">№ ${x.t} · ${esc(short(x.n))}</div>`).join('');
   $('#spin').disabled = spinning || !pool || got.length >= cnt;
+  document.body.classList.toggle('subs-round', R.pool === 'subs'); if (R.pool === 'subs') $('#scN').textContent = `Ҳоло: ${people.filter(x => x.sub).length} нафар`;
   const ae = document.activeElement;
   if (!(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && $('#panel').contains(ae))) renderPanel();
 }
