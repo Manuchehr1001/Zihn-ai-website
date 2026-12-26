@@ -199,6 +199,18 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
 #courses .course .learn li.more{color:var(--mute);padding-left:22px}#courses .course .learn li.more::before{content:"+"}
 #courses .course .cert{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08)}
 #courses .course .acts .btn.pri{background:var(--cc);border-color:var(--cc);color:#06210f}
+#opening .opig{margin:14px 0 4px;border:1.5px solid var(--line);border-radius:18px;padding:14px;transition:border-color .2s,background .2s}
+#opening .opig.on{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 7%,transparent)}
+#opening .opig-c{display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin:0}
+#opening .opig-c input{position:absolute;opacity:0;width:1px;height:1px}
+#opening .opig-c .bx{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:transparent;transition:all .2s;margin-top:1px}
+#opening .opig-c input:checked+.bx{background:var(--lime);border-color:var(--lime);color:#06170f;transform:scale(1.06)}
+#opening .opig-c input:focus-visible+.bx{outline:2px solid var(--lime);outline-offset:3px}
+#opening .opig-c .tx>b{display:flex;align-items:center;gap:8px;font-size:15px}#opening .opig-c .tx>b svg{color:#E1306C}
+#opening .opig-c small{display:block;margin-top:4px;color:var(--mute);font-size:13px;line-height:1.5}#opening .opig-c small a{color:var(--lime)}
+#opening .opig-u{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}#opening .opig-u>*{overflow:hidden}
+#opening .opig.on .opig-u{grid-template-rows:auto auto;margin-top:12px}
+#opening .opig:not(.on) .opig-u{display:none}
 </style>
 <script src="/assets/ny.js" data-hat=".logo" data-banner="#stats" data-under="#nav" data-snow="0.55" defer></script>
 </head>
@@ -1878,6 +1890,10 @@ const OPT={ru:{tag:'🎉 Скоро · Истаравшан',h:'Большой �
 let opDone=null;
 const opTarget=()=>OPS.date?new Date(OPS.date+'T'+(OPS.time||'10:00')+':00+05:00').getTime():NaN;
 const opOver=()=>{const t=opTarget();return t>0&&Date.now()>=t};
+/* галочка «подписан на Instagram» при регистрации: подписчики — в отдельном розыгрыше 2 тетрадей и во всех остальных */
+function igBox(){const tj=lang==='tj';const IG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+  return `<div class="opig" id="opIg"><label class="opig-c"><input type="checkbox" id="op-i"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="tx"><b>${IG} ${tj?'Ман ба Instagram-и мо обуна шудаам':'Я подписан(а) на наш Instagram'}</b><small>${tj?'<a href="https://instagram.com/zihn_ai" target="_blank" rel="noopener">@zihn_ai</a> ва <a href="https://instagram.com/zihn_education" target="_blank" rel="noopener">@zihn_education</a> — обуначиён дар қуръаи алоҳидаи <b>2 дафтари Zihn</b> ва дар ҳамаи қуръаҳои дигар иштирок мекунанд':'<a href="https://instagram.com/zihn_ai" target="_blank" rel="noopener">@zihn_ai</a> и <a href="https://instagram.com/zihn_education" target="_blank" rel="noopener">@zihn_education</a> — подписчики участвуют в отдельном розыгрыше <b>2 тетрадей Zihn</b> и во всех остальных розыгрышах'}</small></span></label>
+  <div class="opig-u"><label for="op-u">${tj?'Instagram-и шумо (барои санҷиш)':'Ваш Instagram (для проверки)'}</label><input id="op-u" maxlength="40" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false"></div></div>`}
 function renderOpening(){const o=OPT[lang]||OPT.ru,box=$('#opBox');if(!box)return;
   document.body.classList.toggle('op-over',opOver());
   const X=SHOW[lang]||SHOW.ru,when=OPS.date?fmtDate(OPS.date)+(OPS.time?' · '+OPS.time:''):o.soon,place=OPS.place?(OPS.place[lang]||OPS.place.ru):o.city;
@@ -1905,14 +1921,14 @@ function renderOpening(){const o=OPT[lang]||OPT.ru,box=$('#opBox');if(!box)retur
   const ways=`<div class="oor">${o.or}</div><div class="oways"><a class="tgl" data-start="opening" href="${tgu('opening')}" target="_blank" rel="noopener">${TGI}${o.tg}</a><a href="app/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>${o.app}</a><a href="https://ig.me/m/zihn_ai" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C"/></svg>${o.ig}</a><a href="${wa}" target="_blank" rel="noopener">${WAI}${o.wa}</a></div>`;
   if(opDone){box.innerHTML=`<div class="done"><div class="oticket"><small>ZIHN AI · ${o.your}</small><div class="no">№ ${String(opDone.n).padStart(3,'0')}</div><div class="nm">${esc(opDone.name)}</div></div>${opDone.again?`<p>${o.again}</p>`:''}<p>${o.saved}</p><button class="btn" type="button" id="opMore" style="margin-top:14px;width:100%">${o.more}</button></div>`+ways;$('#opMore').onclick=()=>{opDone=null;renderOpening();$('#op-n').focus()};return}
   if(OPS.open===false){box.innerHTML=`<h3>${o.bh}</h3><p>${o.closed}</p>`+ways;return}
-  const keep={n:$('#op-n')?.value||'',p:$('#op-p')?.value||'',g:$('#op-g')?.value||'1'};
-  box.innerHTML=`<h3>${o.bh}</h3><p>${o.bp}</p><form id="opForm" novalidate><label for="op-n">${o.nm}</label><input id="op-n" autocomplete="name" maxlength="80" required><label for="op-p">${o.ph}</label><input id="op-p" type="tel" placeholder="+992" autocomplete="tel" required><label for="op-g">${o.gs}</label><select id="op-g">${o.g.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('')}</select><p class="err" id="opErr" role="alert"></p><button class="btn pri">🎟 ${o.go}</button></form>`+ways;
-  $('#op-n').value=keep.n;$('#op-p').value=keep.p;$('#op-g').value=keep.g;
+  const keep={n:$('#op-n')?.value||'',p:$('#op-p')?.value||'',g:$('#op-g')?.value||'1',i:!!$('#op-i')?.checked,u:$('#op-u')?.value||''};
+  box.innerHTML=`<h3>${o.bh}</h3><p>${o.bp}</p><form id="opForm" novalidate><label for="op-n">${o.nm}</label><input id="op-n" autocomplete="name" maxlength="80" required><label for="op-p">${o.ph}</label><input id="op-p" type="tel" placeholder="+992" autocomplete="tel" required><label for="op-g">${o.gs}</label><select id="op-g">${o.g.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('')}</select>${igBox()}<p class="err" id="opErr" role="alert"></p><button class="btn pri">🎟 ${o.go}</button></form>`+ways;
+  $('#op-n').value=keep.n;$('#op-p').value=keep.p;$('#op-g').value=keep.g;$('#op-i').checked=keep.i;$('#op-u').value=keep.u;$('#opIg').classList.toggle('on',keep.i);$('#op-i').addEventListener('change',e=>{$('#opIg').classList.toggle('on',e.target.checked);if(e.target.checked)setTimeout(()=>$('#op-u').focus(),60)});
   $('#opForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button'),er=$('#opErr'),name=$('#op-n').value.trim(),phone=$('#op-p').value.trim();
     if(name.length<2){er.textContent=o.badN;$('#op-n').focus();return}if(phone.replace(/\D/g,'').length<9){er.textContent=o.badP;$('#op-p').focus();return}
     if(!ONLINE){location.href='https://wa.me/992907487678?text='+encodeURIComponent(o.waT+name+', '+phone);return}
     b.disabled=true;b.textContent=o.sending;er.textContent='';
-    try{const r=await fetch(SBU+'/rest/v1/rpc/app_register',{method:'POST',headers:{...SBH(),'Content-Type':'application/json'},body:JSON.stringify({p_kind:'opening',p_name:name,p_phone:phone,p_guests:+$('#op-g').value,p_lang:lang,p_source:'site'})});
+    try{const r=await fetch(SBU+'/rest/v1/rpc/app_register',{method:'POST',headers:{...SBH(),'Content-Type':'application/json'},body:JSON.stringify({p_kind:'opening',p_name:name,p_phone:phone,p_guests:+$('#op-g').value,p_lang:lang,p_source:'site',p_insta:$('#op-i').checked,p_insta_user:$('#op-i').checked&&$('#op-u').value.trim()?$('#op-u').value.trim():null})});
       if(!r.ok)throw new Error();const j=await r.json();if(j&&j.ok===false){er.textContent=j.closed?o.closed:o.fail;b.disabled=false;b.textContent='🎟 '+o.go;return}
       opDone={n:j.ticket,name,again:!!j.again};if(!j.again)OPCNT++;renderOpening();$('#opX .ox-inv')?.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:800,easing:'cubic-bezier(.2,.8,.2,1)'});$('#opBox').scrollIntoView({behavior:'smooth',block:'center'})
     }catch(x){er.textContent=o.fail;b.disabled=false;b.textContent='🎟 '+o.go}});

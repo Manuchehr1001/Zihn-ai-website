@@ -251,6 +251,7 @@ async function submitLesson(u: U) {
   const { data, error } = await SB.rpc("app_register", {
     p_kind: "trial", p_name: d.name, p_phone: d.phone, p_course: c ? c.name : null, p_who: d.who || null, p_guests: 1,
     p_note: `Telegram: ${u.username ? "@" + u.username : "id " + u.chat_id}`, p_lang: u.lang, p_source: "telegram",
+    p_insta: !!d.insta, p_insta_user: d.insta && d.igu ? d.igu : null,
   });
   await save(u, { state: {}, phone: u.phone || d.phone });
   if (error || !data) { console.error("lesson", error?.message); return send(u.chat_id, t.leadFail, mainKb(u)); }
@@ -269,7 +270,18 @@ async function leadNext(u: U) {
   const t = L(u), d = u.state.d;
   if (!d.name) return send(u.chat_id, t.askName, cancelKb(u));
   if (!d.phone) return send(u.chat_id, t.askPhone, cancelKb(u, [[{ text: t.bSendPhone, request_contact: true }]]));
-  if (d.opening) return submitOpening(u);
+  if (d.opening) {
+    const tj = u.lang === "tj";
+    if (d.insta === undefined) return send(u.chat_id, tj
+      ? "📸 <b>Шумо ба Instagram-и мо обуна шудаед?</b>\n\n@zihn_ai ва @zihn_education — обуначиён дар қуръаи алоҳидаи <b>2 дафтари Zihn</b> иштирок мекунанд ва инчунин дар ҳамаи қуръаҳои дигар."
+      : "📸 <b>Вы подписаны на наш Instagram?</b>\n\n@zihn_ai и @zihn_education — подписчики участвуют в отдельном розыгрыше <b>2 тетрадей Zihn</b> и во всех остальных розыгрышах тоже.",
+      inline([[{ text: "📸 @zihn_ai", url: "https://instagram.com/zihn_ai" }, { text: "📸 @zihn_education", url: "https://instagram.com/zihn_education" }],
+        [ib(tj ? "✅ Ҳа, обуна шудаам" : "✅ Да, подписан(а)", "ig:1")], [ib(tj ? "Ҳоло не" : "Пока нет", "ig:0")]]));
+    if (d.insta && d.igu === undefined) return send(u.chat_id, tj
+      ? "Номи Instagram-и худро нависед (масалан <code>@username</code>) — барои санҷиш. Ё «Гузаштан»-ро пахш кунед."
+      : "Напишите ваш Instagram (например <code>@username</code>) — для проверки. Или нажмите «Пропустить».", cancelKb(u, [[{ text: L(u).bSkip }]]));
+    return submitOpening(u);
+  }
   if (d.courseId === undefined || d.courseId === null || d.courseId === "") {
     let cs = await siteCourses();
     if (d.lesson) { const only = ((await setting("trial"))?.courses || []).map(String); if (only.length) cs = cs.filter((c: any) => only.includes(String(c.id))); }
@@ -295,6 +307,8 @@ async function leadText(u: U, text: string) {
     if (!p) return send(u.chat_id, t.badPhone);
     d.phone = p;
     await send(u.chat_id, "✓ " + esc(p), cancelKb(u));
+  } else if (d.opening && d.insta && d.igu === undefined) {
+    d.igu = text === T.ru.bSkip || text === T.tj.bSkip ? "" : text.trim().replace(/\s+/g, "").slice(0, 60);
   } else if (d.note === undefined && d.format && d.who) {
     d.note = text === T.ru.bSkip || text === T.tj.bSkip ? "" : text.trim().slice(0, 600);
   } else {
@@ -721,6 +735,14 @@ async function onCallback(q: any) {
     case "f": return faqAnswer(u, +b);
     case "ask": return startSupport(u);
     case "jobs": return showJobs(u);
+    case "ig": {
+      if (u.state.flow !== "lead" || !u.state.d?.opening) return showMenu(u);
+      u.state.d.insta = b === "1";
+      await save(u, { state: u.state });
+      await tg("editMessageReplyMarkup", { chat_id: u.chat_id, message_id: mid, reply_markup: { inline_keyboard: [] } });
+      await send(u.chat_id, u.state.d.insta ? (u.lang === "tj" ? "✓ Обуначӣ — ташаккур! 💚" : "✓ Подписчик — спасибо! 💚") : (u.lang === "tj" ? "Хуб! Метавонед баъдтар обуна шавед 🙂" : "Хорошо! Подписаться можно и позже 🙂"));
+      return leadNext(u);
+    }
     case "lc": case "lf": case "lw": {
       if (u.state.flow !== "lead") return showMenu(u);
       const d = u.state.d;

@@ -379,12 +379,14 @@ function renderPanel() {
     b.innerHTML = `<h3>Обуначиёни Instagram</h3><div class="small">Рақам ё номи касеро, ки обуна шудааст, нависед ва «Обуна шуд»-ро пахш кунед.</div>
       <div class="row"><input id="subNum" placeholder="Рақам ё ном / насаб" autocomplete="off"></div><div class="list" id="subFound"></div>
       <div class="small" style="margin-top:10px">Ҳамагӣ обуначиён: ${subs.length}</div>
-      <div class="list">${subs.map(x => `<div class="li"><b>№ ${x.t}</b><span>${esc(x.n)}${x.prize ? ' · ' + esc(x.prize) : ''}</span><button data-unsub="${x.t}">хориҷ</button></div>`).join('')}</div>`;
+      <div class="small" style="margin-top:4px">📸 — худаш ҳангоми сабт қайд кард · ✓ — корманд тасдиқ кард. Instagram-ро зер карда, санҷед.</div>
+      <div class="list">${subs.map(x => `<div class="li"><b>№ ${x.t}</b><span>${esc(x.n)}${x.ig ? ` · <a href="https://instagram.com/${encodeURIComponent(x.ig)}" target="_blank" rel="noopener" style="color:var(--lime)">@${esc(x.ig)}</a>` : ''}${x.prize ? ' · ' + esc(x.prize) : ''}</span><span style="flex:0;white-space:nowrap">${x.checked ? '✓' : '📸'}</span>${x.checked ? '' : `<button data-sub="${x.t}">тасдиқ</button>`}<button data-unsub="${x.t}">хориҷ</button></div>`).join('')}</div>`;
     const show = () => { const f = findPeople($('#subNum').value);
       $('#subFound').innerHTML = f.map(x => `<div class="li"><b>№ ${x.t}</b><span>${esc(x.n)}</span>${x.sub ? '<span style="color:var(--mint);flex:0">✓</span>' : `<button data-sub="${x.t}">Обуна шуд</button>`}</div>`).join('') || ($('#subNum').value.trim() ? '<div class="small">Ёфт нашуд</div>' : '');
       $('#subFound').querySelectorAll('[data-sub]').forEach(x => x.onclick = () => { panelQ.subs = ''; mark({ p_ticket: +x.dataset.sub, p_sub: true }, `№ ${x.dataset.sub} — обуначӣ`); }); };
     $('#subNum').value = panelQ.subs; $('#subNum').oninput = () => { panelQ.subs = $('#subNum').value; show(); }; show();
     b.querySelectorAll('[data-unsub]').forEach(x => x.onclick = () => mark({ p_ticket: +x.dataset.unsub, p_sub: false }));
+    b.querySelectorAll('.list > .li [data-sub]').forEach(x => x.onclick = () => mark({ p_ticket: +x.dataset.sub, p_sub: true }, `№ ${x.dataset.sub} — тасдиқ шуд`));
   } else if (tab === 'games') {
     const won = people.filter(x => x.prize).sort((a, c) => (a.at || '').localeCompare(c.at || ''));
     const gp = games(); if (!gp.includes(panelQ.prize)) panelQ.prize = gp[0] || '';

@@ -1,10 +1,10 @@
 /* Zihn AI service worker: приложение открывается без интернета (последняя сохранённая версия). */
-const CACHE = 'zihn-app-v1';
+const CACHE = 'zihn-app-v3';
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/app/', '/app/icon-192.png'])).catch(() => {}));
 });
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('zihn-app-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
