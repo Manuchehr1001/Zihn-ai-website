@@ -536,7 +536,7 @@ VIEWS.dash=()=>{
 const leadConn=()=>!STAFF_ROLES.includes(ME.role)?'':!ONLINE?`<div class="promo" style="margin-bottom:16px"><span>${t('leadsOff')}</span></div>`
   :!TOK&&!staffKey()?`<div class="panel lkey"><h2>🔑 ${t('leadKeyH')}</h2><p class="sub">${t('leadKeyP')}</p><form id="lkf" class="lkrow"><input id="lkey" type="password" autocomplete="off" placeholder="zihn-staff-…" aria-label="${t('staffKey')}" required><button class="btn pri">${t('leadKeyBtn')}</button></form></div>`
   :`<div class="lstat"><span class="dotg"></span>${t('leadsOn')}${lastSync?' · '+lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}${syncErr?` · <b style="color:var(--coral)">⚠ ${esc(syncErr)}</b>`:''}<button class="btn sm" data-act="syncNow">↻ ${t('refresh')}</button></div>`;
-VIEWS.leads=()=>head('leads',t('leadsSub'),`${ONLINE&&STAFF_ROLES.includes(ME.role)?`<button class="btn" data-act="opTicket">🎟 ${L2('Участник розыгрыша','Иштирокчии қуръакашӣ')}</button><a class="btn" href="../baraban/?event=opening" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">🎡 ${L2('Барабан','Барабан')}</a>`:''}<button class="btn pri" data-act="newLead">+ ${t('newLead')}</button>`)+leadConn()+
+VIEWS.leads=()=>head('leads',t('leadsSub'),waBtn()+`${ONLINE&&STAFF_ROLES.includes(ME.role)?`<button class="btn" data-act="opTicket">🎟 ${L2('Участник розыгрыша','Иштирокчии қуръакашӣ')}</button><a class="btn" href="../baraban/?event=opening" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">🎡 ${L2('Барабан','Барабан')}</a>`:''}<button class="btn pri" data-act="newLead">+ ${t('newLead')}</button>`)+leadConn()+
   `<div class="chips" style="margin-bottom:12px">${[['',t('all')],['trial','🎓 '+L2('Пробный урок','Дарси озмоишӣ')],['opening','🎉 '+L2('День открытия','Рӯзи кушодашавӣ')],['course',L2('Заявки на курс','Аризаҳо ба курс')]].map(([k,l])=>`<button class="chip ${(P.lf||'')===k?'on':''}" data-lf="${k}">${l} · ${DB.leads.filter(x=>!k||(k==='course'?!leadEv(x):leadEv(x)===k)).length}</button>`).join('')}</div>`+
   `<div class="kan">${LSTAT.map(s=>{const ls=DB.leads.filter(l=>l.status===s&&(!P.lf||(P.lf==='course'?!leadEv(l):leadEv(l)===P.lf))).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);return `<div class="col"><h3><span>${t('l_'+s)}</span><span class="num">${ls.length}</span></h3>${ls.map(l=>`<div class="lc">${leadEv(l)?`<span class="bd ${leadEv(l)==='trial'?'ok':'warn'}" style="align-self:flex-start;margin-bottom:6px">${leadEv(l)==='trial'?'🎓 '+L2('Пробный урок','Дарси озмоишӣ'):'🎉 '+L2('Открытие','Кушодашавӣ')+(l.ticket?' · № '+String(l.ticket).padStart(3,'0'):'')}</span>`:''}<div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(l.name)}</b>${editBtns(`data-act="newLead" data-id="${l.id}"`,`data-del="leads:${l.id}"`)}</div><span class="meta">${esc(l.phone)} · ${esc(byId('courses',l.courseId)?.name||'')} · ${t('src_'+l.source)} · ${fd(l.date)}</span>${l.note?`<span class="meta">${esc(l.note)}</span>`:''}<select data-lead="${l.id}" aria-label="${t('status')}">${opts(LSTAT,l.status,x=>t('l_'+x))}</select>${s!=='enrolled'&&s!=='lost'?`<button class="btn sm" style="margin-top:8px;width:100%" data-act="leadToStudent" data-id="${l.id}">${t('toStudent')} →</button>`:''}</div>`).join('')}</div>`}).join('')}</div>`;
 
@@ -577,7 +577,7 @@ async function msgLoad(){try{const boss=['director','manager','admin'].includes(
 function tplText(tp){const gname=(P.ma||'g_all').startsWith('g_')?((P.mg||[]).find(x=>x.id===($('#mgg')?.value||P.mgs))?.name||''):'';const f=P.mf||{};return msgCompose(tp[5](f,gname),tp[6](f,gname))}
 VIEWS.msgs=()=>{
   const live=ONLINE&&TOK,boss=['director','manager','admin'].includes(ME?.role);
-  const H=head('msgs',boss?L2('Сообщения студентам, родителям и сотрудникам: шаблоны, ИИ-помощник, приложение, Telegram, WhatsApp и SMS','Паём ба донишҷӯён, волидайн ва кормандон: қолибҳо, ёрдамчии ИИ, барнома, Telegram, WhatsApp ва SMS'):L2('Одно сообщение — всей группе: шаблоны, ИИ-помощник, приложение, Telegram, WhatsApp и SMS','Як паём — ба тамоми гурӯҳ: қолибҳо, ёрдамчии ИИ, барнома, Telegram, WhatsApp ва SMS'));
+  const H=head('msgs',boss?L2('Сообщения студентам, родителям и сотрудникам: шаблоны, ИИ-помощник, приложение, Telegram, WhatsApp и SMS','Паём ба донишҷӯён, волидайн ва кормандон: қолибҳо, ёрдамчии ИИ, барнома, Telegram, WhatsApp ва SMS'):L2('Одно сообщение — всей группе: шаблоны, ИИ-помощник, приложение, Telegram, WhatsApp и SMS','Як паём — ба тамоми гурӯҳ: қолибҳо, ёрдамчии ИИ, барнома, Telegram, WhatsApp ва SMS'),waBtn());
   if(!live)return H+`<div class="panel"><p class="sub">${L2('Работает в онлайн-системе (zihnai.org/system).','Дар системаи онлайн кор мекунад (zihnai.org/system).')}</p></div>`;
   const gs=P.mg,ml=P.ml||[],gsel=P.mgs||(gs&&gs[0]?.id)||'',aud=P.ma||'g_all',kind=audKind(aud),tg=P.mtg||{},cnt=tg.counts||{};
   const auds=AUDS.filter(a=>boss||!a[3]);
@@ -2235,14 +2235,50 @@ ACT.asetSave=async btn=>{
 };
 document.addEventListener('click',e=>{const b=e.target.closest('#as_tr_c [data-gd]');if(b)b.classList.toggle('on')});
 
-boot();
-}
-
 /* ===== автообновление: если на сайте вышла новая версия системы, предлагаем обновить страницу (чтобы не работать в старой) ===== */
-{const APPV='2026122602';let shown=false;
+{const APPV='2026122603';let shown=false;
  const chk=async()=>{if(shown||!navigator.onLine)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
    if(j.v&&j.v!==APPV){shown=true;const d=document.createElement('div');d.setAttribute('role','status');
      d.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:16px;background:#10281c;border:1px solid var(--lime,#c8f53b);box-shadow:0 20px 50px -15px #000;color:#eaf7ef;font:600 14px Onest,Inter,sans-serif;max-width:calc(100vw - 24px)';
      d.innerHTML=`<span>✨ ${lang==='tj'?'Версияи нави система омода аст':'Вышла новая версия системы'}</span><button style="border:0;border-radius:10px;padding:9px 14px;background:var(--lime,#c8f53b);color:#06170f;font:800 13px inherit;cursor:pointer">${lang==='tj'?'Навсозӣ':'Обновить'}</button>`;
      d.querySelector('button').onclick=()=>{try{saveDB()}catch(e){}location.reload()};document.body.appendChild(d)}}catch(e){}};
  setTimeout(chk,4000);setInterval(chk,5*60e3);addEventListener('focus',chk)}
+
+/* ===== WhatsApp Business: все кнопки WhatsApp в системе открывают чат с нужным номером и готовым текстом
+   там, где вы выбрали на этом устройстве — приложение WhatsApp Business (Android), WhatsApp Web (компьютер)
+   или приложение WhatsApp на компьютере. Отправляете вы сами одной кнопкой. ===== */
+const WAK='zihn-wa-mode';
+function waBtn(){const m=waMode();const l={biz:'WhatsApp Business',web:'WhatsApp Web',desk:'WhatsApp (ПК)',app:'WhatsApp'}[m]||'WhatsApp';return `<button class="btn" data-act="waSettings" title="${L2('Откуда отправлять в WhatsApp','Аз куҷо ба WhatsApp фиристем')}">💬 ${l} ⚙</button>`}
+function waMode(){try{return localStorage.getItem('zihn-wa-mode')||''}catch(e){return ''}}
+const waSetMode=m=>{try{localStorage.setItem(WAK,m)}catch(e){}};
+const isAndroid=/Android/i.test(navigator.userAgent),isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent),isMob=isAndroid||isIOS;
+const WA_MODES=()=>[
+  ...(isAndroid?[['biz','💼',L2('WhatsApp Business (приложение)','WhatsApp Business (барнома)'),L2('Сразу открывает наш бизнес-аккаунт на этом телефоне','Фавран аккаунти тиҷоратии моро дар ҳамин телефон мекушояд')]]:[]),
+  ...(!isMob?[['web','🌐',L2('WhatsApp Web в браузере','WhatsApp Web дар браузер'),L2('web.whatsapp.com — один раз войдите там нашим бизнес-номером (QR-код)','web.whatsapp.com — як бор бо рақами тиҷоратии мо ворид шавед (QR-код)')],
+             ['desk','🖥',L2('Приложение WhatsApp на компьютере','Барномаи WhatsApp дар компютер'),L2('Если на компьютере установлен WhatsApp с нашим бизнес-номером','Агар дар компютер WhatsApp бо рақами тиҷоратии мо насб бошад')]]:[]),
+  ['app','📱',L2('Как решит телефон / браузер','Тавре телефон / браузер интихоб кунад'),isIOS?L2('На iPhone откроется приложение, которое установлено (если оба — обычно WhatsApp)','Дар iPhone барномаи насбшуда кушода мешавад'):L2('Обычная ссылка wa.me','Пайванди оддии wa.me')]];
+function waUrl(phone,text){let d=String(phone||'').replace(/\D/g,'');if(d.length===9)d='992'+d;const tx=encodeURIComponent(text||'');const m=waMode()||'app';
+  if(m==='biz'&&isAndroid)return `intent://send/?phone=${d}&text=${tx}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent('https://wa.me/'+d+'?text='+(text?tx:''))};end`;
+  if(m==='web'&&!isMob)return `https://web.whatsapp.com/send?phone=${d}&text=${tx}`;
+  if(m==='desk'&&!isMob)return `whatsapp://send?phone=${d}&text=${tx}`;
+  return `https://wa.me/${d}${text?'?text='+tx:''}`}
+function waChooser(then){
+  const cur=waMode()||'';document.getElementById('waCh')?.remove();
+  const o=document.createElement('div');o.id='waCh';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.style.cssText='position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:rgba(2,10,6,.72);backdrop-filter:blur(6px)';
+  o.innerHTML=`<div style="width:min(460px,100%);max-height:90vh;overflow:auto;background:var(--panel,#0f2219);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 30px 80px -20px #000">
+   <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h2 style="margin:0">💬 ${L2('Откуда отправлять в WhatsApp','Аз куҷо ба WhatsApp фиристем')}</h2><button type="button" class="btn sm" data-wax aria-label="${t('close')}">✕</button></div>
+   <p class="sub">${L2('Выбор запомнится на этом устройстве. Откроется чат с нужным номером и готовым текстом — останется нажать «Отправить».','Интихоб дар ҳамин дастгоҳ дар хотир мемонад. Чат бо рақам ва матни тайёр кушода мешавад — танҳо «Фиристодан»-ро пахш кунед.')}</p>
+   <div style="display:grid;gap:8px;margin-top:12px">${WA_MODES().map(([k,ic,l,d])=>`<button type="button" class="btn" data-wam="${k}" style="display:flex;gap:12px;align-items:flex-start;justify-content:flex-start;text-align:left;white-space:normal;width:100%;height:auto;padding:12px 14px;${cur===k?'border-color:var(--lime);background:color-mix(in srgb,var(--lime) 10%,transparent)':''}"><span style="font-size:22px">${ic}</span><span><b>${l}</b><br><span class="sub" style="margin:0;font-weight:500">${d}</span></span></button>`).join('')}</div>
+   ${isIOS?`<p class="hint" style="margin-top:12px">${L2('На iPhone ссылку нельзя заставить открыть именно WhatsApp Business. Надёжнее: оставить на этом iPhone только WhatsApp Business или отправлять с компьютера через WhatsApp Web.','Дар iPhone маҷбур кардан мумкин нест, ки маҳз WhatsApp Business кушода шавад. Беҳтар: танҳо WhatsApp Business-ро нигоҳ доред ё аз компютер тавассути WhatsApp Web фиристед.')}</p>`:''}</div>`;
+  document.body.appendChild(o);const close=()=>o.remove();
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-wax]'))close()});
+  o.querySelectorAll('[data-wam]').forEach(b=>b.addEventListener('click',()=>{waSetMode(b.dataset.wam);close();toast('✓ WhatsApp: '+WA_MODES().find(x=>x[0]===b.dataset.wam)[2]);if(then)then()}))}
+/* перехват всех ссылок wa.me в системе */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a||e.defaultPrevented)return;
+  const u=new URL(a.href),phone=u.pathname.slice(1),text=u.searchParams.get('text')||'';e.preventDefault();
+  const go=()=>{const url=waUrl(phone,text);if(/^https:\/\/web\.whatsapp/.test(url))window.open(url,'zihn-whatsapp');else if(/^https:/.test(url))window.open(url,'_blank','noopener');else location.href=url};
+  if(!waMode()&&WA_MODES().length>1)waChooser(go);else go()},true);
+ACT.waSettings=()=>waChooser();
+boot();
+}
