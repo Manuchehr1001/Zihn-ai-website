@@ -2237,3 +2237,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('#as_tr_c [data-g
 
 boot();
 }
+
+/* ===== автообновление: если на сайте вышла новая версия системы, предлагаем обновить страницу (чтобы не работать в старой) ===== */
+{const APPV='2026122602';let shown=false;
+ const chk=async()=>{if(shown||!navigator.onLine)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+   if(j.v&&j.v!==APPV){shown=true;const d=document.createElement('div');d.setAttribute('role','status');
+     d.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:16px;background:#10281c;border:1px solid var(--lime,#c8f53b);box-shadow:0 20px 50px -15px #000;color:#eaf7ef;font:600 14px Onest,Inter,sans-serif;max-width:calc(100vw - 24px)';
+     d.innerHTML=`<span>✨ ${lang==='tj'?'Версияи нави система омода аст':'Вышла новая версия системы'}</span><button style="border:0;border-radius:10px;padding:9px 14px;background:var(--lime,#c8f53b);color:#06170f;font:800 13px inherit;cursor:pointer">${lang==='tj'?'Навсозӣ':'Обновить'}</button>`;
+     d.querySelector('button').onclick=()=>{try{saveDB()}catch(e){}location.reload()};document.body.appendChild(d)}}catch(e){}};
+ setTimeout(chk,4000);setInterval(chk,5*60e3);addEventListener('focus',chk)}
