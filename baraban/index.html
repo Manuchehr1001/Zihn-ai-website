@@ -34,7 +34,6 @@ main{position:absolute;inset:0;display:flex;flex-direction:column;align-items:ce
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
 /* control bar */
-#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:1vw;align-items:center;justify-content:center;padding:1.6vh 2vw;background:rgba(10,26,19,.85);border-top:1px solid var(--line);z-index:6;flex-wrap:wrap}
 .hidebar #bar,.hidebar #panel{display:none}
 .btn{border:2px solid var(--line);background:var(--card);color:var(--paper);border-radius:14px;padding:12px 18px;font-weight:600;cursor:pointer}
 .btn.on{background:var(--lime);border-color:var(--lime);color:var(--ink)}
@@ -66,7 +65,7 @@ main{position:absolute;inset:0;display:flex;flex-direction:column;align-items:ce
 textarea{width:100%;background:var(--card);border:2px solid var(--line);color:var(--paper);border-radius:12px;padding:10px 12px;font:inherit;min-height:90px}
 .rrow{display:grid;grid-template-columns:1fr 104px 58px 34px;gap:6px;margin:6px 0}.rrow input,.rrow select{min-width:0;background:var(--card);border:2px solid var(--line);color:var(--paper);border-radius:10px;padding:8px}
 .rrow button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;cursor:pointer}
-#evSel{background:var(--card);border:2px solid var(--line);color:var(--paper);border-radius:14px;padding:12px 14px;max-width:220px}
+
 .danger{border-color:var(--orange)!important;color:var(--orange)!important}
 #login input{background:var(--deep);border:2px solid var(--line);color:var(--paper);border-radius:12px;padding:12px}
 
@@ -75,9 +74,6 @@ main{padding:calc(env(safe-area-inset-top,0px) + 9vh) 4vw calc(var(--barh,12vh) 
 #title{font-size:clamp(26px,6.4vh,64px)}
 #status{font-size:clamp(20px,4.2vh,44px)}#who{font-size:clamp(22px,5.4vh,56px)}
 .it{font-size:min(26vh,30vw)}
-#bar{gap:10px}
-#rounds{flex-wrap:nowrap!important;overflow-x:auto;max-width:min(34vw,640px);scrollbar-width:none}#rounds::-webkit-scrollbar{display:none}
-#rounds .btn{white-space:nowrap;flex:0 0 auto}
 #showBar{position:fixed;right:12px;bottom:12px;z-index:8;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(10,26,19,.6);color:var(--soft);font-size:20px;cursor:pointer;opacity:.35;display:none}
 #showBar:hover{opacity:1}.hidebar #showBar{display:block}
 .hidebar main{padding-bottom:4vh}
@@ -93,14 +89,6 @@ main{padding:calc(env(safe-area-inset-top,0px) + 9vh) 4vw calc(var(--barh,12vh) 
   .it{font-size:min(22vh,150px)}
   #status{font-size:20px;margin-top:14px}#who{font-size:24px}#hint{font-size:14px}
   .chip{font-size:14px;padding:6px 14px}#chips{gap:8px;margin-top:10px}
-  #bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px)}
-  #bar .sep{display:none}
-  #evSel{grid-column:1/-1;max-width:none;width:100%;padding:10px 12px}
-  #rounds{grid-column:1/-1;max-width:none}
-  #rounds .btn{padding:9px 14px;font-size:14px}
-  #spin{grid-column:1/-1;padding:16px;font-size:20px}
-  #bar .btn{padding:11px 10px;font-size:14px}
-  #fs{display:none}
   #panel{width:100vw}
   .rrow{grid-template-columns:1fr 92px 52px 32px}
 }
@@ -142,6 +130,50 @@ header,main,#bar{z-index:2}main{z-index:1}
 .idle #win .it.last{animation:qm 2.4s ease-in-out infinite;color:#5d8a71}@keyframes qm{50%{transform:scale(1.06);color:#8cc29f}}
 @media (max-width:760px){#status.roll{letter-spacing:.06em;font-size:17px}.stage{padding:14px;border-radius:34px;width:100%}.bulbs i{width:8px;height:8px;margin:-4px 0 0 -4px}#win .mark{border-width:12px;margin-top:-12px}.beam{width:40vh}}
 @media (prefers-reduced-motion:reduce){.beam,.tense .stage,.idle #win .it.last{animation:none}}
+
+/* ===== компактная панель ведущего: в углу, не мешает зрителям ===== */
+.dock{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:Inter,system-ui,sans-serif}
+.dk-main{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(8,22,15,.72);border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);opacity:.55;transition:opacity .25s}
+.dock:hover .dk-main,.dock:focus-within .dk-main,.dock.open .dk-main,body:not(.spinning) .dock .dk-main{opacity:1}
+.spinning .dock .dk-main{opacity:.35}
+.dk-round{display:flex;align-items:center;gap:8px;max-width:230px;height:40px;padding:0 12px 0 14px;border-radius:999px;border:0;background:transparent;color:var(--paper);font:600 13.5px Inter,sans-serif;cursor:pointer}
+.dk-round span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-round .dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.dk-round svg{flex:0 0 auto;opacity:.6;transition:transform .2s}.dock.r-open .dk-round svg{transform:rotate(180deg)}
+.dk-round:hover{background:rgba(255,255,255,.06)}
+.dk-spin{display:flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--lime);color:var(--ink);font:900 14px Montserrat,Arial,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 6px 20px -6px rgba(200,241,53,.7);transition:transform .15s,opacity .2s}
+.dk-spin:hover{transform:translateY(-1px)}.dk-spin:active{transform:scale(.97)}.dk-spin:disabled{opacity:.35;cursor:default;box-shadow:none;transform:none}
+.dk-ic{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--soft);display:grid;place-items:center;cursor:pointer}.dk-ic:hover,.dock.m-open .dk-ic{background:rgba(255,255,255,.08);color:var(--paper)}
+.dk-res{display:none;gap:6px;padding:6px;border-radius:999px;background:rgba(8,22,15,.8);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:dkin .3s cubic-bezier(.2,.9,.2,1.2) both}
+.dock.has-res .dk-res{display:flex}
+.dk-b{height:36px;padding:0 14px;border-radius:999px;border:1px solid transparent;font:700 13px Inter,sans-serif;cursor:pointer;color:var(--paper)}
+.dk-b.ok{background:rgba(110,231,183,.16);border-color:rgba(110,231,183,.5)}.dk-b.ok:hover{background:rgba(110,231,183,.28)}
+.dk-b.no{background:rgba(255,154,77,.12);border-color:rgba(255,154,77,.45);color:#ffc49a}.dk-b.no:hover{background:rgba(255,154,77,.22)}
+.dk-pop{display:none;width:280px;max-height:min(60vh,460px);overflow:auto;padding:10px;border-radius:20px;background:rgba(10,26,19,.94);border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px -20px #000;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:dkin .22s cubic-bezier(.2,.9,.2,1) both;order:-1}
+.dk-pop-s{width:230px}
+.dock.r-open #dkRounds,.dock.m-open #dkMenu{display:block}
+@keyframes dkin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.dk-h{padding:6px 8px 6px;font:700 10.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);opacity:.7}
+#evSel{width:100%;margin:0 0 6px;padding:9px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--paper);font:500 13.5px Inter,sans-serif}
+#rounds{display:flex!important;flex-direction:column;gap:2px}
+#rounds .btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 10px;border:0;border-radius:12px;background:transparent;color:var(--paper);font:600 13.5px Inter,sans-serif;text-align:left}
+#rounds .btn:hover{background:rgba(255,255,255,.06)}
+#rounds .btn .n{flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.07);font:700 11px Inter,sans-serif;color:var(--soft)}
+#rounds .btn .t{flex:1;min-width:0}#rounds .btn .t small{display:block;font-weight:500;font-size:11.5px;color:var(--soft);opacity:.8;margin-top:1px}
+#rounds .btn .c{font:700 12px 'JetBrains Mono',monospace;color:var(--soft)}
+#rounds .btn.on{background:rgba(200,241,53,.12);color:var(--paper)}#rounds .btn.on .n{background:var(--lime);color:var(--ink)}#rounds .btn.on .c{color:var(--lime)}
+#rounds .btn.done .c::after{content:" ✓";color:var(--mint)}
+.dk-mi{display:flex;align-items:center;gap:10px;width:100%;padding:10px 10px;border:0;border-radius:12px;background:transparent;color:var(--paper);font:600 13.5px Inter,sans-serif;cursor:pointer;text-align:left}
+.dk-mi:hover{background:rgba(255,255,255,.06)}.dk-mi i{font-style:normal;width:20px;text-align:center;opacity:.8}.dk-mi kbd{margin-left:auto;padding:2px 6px;border-radius:6px;border:1px solid rgba(255,255,255,.14);font:600 11px Inter,sans-serif;color:var(--soft)}
+main{padding-bottom:calc(var(--barh,0px) + 6vh)}
+@media (max-width:760px){
+  .dock{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));align-items:stretch}
+  .dk-main{opacity:1!important}.dk-round{flex:1;max-width:none}
+  .dk-pop,.dk-pop-s{width:auto}
+  .dk-res{justify-content:center}.dk-b{flex:1}
+  #fs{display:none}
+}
+@media (prefers-reduced-motion:reduce){.dk-pop,.dk-res{animation:none}}
 </style>
 </head>
 <body class="idle">
@@ -159,17 +191,27 @@ header,main,#bar{z-index:2}main{z-index:1}
 <canvas id="confetti"></canvas>
 <div id="msg"></div>
 
-<div id="bar">
-  <select id="evSel" title="Чорабинӣ"></select>
-  <div id="rounds" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-  <div class="sep"></div>
-  <button class="btn big" id="spin">ЧАРХ ЗАН</button>
-  <button class="btn ok" id="here" disabled>✓ Ҳозир аст</button>
-  <button class="btn no" id="away" disabled>✗ Дар толор нест</button>
-  <div class="sep"></div>
-  <button class="btn" id="openPanel">Идоракунӣ</button>
-  <button class="btn" id="hide" title="Пинҳон кардан (H)">Пинҳон</button>
-  <button class="btn" id="fs" title="Экрани пурра (F)">⛶</button>
+<div id="bar" class="dock" aria-label="Идоракунии барабан">
+  <div class="dk-res" id="dkRes" aria-live="polite">
+    <button class="dk-b ok" id="here" disabled>✓ Ҳозир аст</button>
+    <button class="dk-b no" id="away" disabled>✕ Дар толор нест</button>
+  </div>
+  <div class="dk-main">
+    <button class="dk-round" id="dkRound" aria-haspopup="true" aria-expanded="false"><i class="dot"></i><span id="dkRoundT">Давр</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button class="dk-spin" id="spin" title="Чарх задан (Space)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>ЧАРХ</span></button>
+    <button class="dk-ic" id="dkMore" aria-haspopup="true" aria-expanded="false" title="Меню"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  </div>
+  <div class="dk-pop" id="dkRounds" role="menu">
+    <div class="dk-h">Чорабинӣ</div>
+    <select id="evSel" title="Чорабинӣ"></select>
+    <div class="dk-h">Давр / ҷоиза</div>
+    <div id="rounds"></div>
+  </div>
+  <div class="dk-pop dk-pop-s" id="dkMenu" role="menu">
+    <button class="dk-mi" id="openPanel"><i>⚙</i>Идоракунӣ</button>
+    <button class="dk-mi" id="fs"><i>⛶</i>Экрани пурра <kbd>F</kbd></button>
+    <button class="dk-mi" id="hide"><i>◌</i>Пинҳон кардан <kbd>H</kbd></button>
+  </div>
 </div>
 <button id="showBar" title="Панел (H)" aria-label="Нишон додани панел">⋯</button>
 
@@ -278,8 +320,10 @@ const eligible = pool => people.filter(x => !x.prize && !x.absent && (pool !== '
 
 function render() {
   const R = round();
-  $('#rounds').innerHTML = rounds().map((r, i) => `<button class="btn ${i === roundIdx ? 'on' : ''}" data-r="${i}">${esc(r.title)}</button>`).join('');
-  $('#rounds').querySelectorAll('button').forEach(b => b.onclick = () => { if (spinning) return; roundIdx = +b.dataset.r; current = null; setResultButtons(false); resetScreen(); render(); });
+  $('#rounds').innerHTML = rounds().map((r, i) => { const w = people.filter(x => x.prize === r.title).length, c = +r.count || 1;
+    return `<button class="btn ${i === roundIdx ? 'on' : ''} ${w >= c ? 'done' : ''}" data-r="${i}" role="menuitem"><span class="n">${i + 1}</span><span class="t">${esc(r.title)}<small>${esc(r.eyebrow || (r.pool === 'subs' ? 'Барои обуначиён' : 'Барабан'))}</small></span><span class="c">${w}/${c}</span></button>`; }).join('');
+  $('#rounds').querySelectorAll('button').forEach(b => b.onclick = () => { if (spinning) return; roundIdx = +b.dataset.r; current = null; setResultButtons(false); resetScreen(); dockClose(); render(); });
+  { const w = people.filter(x => x.prize === R.title).length; $('#dkRoundT').textContent = `${R.title || 'Давр'} · ${w}/${+R.count || 1}`; }
   const pool = eligible(R.pool).length;
   const got = people.filter(x => x.prize === R.title);
   const cnt = +R.count || 1;
@@ -292,7 +336,7 @@ function render() {
   if (!(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && $('#panel').contains(ae))) renderPanel();
 }
 function resetScreen() { document.body.classList.remove('hit', 'spinning', 'tense'); if (!spinning) document.body.classList.add('idle'); $('#reel').style.filter = 'none'; $('#reel').style.transform = 'none'; $('#reel').innerHTML = '<div class="it last">?</div>'; $('#status').textContent = ''; $('#who').textContent = ''; $('#hint').textContent = ''; }
-function setResultButtons(on) { $('#here').disabled = !on; $('#away').disabled = !on; }
+function setResultButtons(on) { $('#here').disabled = !on; $('#away').disabled = !on; $('#bar').classList.toggle('has-res', !!on); if (typeof barH === 'function') barH(); }
 
 async function spin() {
   if (spinning || !token) return;
@@ -501,7 +545,14 @@ let WL = null; async function wake() { try { if ('wakeLock' in navigator && !WL)
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
 function fullscreen() { const d = document; if (!d.fullscreenElement) (d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen || (() => {})).call(d.documentElement); else (d.exitFullscreen || d.webkitExitFullscreen).call(d); }
 $('#fs').onclick = fullscreen; $('#showBar').onclick = () => { document.body.classList.remove('hidebar'); barH(); };
-function barH() { const b = $('#bar'); document.documentElement.style.setProperty('--barh', (document.body.classList.contains('hidebar') ? 0 : b.offsetHeight) + 'px'); }
+function barH() { const b = $('#bar'); document.documentElement.style.setProperty('--barh', (document.body.classList.contains('hidebar') || innerWidth > 760 ? 0 : b.querySelector('.dk-main').offsetHeight + (b.classList.contains('has-res') ? 50 : 0)) + 'px'); }
+function dockClose() { const d = $('#bar'); d.classList.remove('r-open', 'm-open', 'open'); $('#dkRound').setAttribute('aria-expanded', 'false'); $('#dkMore').setAttribute('aria-expanded', 'false'); }
+function dockToggle(k) { const d = $('#bar'), was = d.classList.contains(k); dockClose(); if (!was) { d.classList.add(k, 'open'); (k === 'r-open' ? $('#dkRound') : $('#dkMore')).setAttribute('aria-expanded', 'true'); } }
+$('#dkRound').onclick = e => { e.stopPropagation(); if (!spinning) dockToggle('r-open'); };
+$('#dkMore').onclick = e => { e.stopPropagation(); dockToggle('m-open'); };
+$('#bar').addEventListener('click', e => { if (e.target.closest('.dk-mi')) setTimeout(dockClose, 0); else e.stopPropagation(); });
+document.addEventListener('click', e => { if (!e.target.closest('#bar')) dockClose(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') dockClose(); });
 addEventListener('resize', barH); new ResizeObserver(barH).observe($('#bar'));
 boot();
 setInterval(() => { if (!spinning && token) refresh(); }, 10000);
